@@ -20,7 +20,7 @@ VENUE_MAP = {
     "06": "中山", "07": "中京", "08": "京都", "09": "阪神", "10": "小倉",
 }
 
-TARGET_RACE_NUMBERS = {9, 10, 11, 12}  # 自動抽出時の対象レース番号（9R〜12R）
+TARGET_RACE_NUMBERS = {9, 10, 11, 12}
 
 OVERSEAS_KEYWORDS = (
     "アスコット", "ヨーク", "ニューマ", "エプソム", "グッドウ", "サンダウ", "ドンカス",
@@ -50,7 +50,6 @@ def _is_overseas_run(p_txt: str) -> bool:
 
 
 def fetch_html(url: str, default_enc: str = "euc_jp", retries: int = 3) -> str:
-    """既存ジェミ予想で稼働実績のあるHTML取得・文字コード復元処理"""
     for i in range(retries):
         try:
             res = requests.get(url, headers=HEADERS, timeout=15)
@@ -72,7 +71,6 @@ def fetch_html(url: str, default_enc: str = "euc_jp", retries: int = 3) -> str:
 
 
 def get_target_race_ids(target_file: Path, date_str: str) -> List[str]:
-    # 1. data/target_races.txt に12桁IDがあれば最優先で使用
     if target_file.exists():
         manual_ids = []
         for line in target_file.read_text(encoding="utf-8-sig").splitlines():
@@ -82,7 +80,6 @@ def get_target_race_ids(target_file: Path, date_str: str) -> List[str]:
         if manual_ids:
             return manual_ids
 
-    # 2. 手動指定が空なら開催日のレース一覧からJRA 9R〜12Rを自動抽出（UTF-8）
     list_url = f"https://race.netkeiba.com/top/race_list_sub.html?kaisai_date={date_str}"
     html = fetch_html(list_url, default_enc="utf-8")
     if not html:
@@ -102,6 +99,25 @@ def get_target_race_ids(target_file: Path, date_str: str) -> List[str]:
     return found_ids
 
 
+def _extract_sex_age(tr_el: Any) -> str:
+    barei_el = tr_el.select_one("td.Barei, td[class*='Barei'], .Barei")
+    if barei_el:
+        m = re.search(r"(牡|牝|セ|せん)\s*(\d{1,2})", barei_el.get_text(" ", strip=True))
+        if m:
+            sex = "セ" if m.group(1) == "せん" else m.group(1)
+            return f"{sex}{m.group(2)}"
+    for td_el in tr_el.select("td"):
+        txt = td_el.get_text(strip=True)
+        m = re.match(r"^(牡|牝|セ|せん)\s*(\d{1,2})$", txt)
+        if m:
+            sex = "セ" if m.group(1) == "せん" else m.group(1)
+            return f"{sex}{m.group(2)}"
+    m = re.search(r"(牡|牝|セ)\s*(\d{1,2})", tr_el.get_text(" ", strip=True))
+    if m:
+        return f"{m.group(1)}{m.group(2)}"
+    return "—"
+
+
 def _extract_weight(tr_el: Any) -> float:
     for td_el in tr_el.select("td"):
         txt = td_el.get_text(strip=True)
@@ -110,6 +126,24 @@ def _extract_weight(tr_el: Any) -> float:
             if 48.0 <= val <= 64.0:
                 return val
     return 56.0
+
+
+def _extract_trainer(tr_el: Any) -> str:
+    el = tr_el.select_one("td.Trainer, td[class*='Trainer']")
+    if not el:
+        return "—"
+    txt = re.sub(r"\s+", "", el.get_text(" ", strip=True))
+    return txt[:10] if txt else "—"
+
+
+def _extract_horse_weight(tr_el: Any) -> str:
+    el = tr_el.select_one("td.Weight, td[class*='Weight']")
+    if not el:
+        return "—"
+    txt = re.sub(r"\s+", "", el.get_text(" ", strip=True))
+    if re.search(r"\d{3}", txt):
+        return txt[:12]
+    return "—"
 
 
 def _extract_corner_pass(p_txt: str) -> Tuple[int, int, str]:
@@ -133,11 +167,19 @@ def summarize_past_runs(
     same_dist_ok = False
     overseas_missing_gap = False
     days_since_last: Optional[int] = None
+    recent_labels: List[str] = []
 
     for idx, run in enumerate(past_runs[:5]):
         rk = int(run.get("rank", 0) or 0)
         if rk > 0:
             finishes.append(rk)
+
+        if idx < 3:
+            s_char = "ダ" if bool(run.get("isDirt", False)) else "芝"
+            d_val = int(run.get("dist", 0) or 0)
+            rk_txt = f"{rk}着" if rk > 0 else "—"
+            d_txt = f"{s_char}{d_val}" if d_val > 0 else ""
+            recent_labels.append(f"{rk_txt}{d_txt}".strip())
 
         if idx == 0:
             d_str = str(run.get("dateStr", "")).strip()
@@ -185,6 +227,7 @@ def summarize_past_runs(
         "distance_untested": (len(past_runs) > 0 and not same_dist_ok),
         "tetsuo_protected": (days_since_last is not None and days_since_last >= 90),
         "overseas_missing_gap": overseas_missing_gap,
+        "recent_runs": " / ".join(recent_labels) if recent_labels else "初出走・データなし",
     }
 
 
@@ -199,7 +242,6 @@ def compute_ver21_raw_scores(
     finishes = past["finishes"]
     gaps = past["gaps"]
 
-    # 1. 能力評価 (0-40): 着順と着差のみから純粋算出（オッズ・人気は一切不使用）
     if finishes:
         top3_rate = sum(1 for f in finishes if f <= 3) / len(finishes)
         win_rate = sum(1 for f in finishes if f == 1) / len(finishes)
@@ -210,7 +252,6 @@ def compute_ver21_raw_scores(
         ability = 31.0
     ability = round(max(24.0, min(38.5, ability)), 1)
 
-    # 2. 安定性評価 (0-25): 近走の崩れにくさ・掲示板率
     if finishes:
         board_rate = sum(1 for f in finishes if f <= 5) / len(finishes)
         big_loss = sum(1 for f in finishes if f >= 10)
@@ -219,7 +260,6 @@ def compute_ver21_raw_scores(
         stability = 17.5
     stability = round(max(12.0, min(24.0, stability)), 1)
 
-    # 3. 物理・コース適合評価 (0-20): 同距離実績・枠順・斤量バランス
     physics = 15.5
     if not past["distance_untested"]:
         physics += 1.8
@@ -233,7 +273,6 @@ def compute_ver21_raw_scores(
         physics -= 0.4
     physics = round(max(12.0, min(19.0, physics)), 1)
 
-    # 4. 展開適性評価 (0-15): 想定ペースと脚質の噛み合わせ
     style = past["style"]
     scenario = 12.5
     if pace_type == "HIGH":
@@ -250,7 +289,6 @@ def compute_ver21_raw_scores(
 
 
 def scrape_shutuba_race(race_id: str, race_date: datetime.datetime) -> Tuple[List[Dict[str, Any]], str]:
-    """通常出馬表(shutuba.html)＋過去5走馬柱(shutuba_past.html)を既存ロジックで結合取得"""
     url_basic = f"https://race.netkeiba.com/race/shutuba.html?race_id={race_id}"
     html = fetch_html(url_basic, default_enc="euc_jp")
 
@@ -297,7 +335,6 @@ def scrape_shutuba_race(race_id: str, race_date: datetime.datetime) -> Tuple[Lis
         m_baba = re.search(r"\s(良|稍重|稍|重|不良|不)(?:\s|$)", data01_txt)
     going = BABA_LABEL_MAP.get(m_baba.group(1), "良") if m_baba else "良"
 
-    # 過去5走ページから馬名キーで過去成績マップを作成（既存アプリの稼働ロジック）
     past_map: Dict[str, Dict[str, Any]] = {}
     if html_past and ("Shutuba_Past5_Table" in html_past or "HorseList" in html_past or "Past" in html_past):
         soup_past = BeautifulSoup(html_past, "html.parser")
@@ -309,6 +346,7 @@ def scrape_shutuba_race(race_id: str, race_date: datetime.datetime) -> Tuple[Lis
             if not p_name_key:
                 continue
 
+            p_sex_age = _extract_sex_age(ptr)
             p_runs: List[Dict[str, Any]] = []
             c_pos: List[int] = []
             for p_td in ptr.select("td.Past")[:5]:
@@ -353,13 +391,13 @@ def scrape_shutuba_race(race_id: str, race_date: datetime.datetime) -> Tuple[Lis
                     "dateStr": run_date_str,
                 })
 
-            if p_runs:
+            if p_runs or p_sex_age != "—":
                 past_map[p_name_key] = {
                     "pastRuns": p_runs,
                     "corner_positions": c_pos,
+                    "sex_age": p_sex_age,
                 }
 
-    # 通常出馬表から出走馬一覧を抽出
     raw_rows_data: List[Dict[str, Any]] = []
     seen_names = set()
     rows = soup.select("tr.HorseList")
@@ -395,15 +433,23 @@ def scrape_shutuba_race(race_id: str, race_date: datetime.datetime) -> Tuple[Lis
         jockey = re.sub(r"[▲△☆◇★\s]+", "", jockey)[:6] or "未定"
 
         weight_kg = _extract_weight(tr)
+        trainer = _extract_trainer(tr)
+        horse_weight = _extract_horse_weight(tr)
 
         h_name_key = _norm_horse_name(h_name)
-        p_info = past_map.get(h_name_key, {"pastRuns": [], "corner_positions": []})
+        p_info = past_map.get(h_name_key, {"pastRuns": [], "corner_positions": [], "sex_age": "—"})
+        sex_age = _extract_sex_age(tr)
+        if sex_age == "—" and p_info.get("sex_age"):
+            sex_age = p_info["sex_age"]
 
         raw_rows_data.append({
             "umaban": umaban,
             "waku": waku,
             "name": h_name,
+            "sex_age": sex_age,
             "jockey": jockey,
+            "trainer": trainer,
+            "horse_weight": horse_weight,
             "weight": weight_kg,
             "pastRuns": p_info["pastRuns"],
             "corner_positions": p_info["corner_positions"],
@@ -416,7 +462,6 @@ def scrape_shutuba_race(race_id: str, race_date: datetime.datetime) -> Tuple[Lis
     if (not has_official_umaban) or (official_uma_cnt < len(raw_rows_data)):
         return [], "枠順未確定（正式馬番なし）"
 
-    # 各馬の過去5走サマリとペース推定
     temp_horses = []
     matched_past_cnt = 0
     for idx, item in enumerate(raw_rows_data, 1):
@@ -436,7 +481,10 @@ def scrape_shutuba_race(race_id: str, race_date: datetime.datetime) -> Tuple[Lis
             "gate": waku,
             "number": umaban,
             "horse_name": item["name"],
+            "sex_age": item["sex_age"],
             "jockey": item["jockey"],
+            "trainer": item["trainer"],
+            "horse_weight": item["horse_weight"],
             "weight": item["weight"],
             "past": past,
         })
@@ -468,9 +516,13 @@ def scrape_shutuba_race(race_id: str, race_date: datetime.datetime) -> Tuple[Lis
             "gate": h["gate"],
             "number": h["number"],
             "horse_name": h["horse_name"],
+            "sex_age": h["sex_age"],
             "jockey": h["jockey"],
+            "trainer": h["trainer"],
+            "horse_weight": h["horse_weight"],
             "weight": h["weight"],
             "running_style": past["style"],
+            "recent_runs": past["recent_runs"],
             "ability_raw": ability,
             "stability_raw": stability,
             "physics_raw": physics,
@@ -486,7 +538,6 @@ def scrape_shutuba_race(race_id: str, race_date: datetime.datetime) -> Tuple[Lis
 
 
 def sync_results_input_csv(results_csv: Path, race_ids: List[str]) -> None:
-    """取得したレースIDを results_input.csv にも自動同期（既存の手動入力行は保持）"""
     fieldnames = [
         "race_id", "p1", "p1_name", "p2", "p2_name", "p3", "p3_name", "payout", "netkeiba_race_id"
     ]
