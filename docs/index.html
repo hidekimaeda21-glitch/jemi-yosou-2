@@ -39,7 +39,7 @@
       top: 0;
       z-index: 30;
       backdrop-filter: blur(16px);
-      background: rgba(6, 9, 19, 0.82);
+      background: rgba(6, 9, 19, 0.85);
       border-bottom: 1px solid var(--border-glass);
       padding: 14px 20px;
     }
@@ -124,13 +124,14 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 14px;
     }
 
-    .filter-group {
+    .filter-group, .action-group {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
+      align-items: center;
     }
 
     button {
@@ -156,9 +157,28 @@
       box-shadow: 0 0 14px rgba(56, 189, 248, 0.22);
     }
 
+    .btn-load-primary {
+      background: linear-gradient(135deg, var(--cyan), var(--emerald));
+      color: #060913;
+      border: none;
+      font-weight: 800;
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-load-primary:hover {
+      filter: brightness(1.08);
+    }
+
     .btn-reset {
       color: var(--amber);
       border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .status-line {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-bottom: 16px;
+      min-height: 18px;
     }
 
     .race-grid {
@@ -257,7 +277,6 @@
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    /* 買い目欄 */
     .bet-box {
       background: linear-gradient(135deg, rgba(56, 189, 248, 0.10), rgba(168, 85, 247, 0.10));
       border: 1px solid rgba(56, 189, 248, 0.28);
@@ -281,12 +300,22 @@
       color: #fff;
     }
 
-    /* 買い目直下の結果入力＆即時答え合わせ欄 */
+    /* 買い目直下の自動結果読み込み＆表示パネル */
     .verifier-box {
       background: var(--bg-panel);
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 14px;
       padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .verifier-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
     }
 
     .verifier-title {
@@ -294,41 +323,73 @@
       font-weight: 700;
       color: var(--cyan);
       letter-spacing: 0.05em;
-      margin-bottom: 8px;
     }
 
-    .inputs-row {
+    .btn-card-load {
+      padding: 5px 10px;
+      font-size: 11px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: var(--cyan);
+    }
+
+    .result-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
     }
 
-    .input-cell label {
-      display: block;
-      font-size: 10px;
-      color: var(--text-sub);
-      margin-bottom: 4px;
-    }
-
-    .input-cell input {
-      width: 100%;
-      padding: 7px 8px;
-      border-radius: 8px;
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      background: rgba(15, 23, 42, 0.9);
-      color: #fff;
-      font-size: 14px;
-      font-weight: 700;
+    .result-cell {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 10px;
+      padding: 8px 6px;
       text-align: center;
     }
 
-    .input-cell input:focus {
-      outline: none;
-      border-color: var(--cyan);
+    .result-cell.in-box {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .result-rank {
+      font-size: 10px;
+      color: var(--text-sub);
+    }
+
+    .result-num {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 2px 0;
+    }
+
+    .result-name {
+      font-size: 11px;
+      color: #cbd5e1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .payout-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+
+    .payout-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--amber);
     }
 
     .judge-banner {
-      margin-top: 10px;
       padding: 9px 12px;
       border-radius: 10px;
       font-size: 13px;
@@ -354,10 +415,6 @@
       color: #fda4af;
       border: 1px solid rgba(244, 63, 94, 0.35);
     }
-
-    @media (max-width: 480px) {
-      .inputs-row { grid-template-columns: repeat(2, 1fr); }
-    }
   </style>
 </head>
 <body>
@@ -367,7 +424,7 @@
         <span class="brand-badge">AUTO V2.1</span>
         <div>
           <h1>ジェミ予想2</h1>
-          <div class="brand-sub">全自動スコアリング × 買い目直下リアルタイム答え合わせ</div>
+          <div class="brand-sub">全自動スコアリング × ワンクリック結果読み込み＆答え合わせ</div>
         </div>
       </div>
 
@@ -399,50 +456,52 @@
         <button data-filter="BUY">購入対象のみ</button>
         <button data-filter="HIT">的中レースのみ</button>
       </div>
-      <button class="btn-reset" id="btn-clear-results">結果入力をリセット</button>
+      <div class="action-group">
+        <button class="btn-load-primary" id="btn-load-all">結果読み込み（全レース）</button>
+        <button class="btn-reset" id="btn-clear-results">結果表示をリセット</button>
+      </div>
     </div>
+
+    <div class="status-line" id="status-line">「結果読み込み」ボタンを押すと確定着順・払戻金を自動で表示します。</div>
 
     <section class="race-grid" id="race-grid"></section>
   </main>
 
   <script>
-    const STORAGE_KEY = "jemi_yosou_2_results_v1";
+    const STORAGE_KEY = "jemi_yosou_2_loaded_results_v2";
     let racesData = [];
     let currentFilter = "ALL";
-    let savedResults = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    let loadedResults = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
 
     function persistResults() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(savedResults));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(loadedResults));
+    }
+
+    function setStatus(msg) {
+      document.getElementById("status-line").textContent = msg;
     }
 
     function evaluateRace(race, res) {
-      const n1 = parseInt(res.p1, 10);
-      const n2 = parseInt(res.p2, 10);
-      const n3 = parseInt(res.p3, 10);
-      const payout = parseInt(res.payout, 10) || 0;
-
-      const hasThree = !Number.isNaN(n1) && !Number.isNaN(n2) && !Number.isNaN(n3);
-      if (!hasThree) {
-        return { status: "WAIT", hit: false, returnYen: 0, text: "1〜3着の馬番を入力すると即判定します" };
+      if (!res || !res.p1 || !res.p2 || !res.p3) {
+        return { status: "WAIT", hit: false, returnYen: 0, text: "「結果読み込み」をクリックして答え合わせ" };
       }
 
+      const nums = [Number(res.p1), Number(res.p2), Number(res.p3)];
+      const payout = Number(res.payout) || 0;
       const boxSet = new Set(race.box_numbers);
-      const trioSet = new Set([n1, n2, n3]);
-      const hit = trioSet.size === 3 && [n1, n2, n3].every((n) => boxSet.has(n));
+      const trioSet = new Set(nums);
+      const hit = trioSet.size === 3 && nums.every((n) => boxSet.has(n));
 
       if (hit) {
-        const finalReturn = payout > 0 ? payout : 0;
         return {
           status: "HIT",
           hit: true,
-          returnYen: finalReturn,
-          text: payout > 0
-            ? `3連複 BOX 的中！（払戻 ¥${finalReturn.toLocaleString()}）`
-            : "3連複 BOX 的中！（払戻額を入力すると収支反映）",
+          returnYen: payout,
+          text: `3連複 BOX 的中！（払戻 ¥${payout.toLocaleString()}）`,
         };
       }
 
-      const matchCount = [n1, n2, n3].filter((n) => boxSet.has(n)).length;
+      const matchCount = nums.filter((n) => boxSet.has(n)).length;
       return {
         status: "MISS",
         hit: false,
@@ -458,7 +517,7 @@
       let hitCount = 0;
 
       racesData.forEach((race) => {
-        const res = savedResults[race.race_id] || {};
+        const res = loadedResults[race.race_id];
         const ev = evaluateRace(race, res);
         if (race.action === "BUY") {
           totalStake += race.stake_amount;
@@ -483,13 +542,57 @@
       document.getElementById("kpi-rate").textContent = `${roi}% (${hitCount}/${buyCount})`;
     }
 
+    async function fetchLatestResults(targetRaceId = null) {
+      setStatus("最新の結果データを読み込み中...");
+      try {
+        // キャッシュ回避のため現在時刻を付与
+        const resp = await fetch(`./results.json?t=${Date.now()}`);
+        if (!resp.ok) {
+          setStatus("結果データ（results.json）がまだ生成されていません。");
+          return;
+        }
+        const data = await resp.json();
+        const map = data.results || {};
+
+        if (targetRaceId) {
+          if (map[targetRaceId]) {
+            loadedResults[targetRaceId] = map[targetRaceId];
+            setStatus(`結果を読み込みました（データ更新: ${data.updated_at || "不明"}）`);
+          } else {
+            setStatus("このレースの結果はまだ確定・登録されていません。");
+            return;
+          }
+        } else {
+          let count = 0;
+          racesData.forEach((race) => {
+            if (map[race.race_id]) {
+              loadedResults[race.race_id] = map[race.race_id];
+              count += 1;
+            }
+          });
+          setStatus(
+            count > 0
+              ? `${count}レースの結果を読み込みました（データ更新: ${data.updated_at || "不明"}）`
+              : "読み込み可能な確定結果がまだありません。"
+          );
+        }
+
+        persistResults();
+        updateKPIs();
+        renderRaces();
+      } catch (err) {
+        setStatus("結果データの読み込みに失敗しました。通信状態をご確認ください。");
+      }
+    }
+
     function renderRaces() {
       const grid = document.getElementById("race-grid");
       grid.innerHTML = "";
 
       racesData.forEach((race) => {
-        const res = savedResults[race.race_id] || { p1: "", p2: "", p3: "", payout: "" };
+        const res = loadedResults[race.race_id];
         const ev = evaluateRace(race, res);
+        const boxSet = new Set(race.box_numbers);
 
         if (currentFilter === "BUY" && race.action !== "BUY") return;
         if (currentFilter === "HIT" && !ev.hit) return;
@@ -503,10 +606,36 @@
 
         const bannerClass = ev.status === "HIT" ? "judge-hit" : ev.status === "MISS" ? "judge-miss" : "judge-wait";
         const diffText = ev.status === "WAIT"
-          ? "未入力"
+          ? "未読込"
           : race.action === "BUY"
             ? `${ev.returnYen - race.stake_amount >= 0 ? "+" : ""}¥${(ev.returnYen - race.stake_amount).toLocaleString()}`
             : "見送り参考";
+
+        const resultContent = res
+          ? `
+            <div class="result-grid">
+              <div class="result-cell ${boxSet.has(Number(res.p1)) ? "in-box" : ""}">
+                <div class="result-rank">1着</div>
+                <div class="result-num">${res.p1}番</div>
+                <div class="result-name">${res.p1_name || "—"}</div>
+              </div>
+              <div class="result-cell ${boxSet.has(Number(res.p2)) ? "in-box" : ""}">
+                <div class="result-rank">2着</div>
+                <div class="result-num">${res.p2}番</div>
+                <div class="result-name">${res.p2_name || "—"}</div>
+              </div>
+              <div class="result-cell ${boxSet.has(Number(res.p3)) ? "in-box" : ""}">
+                <div class="result-rank">3着</div>
+                <div class="result-num">${res.p3}番</div>
+                <div class="result-name">${res.p3_name || "—"}</div>
+              </div>
+            </div>
+            <div class="payout-row">
+              <span>3連複 確定払戻金（100円あたり）</span>
+              <span class="payout-val">¥${(Number(res.payout) || 0).toLocaleString()}</span>
+            </div>
+          `
+          : "";
 
         card.innerHTML = `
           <div class="race-header">
@@ -543,25 +672,13 @@
           </div>
 
           <div class="verifier-box">
-            <div class="verifier-title">▼ 結果入力＆即時答え合わせ</div>
-            <div class="inputs-row">
-              <div class="input-cell">
-                <label>1着馬番</label>
-                <input type="number" min="1" max="18" data-rid="${race.race_id}" data-field="p1" value="${res.p1 || ""}" placeholder="1着" />
-              </div>
-              <div class="input-cell">
-                <label>2着馬番</label>
-                <input type="number" min="1" max="18" data-rid="${race.race_id}" data-field="p2" value="${res.p2 || ""}" placeholder="2着" />
-              </div>
-              <div class="input-cell">
-                <label>3着馬番</label>
-                <input type="number" min="1" max="18" data-rid="${race.race_id}" data-field="p3" value="${res.p3 || ""}" placeholder="3着" />
-              </div>
-              <div class="input-cell">
-                <label>払戻金(円)</label>
-                <input type="number" min="0" step="10" data-rid="${race.race_id}" data-field="payout" value="${res.payout || ""}" placeholder="例:5080" />
-              </div>
+            <div class="verifier-head">
+              <div class="verifier-title">▼ 確定結果＆自動答え合わせ</div>
+              <button class="btn-card-load" data-load-rid="${race.race_id}">
+                ${res ? "再読み込み" : "結果読み込み"}
+              </button>
             </div>
+            ${resultContent}
             <div class="judge-banner ${bannerClass}">
               <span>${ev.text}</span>
               <span>${diffText}</span>
@@ -572,15 +689,9 @@
         grid.appendChild(card);
       });
 
-      grid.querySelectorAll("input").forEach((inp) => {
-        inp.addEventListener("input", (e) => {
-          const rid = e.target.dataset.rid;
-          const field = e.target.dataset.field;
-          savedResults[rid] = savedResults[rid] || {};
-          savedResults[rid][field] = e.target.value;
-          persistResults();
-          updateKPIs();
-          renderRaces();
+      grid.querySelectorAll("[data-load-rid]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          fetchLatestResults(btn.dataset.loadRid);
         });
       });
     }
@@ -594,15 +705,21 @@
       });
     });
 
+    document.getElementById("btn-load-all").addEventListener("click", () => {
+      fetchLatestResults(null);
+    });
+
     document.getElementById("btn-clear-results").addEventListener("click", () => {
-      savedResults = {};
+      if (!confirm("画面に読み込んだ結果表示をリセットしますか？")) return;
+      loadedResults = {};
       persistResults();
       updateKPIs();
       renderRaces();
+      setStatus("結果表示をリセットしました。");
     });
 
     async function init() {
-      const resp = await fetch("./predictions.json");
+      const resp = await fetch(`./predictions.json?t=${Date.now()}`);
       const data = await resp.json();
       racesData = data.races || [];
       updateKPIs();
