@@ -37,8 +37,8 @@
       "race_no": 10,
       "race_name": "犬山特別",
       "stake": 1000,
-      "return_yen": 950,
-      "is_hit": true
+      "return_yen": 0,
+      "is_hit": false
     },
     "202606050410": {
       "race_id": "202606050410",
@@ -111,5 +111,5 @@
       "is_hit": false
     }
   },
-  "updated_at": "2026-12-14 08:42:15 JST"
+  "updated_at": "2026-12-14 08:56:13 JST"
 }
