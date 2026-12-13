@@ -1,0 +1,735 @@
+{
+  "updated_at": "2026-12-13 20:47:24 JST",
+  "cumulative": {
+    "buy_races": 11,
+    "hits": 2,
+    "hit_rate": 18.2,
+    "stake": 11000,
+    "return_yen": 5710,
+    "profit": -5290,
+    "roi": 51.9
+  },
+  "today": {
+    "confirmed_races": 12,
+    "buy_races": 11,
+    "hits": 2,
+    "hit_rate": 18.2,
+    "stake": 11000,
+    "return_yen": 5710,
+    "profit": -5290,
+    "roi": 51.9
+  },
+  "ai_summary": "本日は購入対象 11戦中 2的中（回収率 51.9% / 収支 -5,290円）。不的中 10戦を分析した結果、最大の改善ポイントは「逃げ・先行馬の粘り込み評価を引き上げ」と特定しました。重みパラメータは次回向けに自動調整済みです。",
+  "proposals": [
+    {
+      "priority": "高",
+      "title": "逃げ・先行馬の粘り込み評価を引き上げ",
+      "evidence": "不的中レースのうち 5戦で先行脚質の抜け馬が馬券内に入りました。",
+      "suggestion": "前残りバイアスが強く出ているため、先行脚質への加点を自動引き上げ済みです。次回は開幕週・小回りコースで先行馬を優先してBOXに残す設計を推奨します。",
+      "auto_applied": true
+    },
+    {
+      "priority": "高",
+      "title": "差し・追込馬の末脚評価を強化",
+      "evidence": "不的中レースのうち 6戦で後方脚質の抜け馬が上位に食い込みました。",
+      "suggestion": "差し・追込バイアスを自動引き上げ済みです。直線の長いコースやハイペース想定では、近走上がり上位馬の展開加点をさらに重視することを提案します。",
+      "auto_applied": true
+    },
+    {
+      "priority": "中",
+      "title": "馬場・枠順バイアス（芝内枠／ダート外枠）の補正強化",
+      "evidence": "芝内枠取りこぼし 3件 / ダート外枠取りこぼし 1件。",
+      "suggestion": "枠順バイアスの学習係数を自動更新済みです。次回の同開催場では内外の有利枠を物理スコアへより強く反映させます。",
+      "auto_applied": true
+    },
+    {
+      "priority": "中",
+      "title": "評価6〜7番手の「惜敗抜け」対策（購入条件の厳選）",
+      "evidence": "あと1歩の評価6〜7位馬に抜かれたレースが 6戦発生しています。",
+      "suggestion": "5頭BOXのボーダーラインが僅差のレースは不的中リスクが高まります。5位と6位のスコア差が1.0点未満のレースは「見送り」または信頼度減点対象にすることを提案します。",
+      "auto_applied": false
+    },
+    {
+      "priority": "中",
+      "title": "ハンデ戦・16頭以上の多頭数レースの見送り基準を厳格化",
+      "evidence": "ハンデ戦不的中 2件 / 多頭数不的中 4件。",
+      "suggestion": "3連複5頭BOXは頭数が増えるほど紛れが大きくなります。ハンデ戦および16頭以上のレースは購入対象基準（現行83点）を87点以上へ引き上げる運用を提案します。",
+      "auto_applied": false
+    }
+  ],
+  "learning_state": {
+    "learned_races_count": 12,
+    "params": {
+      "w_ability": 1.0,
+      "w_stability": 1.0,
+      "w_physics": 1.0,
+      "w_scenario": 1.0,
+      "front_bias": 0.18,
+      "closer_bias": 0.36,
+      "turf_inner_bias": 0.3,
+      "dirt_outer_bias": 0.1,
+      "untested_penalty": 0.5
+    },
+    "history": [
+      {
+        "updated_at": "2026-12-13 20:47:24 JST",
+        "learned_count": 12,
+        "notes": [
+          "中京9R: 芝内枠バイアスを微増 (+0.10)",
+          "中山9R: 先行馬評価を微増 (+0.12)",
+          "阪神9R: 差し・追込評価を微増 (+0.12)",
+          "中山10R: 差し・追込評価を微増 (+0.12)",
+          "阪神10R: 差し・追込評価を微増 (+0.12)",
+          "中京11R: 先行馬評価を微増 (+0.12)",
+          "中山11R: 先行馬評価を微増 (+0.12)",
+          "中山11R: ダート外枠バイアスを微増 (+0.10)"
+        ]
+      }
+    ]
+  },
+  "race_reviews": [
+    {
+      "race_id": "202607040409",
+      "venue": "中京",
+      "race_no": 9,
+      "race_name": "西尾特別",
+      "start_time": "14:00",
+      "condition": "芝2000m / 良 / 17頭",
+      "action": "BUY",
+      "confidence": 88.0,
+      "rank": "A+",
+      "box_numbers": [
+        2,
+        3,
+        4,
+        7,
+        11
+      ],
+      "result": {
+        "p1": 2,
+        "p1_name": "ダイチノナポリ",
+        "p2": 5,
+        "p2_name": "ウィンターガーデン",
+        "p3": 13,
+        "p3_name": "ストロベリーツリー",
+        "payout": 8750
+      },
+      "is_hit": false,
+      "match_count": 1,
+      "stake": 1000,
+      "return_yen": 0,
+      "profit": -1000,
+      "missed_horses": [
+        {
+          "finish_pos": 2,
+          "number": 5,
+          "name": "ウィンターガーデン",
+          "pred_rank": 6,
+          "total_score": 83.5,
+          "style": "差",
+          "gate": 3,
+          "jockey": "丸山"
+        },
+        {
+          "finish_pos": 3,
+          "number": 13,
+          "name": "ストロベリーツリー",
+          "pred_rank": 13,
+          "total_score": 80.7,
+          "style": "先",
+          "gate": 7,
+          "jockey": "角田和"
+        }
+      ],
+      "cause_codes": [
+        "CLOSER_MISSED",
+        "TURF_INNER_MISSED",
+        "BORDER_MISS",
+        "FRONT_MISSED",
+        "BIG_UPSET",
+        "LARGE_FIELD_VOLATILITY"
+      ],
+      "cause_labels": [
+        "差し・追込の台頭(5番:差)",
+        "芝内枠有利の過小評価(3枠5番)",
+        "惜敗ボーダー(評価6位が馬券内)",
+        "前残り取りこぼし(13番:先)",
+        "伏兵激走(評価13位)",
+        "多頭数(16頭以上)の紛れ"
+      ],
+      "ai_comment": "BOX漏れ：2着5番ウィンターガーデン(評価6位)・3着13番ストロベリーツリー(評価13位)。主因は【差し・追込の台頭(5番:差)、芝内枠有利の過小評価(3枠5番)、惜敗ボーダー(評価6位が馬券内)】と分析。次回以降の評価重みへ自動フィードバックします。"
+    },
+    {
+      "race_id": "202606050409",
+      "venue": "中山",
+      "race_no": 9,
+      "race_name": "霞ケ浦特別",
+      "start_time": "14:10",
+      "condition": "芝1800m / 良 / 15頭",
+      "action": "BUY",
+      "confidence": 90.3,
+      "rank": "S",
+      "box_numbers": [
+        7,
+        9,
+        10,
+        13,
+        14
+      ],
+      "result": {
+        "p1": 7,
+        "p1_name": "ミッドセンチュリー",
+        "p2": 6,
+        "p2_name": "カクウチ",
+        "p3": 9,
+        "p3_name": "ワザモノ",
+        "payout": 26100
+      },
+      "is_hit": false,
+      "match_count": 2,
+      "stake": 1000,
+      "return_yen": 0,
+      "profit": -1000,
+      "missed_horses": [
+        {
+          "finish_pos": 2,
+          "number": 6,
+          "name": "カクウチ",
+          "pred_rank": 11,
+          "total_score": 79.8,
+          "style": "先",
+          "gate": 4,
+          "jockey": "秋山稔"
+        }
+      ],
+      "cause_codes": [
+        "FRONT_MISSED",
+        "BIG_UPSET"
+      ],
+      "cause_labels": [
+        "前残り取りこぼし(6番:先)",
+        "伏兵激走(評価11位)"
+      ],
+      "ai_comment": "BOX漏れ：2着6番カクウチ(評価11位)。主因は【前残り取りこぼし(6番:先)、伏兵激走(評価11位)】と分析。次回以降の評価重みへ自動フィードバックします。"
+    },
+    {
+      "race_id": "202609050409",
+      "venue": "阪神",
+      "race_no": 9,
+      "race_name": "オリオンS",
+      "start_time": "14:20",
+      "condition": "芝2200m / 良 / 9頭",
+      "action": "BUY",
+      "confidence": 94.3,
+      "rank": "S",
+      "box_numbers": [
+        1,
+        2,
+        4,
+        6,
+        9
+      ],
+      "result": {
+        "p1": 5,
+        "p1_name": "カエルム",
+        "p2": 6,
+        "p2_name": "ブラックオリンピア",
+        "p3": 1,
+        "p3_name": "チェルヴァーラ",
+        "payout": 1720
+      },
+      "is_hit": false,
+      "match_count": 2,
+      "stake": 1000,
+      "return_yen": 0,
+      "profit": -1000,
+      "missed_horses": [
+        {
+          "finish_pos": 1,
+          "number": 5,
+          "name": "カエルム",
+          "pred_rank": 6,
+          "total_score": 78.9,
+          "style": "追",
+          "gate": 5,
+          "jockey": "津村"
+        }
+      ],
+      "cause_codes": [
+        "CLOSER_MISSED",
+        "BORDER_MISS"
+      ],
+      "cause_labels": [
+        "差し・追込の台頭(5番:追)",
+        "惜敗ボーダー(評価6位が馬券内)"
+      ],
+      "ai_comment": "BOX漏れ：1着5番カエルム(評価6位)。主因は【差し・追込の台頭(5番:追)、惜敗ボーダー(評価6位が馬券内)】と分析。次回以降の評価重みへ自動フィードバックします。"
+    },
+    {
+      "race_id": "202607040410",
+      "venue": "中京",
+      "race_no": 10,
+      "race_name": "犬山特別",
+      "start_time": "14:35",
+      "condition": "ダート1800m / 稍重 / 15頭",
+      "action": "BUY",
+      "confidence": 90.8,
+      "rank": "S",
+      "box_numbers": [
+        6,
+        7,
+        9,
+        10,
+        13
+      ],
+      "result": {
+        "p1": 7,
+        "p1_name": "ルーナディサングエ",
+        "p2": 10,
+        "p2_name": "サンライズバレット",
+        "p3": 13,
+        "p3_name": "アトモス",
+        "payout": 950
+      },
+      "is_hit": true,
+      "match_count": 3,
+      "stake": 1000,
+      "return_yen": 950,
+      "profit": -50,
+      "missed_horses": [],
+      "cause_codes": [],
+      "cause_labels": [],
+      "ai_comment": "買い目BOX内での決着を的確に捕捉（払戻 ¥950）。現行の評価バランスが機能しています。"
+    },
+    {
+      "race_id": "202606050410",
+      "venue": "中山",
+      "race_no": 10,
+      "race_name": "師走S",
+      "start_time": "14:45",
+      "condition": "ダート1800m / 稍重 / 16頭",
+      "action": "BUY",
+      "confidence": 87.5,
+      "rank": "A+",
+      "box_numbers": [
+        1,
+        9,
+        12,
+        13,
+        14
+      ],
+      "result": {
+        "p1": 13,
+        "p1_name": "サムシャイン",
+        "p2": 9,
+        "p2_name": "ヘニーガイスト",
+        "p3": 3,
+        "p3_name": "シャルクハフト",
+        "payout": 3890
+      },
+      "is_hit": false,
+      "match_count": 2,
+      "stake": 1000,
+      "return_yen": 0,
+      "profit": -1000,
+      "missed_horses": [
+        {
+          "finish_pos": 3,
+          "number": 3,
+          "name": "シャルクハフト",
+          "pred_rank": 7,
+          "total_score": 78.8,
+          "style": "差",
+          "gate": 2,
+          "jockey": "原"
+        }
+      ],
+      "cause_codes": [
+        "CLOSER_MISSED",
+        "BORDER_MISS",
+        "HANDICAP_VOLATILITY",
+        "LARGE_FIELD_VOLATILITY"
+      ],
+      "cause_labels": [
+        "差し・追込の台頭(3番:差)",
+        "惜敗ボーダー(評価7位が馬券内)",
+        "ハンデ戦の紛れ",
+        "多頭数(16頭以上)の紛れ"
+      ],
+      "ai_comment": "BOX漏れ：3着3番シャルクハフト(評価7位)。主因は【差し・追込の台頭(3番:差)、惜敗ボーダー(評価7位が馬券内)、ハンデ戦の紛れ】と分析。次回以降の評価重みへ自動フィードバックします。"
+    },
+    {
+      "race_id": "202609050410",
+      "venue": "阪神",
+      "race_no": 10,
+      "race_name": "灘S",
+      "start_time": "15:01",
+      "condition": "ダート2000m / 良 / 12頭",
+      "action": "BUY",
+      "confidence": 90.2,
+      "rank": "S",
+      "box_numbers": [
+        4,
+        5,
+        7,
+        9,
+        10
+      ],
+      "result": {
+        "p1": 10,
+        "p1_name": "ボクマダネムイヨ",
+        "p2": 4,
+        "p2_name": "ダンツシタン",
+        "p3": 6,
+        "p3_name": "レヴァンテシチー",
+        "payout": 5080
+      },
+      "is_hit": false,
+      "match_count": 2,
+      "stake": 1000,
+      "return_yen": 0,
+      "profit": -1000,
+      "missed_horses": [
+        {
+          "finish_pos": 3,
+          "number": 6,
+          "name": "レヴァンテシチー",
+          "pred_rank": 6,
+          "total_score": 83.3,
+          "style": "追",
+          "gate": 5,
+          "jockey": "吉村"
+        }
+      ],
+      "cause_codes": [
+        "CLOSER_MISSED",
+        "BORDER_MISS"
+      ],
+      "cause_labels": [
+        "差し・追込の台頭(6番:追)",
+        "惜敗ボーダー(評価6位が馬券内)"
+      ],
+      "ai_comment": "BOX漏れ：3着6番レヴァンテシチー(評価6位)。主因は【差し・追込の台頭(6番:追)、惜敗ボーダー(評価6位が馬券内)】と分析。次回以降の評価重みへ自動フィードバックします。"
+    },
+    {
+      "race_id": "202607040411",
+      "venue": "中京",
+      "race_no": 11,
+      "race_name": "知立S",
+      "start_time": "15:11",
+      "condition": "芝1200m / 良 / 11頭",
+      "action": "SKIP",
+      "confidence": 82.8,
+      "rank": "A",
+      "box_numbers": [
+        5,
+        7,
+        8,
+        9,
+        10
+      ],
+      "result": {
+        "p1": 8,
+        "p1_name": "ノクナレア",
+        "p2": 7,
+        "p2_name": "クロナ",
+        "p3": 4,
+        "p3_name": "コスモアディラート",
+        "payout": 43340
+      },
+      "is_hit": false,
+      "match_count": 2,
+      "stake": 0,
+      "return_yen": 0,
+      "profit": 0,
+      "missed_horses": [
+        {
+          "finish_pos": 3,
+          "number": 4,
+          "name": "コスモアディラート",
+          "pred_rank": 9,
+          "total_score": 73.0,
+          "style": "逃",
+          "gate": 4,
+          "jockey": "国分優"
+        }
+      ],
+      "cause_codes": [
+        "FRONT_MISSED"
+      ],
+      "cause_labels": [
+        "前残り取りこぼし(4番:逃)"
+      ],
+      "ai_comment": "BOX漏れ：3着4番コスモアディラート(評価9位)。主因は【前残り取りこぼし(4番:逃)】と分析。次回以降の評価重みへ自動フィードバックします。"
+    },
+    {
+      "race_id": "202606050411",
+      "venue": "中山",
+      "race_no": 11,
+      "race_name": "カペラS",
+      "start_time": "15:20",
+      "condition": "ダート1200m / 稍重 / 16頭",
+      "action": "BUY",
+      "confidence": 88.0,
+      "rank": "A+",
+      "box_numbers": [
+        3,
+        6,
+        9,
+        10,
+        14
+      ],
+      "result": {
+        "p1": 10,
+        "p1_name": "エコロレーヴ",
+        "p2": 9,
+        "p2_name": "マーゴットゲイン",
+        "p3": 16,
+        "p3_name": "ドンアミティエ",
+        "payout": 11370
+      },
+      "is_hit": false,
+      "match_count": 2,
+      "stake": 1000,
+      "return_yen": 0,
+      "profit": -1000,
+      "missed_horses": [
+        {
+          "finish_pos": 3,
+          "number": 16,
+          "name": "ドンアミティエ",
+          "pred_rank": 9,
+          "total_score": 79.5,
+          "style": "先",
+          "gate": 8,
+          "jockey": "荻野極"
+        }
+      ],
+      "cause_codes": [
+        "FRONT_MISSED",
+        "DIRT_OUTER_MISSED",
+        "LARGE_FIELD_VOLATILITY"
+      ],
+      "cause_labels": [
+        "前残り取りこぼし(16番:先)",
+        "ダート外枠有利の過小評価(8枠16番)",
+        "多頭数(16頭以上)の紛れ"
+      ],
+      "ai_comment": "BOX漏れ：3着16番ドンアミティエ(評価9位)。主因は【前残り取りこぼし(16番:先)、ダート外枠有利の過小評価(8枠16番)、多頭数(16頭以上)の紛れ】と分析。次回以降の評価重みへ自動フィードバックします。"
+    },
+    {
+      "race_id": "202609050411",
+      "venue": "阪神",
+      "race_no": 11,
+      "race_name": "阪神JF",
+      "start_time": "15:40",
+      "condition": "芝1600m / 良 / 18頭",
+      "action": "BUY",
+      "confidence": 89.3,
+      "rank": "A+",
+      "box_numbers": [
+        1,
+        2,
+        3,
+        7,
+        18
+      ],
+      "result": {
+        "p1": 1,
+        "p1_name": "ジーティーマイカ",
+        "p2": 5,
+        "p2_name": "シルバーウィル",
+        "p3": 9,
+        "p3_name": "プルヴィナル",
+        "payout": 2480
+      },
+      "is_hit": false,
+      "match_count": 1,
+      "stake": 1000,
+      "return_yen": 0,
+      "profit": -1000,
+      "missed_horses": [
+        {
+          "finish_pos": 2,
+          "number": 5,
+          "name": "シルバーウィル",
+          "pred_rank": 7,
+          "total_score": 91.9,
+          "style": "逃",
+          "gate": 3,
+          "jockey": "浜中"
+        },
+        {
+          "finish_pos": 3,
+          "number": 9,
+          "name": "プルヴィナル",
+          "pred_rank": 8,
+          "total_score": 91.3,
+          "style": "先",
+          "gate": 5,
+          "jockey": "ルメール"
+        }
+      ],
+      "cause_codes": [
+        "FRONT_MISSED",
+        "TURF_INNER_MISSED",
+        "BORDER_MISS",
+        "LARGE_FIELD_VOLATILITY"
+      ],
+      "cause_labels": [
+        "前残り取りこぼし(5番:逃)",
+        "芝内枠有利の過小評価(3枠5番)",
+        "惜敗ボーダー(評価7位が馬券内)",
+        "前残り取りこぼし(9番:先)",
+        "多頭数(16頭以上)の紛れ"
+      ],
+      "ai_comment": "BOX漏れ：2着5番シルバーウィル(評価7位)・3着9番プルヴィナル(評価8位)。主因は【前残り取りこぼし(5番:逃)、芝内枠有利の過小評価(3枠5番)、惜敗ボーダー(評価7位が馬券内)】と分析。次回以降の評価重みへ自動フィードバックします。"
+    },
+    {
+      "race_id": "202607040412",
+      "venue": "中京",
+      "race_no": 12,
+      "race_name": "3歳以上1勝クラス",
+      "start_time": "16:01",
+      "condition": "芝1600m / 良 / 15頭",
+      "action": "BUY",
+      "confidence": 91.3,
+      "rank": "S",
+      "box_numbers": [
+        1,
+        3,
+        5,
+        11,
+        15
+      ],
+      "result": {
+        "p1": 15,
+        "p1_name": "コレオシークエンス",
+        "p2": 1,
+        "p2_name": "ショウナンマルチ",
+        "p3": 2,
+        "p3_name": "ホワイトオーキッド",
+        "payout": 1800
+      },
+      "is_hit": false,
+      "match_count": 2,
+      "stake": 1000,
+      "return_yen": 0,
+      "profit": -1000,
+      "missed_horses": [
+        {
+          "finish_pos": 3,
+          "number": 2,
+          "name": "ホワイトオーキッド",
+          "pred_rank": 13,
+          "total_score": 71.5,
+          "style": "差",
+          "gate": 2,
+          "jockey": "西塚"
+        }
+      ],
+      "cause_codes": [
+        "CLOSER_MISSED",
+        "TURF_INNER_MISSED",
+        "BIG_UPSET"
+      ],
+      "cause_labels": [
+        "差し・追込の台頭(2番:差)",
+        "芝内枠有利の過小評価(2枠2番)",
+        "伏兵激走(評価13位)"
+      ],
+      "ai_comment": "BOX漏れ：3着2番ホワイトオーキッド(評価13位)。主因は【差し・追込の台頭(2番:差)、芝内枠有利の過小評価(2枠2番)、伏兵激走(評価13位)】と分析。次回以降の評価重みへ自動フィードバックします。"
+    },
+    {
+      "race_id": "202606050412",
+      "venue": "中山",
+      "race_no": 12,
+      "race_name": "3歳以上1勝クラス",
+      "start_time": "16:15",
+      "condition": "芝1800m / 良 / 16頭",
+      "action": "BUY",
+      "confidence": 87.8,
+      "rank": "A+",
+      "box_numbers": [
+        1,
+        4,
+        6,
+        13,
+        14
+      ],
+      "result": {
+        "p1": 4,
+        "p1_name": "ホールドザデイ",
+        "p2": 13,
+        "p2_name": "マカレイ",
+        "p3": 6,
+        "p3_name": "リスレジャンデール",
+        "payout": 4760
+      },
+      "is_hit": true,
+      "match_count": 3,
+      "stake": 1000,
+      "return_yen": 4760,
+      "profit": 3760,
+      "missed_horses": [],
+      "cause_codes": [],
+      "cause_labels": [],
+      "ai_comment": "買い目BOX内での決着を的確に捕捉（払戻 ¥4,760）。現行の評価バランスが機能しています。"
+    },
+    {
+      "race_id": "202609050412",
+      "venue": "阪神",
+      "race_no": 12,
+      "race_name": "甲東特別",
+      "start_time": "16:25",
+      "condition": "芝1600m / 良 / 10頭",
+      "action": "BUY",
+      "confidence": 87.8,
+      "rank": "A+",
+      "box_numbers": [
+        2,
+        3,
+        5,
+        7,
+        10
+      ],
+      "result": {
+        "p1": 6,
+        "p1_name": "アイガーリー",
+        "p2": 3,
+        "p2_name": "ダークマルス",
+        "p3": 5,
+        "p3_name": "コルテオソレイユ",
+        "payout": 570
+      },
+      "is_hit": false,
+      "match_count": 2,
+      "stake": 1000,
+      "return_yen": 0,
+      "profit": -1000,
+      "missed_horses": [
+        {
+          "finish_pos": 1,
+          "number": 6,
+          "name": "アイガーリー",
+          "pred_rank": 7,
+          "total_score": 83.6,
+          "style": "差",
+          "gate": 6,
+          "jockey": "ルメール"
+        }
+      ],
+      "cause_codes": [
+        "CLOSER_MISSED",
+        "BORDER_MISS",
+        "HANDICAP_VOLATILITY"
+      ],
+      "cause_labels": [
+        "差し・追込の台頭(6番:差)",
+        "惜敗ボーダー(評価7位が馬券内)",
+        "ハンデ戦の紛れ"
+      ],
+      "ai_comment": "BOX漏れ：1着6番アイガーリー(評価7位)。主因は【差し・追込の台頭(6番:差)、惜敗ボーダー(評価7位が馬券内)、ハンデ戦の紛れ】と分析。次回以降の評価重みへ自動フィードバックします。"
+    }
+  ]
+}

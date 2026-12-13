@@ -1,0 +1,115 @@
+{
+  "records": {
+    "202607040409": {
+      "race_id": "202607040409",
+      "date": "20260704",
+      "venue": "中京",
+      "race_no": 9,
+      "race_name": "西尾特別",
+      "stake": 1000,
+      "return_yen": 0,
+      "is_hit": false
+    },
+    "202606050409": {
+      "race_id": "202606050409",
+      "date": "20260605",
+      "venue": "中山",
+      "race_no": 9,
+      "race_name": "霞ケ浦特別",
+      "stake": 1000,
+      "return_yen": 0,
+      "is_hit": false
+    },
+    "202609050409": {
+      "race_id": "202609050409",
+      "date": "20260905",
+      "venue": "阪神",
+      "race_no": 9,
+      "race_name": "オリオンS",
+      "stake": 1000,
+      "return_yen": 0,
+      "is_hit": false
+    },
+    "202607040410": {
+      "race_id": "202607040410",
+      "date": "20260704",
+      "venue": "中京",
+      "race_no": 10,
+      "race_name": "犬山特別",
+      "stake": 1000,
+      "return_yen": 950,
+      "is_hit": true
+    },
+    "202606050410": {
+      "race_id": "202606050410",
+      "date": "20260605",
+      "venue": "中山",
+      "race_no": 10,
+      "race_name": "師走S",
+      "stake": 1000,
+      "return_yen": 0,
+      "is_hit": false
+    },
+    "202609050410": {
+      "race_id": "202609050410",
+      "date": "20260905",
+      "venue": "阪神",
+      "race_no": 10,
+      "race_name": "灘S",
+      "stake": 1000,
+      "return_yen": 0,
+      "is_hit": false
+    },
+    "202606050411": {
+      "race_id": "202606050411",
+      "date": "20260605",
+      "venue": "中山",
+      "race_no": 11,
+      "race_name": "カペラS",
+      "stake": 1000,
+      "return_yen": 0,
+      "is_hit": false
+    },
+    "202609050411": {
+      "race_id": "202609050411",
+      "date": "20260905",
+      "venue": "阪神",
+      "race_no": 11,
+      "race_name": "阪神JF",
+      "stake": 1000,
+      "return_yen": 0,
+      "is_hit": false
+    },
+    "202607040412": {
+      "race_id": "202607040412",
+      "date": "20260704",
+      "venue": "中京",
+      "race_no": 12,
+      "race_name": "3歳以上1勝クラス",
+      "stake": 1000,
+      "return_yen": 0,
+      "is_hit": false
+    },
+    "202606050412": {
+      "race_id": "202606050412",
+      "date": "20260605",
+      "venue": "中山",
+      "race_no": 12,
+      "race_name": "3歳以上1勝クラス",
+      "stake": 1000,
+      "return_yen": 4760,
+      "is_hit": true
+    },
+    "202609050412": {
+      "race_id": "202609050412",
+      "date": "20260905",
+      "venue": "阪神",
+      "race_no": 12,
+      "race_name": "甲東特別",
+      "stake": 1000,
+      "return_yen": 0,
+      "is_hit": false
+    }
+  },
+  "updated_at": "2026-12-13 20:47:24 JST"
+}
