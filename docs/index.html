@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ジェミ予想2 | AUTO ENGINE & WIN5 AI</title>
+  <title>ジェミ予想2 | 全頭出馬表 × WIN5 AI × 自動学習</title>
   <style>
     :root {
       --bg-deep: #060913;
-      --bg-card: rgba(16, 24, 45, 0.74);
-      --bg-panel: rgba(9, 14, 28, 0.88);
+      --bg-card: rgba(16, 24, 45, 0.78);
+      --bg-panel: rgba(9, 14, 28, 0.90);
       --border-glass: rgba(125, 211, 252, 0.18);
       --text-main: #f1f5f9;
       --text-sub: #94a3b8;
@@ -27,143 +27,137 @@
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
       color: var(--text-main);
       background:
-        radial-gradient(circle at 12% 15%, rgba(56, 189, 248, 0.16), transparent 42%),
-        radial-gradient(circle at 88% 20%, rgba(168, 85, 247, 0.16), transparent 45%),
+        radial-gradient(circle at 12% 15%, rgba(56, 189, 248, 0.15), transparent 42%),
+        radial-gradient(circle at 88% 20%, rgba(168, 85, 247, 0.15), transparent 45%),
         radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.10), transparent 50%),
         var(--bg-deep);
-      padding-bottom: 64px;
+      padding-bottom: 72px;
     }
 
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 40;
       backdrop-filter: blur(16px);
-      background: rgba(6, 9, 19, 0.88);
+      background: rgba(6, 9, 19, 0.90);
       border-bottom: 1px solid var(--border-glass);
-      padding: 14px 20px;
+      padding: 12px 18px;
     }
 
     .topbar-inner {
-      max-width: 1180px;
+      max-width: 1260px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
       gap: 12px;
     }
 
+    .brand { display: flex; align-items: center; gap: 12px; }
     .brand-badge {
       padding: 5px 10px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       color: #060913;
       background: linear-gradient(135deg, var(--cyan), var(--emerald));
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
     }
+    .brand h1 { margin: 0; font-size: 18px; letter-spacing: 0.04em; }
+    .brand-sub { font-size: 11px; color: var(--text-sub); }
 
-    .brand h1 {
-      margin: 0;
-      font-size: 19px;
-      letter-spacing: 0.04em;
-    }
-
-    .brand-sub {
-      font-size: 12px;
-      color: var(--text-sub);
-    }
-
-    .kpi-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
+    .kpi-strip { display: flex; flex-wrap: wrap; gap: 8px; }
     .kpi-box {
       background: var(--bg-card);
       border: 1px solid var(--border-glass);
       border-radius: 12px;
-      padding: 8px 14px;
-      min-width: 116px;
+      padding: 7px 12px;
+      min-width: 118px;
     }
-
-    .kpi-label {
-      font-size: 10px;
-      color: var(--text-sub);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .kpi-val {
-      font-size: 16px;
-      font-weight: 800;
-      margin-top: 2px;
-    }
+    .kpi-label { font-size: 10px; color: var(--text-sub); letter-spacing: 0.04em; }
+    .kpi-val { font-size: 15px; font-weight: 800; margin-top: 2px; }
+    .kpi-sub { font-size: 10px; color: var(--text-sub); margin-top: 1px; }
 
     .pos { color: var(--emerald); }
     .neg { color: var(--rose); }
     .gold { color: var(--amber); }
 
-    .container {
-      max-width: 1180px;
-      margin: 20px auto 0;
-      padding: 0 18px;
-    }
+    .container { max-width: 1260px; margin: 18px auto 0; padding: 0 16px; }
 
-    /* メインタブ切替（通常レース / WIN5専用AI） */
+    /* メインタブ */
     .mode-tabs {
       display: flex;
-      gap: 10px;
-      margin-bottom: 18px;
+      gap: 8px;
+      margin-bottom: 14px;
       border-bottom: 1px solid var(--border-glass);
-      padding-bottom: 12px;
+      padding-bottom: 10px;
       flex-wrap: wrap;
     }
 
     .mode-tab {
-      padding: 10px 18px;
+      padding: 10px 16px;
       border-radius: 12px;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 800;
       border: 1px solid var(--border-glass);
       background: var(--bg-card);
       color: var(--text-sub);
       cursor: pointer;
-      transition: all 0.2s ease;
     }
 
     .mode-tab.active {
       color: #fff;
       background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(168, 85, 247, 0.28));
       border-color: var(--cyan);
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.24);
     }
 
     .mode-tab.win5-tab.active {
-      background: linear-gradient(135deg, rgba(168, 85, 247, 0.34), rgba(245, 158, 11, 0.26));
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.34), rgba(245, 158, 11, 0.28));
       border-color: var(--amber);
-      box-shadow: 0 0 18px rgba(245, 158, 11, 0.26);
+    }
+
+    .mode-tab.review-tab.active {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.30), rgba(56, 189, 248, 0.28));
+      border-color: var(--emerald);
     }
 
     .view-section { display: none; }
     .view-section.active { display: block; }
+
+    /* 開催場所タブ */
+    .venue-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .venue-tab {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      background: rgba(15, 23, 42, 0.8);
+      color: #cbd5e1;
+      cursor: pointer;
+    }
+
+    .venue-tab.active {
+      background: linear-gradient(135deg, var(--cyan), #2563eb);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.32);
+    }
 
     .toolbar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
     .filter-group, .action-group {
@@ -179,21 +173,16 @@
       background: var(--bg-card);
       color: var(--text-main);
       border-radius: 10px;
-      padding: 8px 14px;
-      font-size: 13px;
+      padding: 7px 13px;
+      font-size: 12px;
       font-weight: 600;
-      transition: all 0.18s ease;
+      transition: all 0.16s ease;
     }
 
-    button:hover {
-      border-color: var(--cyan);
-      transform: translateY(-1px);
-    }
-
+    button:hover { border-color: var(--cyan); }
     button.active {
       background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(168, 85, 247, 0.25));
       border-color: var(--cyan);
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.22);
     }
 
     .btn-load-primary {
@@ -201,10 +190,7 @@
       color: #060913;
       border: none;
       font-weight: 800;
-      box-shadow: 0 0 16px rgba(16, 185, 129, 0.3);
     }
-
-    .btn-load-primary:hover { filter: brightness(1.08); }
 
     .btn-win5-accent {
       background: linear-gradient(135deg, var(--violet), var(--amber));
@@ -213,22 +199,24 @@
       font-weight: 800;
     }
 
-    .btn-reset {
-      color: var(--amber);
-      border-color: rgba(245, 158, 11, 0.35);
+    .btn-reset { color: var(--amber); border-color: rgba(245, 158, 11, 0.35); }
+    .status-line { font-size: 12px; color: var(--text-sub); margin-bottom: 14px; min-height: 18px; }
+
+    /* レースカード一覧（全頭出馬表が見やすい広めグリッド） */
+    .race-grid-wide {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(540px, 1fr));
+      gap: 20px;
     }
 
-    .status-line {
-      font-size: 12px;
-      color: var(--text-sub);
-      margin-bottom: 16px;
-      min-height: 18px;
+    @media (max-width: 600px) {
+      .race-grid-wide { grid-template-columns: 1fr; }
     }
 
     .race-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-      gap: 20px;
+      gap: 18px;
     }
 
     .race-card {
@@ -236,397 +224,247 @@
       backdrop-filter: blur(14px);
       border: 1px solid var(--border-glass);
       border-radius: 18px;
-      padding: 18px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      gap: 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
 
     .race-card.is-hit {
       border-color: rgba(16, 185, 129, 0.65);
-      box-shadow: 0 0 26px rgba(16, 185, 129, 0.18);
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.16);
     }
 
-    .race-card.is-miss {
-      border-color: rgba(244, 63, 94, 0.45);
-    }
+    .race-card.is-miss { border-color: rgba(244, 63, 94, 0.45); }
 
-    .race-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .race-title {
-      font-size: 16px;
-      font-weight: 800;
-      margin: 0;
-    }
-
-    .race-meta {
-      font-size: 12px;
-      color: var(--text-sub);
-      margin-top: 4px;
-    }
+    .race-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .race-title { font-size: 16px; font-weight: 800; margin: 0; }
+    .race-meta { font-size: 12px; color: var(--text-sub); margin-top: 3px; }
 
     .rank-pill {
-      padding: 5px 10px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
       white-space: nowrap;
     }
 
-    .rank-BUY, .rank-S {
-      background: rgba(16, 185, 129, 0.2);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.5);
-    }
+    .rank-BUY, .rank-S { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.5); }
+    .rank-AP { background: rgba(56, 189, 248, 0.18); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.45); }
+    .rank-A { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .rank-SKIP, .rank-B { background: rgba(244, 63, 94, 0.16); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.4); }
 
-    .rank-AP {
-      background: rgba(56, 189, 248, 0.18);
-      color: var(--cyan);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-    }
-
-    .rank-A {
-      background: rgba(245, 158, 11, 0.18);
-      color: #fcd34d;
-      border: 1px solid rgba(245, 158, 11, 0.45);
-    }
-
-    .rank-SKIP, .rank-B {
-      background: rgba(244, 63, 94, 0.16);
-      color: #fda4af;
-      border: 1px solid rgba(244, 63, 94, 0.4);
-    }
-
-    .pace-bar {
-      display: flex;
-      height: 8px;
-      border-radius: 999px;
-      overflow: hidden;
-      background: rgba(255, 255, 255, 0.06);
-    }
-
+    .pace-bar { display: flex; height: 7px; border-radius: 999px; overflow: hidden; background: rgba(255, 255, 255, 0.06); }
     .pace-high { background: var(--rose); }
     .pace-avg { background: var(--cyan); }
     .pace-slow { background: var(--violet); }
+    .pace-legend { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-sub); margin-top: 3px; }
 
-    .pace-legend {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      color: var(--text-sub);
-      margin-top: 4px;
-    }
-
-    .picks-mini {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .pick-chip {
-      font-size: 12px;
-      padding: 4px 8px;
-      border-radius: 8px;
+    /* 新聞風・全頭出馬表テーブル */
+    .shutuba-wrap {
+      overflow-x: auto;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 12px;
       background: var(--bg-panel);
-      border: 1px solid rgba(255, 255, 255, 0.08);
     }
+
+    .shutuba-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .shutuba-table th {
+      background: rgba(30, 41, 59, 0.92);
+      color: #94a3b8;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 6px 6px;
+      text-align: left;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .shutuba-table td {
+      padding: 6px 6px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.10);
+      vertical-align: middle;
+    }
+
+    .shutuba-table tr.in-box-row {
+      background: rgba(56, 189, 248, 0.09);
+    }
+
+    .shutuba-table tr.hit-horse-row {
+      background: rgba(16, 185, 129, 0.18);
+    }
+
+    .waku-badge {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      line-height: 20px;
+      text-align: center;
+      border-radius: 4px;
+      font-weight: 800;
+      font-size: 11px;
+    }
+
+    .waku-1 { background: #f8fafc; color: #0f172a; }
+    .waku-2 { background: #1e293b; color: #f8fafc; border: 1px solid #64748b; }
+    .waku-3 { background: #ef4444; color: #fff; }
+    .waku-4 { background: #2563eb; color: #fff; }
+    .waku-5 { background: #eab308; color: #0f172a; }
+    .waku-6 { background: #16a34a; color: #fff; }
+    .waku-7 { background: #f97316; color: #fff; }
+    .waku-8 { background: #ec4899; color: #fff; }
+
+    .mark-cell { font-weight: 900; color: var(--amber); text-align: center; }
+    .horse-name-cell { font-weight: 700; color: #fff; }
+    .recent-cell { font-size: 11px; color: #cbd5e1; max-width: 170px; overflow: hidden; text-overflow: ellipsis; }
+    .score-cell { font-weight: 800; color: var(--cyan); text-align: right; }
 
     .bet-box {
       background: linear-gradient(135deg, rgba(56, 189, 248, 0.10), rgba(168, 85, 247, 0.10));
       border: 1px solid rgba(56, 189, 248, 0.28);
-      border-radius: 14px;
-      padding: 12px 14px;
+      border-radius: 12px;
+      padding: 10px 14px;
     }
-
-    .bet-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      color: var(--text-sub);
-    }
-
-    .bet-nums {
-      margin-top: 6px;
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      color: #fff;
-    }
+    .bet-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-sub); }
+    .bet-nums { margin-top: 4px; font-size: 17px; font-weight: 800; letter-spacing: 0.08em; }
 
     .verifier-box {
       background: var(--bg-panel);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 14px;
-      padding: 12px 14px;
+      border-radius: 12px;
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-    }
-
-    .verifier-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
       gap: 8px;
     }
+    .verifier-head { display: flex; justify-content: space-between; align-items: center; }
+    .verifier-title { font-size: 11px; font-weight: 700; color: var(--cyan); }
+    .btn-card-load { padding: 4px 9px; font-size: 11px; border-radius: 8px; background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.45); color: var(--cyan); }
 
-    .verifier-title {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--cyan);
-      letter-spacing: 0.05em;
-    }
-
-    .btn-card-load {
-      padding: 5px 10px;
-      font-size: 11px;
-      border-radius: 8px;
-      background: rgba(56, 189, 248, 0.15);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      color: var(--cyan);
-    }
-
-    .result-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .result-cell {
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 10px;
-      padding: 8px 6px;
-      text-align: center;
-    }
-
-    .result-cell.in-box {
-      border-color: rgba(16, 185, 129, 0.55);
-      background: rgba(16, 185, 129, 0.12);
-    }
-
+    .result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .result-cell { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 9px; padding: 7px 6px; text-align: center; }
+    .result-cell.in-box { border-color: rgba(16, 185, 129, 0.55); background: rgba(16, 185, 129, 0.12); }
     .result-rank { font-size: 10px; color: var(--text-sub); }
-    .result-num { font-size: 18px; font-weight: 800; margin: 2px 0; }
-    .result-name {
-      font-size: 11px;
-      color: #cbd5e1;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .result-num { font-size: 16px; font-weight: 800; margin: 2px 0; }
+    .result-name { font-size: 11px; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .payout-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 13px;
-    }
+    .payout-row { display: flex; justify-content: space-between; align-items: center; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 9px; padding: 7px 11px; font-size: 12px; }
+    .payout-val { font-size: 15px; font-weight: 800; color: var(--amber); }
 
-    .payout-val { font-size: 16px; font-weight: 800; color: var(--amber); }
-
-    .judge-banner {
-      padding: 9px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .judge-banner { padding: 8px 11px; border-radius: 9px; font-size: 12px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .judge-wait { background: rgba(148, 163, 184, 0.12); color: var(--text-sub); }
     .judge-hit { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.5); }
     .judge-miss { background: rgba(244, 63, 94, 0.14); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.35); }
 
-    /* WIN5専用UI */
+    /* WIN5 UI */
     .win5-summary-panel {
       background: linear-gradient(135deg, rgba(168, 85, 247, 0.16), rgba(56, 189, 248, 0.14));
       border: 1px solid rgba(168, 85, 247, 0.4);
-      border-radius: 18px;
-      padding: 16px 18px;
-      margin-bottom: 18px;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-    }
-
-    .win5-summary-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
       gap: 10px;
     }
+    .win5-summary-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .win5-source-badge { font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .win5-ticket-line { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; background: var(--bg-panel); border: 1px solid var(--border-glass); border-radius: 10px; padding: 11px 13px; line-height: 1.65; white-space: pre-wrap; }
+    .win5-leg-badge { display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 6px; background: linear-gradient(135deg, var(--violet), var(--cyan)); color: #060913; margin-right: 6px; }
+    .win5-controls { display: flex; justify-content: space-between; align-items: center; background: var(--bg-panel); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 6px 10px; font-size: 12px; }
+    .step-btns { display: flex; align-items: center; gap: 6px; }
+    .btn-mini { padding: 3px 9px; font-size: 12px; border-radius: 6px; }
+    .win5-horse-list { display: flex; flex-direction: column; gap: 6px; }
+    .win5-horse-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; background: var(--bg-panel); border: 1px solid rgba(148, 163, 184, 0.18); cursor: pointer; }
+    .win5-horse-row.selected { background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(16, 185, 129, 0.14)); border-color: rgba(56, 189, 248, 0.65); }
+    .win5-horse-title { font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .win5-score-sub { font-size: 11px; color: var(--text-sub); }
+    .win5-total-pill { font-size: 14px; font-weight: 800; color: var(--cyan); white-space: nowrap; }
+    .filter-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .filter-tag { font-size: 10px; padding: 2px 7px; border-radius: 999px; background: rgba(244, 63, 94, 0.15); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.3); }
 
-    .win5-source-badge {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(245, 158, 11, 0.2);
-      color: #fcd34d;
-      border: 1px solid rgba(245, 158, 11, 0.45);
-    }
-
-    .win5-ticket-line {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 14px;
-      background: var(--bg-panel);
+    /* 本日の結果・学習＆修正提案ビュー */
+    .review-panel {
+      background: var(--bg-card);
       border: 1px solid var(--border-glass);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .review-panel h2 { margin: 0 0 10px; font-size: 16px; color: var(--cyan); }
+    .ai-summary-box {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(56, 189, 248, 0.14));
+      border: 1px solid rgba(16, 185, 129, 0.45);
       border-radius: 12px;
-      padding: 12px 14px;
-      line-height: 1.7;
-      color: #e2e8f0;
-      white-space: pre-wrap;
-    }
-
-    .win5-leg-badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: linear-gradient(135deg, var(--violet), var(--cyan));
-      color: #060913;
-      margin-right: 6px;
-    }
-
-    .win5-controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--bg-panel);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 10px;
-      padding: 6px 10px;
-      font-size: 12px;
-    }
-
-    .step-btns {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .btn-mini {
-      padding: 3px 9px;
-      font-size: 12px;
-      border-radius: 6px;
-    }
-
-    .win5-horse-list {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .win5-horse-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 11px;
-      border-radius: 11px;
-      background: var(--bg-panel);
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .win5-horse-row:hover {
-      border-color: var(--cyan);
-    }
-
-    .win5-horse-row.selected {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(16, 185, 129, 0.14));
-      border-color: rgba(56, 189, 248, 0.65);
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.16);
-    }
-
-    .win5-horse-main {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      min-width: 0;
-    }
-
-    .win5-horse-title {
-      font-size: 13px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .win5-score-sub {
-      font-size: 11px;
-      color: var(--text-sub);
-    }
-
-    .win5-total-pill {
+      padding: 14px 16px;
       font-size: 14px;
-      font-weight: 800;
-      color: var(--cyan);
-      white-space: nowrap;
+      line-height: 1.7;
+      margin-bottom: 14px;
     }
 
-    .filter-tags {
+    .proposal-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+    .proposal-card {
+      background: var(--bg-panel);
+      border: 1px solid rgba(125, 211, 252, 0.22);
+      border-radius: 12px;
+      padding: 13px 14px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
+      flex-direction: column;
+      gap: 6px;
     }
+    .prop-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .prop-title { font-size: 14px; font-weight: 800; color: #fff; }
+    .prio-高 { background: rgba(244, 63, 94, 0.2); color: #fda4af; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+    .prio-中 { background: rgba(245, 158, 11, 0.2); color: #fcd34d; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+    .prio-低 { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+    .prop-body { font-size: 12px; color: #cbd5e1; line-height: 1.6; }
+    .prop-badge { font-size: 11px; color: var(--emerald); font-weight: 700; }
 
-    .filter-tag {
-      font-size: 10px;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(244, 63, 94, 0.15);
-      color: #fda4af;
-      border: 1px solid rgba(244, 63, 94, 0.3);
-    }
+    .param-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 10px; }
+    .param-box { background: var(--bg-panel); border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 10px; padding: 9px 11px; }
+    .param-name { font-size: 11px; color: var(--text-sub); }
+    .param-val { font-size: 16px; font-weight: 800; color: var(--cyan); margin-top: 2px; }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <span class="brand-badge" id="brand-badge">AUTO V2.1</span>
+        <span class="brand-badge" id="brand-badge">AUTO V2.1 学習</span>
         <div>
           <h1>ジェミ予想2</h1>
-          <div class="brand-sub" id="brand-sub">全自動スコアリング × ワンクリック結果読み込み＆WIN5専用AI</div>
+          <div class="brand-sub" id="brand-sub">全頭新聞出馬表 × 会場別タブ × 自動学習＆修正提案</div>
         </div>
       </div>
 
-      <!-- 通常モード用KPI -->
+      <!-- 通常・振り返りモード用KPI（通算成績を表示） -->
       <div class="kpi-strip" id="kpi-normal">
         <div class="kpi-box">
-          <div class="kpi-label">投資合計</div>
-          <div class="kpi-val" id="kpi-stake">¥0</div>
+          <div class="kpi-label">通算投資 / 回収</div>
+          <div class="kpi-val" id="kpi-stake-ret">¥0 / ¥0</div>
+          <div class="kpi-sub" id="kpi-today-mini">本日: —</div>
         </div>
         <div class="kpi-box">
-          <div class="kpi-label">回収合計</div>
-          <div class="kpi-val" id="kpi-return">¥0</div>
-        </div>
-        <div class="kpi-box">
-          <div class="kpi-label">純損益</div>
+          <div class="kpi-label">通算純損益</div>
           <div class="kpi-val" id="kpi-profit">¥0</div>
+          <div class="kpi-sub" id="kpi-learn-cnt">学習済: 0戦</div>
         </div>
         <div class="kpi-box">
-          <div class="kpi-label">回収率 / 的中</div>
-          <div class="kpi-val" id="kpi-rate">0.0% (0/0)</div>
+          <div class="kpi-label">通算的中率</div>
+          <div class="kpi-val" id="kpi-hit-rate">0.0%</div>
+          <div class="kpi-sub" id="kpi-hit-cnt">0 / 0戦</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">通算回収率</div>
+          <div class="kpi-val gold" id="kpi-roi">0.0%</div>
+          <div class="kpi-sub">累計ベース</div>
         </div>
       </div>
 
@@ -654,31 +492,37 @@
 
   <main class="container">
     <nav class="mode-tabs">
-      <button class="mode-tab active" data-tab="normal">通常レース予想（3連複 5頭BOX）</button>
+      <button class="mode-tab active" data-tab="normal">通常レース（全頭出馬表）</button>
       <button class="mode-tab win5-tab" data-tab="win5">WIN5専用AI（1着特化 Ver.2.1）</button>
+      <button class="mode-tab review-tab" data-tab="review">本日の結果・原因分析＆修正提案</button>
     </nav>
 
     <!-- 通常レースビュー -->
     <section class="view-section active" id="view-normal">
+      <!-- 開催場所タブ -->
+      <div class="venue-tabs" id="venue-tabs"></div>
+
       <div class="toolbar">
         <div class="filter-group">
           <button class="active" data-filter="ALL">全レース</button>
           <button data-filter="BUY">購入対象のみ</button>
           <button data-filter="HIT">的中レースのみ</button>
+          <button class="active" data-sort="NUMBER">出馬表: 馬番順</button>
+          <button data-sort="SCORE">出馬表: AIスコア順</button>
         </div>
         <div class="action-group">
           <button class="btn-load-primary" id="btn-load-all">結果読み込み（全レース）</button>
-          <button class="btn-reset" id="btn-clear-results">結果表示をリセット</button>
+          <button class="btn-reset" id="btn-clear-results">表示リセット</button>
         </div>
       </div>
-      <div class="status-line" id="status-line">「結果読み込み」ボタンを押すと確定着順・払戻金を自動で表示します。</div>
-      <section class="race-grid" id="race-grid"></section>
+      <div class="status-line" id="status-line">開催場所タブで競馬場ごとの全頭出馬表を確認できます。「結果読み込み」で確定着順と通算成績を更新します。</div>
+      <section class="race-grid-wide" id="race-grid"></section>
     </section>
 
     <!-- WIN5専用AIビュー -->
     <section class="view-section" id="view-win5">
       <div class="toolbar">
-        <div class="filter-group" id="win5-preset-group">
+        <div class="filter-group">
           <button class="active" data-w5-preset="ai_auto">AI自動傾斜（24〜64点）</button>
           <button data-w5-preset="even_32">定番32点（各2頭×5R）</button>
           <button data-w5-preset="tight_16">厳選16点</button>
@@ -690,34 +534,59 @@
           <button class="btn-win5-accent" id="btn-w5-copy-chat">チャットAI用データコピー</button>
         </div>
       </div>
+      <div class="status-line" id="w5-status-line">オッズ完全非依存・1着勝ち切り特化評価。各馬をクリックで自由にON/OFFできます。</div>
 
-      <div class="status-line" id="w5-status-line">オッズ完全非依存・1着勝ち切り特化評価（能力40 / 勝切25 / 物理20 / 展開15）。各馬をクリックで自由にON/OFFできます。</div>
-
-      <div class="win5-summary-panel" id="win5-summary-panel">
+      <div class="win5-summary-panel">
         <div class="win5-summary-top">
-          <div>
-            <span class="win5-source-badge" id="w5-source-badge">読み込み中...</span>
-          </div>
-          <div class="action-group">
-            <button id="btn-w5-copy-ticket">買い目サマリーをコピー</button>
-          </div>
+          <span class="win5-source-badge" id="w5-source-badge">読み込み中...</span>
+          <button id="btn-w5-copy-ticket">買い目サマリーをコピー</button>
         </div>
         <div class="win5-ticket-line" id="w5-ticket-line">WIN5データを読み込み中...</div>
       </div>
-
       <section class="race-grid" id="win5-grid"></section>
+    </section>
+
+    <!-- 本日の結果・原因分析＆修正提案ビュー -->
+    <section class="view-section" id="view-review">
+      <div class="toolbar">
+        <div class="filter-group">
+          <strong style="font-size:14px;">ジェミ予想2 自動振り返り＆次回学習レポート</strong>
+        </div>
+        <div class="action-group">
+          <button class="btn-load-primary" id="btn-review-refresh">最新の結果・分析を再読み込み</button>
+        </div>
+      </div>
+
+      <div class="review-panel">
+        <h2>ジェミ予想2 からの総評＆修正提案</h2>
+        <div class="ai-summary-box" id="rev-ai-summary">読み込み中...</div>
+        <div class="proposal-list" id="rev-proposals"></div>
+      </div>
+
+      <div class="review-panel">
+        <h2>自動学習パラメータ（次回レースへ自動反映中）</h2>
+        <div class="status-line" id="rev-learn-meta" style="margin-bottom:8px;">—</div>
+        <div class="param-grid" id="rev-params"></div>
+      </div>
+
+      <div class="review-panel">
+        <h2>本日の確定レース別 原因追究一覧</h2>
+        <div class="race-grid" id="rev-race-list"></div>
+      </div>
     </section>
   </main>
 
   <script>
-    const STORAGE_KEY = "jemi_yosou_2_loaded_results_v2";
+    const STORAGE_KEY = "jemi_yosou_2_loaded_results_v3";
     const W5_SELECTION_KEY = "jemi_yosou_2_win5_sel_v1";
 
     let activeTab = "normal";
     let racesData = [];
     let win5Data = null;
+    let reviewData = null;
+    let currentVenue = "ALL";
     let currentFilter = "ALL";
-    let currentW5Preset = "ai_auto";
+    let currentSort = "NUMBER";
     let loadedResults = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
     let w5Selections = {};
 
@@ -730,86 +599,136 @@
       document.getElementById("w5-status-line").textContent = msg;
     }
 
-    /* ========= 通常レース評価 ========= */
-    function evaluateRace(race, res) {
-      if (!res || !res.p1 || !res.p2 || !res.p3) {
-        return { status: "WAIT", hit: false, returnYen: 0, text: "「結果読み込み」をクリックして答え合わせ" };
-      }
-
-      const nums = [Number(res.p1), Number(res.p2), Number(res.p3)];
-      const payout = Number(res.payout) || 0;
-      const boxSet = new Set(race.box_numbers);
-      const trioSet = new Set(nums);
-      const hit = trioSet.size === 3 && nums.every((n) => boxSet.has(n));
-
-      if (hit) {
-        return {
-          status: "HIT",
-          hit: true,
-          returnYen: payout,
-          text: `3連複 BOX 的中！（払戻 ¥${payout.toLocaleString()}）`,
-        };
-      }
-
-      const matchCount = nums.filter((n) => boxSet.has(n)).length;
-      return {
-        status: "MISS",
-        hit: false,
-        returnYen: 0,
-        text: `不的中（BOX内 ${matchCount}/3頭一致）`,
-      };
-    }
-
+    /* ========= 通算KPI表示（④） ========= */
     function updateKPIs() {
-      let totalStake = 0;
-      let totalReturn = 0;
-      let buyCount = 0;
-      let hitCount = 0;
-
+      let todayStake = 0, todayRet = 0, todayBuy = 0, todayHits = 0;
       racesData.forEach((race) => {
         const res = loadedResults[race.race_id];
         const ev = evaluateRace(race, res);
         if (race.action === "BUY") {
-          totalStake += race.stake_amount;
-          buyCount += 1;
+          todayStake += race.stake_amount;
+          todayBuy += 1;
           if (ev.hit) {
-            totalReturn += ev.returnYen;
-            hitCount += 1;
+            todayRet += ev.returnYen;
+            todayHits += 1;
           }
         }
       });
 
-      const profit = totalReturn - totalStake;
-      const roi = totalStake > 0 ? ((totalReturn / totalStake) * 100).toFixed(1) : "0.0";
+      const cum = reviewData && reviewData.cumulative && reviewData.cumulative.buy_races > 0
+        ? reviewData.cumulative
+        : {
+            buy_races: todayBuy,
+            hits: todayHits,
+            hit_rate: todayBuy > 0 ? Number(((todayHits / todayBuy) * 100).toFixed(1)) : 0,
+            stake: todayStake,
+            return_yen: todayRet,
+            profit: todayRet - todayStake,
+            roi: todayStake > 0 ? Number(((todayRet / todayStake) * 100).toFixed(1)) : 0,
+          };
 
-      document.getElementById("kpi-stake").textContent = `¥${totalStake.toLocaleString()}`;
-      document.getElementById("kpi-return").textContent = `¥${totalReturn.toLocaleString()}`;
+      document.getElementById("kpi-stake-ret").textContent = `¥${cum.stake.toLocaleString()} / ¥${cum.return_yen.toLocaleString()}`;
+      const pEl = document.getElementById("kpi-profit");
+      pEl.textContent = `${cum.profit >= 0 ? "+" : ""}¥${cum.profit.toLocaleString()}`;
+      pEl.className = `kpi-val ${cum.profit > 0 ? "pos" : cum.profit < 0 ? "neg" : ""}`;
 
-      const profitEl = document.getElementById("kpi-profit");
-      profitEl.textContent = `${profit >= 0 ? "+" : ""}¥${profit.toLocaleString()}`;
-      profitEl.className = `kpi-val ${profit > 0 ? "pos" : profit < 0 ? "neg" : ""}`;
+      document.getElementById("kpi-hit-rate").textContent = `${Number(cum.hit_rate).toFixed(1)}%`;
+      document.getElementById("kpi-hit-cnt").textContent = `${cum.hits} / ${cum.buy_races}戦（通算）`;
+      document.getElementById("kpi-roi").textContent = `${Number(cum.roi).toFixed(1)}%`;
 
-      document.getElementById("kpi-rate").textContent = `${roi}% (${hitCount}/${buyCount})`;
+      const todayRoi = todayStake > 0 ? ((todayRet / todayStake) * 100).toFixed(1) : "0.0";
+      document.getElementById("kpi-today-mini").textContent = `本日: ${todayHits}/${todayBuy}的中 (${todayRoi}%)`;
+
+      const learnedCnt = reviewData?.learning_state?.learned_races_count || 0;
+      document.getElementById("kpi-learn-cnt").textContent = `学習済: ${learnedCnt}戦`;
     }
 
+    /* ========= 開催場所タブ（②） ========= */
+    function renderVenueTabs() {
+      const wrap = document.getElementById("venue-tabs");
+      const counts = {};
+      racesData.forEach((r) => {
+        counts[r.venue] = (counts[r.venue] || 0) + 1;
+      });
+      const venues = Object.keys(counts);
+
+      let html = `<button class="venue-tab ${currentVenue === "ALL" ? "active" : ""}" data-venue="ALL">全会場 (${racesData.length}R)</button>`;
+      venues.forEach((v) => {
+        html += `<button class="venue-tab ${currentVenue === v ? "active" : ""}" data-venue="${v}">${v} (${counts[v]}R)</button>`;
+      });
+      wrap.innerHTML = html;
+
+      wrap.querySelectorAll("[data-venue]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentVenue = btn.dataset.venue;
+          renderVenueTabs();
+          renderRaces();
+        });
+      });
+    }
+
+    function evaluateRace(race, res) {
+      if (!res || !res.p1 || !res.p2 || !res.p3) {
+        return { status: "WAIT", hit: false, returnYen: 0, text: "「結果読み込み」をクリックして答え合わせ" };
+      }
+      const nums = [Number(res.p1), Number(res.p2), Number(res.p3)];
+      const payout = Number(res.payout) || 0;
+      const boxSet = new Set(race.box_numbers);
+      const hit = new Set(nums).size === 3 && nums.every((n) => boxSet.has(n));
+      if (hit) {
+        return { status: "HIT", hit: true, returnYen: payout, text: `3連複 BOX 的中！（払戻 ¥${payout.toLocaleString()}）` };
+      }
+      const matchCount = nums.filter((n) => boxSet.has(n)).length;
+      return { status: "MISS", hit: false, returnYen: 0, text: `不的中（BOX内 ${matchCount}/3頭一致）` };
+    }
+
+    /* ========= 通常レース＋全頭新聞出馬表（①） ========= */
     function renderRaces() {
       const grid = document.getElementById("race-grid");
       grid.innerHTML = "";
 
       racesData.forEach((race) => {
+        if (currentVenue !== "ALL" && race.venue !== currentVenue) return;
+
         const res = loadedResults[race.race_id];
         const ev = evaluateRace(race, res);
         const boxSet = new Set(race.box_numbers);
+        const top3Set = res ? new Set([Number(res.p1), Number(res.p2), Number(res.p3)]) : new Set();
 
         if (currentFilter === "BUY" && race.action !== "BUY") return;
         if (currentFilter === "HIT" && !ev.hit) return;
 
-        const card = document.createElement("article");
-        card.className = `race-card ${ev.hit ? "is-hit" : ""}`;
+        const horsesSorted = [...race.horses];
+        if (currentSort === "NUMBER") {
+          horsesSorted.sort((a, b) => a.number - b.number);
+        } else {
+          horsesSorted.sort((a, b) => b.scores.total - a.scores.total);
+        }
 
-        const topChips = race.horses.slice(0, 5).map((h) =>
-          `<span class="pick-chip"><strong>${h.mark}</strong> ${h.number}番 ${h.name} (${h.scores.total}点)</span>`
-        ).join("");
+        const rowsHtml = horsesSorted.map((h) => {
+          const inBox = boxSet.has(h.number);
+          const inTop3 = top3Set.has(h.number);
+          const rowCls = inTop3 ? "hit-horse-row" : (inBox ? "in-box-row" : "");
+          const wakuCls = `waku-${Math.max(1, Math.min(8, Number(h.gate) || 1))}`;
+          const weightStr = h.weight ? Number(h.weight).toFixed(1) : "—";
+          const subInfo = [h.horse_weight && h.horse_weight !== "—" ? h.horse_weight : "", h.trainer && h.trainer !== "—" ? h.trainer : ""].filter(Boolean).join(" / ") || "—";
+
+          return `
+            <tr class="${rowCls}">
+              <td><span class="waku-badge ${wakuCls}">${h.gate}</span></td>
+              <td><strong>${h.number}</strong></td>
+              <td class="mark-cell">${h.mark || ""}</td>
+              <td class="horse-name-cell">${h.name}</td>
+              <td>${h.sex_age || "—"}</td>
+              <td>${weightStr}</td>
+              <td>${h.jockey || "—"}</td>
+              <td>${h.running_style || "—"}</td>
+              <td style="font-size:11px;color:#94a3b8;">${subInfo}</td>
+              <td class="recent-cell" title="${h.recent_runs || ""}">${h.recent_runs || "—"}</td>
+              <td class="score-cell" title="能力${h.scores.ability} / 安定${h.scores.stability} / 物理${h.scores.physics} / 展開${h.scores.scenario}">${h.scores.total}</td>
+            </tr>
+          `;
+        }).join("");
 
         const bannerClass = ev.status === "HIT" ? "judge-hit" : ev.status === "MISS" ? "judge-miss" : "judge-wait";
         const diffText = ev.status === "WAIT"
@@ -818,32 +737,26 @@
             ? `${ev.returnYen - race.stake_amount >= 0 ? "+" : ""}¥${(ev.returnYen - race.stake_amount).toLocaleString()}`
             : "見送り参考";
 
-        const resultContent = res
-          ? `
-            <div class="result-grid">
-              <div class="result-cell ${boxSet.has(Number(res.p1)) ? "in-box" : ""}">
-                <div class="result-rank">1着</div>
-                <div class="result-num">${res.p1}番</div>
-                <div class="result-name">${res.p1_name || "—"}</div>
-              </div>
-              <div class="result-cell ${boxSet.has(Number(res.p2)) ? "in-box" : ""}">
-                <div class="result-rank">2着</div>
-                <div class="result-num">${res.p2}番</div>
-                <div class="result-name">${res.p2_name || "—"}</div>
-              </div>
-              <div class="result-cell ${boxSet.has(Number(res.p3)) ? "in-box" : ""}">
-                <div class="result-rank">3着</div>
-                <div class="result-num">${res.p3}番</div>
-                <div class="result-name">${res.p3_name || "—"}</div>
-              </div>
+        const resultContent = res ? `
+          <div class="result-grid">
+            <div class="result-cell ${boxSet.has(Number(res.p1)) ? "in-box" : ""}">
+              <div class="result-rank">1着</div><div class="result-num">${res.p1}番</div><div class="result-name">${res.p1_name || "—"}</div>
             </div>
-            <div class="payout-row">
-              <span>3連複 確定払戻金（100円あたり）</span>
-              <span class="payout-val">¥${(Number(res.payout) || 0).toLocaleString()}</span>
+            <div class="result-cell ${boxSet.has(Number(res.p2)) ? "in-box" : ""}">
+              <div class="result-rank">2着</div><div class="result-num">${res.p2}番</div><div class="result-name">${res.p2_name || "—"}</div>
             </div>
-          `
-          : "";
+            <div class="result-cell ${boxSet.has(Number(res.p3)) ? "in-box" : ""}">
+              <div class="result-rank">3着</div><div class="result-num">${res.p3}番</div><div class="result-name">${res.p3_name || "—"}</div>
+            </div>
+          </div>
+          <div class="payout-row">
+            <span>3連複 確定払戻金（100円あたり）</span>
+            <span class="payout-val">¥${(Number(res.payout) || 0).toLocaleString()}</span>
+          </div>
+        ` : "";
 
+        const card = document.createElement("article");
+        card.className = `race-card ${ev.hit ? "is-hit" : ""}`;
         card.innerHTML = `
           <div class="race-header">
             <div>
@@ -868,7 +781,16 @@
             </div>
           </div>
 
-          <div class="picks-mini">${topChips}</div>
+          <div class="shutuba-wrap">
+            <table class="shutuba-table">
+              <thead>
+                <tr>
+                  <th>枠</th><th>番</th><th>印</th><th>馬名</th><th>性齢</th><th>斤量</th><th>騎手</th><th>脚</th><th>馬体重/厩舎</th><th>近3走</th><th style="text-align:right;">点数</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
 
           <div class="bet-box">
             <div class="bet-top">
@@ -881,9 +803,7 @@
           <div class="verifier-box">
             <div class="verifier-head">
               <div class="verifier-title">▼ 確定結果＆自動答え合わせ</div>
-              <button class="btn-card-load" data-load-rid="${race.race_id}">
-                ${res ? "再読み込み" : "結果読み込み"}
-              </button>
+              <button class="btn-card-load" data-load-rid="${race.race_id}">${res ? "再読み込み" : "結果読み込み"}</button>
             </div>
             ${resultContent}
             <div class="judge-banner ${bannerClass}">
@@ -892,7 +812,6 @@
             </div>
           </div>
         `;
-
         grid.appendChild(card);
       });
 
@@ -904,18 +823,13 @@
     /* ========= WIN5専用AI ========= */
     function applyW5Preset(presetKey) {
       if (!win5Data || !win5Data.legs) return;
-      currentW5Preset = presetKey;
       const counts = (win5Data.presets && win5Data.presets[presetKey]) || win5Data.legs.map((l) => l.ai_picks_count || 2);
-
       win5Data.legs.forEach((leg, idx) => {
         const cnt = Math.max(1, Math.min(counts[idx] || 2, leg.horses.length));
         w5Selections[leg.race_id] = leg.horses.slice(0, cnt).map((h) => h.number);
       });
       localStorage.setItem(W5_SELECTION_KEY, JSON.stringify(w5Selections));
-
-      document.querySelectorAll("[data-w5-preset]").forEach((b) => {
-        b.classList.toggle("active", b.dataset.w5Preset === presetKey);
-      });
+      document.querySelectorAll("[data-w5-preset]").forEach((b) => b.classList.toggle("active", b.dataset.w5Preset === presetKey));
       renderWin5();
     }
 
@@ -953,9 +867,8 @@
 
     function buildW5SummaryText() {
       if (!win5Data || !win5Data.legs || win5Data.legs.length === 0) return "";
-      const legs = win5Data.legs;
       let combos = 1;
-      const lines = legs.map((leg) => {
+      const lines = win5Data.legs.map((leg) => {
         const sel = w5Selections[leg.race_id] || [];
         combos *= Math.max(1, sel.length);
         const selStr = sel.map((n) => {
@@ -982,23 +895,19 @@
       const grid = document.getElementById("win5-grid");
       if (!win5Data || !win5Data.legs || win5Data.legs.length === 0) {
         document.getElementById("w5-source-badge").textContent = "WIN5データ未生成";
-        document.getElementById("w5-ticket-line").textContent = "Actionsでパイプラインを実行するとWIN5専用評価が自動生成されます。";
+        document.getElementById("w5-ticket-line").textContent = "Actions実行後にWIN5専用評価が表示されます。";
         grid.innerHTML = "";
         return;
       }
 
       const legs = win5Data.legs;
-      let combos = 1;
+      let combos = 1, loadedCnt = 0, hitCnt = 0;
       const shape = [];
-      let loadedCnt = 0;
-      let hitCnt = 0;
-
       legs.forEach((leg) => {
         const sel = w5Selections[leg.race_id] || leg.horses.slice(0, leg.ai_picks_count || 2).map((h) => h.number);
         w5Selections[leg.race_id] = sel;
         combos *= Math.max(1, sel.length);
         shape.push(sel.length);
-
         const res = loadedResults[leg.race_id];
         if (res && res.p1) {
           loadedCnt += 1;
@@ -1012,18 +921,14 @@
 
       const hitsEl = document.getElementById("w5-kpi-hits");
       if (loadedCnt === 0) {
-        hitsEl.textContent = "未読込";
-        hitsEl.className = "kpi-val";
+        hitsEl.textContent = "未読込"; hitsEl.className = "kpi-val";
       } else if (hitCnt === legs.length && loadedCnt === legs.length) {
-        hitsEl.textContent = `WIN5的中! (${hitCnt}/${legs.length})`;
-        hitsEl.className = "kpi-val pos";
+        hitsEl.textContent = `WIN5的中! (${hitCnt}/${legs.length})`; hitsEl.className = "kpi-val pos";
       } else {
-        hitsEl.textContent = `${hitCnt}/${loadedCnt} 突破`;
-        hitsEl.className = `kpi-val ${hitCnt === loadedCnt ? "pos" : "neg"}`;
+        hitsEl.textContent = `${hitCnt}/${loadedCnt} 突破`; hitsEl.className = `kpi-val ${hitCnt === loadedCnt ? "pos" : "neg"}`;
       }
 
-      document.getElementById("w5-source-badge").textContent =
-        `${win5Data.source_label}（更新: ${win5Data.updated_at}）`;
+      document.getElementById("w5-source-badge").textContent = `${win5Data.source_label}（更新: ${win5Data.updated_at}）`;
       document.getElementById("w5-ticket-line").textContent = buildW5SummaryText();
 
       grid.innerHTML = "";
@@ -1043,19 +948,14 @@
 
         const horsesHtml = leg.horses.slice(0, 6).map((h) => {
           const isSel = selSet.has(h.number);
-          const tagTxt = (h.tags || []).length ? ` / ${h.tags.join("・")}` : "";
           return `
             <div class="win5-horse-row ${isSel ? "selected" : ""}" data-w5-toggle="${leg.race_id}:${h.number}">
-              <div class="win5-horse-main">
+              <div>
                 <div class="win5-horse-title">
-                  <span>${isSel ? "✅" : "⬜"}</span>
-                  <strong>${h.mark || "-"}</strong>
-                  <span>${h.number}番 ${h.name}</span>
+                  <span>${isSel ? "✅" : "⬜"}</span><strong>${h.mark || "-"}</strong><span>${h.number}番 ${h.name}</span>
                   <span style="font-size:11px;color:var(--text-sub);">(${h.style}/${h.jockey})</span>
                 </div>
-                <div class="win5-score-sub">
-                  能力${h.scores.ability} / 勝切${h.scores.win_repro} / 物理${h.scores.physics} / 展開${h.scores.scenario}${tagTxt}
-                </div>
+                <div class="win5-score-sub">能力${h.scores.ability} / 勝切${h.scores.win_repro} / 物理${h.scores.physics} / 展開${h.scores.scenario}</div>
               </div>
               <div class="win5-total-pill">${h.scores.total}点</div>
             </div>
@@ -1067,36 +967,28 @@
                <span>${isHit ? `WIN${leg.leg_no} 1着突破！` : `突破ならず`}（1着: ${res.p1}番 ${res.p1_name || ""}）</span>
                <span>${isHit ? "CLEAR" : "OUT"}</span>
              </div>`
-          : `<div class="judge-banner judge-wait">
-               <span>1着確定待ち（上の「WIN5 結果読み込み」で判定）</span>
-               <span>未読込</span>
-             </div>`;
+          : `<div class="judge-banner judge-wait"><span>1着確定待ち</span><span>未読込</span></div>`;
 
         card.innerHTML = `
           <div class="race-header">
             <div>
               <h2 class="race-title"><span class="win5-leg-badge">WIN${leg.leg_no}</span>${leg.start_time} ${leg.venue}${leg.race_no}R ${leg.race_name}</h2>
-              <div class="race-meta">${leg.condition} ／ ${leg.pace_label} ／ 信頼度 <strong>${leg.confidence}点</strong>（1-2位差 ${leg.gap_1_2}）</div>
+              <div class="race-meta">${leg.condition} ／ ${leg.pace_label} ／ 信頼度 <strong>${leg.confidence}点</strong></div>
             </div>
             <span class="rank-pill ${getW5RankClass(leg.rank)}">${leg.rank} / AI推奨${leg.ai_picks_count}頭</span>
           </div>
-
           ${filtersHtml}
-
           <div class="win5-controls">
-            <span>${leg.strategy_hint}</span>
+            <span>AI推奨 ${leg.ai_picks_count}頭配分</span>
             <div class="step-btns">
               <button class="btn-mini" data-w5-step="${leg.race_id}:-1">−</button>
               <strong>${selList.length}頭選択</strong>
               <button class="btn-mini" data-w5-step="${leg.race_id}:1">＋</button>
             </div>
           </div>
-
           <div class="win5-horse-list">${horsesHtml}</div>
-
           ${judgeHtml}
         `;
-
         grid.appendChild(card);
       });
 
@@ -1106,7 +998,6 @@
           toggleW5Horse(rid, Number(num));
         });
       });
-
       grid.querySelectorAll("[data-w5-step]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const [rid, delta] = btn.dataset.w5Step.split(":");
@@ -1115,58 +1006,141 @@
       });
     }
 
-    /* ========= 共通：結果読み込み ========= */
+    /* ========= 本日の結果・学習＆修正提案ビュー（③・⑤） ========= */
+    function renderReview() {
+      const sumEl = document.getElementById("rev-ai-summary");
+      const propEl = document.getElementById("rev-proposals");
+      const paramMetaEl = document.getElementById("rev-learn-meta");
+      const paramsEl = document.getElementById("rev-params");
+      const listEl = document.getElementById("rev-race-list");
+
+      if (!reviewData) {
+        sumEl.textContent = "分析データ（review.json）がまだ生成されていません。Actions実行後に自動表示されます。";
+        propEl.innerHTML = "";
+        paramsEl.innerHTML = "";
+        listEl.innerHTML = "";
+        return;
+      }
+
+      sumEl.textContent = reviewData.ai_summary || "—";
+
+      propEl.innerHTML = (reviewData.proposals || []).map((p) => `
+        <div class="proposal-card">
+          <div class="prop-head">
+            <span class="prop-title">${p.title}</span>
+            <span class="prio-${p.priority || "中"}">重要度: ${p.priority || "中"}</span>
+          </div>
+          <div class="prop-body"><strong>根拠：</strong>${p.evidence}</div>
+          <div class="prop-body"><strong>提案：</strong>${p.suggestion}</div>
+          <div class="prop-badge">${p.auto_applied ? "✅ 次回の自動学習パラメータへ反映済み" : "💡 運用ルール見直し候補"}</div>
+        </div>
+      `).join("");
+
+      const ls = reviewData.learning_state || {};
+      const p = ls.params || {};
+      paramMetaEl.textContent = `学習済み確定レース数: ${ls.learned_races_count || 0}戦 ／ 最終分析: ${reviewData.updated_at || "—"}`;
+
+      const paramDefs = [
+        ["能力ウェイト", p.w_ability, "倍"],
+        ["安定性ウェイト", p.w_stability, "倍"],
+        ["物理ウェイト", p.w_physics, "倍"],
+        ["展開ウェイト", p.w_scenario, "倍"],
+        ["逃げ・先行バイアス", p.front_bias, "点"],
+        ["差し・追込バイアス", p.closer_bias, "点"],
+        ["芝・内枠バイアス", p.turf_inner_bias, "点"],
+        ["ダ・外枠バイアス", p.dirt_outer_bias, "点"],
+        ["距離初挑戦の減点", p.untested_penalty, "点"],
+      ];
+      paramsEl.innerHTML = paramDefs.map(([label, val, unit]) => `
+        <div class="param-box">
+          <div class="param-name">${label}</div>
+          <div class="param-val">${val !== undefined ? val : "—"}<span style="font-size:11px;margin-left:2px;">${unit}</span></div>
+        </div>
+      `).join("");
+
+      const reviews = reviewData.race_reviews || [];
+      if (reviews.length === 0) {
+        listEl.innerHTML = `<div style="font-size:13px;color:var(--text-sub);">確定済みのレースがまだありません。レース終了後に自動で原因分析が表示されます。</div>`;
+        return;
+      }
+
+      listEl.innerHTML = reviews.map((r) => {
+        const causesHtml = (r.cause_labels || []).length
+          ? `<div class="filter-tags">${r.cause_labels.map((c) => `<span class="filter-tag">${c}</span>`).join("")}</div>`
+          : "";
+        return `
+          <article class="race-card ${r.is_hit ? "is-hit" : "is-miss"}">
+            <div class="race-header">
+              <div>
+                <h3 class="race-title">${r.start_time} ${r.venue}${r.race_no}R ${r.race_name}</h3>
+                <div class="race-meta">${r.condition} ／ BOX: ${r.box_numbers.join("-")}</div>
+              </div>
+              <span class="rank-pill ${r.is_hit ? "rank-BUY" : "rank-SKIP"}">${r.is_hit ? "的中" : "不的中"}</span>
+            </div>
+            <div class="payout-row">
+              <span>確定: ${r.result.p1} - ${r.result.p2} - ${r.result.p3}</span>
+              <span class="payout-val">払戻 ¥${(r.result.payout || 0).toLocaleString()}</span>
+            </div>
+            ${causesHtml}
+            <div style="font-size:12px;line-height:1.6;color:#e2e8f0;background:var(--bg-panel);padding:10px;border-radius:10px;">
+              <strong>ジェミ予想2の見解：</strong>${r.ai_comment}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    /* ========= データ読み込み ========= */
     async function fetchLatestResults(targetRaceId = null) {
-      setStatus("最新の結果データを読み込み中...");
+      setStatus("最新の結果・学習データを読み込み中...");
       try {
-        const resp = await fetch(`./results.json?t=${Date.now()}`);
-        if (!resp.ok) {
-          setStatus("結果データ（results.json）がまだ生成されていません。");
-          return;
-        }
-        const data = await resp.json();
-        const map = data.results || {};
+        const [resResp, revResp] = await Promise.allSettled([
+          fetch(`./results.json?t=${Date.now()}`),
+          fetch(`./review.json?t=${Date.now()}`),
+        ]);
 
-        if (targetRaceId) {
-          if (map[targetRaceId]) {
-            loadedResults[targetRaceId] = map[targetRaceId];
-            setStatus(`結果を読み込みました（データ更新: ${data.updated_at || "不明"}）`);
+        if (revResp.status === "fulfilled" && revResp.value.ok) {
+          reviewData = await revResp.value.json();
+        }
+
+        if (resResp.status === "fulfilled" && resResp.value.ok) {
+          const data = await resResp.value.json();
+          const map = data.results || {};
+          if (targetRaceId) {
+            if (map[targetRaceId]) {
+              loadedResults[targetRaceId] = map[targetRaceId];
+              setStatus(`結果を読み込みました（更新: ${data.updated_at || "不明"}）`);
+            } else {
+              setStatus("このレースの結果はまだ確定していません。");
+            }
           } else {
-            setStatus("このレースの結果はまだ確定・登録されていません。");
-            return;
+            let cnt = 0;
+            Object.keys(map).forEach((rid) => { loadedResults[rid] = map[rid]; cnt += 1; });
+            setStatus(cnt > 0 ? `${cnt}レースの確定結果と通算・学習分析を更新しました。` : "確定済みの結果がまだありません。");
           }
-        } else {
-          let count = 0;
-          Object.keys(map).forEach((rid) => {
-            loadedResults[rid] = map[rid];
-            count += 1;
-          });
-          setStatus(
-            count > 0
-              ? `${count}レースの確定結果を読み込みました（データ更新: ${data.updated_at || "不明"}）`
-              : "読み込み可能な確定結果がまだありません。"
-          );
+          persistResults();
         }
 
-        persistResults();
         updateKPIs();
         renderRaces();
         renderWin5();
-      } catch (err) {
-        setStatus("結果データの読み込みに失敗しました。通信状態をご確認ください。");
+        renderReview();
+      } catch (e) {
+        setStatus("データの読み込みに失敗しました。");
       }
     }
 
-    /* ========= タブ・ボタンイベント ========= */
+    /* ========= イベント登録 ========= */
     document.querySelectorAll("[data-tab]").forEach((btn) => {
       btn.addEventListener("click", () => {
         activeTab = btn.dataset.tab;
         document.querySelectorAll("[data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === activeTab));
         document.getElementById("view-normal").classList.toggle("active", activeTab === "normal");
         document.getElementById("view-win5").classList.toggle("active", activeTab === "win5");
-        document.getElementById("kpi-normal").style.display = activeTab === "normal" ? "flex" : "none";
+        document.getElementById("view-review").classList.toggle("active", activeTab === "review");
+        document.getElementById("kpi-normal").style.display = activeTab === "win5" ? "none" : "flex";
         document.getElementById("kpi-win5").style.display = activeTab === "win5" ? "flex" : "none";
-        document.getElementById("brand-badge").textContent = activeTab === "win5" ? "WIN5 AI V2.1" : "AUTO V2.1";
+        document.getElementById("brand-badge").textContent = activeTab === "win5" ? "WIN5 AI V2.1" : (activeTab === "review" ? "AI LEARNING" : "AUTO V2.1 学習");
       });
     });
 
@@ -1179,63 +1153,72 @@
       });
     });
 
+    document.querySelectorAll("[data-sort]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-sort]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentSort = btn.dataset.sort;
+        renderRaces();
+      });
+    });
+
     document.querySelectorAll("[data-w5-preset]").forEach((btn) => {
       btn.addEventListener("click", () => applyW5Preset(btn.dataset.w5Preset));
     });
 
     document.getElementById("btn-load-all").addEventListener("click", () => fetchLatestResults(null));
     document.getElementById("btn-w5-load-results").addEventListener("click", () => fetchLatestResults(null));
+    document.getElementById("btn-review-refresh").addEventListener("click", () => fetchLatestResults(null));
 
     document.getElementById("btn-clear-results").addEventListener("click", () => {
-      if (!confirm("画面に読み込んだ結果表示をリセットしますか？")) return;
+      if (!confirm("画面の結果表示をリセットしますか？（保存済みの通算成績は消えません）")) return;
       loadedResults = {};
       persistResults();
       updateKPIs();
       renderRaces();
       renderWin5();
-      setStatus("結果表示をリセットしました。");
+      setStatus("画面の結果表示をリセットしました。");
     });
 
     document.getElementById("btn-w5-copy-ticket").addEventListener("click", async () => {
       const text = buildW5SummaryText();
-      if (!text) return;
-      await navigator.clipboard.writeText(text);
-      setStatus("WIN5買い目サマリーをクリップボードにコピーしました。");
+      if (text) { await navigator.clipboard.writeText(text); setStatus("WIN5買い目サマリーをコピーしました。"); }
     });
 
     document.getElementById("btn-w5-copy-chat").addEventListener("click", async () => {
       const text = buildChatPromptText();
-      if (!text) return;
-      await navigator.clipboard.writeText(text);
-      setStatus("チャットAI用のWIN5 5レース詳細データをコピーしました。そのままGeminiに貼り付けられます。");
+      if (text) { await navigator.clipboard.writeText(text); setStatus("チャットAI用のWIN5詳細データをコピーしました。"); }
     });
 
     async function init() {
-      const [predResp, win5Resp] = await Promise.allSettled([
+      const [predResp, win5Resp, revResp] = await Promise.allSettled([
         fetch(`./predictions.json?t=${Date.now()}`),
         fetch(`./win5.json?t=${Date.now()}`),
+        fetch(`./review.json?t=${Date.now()}`),
       ]);
 
       if (predResp.status === "fulfilled" && predResp.value.ok) {
         const data = await predResp.value.json();
         racesData = data.races || [];
       }
-
       if (win5Resp.status === "fulfilled" && win5Resp.value.ok) {
         win5Data = await win5Resp.value.json();
         const saved = JSON.parse(localStorage.getItem(W5_SELECTION_KEY) || "{}");
         (win5Data.legs || []).forEach((leg) => {
-          if (Array.isArray(saved[leg.race_id]) && saved[leg.race_id].length > 0) {
-            w5Selections[leg.race_id] = saved[leg.race_id];
-          } else {
-            w5Selections[leg.race_id] = leg.horses.slice(0, leg.ai_picks_count || 2).map((h) => h.number);
-          }
+          w5Selections[leg.race_id] = (Array.isArray(saved[leg.race_id]) && saved[leg.race_id].length > 0)
+            ? saved[leg.race_id]
+            : leg.horses.slice(0, leg.ai_picks_count || 2).map((h) => h.number);
         });
       }
+      if (revResp.status === "fulfilled" && revResp.value.ok) {
+        reviewData = await revResp.value.json();
+      }
 
+      renderVenueTabs();
       updateKPIs();
       renderRaces();
       renderWin5();
+      renderReview();
     }
 
     init();
