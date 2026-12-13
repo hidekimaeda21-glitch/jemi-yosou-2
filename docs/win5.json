@@ -1,9 +1,9 @@
 {
   "version": "WIN5専用システム Ver.2.1",
-  "updated_at": "2026-12-13 20:45:12 JST",
+  "updated_at": "2026-12-13 20:46:13 JST",
   "target_date": "20261213",
-  "is_official_win5": true,
-  "source_label": "netkeiba公式WIN5対象5レース",
+  "is_official_win5": false,
+  "source_label": "主要5レース自動抽出（公式一覧未取得時の代替）",
   "ai_total_combos": 24,
   "ai_budget_yen": 2400,
   "presets": {
