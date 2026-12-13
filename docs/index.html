@@ -21,6 +21,11 @@
 
     * { box-sizing: border-box; }
 
+    html, body {
+      overflow-x: hidden;
+      width: 100%;
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
@@ -85,32 +90,11 @@
     .neg { color: var(--rose); }
     .gold { color: var(--amber); }
 
-    .container { max-width: 1260px; margin: 18px auto 0; padding: 0 16px; }
-
-    /* スマホ幅での見やすさ最適化（ヘッダー固定解除＆2列コンパクトKPI） */
-    @media (max-width: 768px) {
-      .topbar {
-        position: static;
-        padding: 12px 14px;
-      }
-      .topbar-inner {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 10px;
-      }
-      .kpi-strip {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 8px;
-      }
-      .kpi-box {
-        min-width: 0;
-        padding: 7px 10px;
-      }
-      .kpi-val { font-size: 14px; }
-      .container { margin-top: 12px; padding: 0 12px; }
-      .mode-tabs { gap: 6px; }
-      .mode-tab { flex: 1 1 auto; text-align: center; padding: 9px 10px; font-size: 12px; }
+    .container {
+      max-width: 1260px;
+      width: 100%;
+      margin: 18px auto 0;
+      padding: 0 16px;
     }
 
     /* メインタブ */
@@ -150,7 +134,7 @@
       border-color: var(--emerald);
     }
 
-    .view-section { display: none; }
+    .view-section { display: none; min-width: 0; }
     .view-section.active { display: block; }
 
     /* 開催場所タブ */
@@ -233,18 +217,16 @@
 
     .race-grid-wide {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(540px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 540px), 1fr));
       gap: 20px;
-    }
-
-    @media (max-width: 600px) {
-      .race-grid-wide { grid-template-columns: 1fr; }
+      width: 100%;
     }
 
     .race-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
       gap: 18px;
+      width: 100%;
     }
 
     .race-card {
@@ -257,6 +239,9 @@
       flex-direction: column;
       gap: 12px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      min-width: 0;
+      width: 100%;
+      max-width: 100%;
     }
 
     .race-card.is-hit {
@@ -266,8 +251,9 @@
 
     .race-card.is-miss { border-color: rgba(244, 63, 94, 0.45); }
 
-    .race-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .race-title { font-size: 16px; font-weight: 800; margin: 0; }
+    .race-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; min-width: 0; }
+    .race-header > div { min-width: 0; }
+    .race-title { font-size: 16px; font-weight: 800; margin: 0; word-break: break-word; }
     .race-meta { font-size: 12px; color: var(--text-sub); margin-top: 3px; }
     .skip-note { font-size: 11px; color: #fda4af; margin-top: 4px; }
 
@@ -291,8 +277,17 @@
     .pace-slow { background: var(--violet); }
     .pace-legend { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-sub); margin-top: 3px; }
 
-    /* 新聞風・全頭出馬表テーブル */
+    /* 新聞風・全頭出馬表テーブル（この枠内だけ横スクロール） */
+    .shutuba-hint {
+      font-size: 10px;
+      color: var(--text-sub);
+      text-align: right;
+      margin-bottom: -8px;
+    }
+
     .shutuba-wrap {
+      width: 100%;
+      max-width: 100%;
       overflow-x: auto;
       border: 1px solid rgba(148, 163, 184, 0.22);
       border-radius: 12px;
@@ -357,7 +352,7 @@
       border-radius: 12px;
       padding: 10px 14px;
     }
-    .bet-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-sub); }
+    .bet-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-sub); gap: 8px; }
     .bet-nums { margin-top: 4px; font-size: 17px; font-weight: 800; letter-spacing: 0.08em; }
 
     .verifier-box {
@@ -368,20 +363,21 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+      min-width: 0;
     }
-    .verifier-head { display: flex; justify-content: space-between; align-items: center; }
+    .verifier-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .verifier-title { font-size: 11px; font-weight: 700; color: var(--cyan); }
     .btn-card-load { padding: 4px 9px; font-size: 11px; border-radius: 8px; background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.45); color: var(--cyan); white-space: nowrap; }
 
-    .result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .result-cell { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 9px; padding: 7px 6px; text-align: center; }
+    .result-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .result-cell { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 9px; padding: 7px 6px; text-align: center; min-width: 0; }
     .result-cell.in-box { border-color: rgba(16, 185, 129, 0.55); background: rgba(16, 185, 129, 0.12); }
     .result-rank { font-size: 10px; color: var(--text-sub); }
     .result-num { font-size: 16px; font-weight: 800; margin: 2px 0; }
     .result-name { font-size: 11px; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .payout-row { display: flex; justify-content: space-between; align-items: center; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 9px; padding: 7px 11px; font-size: 12px; }
-    .payout-val { font-size: 15px; font-weight: 800; color: var(--amber); }
+    .payout-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 9px; padding: 7px 11px; font-size: 12px; }
+    .payout-val { font-size: 15px; font-weight: 800; color: var(--amber); white-space: nowrap; }
 
     .judge-banner { padding: 8px 11px; border-radius: 9px; font-size: 12px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .judge-wait { background: rgba(148, 163, 184, 0.12); color: var(--text-sub); }
@@ -401,7 +397,7 @@
     }
     .win5-summary-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
     .win5-source-badge { font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.45); }
-    .win5-ticket-line { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; background: var(--bg-panel); border: 1px solid var(--border-glass); border-radius: 10px; padding: 11px 13px; line-height: 1.65; white-space: pre-wrap; }
+    .win5-ticket-line { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; background: var(--bg-panel); border: 1px solid var(--border-glass); border-radius: 10px; padding: 11px 13px; line-height: 1.65; white-space: pre-wrap; word-break: break-word; }
     .win5-leg-badge { display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 6px; background: linear-gradient(135deg, var(--violet), var(--cyan)); color: #060913; margin-right: 6px; }
     .win5-controls { display: flex; justify-content: space-between; align-items: center; background: var(--bg-panel); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 6px 10px; font-size: 12px; }
     .step-btns { display: flex; align-items: center; gap: 6px; }
@@ -422,6 +418,7 @@
       border-radius: 16px;
       padding: 16px;
       margin-bottom: 16px;
+      min-width: 0;
     }
 
     .review-panel h2 { margin: 0 0 10px; font-size: 16px; color: var(--cyan); }
@@ -435,7 +432,7 @@
       margin-bottom: 14px;
     }
 
-    .proposal-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+    .proposal-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; }
     .proposal-card {
       background: var(--bg-panel);
       border: 1px solid rgba(125, 211, 252, 0.22);
@@ -444,6 +441,7 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
+      min-width: 0;
     }
     .prop-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .prop-title { font-size: 14px; font-weight: 800; color: #fff; line-height: 1.4; }
@@ -461,11 +459,44 @@
     .prop-body { font-size: 12px; color: #cbd5e1; line-height: 1.6; }
     .prop-badge { font-size: 11px; color: var(--emerald); font-weight: 700; margin-top: 2px; }
 
-    .param-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 10px; }
+    .param-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-top: 10px; }
     .param-box { background: var(--bg-panel); border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 10px; padding: 9px 11px; }
     .param-name { font-size: 11px; color: var(--text-sub); }
     .param-val { font-size: 15px; font-weight: 800; color: var(--cyan); margin-top: 2px; }
     .param-hint { font-size: 10px; color: var(--text-sub); margin-top: 2px; }
+
+    /* スマホ幅での見やすさ最適化（ヘッダー固定解除＆カード横はみ出し完全防止） */
+    @media (max-width: 768px) {
+      .topbar {
+        position: static;
+        padding: 12px 14px;
+      }
+      .topbar-inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .kpi-strip {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .kpi-box {
+        min-width: 0;
+        padding: 7px 10px;
+      }
+      .kpi-val { font-size: 14px; }
+      .container { margin-top: 12px; padding: 0 10px; }
+      .mode-tabs { gap: 6px; }
+      .mode-tab { flex: 1 1 auto; text-align: center; padding: 9px 10px; font-size: 12px; }
+      .race-grid-wide, .race-grid, .proposal-list {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .race-card {
+        padding: 13px;
+      }
+      .race-title { font-size: 15px; }
+    }
   </style>
 </head>
 <body>
@@ -779,7 +810,7 @@
             </div>
           </div>
           <div class="payout-row">
-            <span>3連複 確定払戻金（100円あたり）</span>
+            <span>3連複 確定払戻金（100円）</span>
             <span class="payout-val">¥${(Number(res.payout) || 0).toLocaleString()}</span>
           </div>
         ` : "";
@@ -814,6 +845,7 @@
             </div>
           </div>
 
+          <div class="shutuba-hint">← 表のみ横スクロール可能 →</div>
           <div class="shutuba-wrap">
             <table class="shutuba-table">
               <thead>
