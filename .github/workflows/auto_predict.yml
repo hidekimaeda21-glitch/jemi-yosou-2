@@ -1,0 +1,58 @@
+name: Jemi Yosou 2 Auto Pipeline
+
+on:
+  push:
+    paths:
+      - "data/races_input.csv"
+      - "src/engine.py"
+      - "docs/**"
+      - ".github/workflows/auto_predict.yml"
+  schedule:
+    - cron: "0 23 * * *"  # 毎日 JST 08:00 (UTC 23:00) に自動再計算
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build_and_deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run Ver.2.1 prediction engine
+        run: python src/engine.py
+
+      - name: Commit updated predictions.json if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/predictions.json
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: update predictions.json via Ver.2.1 engine"
+            git push
+          fi
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "./docs"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
