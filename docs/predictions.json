@@ -1,0 +1,422 @@
+{
+  "version": "JEMI-YOSOU-2-AUTO-V2.1",
+  "total_races": 2,
+  "races": [
+    {
+      "race_id": "20261213_CK10",
+      "race_name": "犬山特別",
+      "venue": "中京",
+      "race_no": 10,
+      "start_time": "14:35",
+      "condition": "ダート1800m / 稍重 / 15頭",
+      "confidence": 85.2,
+      "rank": "A+",
+      "action": "BUY",
+      "penalties_applied": 0.0,
+      "scenarios": {
+        "high": 10,
+        "average": 40,
+        "slow": 50
+      },
+      "box_numbers": [
+        1,
+        6,
+        7,
+        10,
+        13
+      ],
+      "combo_count": 10,
+      "stake_amount": 1000,
+      "combos": [
+        [
+          1,
+          6,
+          7
+        ],
+        [
+          1,
+          6,
+          10
+        ],
+        [
+          1,
+          6,
+          13
+        ],
+        [
+          1,
+          7,
+          10
+        ],
+        [
+          1,
+          7,
+          13
+        ],
+        [
+          1,
+          10,
+          13
+        ],
+        [
+          6,
+          7,
+          10
+        ],
+        [
+          6,
+          7,
+          13
+        ],
+        [
+          6,
+          10,
+          13
+        ],
+        [
+          7,
+          10,
+          13
+        ]
+      ],
+      "horses": [
+        {
+          "gate": 7,
+          "number": 13,
+          "name": "アトモス",
+          "jockey": "角田和",
+          "weight": 57.0,
+          "style": "先",
+          "scores": {
+            "ability": 36.0,
+            "stability": 23.0,
+            "physics": 15.0,
+            "scenario": 14.0,
+            "adjustment": 0.0,
+            "total": 88.0
+          },
+          "tags": [],
+          "mark": "◎"
+        },
+        {
+          "gate": 4,
+          "number": 6,
+          "name": "ソウルアンドジャズ",
+          "jockey": "川須",
+          "weight": 58.0,
+          "style": "先",
+          "scores": {
+            "ability": 35.0,
+            "stability": 21.0,
+            "physics": 17.0,
+            "scenario": 13.0,
+            "adjustment": 0.0,
+            "total": 86.0
+          },
+          "tags": [],
+          "mark": "○"
+        },
+        {
+          "gate": 6,
+          "number": 10,
+          "name": "サンライズバレット",
+          "jockey": "鮫島駿",
+          "weight": 58.0,
+          "style": "差",
+          "scores": {
+            "ability": 36.0,
+            "stability": 21.0,
+            "physics": 15.0,
+            "scenario": 13.0,
+            "adjustment": 0.0,
+            "total": 85.0
+          },
+          "tags": [
+            "鉄砲保護"
+          ],
+          "mark": "▲"
+        },
+        {
+          "gate": 4,
+          "number": 7,
+          "name": "ルーナディサングエ",
+          "jockey": "菅原隆",
+          "weight": 57.0,
+          "style": "先",
+          "scores": {
+            "ability": 35.0,
+            "stability": 21.0,
+            "physics": 16.0,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 84.0
+          },
+          "tags": [],
+          "mark": "☆"
+        },
+        {
+          "gate": 1,
+          "number": 1,
+          "name": "トゥーザムーン",
+          "jockey": "丸山",
+          "weight": 56.0,
+          "style": "差",
+          "scores": {
+            "ability": 34.0,
+            "stability": 20.0,
+            "physics": 16.0,
+            "scenario": 13.0,
+            "adjustment": 0.0,
+            "total": 83.0
+          },
+          "tags": [],
+          "mark": "△1"
+        },
+        {
+          "gate": 2,
+          "number": 3,
+          "name": "オオツカ",
+          "jockey": "小崎",
+          "weight": 57.0,
+          "style": "差",
+          "scores": {
+            "ability": 34.0,
+            "stability": 19.0,
+            "physics": 16.0,
+            "scenario": 13.0,
+            "adjustment": 0.0,
+            "total": 82.0
+          },
+          "tags": [],
+          "mark": "△2"
+        },
+        {
+          "gate": 7,
+          "number": 12,
+          "name": "テーオーライマン",
+          "jockey": "長岡",
+          "weight": 58.0,
+          "style": "差",
+          "scores": {
+            "ability": 33.0,
+            "stability": 17.0,
+            "physics": 14.0,
+            "scenario": 13.0,
+            "adjustment": 0.0,
+            "total": 77.0
+          },
+          "tags": [],
+          "mark": "△3"
+        }
+      ]
+    },
+    {
+      "race_id": "20261213_HS10",
+      "race_name": "灘S",
+      "venue": "阪神",
+      "race_no": 10,
+      "start_time": "15:00",
+      "condition": "ダート2000m / 良 / 12頭",
+      "confidence": 86.6,
+      "rank": "A+",
+      "action": "BUY",
+      "penalties_applied": 0.0,
+      "scenarios": {
+        "high": 10,
+        "average": 40,
+        "slow": 50
+      },
+      "box_numbers": [
+        4,
+        5,
+        6,
+        9,
+        10
+      ],
+      "combo_count": 10,
+      "stake_amount": 1000,
+      "combos": [
+        [
+          4,
+          5,
+          6
+        ],
+        [
+          4,
+          5,
+          9
+        ],
+        [
+          4,
+          5,
+          10
+        ],
+        [
+          4,
+          6,
+          9
+        ],
+        [
+          4,
+          6,
+          10
+        ],
+        [
+          4,
+          9,
+          10
+        ],
+        [
+          5,
+          6,
+          9
+        ],
+        [
+          5,
+          6,
+          10
+        ],
+        [
+          5,
+          9,
+          10
+        ],
+        [
+          6,
+          9,
+          10
+        ]
+      ],
+      "horses": [
+        {
+          "gate": 7,
+          "number": 9,
+          "name": "ペンナヴェローチェ",
+          "jockey": "ルメール",
+          "weight": 58.0,
+          "style": "先",
+          "scores": {
+            "ability": 37.0,
+            "stability": 23.0,
+            "physics": 17.0,
+            "scenario": 14.0,
+            "adjustment": 0.0,
+            "total": 91.0
+          },
+          "tags": [],
+          "mark": "◎"
+        },
+        {
+          "gate": 5,
+          "number": 5,
+          "name": "システマソラー",
+          "jockey": "川田",
+          "weight": 57.0,
+          "style": "差",
+          "scores": {
+            "ability": 36.0,
+            "stability": 23.0,
+            "physics": 17.0,
+            "scenario": 13.0,
+            "adjustment": 0.0,
+            "total": 89.0
+          },
+          "tags": [],
+          "mark": "○"
+        },
+        {
+          "gate": 4,
+          "number": 4,
+          "name": "ダンツシタン",
+          "jockey": "松山",
+          "weight": 57.0,
+          "style": "差",
+          "scores": {
+            "ability": 35.0,
+            "stability": 21.0,
+            "physics": 17.0,
+            "scenario": 13.0,
+            "adjustment": 0.0,
+            "total": 86.0
+          },
+          "tags": [],
+          "mark": "▲"
+        },
+        {
+          "gate": 7,
+          "number": 10,
+          "name": "ボクマダネムイヨ",
+          "jockey": "西村淳",
+          "weight": 57.0,
+          "style": "先",
+          "scores": {
+            "ability": 35.0,
+            "stability": 21.0,
+            "physics": 16.0,
+            "scenario": 13.0,
+            "adjustment": 0.0,
+            "total": 85.0
+          },
+          "tags": [],
+          "mark": "☆"
+        },
+        {
+          "gate": 5,
+          "number": 6,
+          "name": "レヴァンテシチー",
+          "jockey": "吉村",
+          "weight": 58.0,
+          "style": "追",
+          "scores": {
+            "ability": 34.0,
+            "stability": 19.0,
+            "physics": 17.0,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 82.0
+          },
+          "tags": [
+            "鉄砲保護"
+          ],
+          "mark": "△1"
+        },
+        {
+          "gate": 6,
+          "number": 8,
+          "name": "ニヒトツーゼーア",
+          "jockey": "キング",
+          "weight": 58.0,
+          "style": "先",
+          "scores": {
+            "ability": 33.0,
+            "stability": 19.0,
+            "physics": 16.0,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 80.0
+          },
+          "tags": [],
+          "mark": "△2"
+        },
+        {
+          "gate": 3,
+          "number": 3,
+          "name": "インジケーター",
+          "jockey": "松若",
+          "weight": 58.0,
+          "style": "逃",
+          "scores": {
+            "ability": 30.0,
+            "stability": 13.0,
+            "physics": 14.0,
+            "scenario": 13.0,
+            "adjustment": 0.0,
+            "total": 70.0
+          },
+          "tags": [],
+          "mark": "△3"
+        }
+      ]
+    }
+  ]
+}
