@@ -10,11 +10,11 @@ on:
       - "docs/**"
       - ".github/workflows/auto_predict.yml"
   schedule:
-    - cron: "0 23 * * 5,6,0,1"    # 土日月火 JST 08:00 (UTC 金土日月 23:00) に出馬表＆WIN5予想を自動生成
-    - cron: "50 5 * * 6,0,1,2"    # 土日月火 JST 14:50 ごろに9R・10Rの結果自動更新
-    - cron: "30 6 * * 6,0,1,2"    # 土日月火 JST 15:30 ごろに10R・11Rの結果自動更新
-    - cron: "0 7 * * 6,0,1,2"     # 土日月火 JST 16:00 ごろに11Rまでの結果自動更新
-    - cron: "40 7 * * 6,0,1,2"    # 土日月火 JST 16:40 ごろに12Rまでの結果自動更新
+    - cron: "0 23 * * 5,6,0,1"    # 土日月火 JST 08:00 に出馬表＆予想＆WIN5を自動生成
+    - cron: "50 5 * * 6,0,1,2"    # 土日月火 JST 14:50 ごろに結果取得＆自動学習
+    - cron: "30 6 * * 6,0,1,2"    # 土日月火 JST 15:30 ごろに結果取得＆自動学習
+    - cron: "0 7 * * 6,0,1,2"     # 土日月火 JST 16:00 ごろに結果取得＆自動学習
+    - cron: "40 7 * * 6,0,1,2"    # 土日月火 JST 16:40 ごろに12Rまでの結果取得＆自動学習
   workflow_dispatch:
     inputs:
       target_date:
@@ -65,13 +65,16 @@ jobs:
       - name: Fetch race results
         run: python src/fetch_results.py
 
+      - name: Run learning and review engine
+        run: python src/learn_and_review.py
+
       - name: Commit updated files if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/races_input.csv data/results_input.csv docs/predictions.json docs/win5.json docs/results.json
+          git add data/races_input.csv data/results_input.csv data/learning_state.json data/cumulative_stats.json docs/predictions.json docs/win5.json docs/results.json docs/review.json
           if ! git diff --staged --quiet; then
-            git commit -m "chore: auto-update shutuba, predictions, win5, and results"
+            git commit -m "chore: auto-update shutuba, predictions, win5, results, and learning"
             git pull --rebase --autostash -X theirs origin main
             git push origin HEAD:main
           fi
