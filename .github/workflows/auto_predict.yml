@@ -3,18 +3,24 @@ name: Jemi Yosou 2 Auto Pipeline
 on:
   push:
     paths:
+      - "data/target_races.txt"
       - "data/races_input.csv"
       - "data/results_input.csv"
-      - "src/engine.py"
-      - "src/fetch_results.py"
+      - "src/**"
       - "docs/**"
       - ".github/workflows/auto_predict.yml"
   schedule:
-    - cron: "0 23 * * *"      # 毎日 JST 08:00 (UTC 23:00) に自動再計算
-    - cron: "50 5 * * 6,0"    # 土日 JST 14:50 ごろに結果自動更新
-    - cron: "30 6 * * 6,0"    # 土日 JST 15:30 ごろに結果自動更新
-    - cron: "0 7 * * 6,0"     # 土日 JST 16:00 ごろに結果自動更新
+    - cron: "0 23 * * 5,6"    # 土日 JST 08:00 (UTC 金土 23:00) に出馬表を自動取得＆予想生成
+    - cron: "50 5 * * 6,0"    # 土日 JST 14:50 ごろに9R・10Rの結果自動更新
+    - cron: "30 6 * * 6,0"    # 土日 JST 15:30 ごろに10R・11Rの結果自動更新
+    - cron: "0 7 * * 6,0"     # 土日 JST 16:00 ごろに11Rまでの結果自動更新
+    - cron: "40 7 * * 6,0"    # 土日 JST 16:40 ごろに12Rまでの結果自動更新
   workflow_dispatch:
+    inputs:
+      target_date:
+        description: "取得したい開催日（YYYYMMDD形式・空欄なら当日）"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -40,19 +46,24 @@ jobs:
       - name: Install dependencies
         run: pip install requests beautifulsoup4
 
+      - name: Fetch shutuba and generate CSV
+        env:
+          TARGET_DATE: ${{ github.event.inputs.target_date }}
+        run: python src/fetch_shutuba.py
+
       - name: Run Ver.2.1 prediction engine
         run: python src/engine.py
 
       - name: Fetch race results
         run: python src/fetch_results.py
 
-      - name: Commit updated JSON files if changed
+      - name: Commit updated files if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add docs/predictions.json docs/results.json
+          git add data/races_input.csv data/results_input.csv docs/predictions.json docs/results.json
           if ! git diff --staged --quiet; then
-            git commit -m "chore: update predictions.json and results.json"
+            git commit -m "chore: auto-update shutuba, predictions, and results"
             git push
           fi
 
