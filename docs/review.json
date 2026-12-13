@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13 20:47:24 JST",
+  "updated_at": "2026-12-14 08:40:12 JST",
   "cumulative": {
     "buy_races": 11,
     "hits": 2,
@@ -11,15 +11,15 @@
   },
   "today": {
     "confirmed_races": 12,
-    "buy_races": 11,
+    "buy_races": 6,
     "hits": 2,
-    "hit_rate": 18.2,
-    "stake": 11000,
+    "hit_rate": 33.3,
+    "stake": 6000,
     "return_yen": 5710,
-    "profit": -5290,
-    "roi": 51.9
+    "profit": -290,
+    "roi": 95.2
   },
-  "ai_summary": "本日は購入対象 11戦中 2的中（回収率 51.9% / 収支 -5,290円）。不的中 10戦を分析した結果、最大の改善ポイントは「逃げ・先行馬の粘り込み評価を引き上げ」と特定しました。重みパラメータは次回向けに自動調整済みです。",
+  "ai_summary": "本日は購入対象 6戦中 2的中（回収率 95.2% / 収支 -290円）。不的中 10戦を分析した結果、最大の改善ポイントは「逃げ・先行馬の粘り込み評価を引き上げ」と特定しました。重みパラメータは次回向けに自動調整済みです。",
   "proposals": [
     {
       "priority": "高",
@@ -95,9 +95,9 @@
       "race_name": "西尾特別",
       "start_time": "14:00",
       "condition": "芝2000m / 良 / 17頭",
-      "action": "BUY",
-      "confidence": 88.0,
-      "rank": "A+",
+      "action": "SKIP",
+      "confidence": 84.5,
+      "rank": "A",
       "box_numbers": [
         2,
         3,
@@ -116,16 +116,16 @@
       },
       "is_hit": false,
       "match_count": 1,
-      "stake": 1000,
+      "stake": 0,
       "return_yen": 0,
-      "profit": -1000,
+      "profit": 0,
       "missed_horses": [
         {
           "finish_pos": 2,
           "number": 5,
           "name": "ウィンターガーデン",
           "pred_rank": 6,
-          "total_score": 83.5,
+          "total_score": 84.0,
           "style": "差",
           "gate": 3,
           "jockey": "丸山"
@@ -134,8 +134,8 @@
           "finish_pos": 3,
           "number": 13,
           "name": "ストロベリーツリー",
-          "pred_rank": 13,
-          "total_score": 80.7,
+          "pred_rank": 14,
+          "total_score": 80.5,
           "style": "先",
           "gate": 7,
           "jockey": "角田和"
@@ -154,10 +154,10 @@
         "芝内枠有利の過小評価(3枠5番)",
         "惜敗ボーダー(評価6位が馬券内)",
         "前残り取りこぼし(13番:先)",
-        "伏兵激走(評価13位)",
+        "伏兵激走(評価14位)",
         "多頭数(16頭以上)の紛れ"
       ],
-      "ai_comment": "BOX漏れ：2着5番ウィンターガーデン(評価6位)・3着13番ストロベリーツリー(評価13位)。主因は【差し・追込の台頭(5番:差)、芝内枠有利の過小評価(3枠5番)、惜敗ボーダー(評価6位が馬券内)】と分析。次回以降の評価重みへ自動フィードバックします。"
+      "ai_comment": "BOX漏れ：2着5番ウィンターガーデン(評価6位)・3着13番ストロベリーツリー(評価14位)。主因は【差し・追込の台頭(5番:差)、芝内枠有利の過小評価(3枠5番)、惜敗ボーダー(評価6位が馬券内)】と分析。次回以降の評価重みへ自動フィードバックします。"
     },
     {
       "race_id": "202606050409",
@@ -167,7 +167,7 @@
       "start_time": "14:10",
       "condition": "芝1800m / 良 / 15頭",
       "action": "BUY",
-      "confidence": 90.3,
+      "confidence": 90.4,
       "rank": "S",
       "box_numbers": [
         7,
@@ -196,7 +196,7 @@
           "number": 6,
           "name": "カクウチ",
           "pred_rank": 11,
-          "total_score": 79.8,
+          "total_score": 79.6,
           "style": "先",
           "gate": 4,
           "jockey": "秋山稔"
@@ -249,7 +249,7 @@
           "number": 5,
           "name": "カエルム",
           "pred_rank": 6,
-          "total_score": 78.9,
+          "total_score": 79.1,
           "style": "追",
           "gate": 5,
           "jockey": "津村"
@@ -273,8 +273,8 @@
       "start_time": "14:35",
       "condition": "ダート1800m / 稍重 / 15頭",
       "action": "BUY",
-      "confidence": 90.8,
-      "rank": "S",
+      "confidence": 87.9,
+      "rank": "A+",
       "box_numbers": [
         6,
         7,
@@ -308,9 +308,9 @@
       "race_name": "師走S",
       "start_time": "14:45",
       "condition": "ダート1800m / 稍重 / 16頭",
-      "action": "BUY",
-      "confidence": 87.5,
-      "rank": "A+",
+      "action": "SKIP",
+      "confidence": 86.9,
+      "rank": "A",
       "box_numbers": [
         1,
         9,
@@ -329,16 +329,16 @@
       },
       "is_hit": false,
       "match_count": 2,
-      "stake": 1000,
+      "stake": 0,
       "return_yen": 0,
-      "profit": -1000,
+      "profit": 0,
       "missed_horses": [
         {
           "finish_pos": 3,
           "number": 3,
           "name": "シャルクハフト",
           "pred_rank": 7,
-          "total_score": 78.8,
+          "total_score": 79.0,
           "style": "差",
           "gate": 2,
           "jockey": "原"
@@ -366,7 +366,7 @@
       "start_time": "15:01",
       "condition": "ダート2000m / 良 / 12頭",
       "action": "BUY",
-      "confidence": 90.2,
+      "confidence": 90.4,
       "rank": "S",
       "box_numbers": [
         4,
@@ -395,7 +395,7 @@
           "number": 6,
           "name": "レヴァンテシチー",
           "pred_rank": 6,
-          "total_score": 83.3,
+          "total_score": 83.5,
           "style": "追",
           "gate": 5,
           "jockey": "吉村"
@@ -419,7 +419,7 @@
       "start_time": "15:11",
       "condition": "芝1200m / 良 / 11頭",
       "action": "SKIP",
-      "confidence": 82.8,
+      "confidence": 79.5,
       "rank": "A",
       "box_numbers": [
         5,
@@ -448,7 +448,7 @@
           "number": 4,
           "name": "コスモアディラート",
           "pred_rank": 9,
-          "total_score": 73.0,
+          "total_score": 72.8,
           "style": "逃",
           "gate": 4,
           "jockey": "国分優"
@@ -469,12 +469,12 @@
       "race_name": "カペラS",
       "start_time": "15:20",
       "condition": "ダート1200m / 稍重 / 16頭",
-      "action": "BUY",
-      "confidence": 88.0,
-      "rank": "A+",
+      "action": "SKIP",
+      "confidence": 84.4,
+      "rank": "A",
       "box_numbers": [
         3,
-        6,
+        7,
         9,
         10,
         14
@@ -490,16 +490,16 @@
       },
       "is_hit": false,
       "match_count": 2,
-      "stake": 1000,
+      "stake": 0,
       "return_yen": 0,
-      "profit": -1000,
+      "profit": 0,
       "missed_horses": [
         {
           "finish_pos": 3,
           "number": 16,
           "name": "ドンアミティエ",
           "pred_rank": 9,
-          "total_score": 79.5,
+          "total_score": 79.4,
           "style": "先",
           "gate": 8,
           "jockey": "荻野極"
@@ -524,9 +524,9 @@
       "race_name": "阪神JF",
       "start_time": "15:40",
       "condition": "芝1600m / 良 / 18頭",
-      "action": "BUY",
-      "confidence": 89.3,
-      "rank": "A+",
+      "action": "SKIP",
+      "confidence": 86.1,
+      "rank": "A",
       "box_numbers": [
         1,
         2,
@@ -545,16 +545,16 @@
       },
       "is_hit": false,
       "match_count": 1,
-      "stake": 1000,
+      "stake": 0,
       "return_yen": 0,
-      "profit": -1000,
+      "profit": 0,
       "missed_horses": [
         {
           "finish_pos": 2,
           "number": 5,
           "name": "シルバーウィル",
           "pred_rank": 7,
-          "total_score": 91.9,
+          "total_score": 92.0,
           "style": "逃",
           "gate": 3,
           "jockey": "浜中"
@@ -564,7 +564,7 @@
           "number": 9,
           "name": "プルヴィナル",
           "pred_rank": 8,
-          "total_score": 91.3,
+          "total_score": 91.1,
           "style": "先",
           "gate": 5,
           "jockey": "ルメール"
@@ -593,8 +593,8 @@
       "start_time": "16:01",
       "condition": "芝1600m / 良 / 15頭",
       "action": "BUY",
-      "confidence": 91.3,
-      "rank": "S",
+      "confidence": 88.3,
+      "rank": "A+",
       "box_numbers": [
         1,
         3,
@@ -622,7 +622,7 @@
           "number": 2,
           "name": "ホワイトオーキッド",
           "pred_rank": 13,
-          "total_score": 71.5,
+          "total_score": 72.0,
           "style": "差",
           "gate": 2,
           "jockey": "西塚"
@@ -648,7 +648,7 @@
       "start_time": "16:15",
       "condition": "芝1800m / 良 / 16頭",
       "action": "BUY",
-      "confidence": 87.8,
+      "confidence": 87.3,
       "rank": "A+",
       "box_numbers": [
         1,
@@ -683,9 +683,9 @@
       "race_name": "甲東特別",
       "start_time": "16:25",
       "condition": "芝1600m / 良 / 10頭",
-      "action": "BUY",
-      "confidence": 87.8,
-      "rank": "A+",
+      "action": "SKIP",
+      "confidence": 84.5,
+      "rank": "A",
       "box_numbers": [
         2,
         3,
@@ -704,16 +704,16 @@
       },
       "is_hit": false,
       "match_count": 2,
-      "stake": 1000,
+      "stake": 0,
       "return_yen": 0,
-      "profit": -1000,
+      "profit": 0,
       "missed_horses": [
         {
           "finish_pos": 1,
           "number": 6,
           "name": "アイガーリー",
           "pred_rank": 7,
-          "total_score": 83.6,
+          "total_score": 83.8,
           "style": "差",
           "gate": 6,
           "jockey": "ルメール"
