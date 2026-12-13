@@ -1,0 +1,15 @@
+race_id,race_name,venue,race_no,start_time,surface,distance,going,field_size,is_handicap,is_international,gate,number,horse_name,jockey,weight,running_style,ability_raw,stability_raw,physics_raw,scenario_raw,tetsuo_protected,overseas_missing_gap,early_1111_count,distance_untested,adjustment
+20261213_CK10,犬山特別,中京,10,14:35,dirt,1800,稍重,15,false,false,7,13,アトモス,角田和,57.0,先,36,23,15,14,false,false,0,false,0
+20261213_CK10,犬山特別,中京,10,14:35,dirt,1800,稍重,15,false,false,4,6,ソウルアンドジャズ,川須,58.0,先,35,21,17,13,false,false,0,false,0
+20261213_CK10,犬山特別,中京,10,14:35,dirt,1800,稍重,15,false,false,6,10,サンライズバレット,鮫島駿,58.0,差,36,21,15,13,true,false,0,false,0
+20261213_CK10,犬山特別,中京,10,14:35,dirt,1800,稍重,15,false,false,4,7,ルーナディサングエ,菅原隆,57.0,先,35,21,16,12,false,false,1,false,0
+20261213_CK10,犬山特別,中京,10,14:35,dirt,1800,稍重,15,false,false,1,1,トゥーザムーン,丸山,56.0,差,34,20,16,13,false,false,0,false,0
+20261213_CK10,犬山特別,中京,10,14:35,dirt,1800,稍重,15,false,false,2,3,オオツカ,小崎,57.0,差,34,19,16,13,false,false,0,false,0
+20261213_CK10,犬山特別,中京,10,14:35,dirt,1800,稍重,15,false,false,7,12,テーオーライマン,長岡,58.0,差,33,17,14,13,false,false,0,false,0
+20261213_HS10,灘S,阪神,10,15:00,dirt,2000,良,12,false,false,7,9,ペンナヴェローチェ,ルメール,58.0,先,37,23,17,14,false,false,0,false,0
+20261213_HS10,灘S,阪神,10,15:00,dirt,2000,良,12,false,false,5,5,システマソラー,川田,57.0,差,36,23,17,13,false,false,0,false,0
+20261213_HS10,灘S,阪神,10,15:00,dirt,2000,良,12,false,false,4,4,ダンツシタン,松山,57.0,差,35,21,17,13,false,false,0,false,0
+20261213_HS10,灘S,阪神,10,15:00,dirt,2000,良,12,false,false,7,10,ボクマダネムイヨ,西村淳,57.0,先,35,21,16,13,false,false,0,false,0
+20261213_HS10,灘S,阪神,10,15:00,dirt,2000,良,12,false,false,5,6,レヴァンテシチー,吉村,58.0,追,34,19,17,12,true,false,0,false,0
+20261213_HS10,灘S,阪神,10,15:00,dirt,2000,良,12,false,false,6,8,ニヒトツーゼーア,キング,58.0,先,33,19,16,12,false,false,0,false,0
+20261213_HS10,灘S,阪神,10,15:00,dirt,2000,良,12,false,false,3,3,インジケーター,松若,58.0,逃,30,13,14,13,false,false,0,false,0
