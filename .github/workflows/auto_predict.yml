@@ -37,6 +37,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -64,7 +67,8 @@ jobs:
           git add data/races_input.csv data/results_input.csv docs/predictions.json docs/results.json
           if ! git diff --staged --quiet; then
             git commit -m "chore: auto-update shutuba, predictions, and results"
-            git push
+            git pull --rebase --autostash -X theirs origin main
+            git push origin HEAD:main
           fi
 
       - name: Setup GitHub Pages
