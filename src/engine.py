@@ -11,8 +11,8 @@ DEFAULT_LEARNING_PARAMS = {
     "w_stability": 1.00,
     "w_physics": 1.00,
     "w_scenario": 1.00,
-    "front_bias": 0.00,       # 逃げ・先行の学習補正（-1.5〜+1.5）
-    "closer_bias": 0.00,      # 差し・追込の学習補正（-1.5〜+1.5）
+    "turf_style_bias": 0.00,  # 芝：＋で逃げ・先行有利 / −で差し・追込有利（-1.5〜+1.5）
+    "dirt_style_bias": 0.00,  # ダ：＋で逃げ・先行有利 / −で差し・追込有利（-1.5〜+1.5）
     "turf_inner_bias": 0.00,  # 芝内枠（1〜3枠）の学習補正
     "dirt_outer_bias": 0.00,  # ダート外枠（6〜8枠）の学習補正
     "untested_penalty": 0.50, # 距離未経験馬の減点係数（0.0〜1.5）
@@ -50,6 +50,11 @@ def load_learning_state(path: Path) -> Dict[str, Any]:
                 for k in DEFAULT_LEARNING_PARAMS:
                     if k in saved_p:
                         params[k] = float(saved_p[k])
+                # 旧バージョン（front_bias / closer_bias）からの安全なフォールバック
+                if "turf_style_bias" not in saved_p and ("front_bias" in saved_p or "closer_bias" in saved_p):
+                    net = round(float(saved_p.get("front_bias", 0.0)) - float(saved_p.get("closer_bias", 0.0)), 3)
+                    params["turf_style_bias"] = max(-1.5, min(1.5, net))
+                    params["dirt_style_bias"] = max(-1.5, min(1.5, net))
                 learned_count = len(loaded.get("learned_race_ids") or [])
         except Exception:
             pass
@@ -84,6 +89,9 @@ def score_race(race_id: str, rows: List[Dict[str, Any]], params: Dict[str, float
     condition = f"{surface_jp}{distance}m / {going} / {field_size}頭"
     scenarios = estimate_scenarios(rows)
 
+    # 芝・ダート別の相対脚質バイアス（ゼロサム：先行＋なら差し−）
+    style_axis = params["turf_style_bias"] if surface == "turf" else params["dirt_style_bias"]
+
     horses_out: List[Dict[str, Any]] = []
     for r in rows:
         gate = safe_int(r.get("gate"), 1)
@@ -107,7 +115,6 @@ def score_race(race_id: str, rows: List[Dict[str, Any]], params: Dict[str, float
         overseas_missing = safe_bool(r.get("overseas_missing_gap"))
         dist_untested = safe_bool(r.get("distance_untested"))
 
-        # 学習済み重みパラメータを反映した4軸スコア算出
         ability = round(max(20.0, min(40.0, ability_raw * params["w_ability"])), 1)
 
         stab_adj = 0.0
@@ -128,9 +135,9 @@ def score_race(race_id: str, rows: List[Dict[str, Any]], params: Dict[str, float
 
         style_bonus = 0.0
         if style in ("逃", "逃げ", "先", "先行"):
-            style_bonus += params["front_bias"]
+            style_bonus += style_axis
         elif style in ("差", "差し", "追", "追込"):
-            style_bonus += params["closer_bias"]
+            style_bonus -= style_axis
         scenario = round(max(8.0, min(15.0, scenario_raw * params["w_scenario"] + style_bonus)), 1)
 
         total = round(max(40.0, min(100.0, ability + stability + physics + scenario + adjustment)), 1)
@@ -163,24 +170,42 @@ def score_race(race_id: str, rows: List[Dict[str, Any]], params: Dict[str, float
     top5 = horses_out[:5]
     top_avg = sum(h["scores"]["total"] for h in top5) / max(1, len(top5))
     top1 = horses_out[0]["scores"]["total"] if horses_out else 75.0
-    sixth = horses_out[5]["scores"]["total"] if len(horses_out) > 5 else (top_avg - 2.0)
-    gap_top = max(0.0, top1 - sixth)
+    fifth = horses_out[4]["scores"]["total"] if len(horses_out) > 4 else top_avg
+    sixth = horses_out[5]["scores"]["total"] if len(horses_out) > 5 else (fifth - 2.0)
 
+    gap_top = max(0.0, top1 - sixth)
+    gap_5_6 = round(max(0.0, fifth - sixth), 1)
+
+    # 信頼度算出と厳選フィルター
     confidence = top_avg * 0.98 + gap_top * 0.45
+    caution_notes: List[str] = []
+
     if is_handicap:
-        confidence -= 2.5
+        confidence -= 3.0
+        caution_notes.append("ハンデ戦")
     if is_international:
         confidence -= 1.0
+        caution_notes.append("国際戦")
     if field_size >= 16:
-        confidence -= 1.5
+        confidence -= 2.0
+        caution_notes.append("多頭数16頭以上")
     if going in ("重", "不良"):
         confidence -= 1.5
-    confidence = round(max(65.0, min(95.0, confidence)), 1)
+        caution_notes.append(f"道悪({going})")
+    if len(horses_out) > 5 and gap_5_6 < 1.0:
+        confidence -= 3.0
+        caution_notes.append(f"5-6位僅差({gap_5_6}点)")
 
-    if confidence >= 90.0:
+    confidence = round(max(60.0, min(95.0, confidence)), 1)
+
+    # 購入対象（BUY）の厳選基準：通常84.5点以上／ハンデ戦・16頭以上は87.0点以上
+    is_volatile = is_handicap or field_size >= 16
+    buy_threshold = 87.0 if is_volatile else 84.5
+
+    if confidence >= 90.0 and confidence >= buy_threshold:
         rank = "S"
         action = "BUY"
-    elif confidence >= 83.0:
+    elif confidence >= buy_threshold:
         rank = "A+"
         action = "BUY"
     elif confidence >= 78.0:
@@ -189,6 +214,11 @@ def score_race(race_id: str, rows: List[Dict[str, Any]], params: Dict[str, float
     else:
         rank = "B"
         action = "SKIP"
+
+    skip_reason = ""
+    if action == "SKIP":
+        tags = "・".join(caution_notes) if caution_notes else "信頼度不足"
+        skip_reason = f"厳選見送り（基準{buy_threshold}点未満 / {tags}）"
 
     box_numbers = sorted(h["number"] for h in top5)
 
@@ -206,6 +236,10 @@ def score_race(race_id: str, rows: List[Dict[str, Any]], params: Dict[str, float
         "is_international": is_international,
         "condition": condition,
         "confidence": confidence,
+        "buy_threshold": buy_threshold,
+        "gap_5_6": gap_5_6,
+        "caution_notes": caution_notes,
+        "skip_reason": skip_reason,
         "rank": rank,
         "action": action,
         "combo_count": 10,
@@ -236,7 +270,7 @@ def main() -> None:
     races_list.sort(key=lambda r: (r["start_time"], r["race_no"], r["venue"]))
 
     payload = {
-        "version": "Ver.2.1 Auto-Learning",
+        "version": "Ver.2.2 Auto-Learning",
         "updated_at": now_jst.strftime("%Y-%m-%d %H:%M:%S JST"),
         "learning_races_count": learning["learned_count"],
         "learning_params": params,
