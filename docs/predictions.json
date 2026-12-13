@@ -1,14 +1,14 @@
 {
   "version": "Ver.2.2 Auto-Learning",
-  "updated_at": "2026-12-14 08:41:01 JST",
+  "updated_at": "2026-12-14 08:42:12 JST",
   "learning_races_count": 12,
   "learning_params": {
-    "w_ability": 1.0,
-    "w_stability": 1.0,
-    "w_physics": 1.0,
-    "w_scenario": 1.0,
-    "turf_style_bias": -0.18,
-    "dirt_style_bias": -0.18,
+    "w_ability": 0.94,
+    "w_stability": 0.94,
+    "w_physics": 1.07,
+    "w_scenario": 1.05,
+    "turf_style_bias": 0.0,
+    "dirt_style_bias": -0.12,
     "turf_inner_bias": 0.3,
     "dirt_outer_bias": 0.1,
     "untested_penalty": 0.5
@@ -28,14 +28,13 @@
       "is_handicap": false,
       "is_international": false,
       "condition": "芝2000m / 良 / 17頭",
-      "confidence": 84.5,
+      "confidence": 86.0,
       "buy_threshold": 87.0,
-      "gap_5_6": 0.9,
+      "gap_5_6": 1.1,
       "caution_notes": [
-        "多頭数16頭以上",
-        "5-6位僅差(0.9点)"
+        "多頭数16頭以上"
       ],
-      "skip_reason": "厳選見送り（基準87.0点未満 / 多頭数16頭以上・5-6位僅差(0.9点)）",
+      "skip_reason": "厳選見送り（基準87.0点未満 / 多頭数16頭以上）",
       "rank": "A",
       "action": "SKIP",
       "combo_count": 10,
@@ -66,34 +65,13 @@
           "recent_runs": "2着芝1800 / 2着芝1800 / 2着芝1800",
           "distance_untested": false,
           "scores": {
-            "ability": 36.8,
-            "stability": 23.5,
-            "physics": 18.2,
-            "scenario": 13.3,
-            "total": 91.8
+            "ability": 34.6,
+            "stability": 22.1,
+            "physics": 19.5,
+            "scenario": 14.2,
+            "total": 90.4
           },
           "mark": "◎"
-        },
-        {
-          "gate": 2,
-          "number": 3,
-          "name": "サッポロイクコ",
-          "sex_age": "牝3",
-          "weight": 55.0,
-          "jockey": "菊沢",
-          "trainer": "美浦加藤士",
-          "horse_weight": "448(-2)",
-          "running_style": "差",
-          "recent_runs": "2着芝2000 / 10着芝1600 / 1着芝1600",
-          "distance_untested": false,
-          "scores": {
-            "ability": 35.1,
-            "stability": 20.4,
-            "physics": 18.2,
-            "scenario": 13.7,
-            "total": 87.4
-          },
-          "mark": "○"
         },
         {
           "gate": 6,
@@ -108,11 +86,32 @@
           "recent_runs": "6着芝2000 / 4着芝2000 / 3着芝2000",
           "distance_untested": false,
           "scores": {
-            "ability": 34.8,
-            "stability": 22.0,
-            "physics": 17.3,
-            "scenario": 13.3,
-            "total": 87.4
+            "ability": 32.7,
+            "stability": 20.7,
+            "physics": 18.5,
+            "scenario": 14.2,
+            "total": 86.1
+          },
+          "mark": "○"
+        },
+        {
+          "gate": 2,
+          "number": 3,
+          "name": "サッポロイクコ",
+          "sex_age": "牝3",
+          "weight": 55.0,
+          "jockey": "菊沢",
+          "trainer": "美浦加藤士",
+          "horse_weight": "448(-2)",
+          "running_style": "差",
+          "recent_runs": "2着芝2000 / 10着芝1600 / 1着芝1600",
+          "distance_untested": false,
+          "scores": {
+            "ability": 33.0,
+            "stability": 19.2,
+            "physics": 19.5,
+            "scenario": 14.2,
+            "total": 85.9
           },
           "mark": "▲"
         },
@@ -129,11 +128,11 @@
           "recent_runs": "2着芝2000 / 5着芝1600",
           "distance_untested": false,
           "scores": {
-            "ability": 32.5,
-            "stability": 23.9,
-            "physics": 17.9,
-            "scenario": 12.7,
-            "total": 87.0
+            "ability": 30.5,
+            "stability": 22.5,
+            "physics": 19.2,
+            "scenario": 13.1,
+            "total": 85.3
           },
           "mark": "☆"
         },
@@ -150,11 +149,11 @@
           "recent_runs": "5着芝2000 / 8着芝2000 / 5着芝2000",
           "distance_untested": false,
           "scores": {
-            "ability": 32.4,
-            "stability": 22.0,
-            "physics": 18.2,
-            "scenario": 12.3,
-            "total": 84.9
+            "ability": 30.5,
+            "stability": 20.7,
+            "physics": 19.5,
+            "scenario": 13.1,
+            "total": 83.8
           },
           "mark": "△1"
         },
@@ -171,11 +170,11 @@
           "recent_runs": "2着芝2000 / 7着ダ1700 / 5着ダ1700",
           "distance_untested": false,
           "scores": {
-            "ability": 31.6,
-            "stability": 20.5,
-            "physics": 18.2,
-            "scenario": 13.7,
-            "total": 84.0
+            "ability": 29.7,
+            "stability": 19.3,
+            "physics": 19.5,
+            "scenario": 14.2,
+            "total": 82.7
           },
           "mark": "△2"
         },
@@ -192,11 +191,11 @@
           "recent_runs": "6着芝2000 / 9着芝2200 / 4着芝2200",
           "distance_untested": false,
           "scores": {
-            "ability": 33.1,
-            "stability": 19.0,
-            "physics": 17.3,
-            "scenario": 13.7,
-            "total": 83.1
+            "ability": 31.1,
+            "stability": 17.9,
+            "physics": 18.5,
+            "scenario": 14.2,
+            "total": 81.7
           },
           "mark": ""
         },
@@ -213,32 +212,11 @@
           "recent_runs": "12着芝2000 / 4着芝1800 / 6着芝1600",
           "distance_untested": false,
           "scores": {
-            "ability": 32.7,
-            "stability": 19.3,
-            "physics": 17.3,
-            "scenario": 13.7,
-            "total": 83.0
-          },
-          "mark": ""
-        },
-        {
-          "gate": 8,
-          "number": 16,
-          "name": "ワダツミ",
-          "sex_age": "牝3",
-          "weight": 55.0,
-          "jockey": "西塚",
-          "trainer": "栗東笹田",
-          "horse_weight": "458(+14)",
-          "running_style": "追",
-          "recent_runs": "11着芝2000 / 1着芝2000 / 7着芝2000",
-          "distance_untested": false,
-          "scores": {
-            "ability": 33.1,
-            "stability": 19.3,
-            "physics": 17.3,
-            "scenario": 12.7,
-            "total": 82.4
+            "ability": 30.7,
+            "stability": 18.1,
+            "physics": 18.5,
+            "scenario": 14.2,
+            "total": 81.5
           },
           "mark": ""
         },
@@ -255,11 +233,32 @@
           "recent_runs": "11着芝1800 / 2着芝2000 / 3着芝2000",
           "distance_untested": false,
           "scores": {
-            "ability": 31.8,
-            "stability": 19.0,
-            "physics": 17.9,
-            "scenario": 13.7,
-            "total": 82.4
+            "ability": 29.9,
+            "stability": 17.9,
+            "physics": 19.2,
+            "scenario": 14.2,
+            "total": 81.2
+          },
+          "mark": ""
+        },
+        {
+          "gate": 8,
+          "number": 16,
+          "name": "ワダツミ",
+          "sex_age": "牝3",
+          "weight": 55.0,
+          "jockey": "西塚",
+          "trainer": "栗東笹田",
+          "horse_weight": "458(+14)",
+          "running_style": "追",
+          "recent_runs": "11着芝2000 / 1着芝2000 / 7着芝2000",
+          "distance_untested": false,
+          "scores": {
+            "ability": 31.1,
+            "stability": 18.1,
+            "physics": 18.5,
+            "scenario": 13.1,
+            "total": 80.8
           },
           "mark": ""
         },
@@ -276,11 +275,11 @@
           "recent_runs": "13着芝1200 / 9着芝1500 / 2着芝1500",
           "distance_untested": false,
           "scores": {
-            "ability": 31.7,
-            "stability": 19.3,
-            "physics": 17.3,
-            "scenario": 13.7,
-            "total": 82.0
+            "ability": 29.8,
+            "stability": 18.1,
+            "physics": 18.5,
+            "scenario": 14.2,
+            "total": 80.6
           },
           "mark": ""
         },
@@ -297,32 +296,11 @@
           "recent_runs": "7着芝2000 / 9着芝1800 / 5着芝1800",
           "distance_untested": false,
           "scores": {
-            "ability": 31.2,
-            "stability": 19.0,
-            "physics": 17.3,
-            "scenario": 13.7,
-            "total": 81.2
-          },
-          "mark": ""
-        },
-        {
-          "gate": 7,
-          "number": 14,
-          "name": "インテンスゲイズ",
-          "sex_age": "牝3",
-          "weight": 55.0,
-          "jockey": "石神道",
-          "trainer": "美浦柄崎",
-          "horse_weight": "416(-6)",
-          "running_style": "差",
-          "recent_runs": "13着芝2200 / 4着芝2000 / 8着芝1800",
-          "distance_untested": false,
-          "scores": {
-            "ability": 31.8,
-            "stability": 17.8,
-            "physics": 17.3,
-            "scenario": 13.7,
-            "total": 80.6
+            "ability": 29.3,
+            "stability": 17.9,
+            "physics": 18.5,
+            "scenario": 14.2,
+            "total": 79.9
           },
           "mark": ""
         },
@@ -339,11 +317,32 @@
           "recent_runs": "13着ダ1700 / 7着芝2000 / 5着芝2000",
           "distance_untested": false,
           "scores": {
-            "ability": 30.6,
-            "stability": 19.3,
-            "physics": 17.3,
-            "scenario": 13.3,
-            "total": 80.5
+            "ability": 28.8,
+            "stability": 18.1,
+            "physics": 18.5,
+            "scenario": 14.2,
+            "total": 79.6
+          },
+          "mark": ""
+        },
+        {
+          "gate": 7,
+          "number": 14,
+          "name": "インテンスゲイズ",
+          "sex_age": "牝3",
+          "weight": 55.0,
+          "jockey": "石神道",
+          "trainer": "美浦柄崎",
+          "horse_weight": "416(-6)",
+          "running_style": "差",
+          "recent_runs": "13着芝2200 / 4着芝2000 / 8着芝1800",
+          "distance_untested": false,
+          "scores": {
+            "ability": 29.9,
+            "stability": 16.7,
+            "physics": 18.5,
+            "scenario": 14.2,
+            "total": 79.3
           },
           "mark": ""
         },
@@ -360,11 +359,11 @@
           "recent_runs": "11着芝2200 / 9着芝1800 / 1着芝1700",
           "distance_untested": false,
           "scores": {
-            "ability": 31.7,
-            "stability": 16.3,
-            "physics": 18.2,
-            "scenario": 13.7,
-            "total": 79.9
+            "ability": 29.8,
+            "stability": 15.3,
+            "physics": 19.5,
+            "scenario": 14.2,
+            "total": 78.8
           },
           "mark": ""
         },
@@ -381,11 +380,11 @@
           "recent_runs": "4着芝2000 / 3着芝2000 / 16着芝1600",
           "distance_untested": false,
           "scores": {
-            "ability": 29.4,
-            "stability": 18.1,
-            "physics": 18.2,
-            "scenario": 13.3,
-            "total": 79.0
+            "ability": 27.6,
+            "stability": 17.0,
+            "physics": 19.5,
+            "scenario": 14.2,
+            "total": 78.3
           },
           "mark": ""
         },
@@ -402,11 +401,11 @@
           "recent_runs": "13着芝2200 / 5着芝2000 / 7着芝2000",
           "distance_untested": false,
           "scores": {
-            "ability": 29.4,
-            "stability": 15.1,
-            "physics": 17.3,
-            "scenario": 13.7,
-            "total": 75.5
+            "ability": 27.6,
+            "stability": 14.2,
+            "physics": 18.5,
+            "scenario": 14.2,
+            "total": 74.5
           },
           "mark": ""
         }
@@ -425,12 +424,12 @@
       "is_handicap": false,
       "is_international": false,
       "condition": "芝1800m / 良 / 15頭",
-      "confidence": 90.4,
+      "confidence": 88.5,
       "buy_threshold": 84.5,
-      "gap_5_6": 1.2,
+      "gap_5_6": 1.1,
       "caution_notes": [],
       "skip_reason": "",
-      "rank": "S",
+      "rank": "A+",
       "action": "BUY",
       "combo_count": 10,
       "stake_amount": 1000,
@@ -460,11 +459,11 @@
           "recent_runs": "1着芝1800 / 3着芝1800 / 1着芝1600",
           "distance_untested": false,
           "scores": {
-            "ability": 37.0,
-            "stability": 23.5,
-            "physics": 17.3,
-            "scenario": 13.7,
-            "total": 91.5
+            "ability": 34.8,
+            "stability": 22.1,
+            "physics": 18.5,
+            "scenario": 14.2,
+            "total": 89.6
           },
           "mark": "◎"
         },
@@ -481,11 +480,11 @@
           "recent_runs": "1着芝2000 / 3着芝2000 / 3着芝2200",
           "distance_untested": false,
           "scores": {
-            "ability": 35.2,
-            "stability": 23.5,
-            "physics": 17.9,
-            "scenario": 13.7,
-            "total": 90.3
+            "ability": 33.1,
+            "stability": 22.1,
+            "physics": 19.2,
+            "scenario": 14.2,
+            "total": 88.6
           },
           "mark": "○"
         },
@@ -502,11 +501,11 @@
           "recent_runs": "2着芝1800 / 3着芝1800 / 2着芝1800",
           "distance_untested": false,
           "scores": {
-            "ability": 35.6,
-            "stability": 22.0,
-            "physics": 17.3,
-            "scenario": 13.7,
-            "total": 88.6
+            "ability": 33.5,
+            "stability": 20.7,
+            "physics": 18.5,
+            "scenario": 14.2,
+            "total": 86.9
           },
           "mark": "▲"
         },
@@ -523,11 +522,11 @@
           "recent_runs": "5着芝1800 / 2着芝1800 / 5着芝1800",
           "distance_untested": false,
           "scores": {
-            "ability": 33.9,
-            "stability": 23.5,
-            "physics": 17.3,
-            "scenario": 13.7,
-            "total": 88.4
+            "ability": 31.9,
+            "stability": 22.1,
+            "physics": 18.5,
+            "scenario": 14.2,
+            "total": 86.7
           },
           "mark": "☆"
         },
@@ -544,11 +543,11 @@
           "recent_runs": "2着芝1800 / 9着芝2000 / 4着芝1800",
           "distance_untested": false,
           "scores": {
-            "ability": 32.4,
-            "stability": 22.0,
-            "physics": 17.3,
-            "scenario": 13.3,
-            "total": 85.0
+            "ability": 30.5,
+            "stability": 20.7,
+            "physics": 18.5,
+            "scenario": 14.2,
+            "total": 83.9
           },
           "mark": "△1"
         },
@@ -565,11 +564,11 @@
           "recent_runs": "8着芝1600 / 6着芝1600 / 5着芝1600",
           "distance_untested": false,
           "scores": {
-            "ability": 32.5,
-            "stability": 19.8,
-            "physics": 18.2,
-            "scenario": 13.3,
-            "total": 83.8
+            "ability": 30.5,
+            "stability": 18.6,
+            "physics": 19.5,
+            "scenario": 14.2,
+            "total": 82.8
           },
           "mark": "△2"
         },
@@ -586,32 +585,11 @@
           "recent_runs": "1着芝1800 / 7着芝1800 / 8着芝1600",
           "distance_untested": false,
           "scores": {
-            "ability": 32.6,
-            "stability": 19.0,
-            "physics": 18.2,
-            "scenario": 12.7,
-            "total": 82.5
-          },
-          "mark": ""
-        },
-        {
-          "gate": 6,
-          "number": 11,
-          "name": "ウェイクフィールド",
-          "sex_age": "牡3",
-          "weight": 57.0,
-          "jockey": "田辺",
-          "trainer": "美浦嘉藤",
-          "horse_weight": "492(+4)",
-          "running_style": "逃",
-          "recent_runs": "5着芝2000 / 14着芝2200 / 10着芝2600",
-          "distance_untested": false,
-          "scores": {
-            "ability": 33.8,
-            "stability": 18.1,
-            "physics": 17.3,
-            "scenario": 12.3,
-            "total": 81.5
+            "ability": 30.6,
+            "stability": 17.9,
+            "physics": 19.5,
+            "scenario": 13.1,
+            "total": 81.1
           },
           "mark": ""
         },
@@ -628,11 +606,32 @@
           "recent_runs": "9着芝1600 / 6着芝1800 / 1着芝1800",
           "distance_untested": false,
           "scores": {
-            "ability": 31.0,
-            "stability": 19.0,
-            "physics": 18.2,
-            "scenario": 13.3,
-            "total": 81.5
+            "ability": 29.1,
+            "stability": 17.9,
+            "physics": 19.5,
+            "scenario": 14.2,
+            "total": 80.7
+          },
+          "mark": ""
+        },
+        {
+          "gate": 6,
+          "number": 11,
+          "name": "ウェイクフィールド",
+          "sex_age": "牡3",
+          "weight": 57.0,
+          "jockey": "田辺",
+          "trainer": "美浦嘉藤",
+          "horse_weight": "492(+4)",
+          "running_style": "逃",
+          "recent_runs": "5着芝2000 / 14着芝2200 / 10着芝2600",
+          "distance_untested": false,
+          "scores": {
+            "ability": 31.8,
+            "stability": 17.0,
+            "physics": 18.5,
+            "scenario": 13.1,
+            "total": 80.4
           },
           "mark": ""
         },
@@ -649,11 +648,11 @@
           "recent_runs": "4着芝2000 / 2着芝1800 / 11着芝1600",
           "distance_untested": false,
           "scores": {
-            "ability": 30.6,
-            "stability": 19.0,
-            "physics": 18.2,
-            "scenario": 13.7,
-            "total": 81.5
+            "ability": 28.8,
+            "stability": 17.9,
+            "physics": 19.5,
+            "scenario": 14.2,
+            "total": 80.4
           },
           "mark": ""
         },
@@ -670,11 +669,11 @@
           "recent_runs": "7着芝2000 / 1着芝1800 / 8着芝2000",
           "distance_untested": false,
           "scores": {
-            "ability": 30.9,
-            "stability": 17.5,
-            "physics": 17.9,
-            "scenario": 13.3,
-            "total": 79.6
+            "ability": 29.0,
+            "stability": 16.4,
+            "physics": 19.2,
+            "scenario": 14.2,
+            "total": 78.8
           },
           "mark": ""
         },
@@ -691,32 +690,11 @@
           "recent_runs": "3着芝1800 / 8着芝1800 / 10着芝1800",
           "distance_untested": false,
           "scores": {
-            "ability": 28.4,
-            "stability": 17.8,
-            "physics": 17.3,
-            "scenario": 13.7,
-            "total": 77.2
-          },
-          "mark": ""
-        },
-        {
-          "gate": 5,
-          "number": 8,
-          "name": "メランジェ",
-          "sex_age": "牝4",
-          "weight": 56.0,
-          "jockey": "原",
-          "trainer": "美浦田中剛",
-          "horse_weight": "454(-2)",
-          "running_style": "追",
-          "recent_runs": "7着芝1400 / 9着芝1800 / 3着芝1800",
-          "distance_untested": false,
-          "scores": {
-            "ability": 30.3,
-            "stability": 16.3,
-            "physics": 17.3,
-            "scenario": 12.7,
-            "total": 76.6
+            "ability": 26.7,
+            "stability": 16.7,
+            "physics": 18.5,
+            "scenario": 14.2,
+            "total": 76.1
           },
           "mark": ""
         },
@@ -733,11 +711,32 @@
           "recent_runs": "9着芝2000 / 3着芝1800 / 14着ダ1600",
           "distance_untested": false,
           "scores": {
-            "ability": 28.4,
-            "stability": 17.1,
-            "physics": 17.3,
-            "scenario": 13.7,
-            "total": 76.5
+            "ability": 26.7,
+            "stability": 16.1,
+            "physics": 18.5,
+            "scenario": 14.2,
+            "total": 75.5
+          },
+          "mark": ""
+        },
+        {
+          "gate": 5,
+          "number": 8,
+          "name": "メランジェ",
+          "sex_age": "牝4",
+          "weight": 56.0,
+          "jockey": "原",
+          "trainer": "美浦田中剛",
+          "horse_weight": "454(-2)",
+          "running_style": "追",
+          "recent_runs": "7着芝1400 / 9着芝1800 / 3着芝1800",
+          "distance_untested": false,
+          "scores": {
+            "ability": 28.5,
+            "stability": 15.3,
+            "physics": 18.5,
+            "scenario": 13.1,
+            "total": 75.4
           },
           "mark": ""
         },
@@ -754,11 +753,11 @@
           "recent_runs": "8着芝2000 / 11着芝1800 / 6着芝2000",
           "distance_untested": false,
           "scores": {
-            "ability": 27.8,
-            "stability": 15.2,
-            "physics": 18.2,
-            "scenario": 12.7,
-            "total": 73.9
+            "ability": 26.1,
+            "stability": 14.3,
+            "physics": 19.5,
+            "scenario": 13.1,
+            "total": 73.0
           },
           "mark": ""
         }
@@ -777,9 +776,9 @@
       "is_handicap": false,
       "is_international": false,
       "condition": "芝2200m / 良 / 9頭",
-      "confidence": 94.3,
+      "confidence": 92.5,
       "buy_threshold": 84.5,
-      "gap_5_6": 6.5,
+      "gap_5_6": 6.7,
       "caution_notes": [],
       "skip_reason": "",
       "rank": "S",
@@ -812,11 +811,11 @@
           "recent_runs": "1着芝2400 / 2着芝2200 / 3着芝2400",
           "distance_untested": false,
           "scores": {
-            "ability": 38.5,
-            "stability": 23.5,
-            "physics": 17.3,
-            "scenario": 14.2,
-            "total": 93.5
+            "ability": 36.2,
+            "stability": 22.1,
+            "physics": 18.5,
+            "scenario": 15.0,
+            "total": 91.8
           },
           "mark": "◎"
         },
@@ -833,11 +832,11 @@
           "recent_runs": "1着芝2200 / 1着芝2000 / 1着芝2200",
           "distance_untested": false,
           "scores": {
-            "ability": 38.5,
-            "stability": 23.5,
-            "physics": 18.2,
-            "scenario": 12.2,
-            "total": 92.4
+            "ability": 36.2,
+            "stability": 22.1,
+            "physics": 19.5,
+            "scenario": 12.6,
+            "total": 90.4
           },
           "mark": "○"
         },
@@ -854,11 +853,11 @@
           "recent_runs": "1着芝2600 / 3着芝2400 / 4着芝2400",
           "distance_untested": false,
           "scores": {
-            "ability": 36.2,
-            "stability": 23.9,
-            "physics": 17.9,
-            "scenario": 12.2,
-            "total": 90.2
+            "ability": 34.0,
+            "stability": 22.5,
+            "physics": 19.2,
+            "scenario": 12.6,
+            "total": 88.3
           },
           "mark": "▲"
         },
@@ -875,11 +874,11 @@
           "recent_runs": "4着芝2200 / 2着芝2200 / 4着芝2200",
           "distance_untested": false,
           "scores": {
-            "ability": 33.0,
-            "stability": 23.9,
-            "physics": 17.3,
-            "scenario": 12.2,
-            "total": 86.4
+            "ability": 31.0,
+            "stability": 22.5,
+            "physics": 18.5,
+            "scenario": 12.6,
+            "total": 84.6
           },
           "mark": "☆"
         },
@@ -896,11 +895,11 @@
           "recent_runs": "7着芝2400 / 6着芝2000 / 3着芝2000",
           "distance_untested": false,
           "scores": {
-            "ability": 32.7,
-            "stability": 20.5,
-            "physics": 18.2,
-            "scenario": 14.2,
-            "total": 85.6
+            "ability": 30.7,
+            "stability": 19.3,
+            "physics": 19.5,
+            "scenario": 15.0,
+            "total": 84.5
           },
           "mark": "△1"
         },
@@ -917,11 +916,11 @@
           "recent_runs": "15着芝2000 / 14着芝2200 / 1着芝2500",
           "distance_untested": false,
           "scores": {
-            "ability": 31.8,
-            "stability": 17.8,
-            "physics": 17.3,
-            "scenario": 12.2,
-            "total": 79.1
+            "ability": 29.9,
+            "stability": 16.8,
+            "physics": 18.5,
+            "scenario": 12.6,
+            "total": 77.8
           },
           "mark": "△2"
         },
@@ -938,11 +937,11 @@
           "recent_runs": "6着芝2000 / 13着芝2000 / 5着芝1800",
           "distance_untested": false,
           "scores": {
-            "ability": 29.5,
-            "stability": 15.9,
-            "physics": 17.3,
-            "scenario": 12.2,
-            "total": 74.9
+            "ability": 27.7,
+            "stability": 15.0,
+            "physics": 18.5,
+            "scenario": 12.6,
+            "total": 73.8
           },
           "mark": ""
         },
@@ -959,11 +958,11 @@
           "recent_runs": "8着芝2400 / 8着芝2000 / 4着芝2000",
           "distance_untested": false,
           "scores": {
-            "ability": 28.3,
-            "stability": 15.1,
-            "physics": 18.2,
-            "scenario": 12.2,
-            "total": 73.8
+            "ability": 26.6,
+            "stability": 14.2,
+            "physics": 19.5,
+            "scenario": 12.6,
+            "total": 72.9
           },
           "mark": ""
         },
@@ -980,11 +979,11 @@
           "recent_runs": "12着芝1800 / 14着芝2600 / 1着芝2600",
           "distance_untested": true,
           "scores": {
-            "ability": 27.9,
-            "stability": 13.9,
-            "physics": 15.0,
-            "scenario": 14.2,
-            "total": 71.0
+            "ability": 26.2,
+            "stability": 13.1,
+            "physics": 16.1,
+            "scenario": 15.0,
+            "total": 70.4
           },
           "mark": ""
         }
@@ -1003,11 +1002,11 @@
       "is_handicap": false,
       "is_international": false,
       "condition": "ダート1800m / 稍重 / 15頭",
-      "confidence": 87.9,
+      "confidence": 86.2,
       "buy_threshold": 84.5,
-      "gap_5_6": 0.1,
+      "gap_5_6": 0.0,
       "caution_notes": [
-        "5-6位僅差(0.1点)"
+        "5-6位僅差(0.0点)"
       ],
       "skip_reason": "",
       "rank": "A+",
@@ -1019,7 +1018,7 @@
         7,
         9,
         10,
-        13
+        11
       ],
       "scenarios": {
         "high": 30,
@@ -1040,11 +1039,11 @@
           "recent_runs": "2着ダ1800 / 2着ダ1800 / 2着ダ1800",
           "distance_untested": false,
           "scores": {
-            "ability": 38.4,
-            "stability": 23.9,
-            "physics": 18.0,
-            "scenario": 13.7,
-            "total": 94.0
+            "ability": 36.1,
+            "stability": 22.5,
+            "physics": 19.3,
+            "scenario": 14.3,
+            "total": 92.2
           },
           "mark": "◎"
         },
@@ -1061,11 +1060,11 @@
           "recent_runs": "2着ダ1800 / 1着ダ1800 / 2着ダ1800",
           "distance_untested": false,
           "scores": {
-            "ability": 35.5,
-            "stability": 23.5,
-            "physics": 17.3,
-            "scenario": 13.3,
-            "total": 89.6
+            "ability": 33.4,
+            "stability": 22.1,
+            "physics": 18.5,
+            "scenario": 14.1,
+            "total": 88.1
           },
           "mark": "○"
         },
@@ -1082,11 +1081,11 @@
           "recent_runs": "5着ダ1900 / 5着ダ2000 / 2着ダ1800",
           "distance_untested": false,
           "scores": {
-            "ability": 32.9,
-            "stability": 23.5,
-            "physics": 17.3,
-            "scenario": 13.3,
-            "total": 87.0
+            "ability": 30.9,
+            "stability": 22.1,
+            "physics": 18.5,
+            "scenario": 14.1,
+            "total": 85.6
           },
           "mark": "▲"
         },
@@ -1103,34 +1102,13 @@
           "recent_runs": "8着ダ1800 / 3着ダ1800 / 1着ダ1800",
           "distance_untested": false,
           "scores": {
-            "ability": 33.9,
-            "stability": 20.5,
-            "physics": 17.9,
-            "scenario": 13.3,
-            "total": 85.6
+            "ability": 31.9,
+            "stability": 19.3,
+            "physics": 19.2,
+            "scenario": 14.1,
+            "total": 84.5
           },
           "mark": "☆"
-        },
-        {
-          "gate": 7,
-          "number": 13,
-          "name": "アトモス",
-          "sex_age": "牡3",
-          "weight": 57.0,
-          "jockey": "角田和",
-          "trainer": "栗東角田",
-          "horse_weight": "482(+2)",
-          "running_style": "先",
-          "recent_runs": "2着ダ2100 / 4着ダ1800 / 1着ダ1800",
-          "distance_untested": false,
-          "scores": {
-            "ability": 33.0,
-            "stability": 19.3,
-            "physics": 18.0,
-            "scenario": 13.3,
-            "total": 83.6
-          },
-          "mark": "△1"
         },
         {
           "gate": 6,
@@ -1145,11 +1123,32 @@
           "recent_runs": "10着ダ1800 / 3着ダ1800 / 1着ダ1800",
           "distance_untested": false,
           "scores": {
-            "ability": 34.1,
+            "ability": 32.1,
+            "stability": 17.0,
+            "physics": 19.3,
+            "scenario": 14.1,
+            "total": 82.5
+          },
+          "mark": "△1"
+        },
+        {
+          "gate": 7,
+          "number": 13,
+          "name": "アトモス",
+          "sex_age": "牡3",
+          "weight": 57.0,
+          "jockey": "角田和",
+          "trainer": "栗東角田",
+          "horse_weight": "482(+2)",
+          "running_style": "先",
+          "recent_runs": "2着ダ2100 / 4着ダ1800 / 1着ダ1800",
+          "distance_untested": false,
+          "scores": {
+            "ability": 31.0,
             "stability": 18.1,
-            "physics": 18.0,
-            "scenario": 13.3,
-            "total": 83.5
+            "physics": 19.3,
+            "scenario": 14.1,
+            "total": 82.5
           },
           "mark": "△2"
         },
@@ -1166,11 +1165,11 @@
           "recent_runs": "5着ダ1700 / 7着ダ1800 / 5着ダ1800",
           "distance_untested": false,
           "scores": {
-            "ability": 31.7,
-            "stability": 20.5,
-            "physics": 17.3,
-            "scenario": 13.3,
-            "total": 82.8
+            "ability": 29.8,
+            "stability": 19.3,
+            "physics": 18.5,
+            "scenario": 14.1,
+            "total": 81.7
           },
           "mark": ""
         },
@@ -1187,11 +1186,11 @@
           "recent_runs": "1着ダ1800 / 4着ダ1600 / 3着ダ1800",
           "distance_untested": false,
           "scores": {
-            "ability": 31.7,
-            "stability": 18.1,
-            "physics": 17.3,
-            "scenario": 13.7,
-            "total": 80.8
+            "ability": 29.8,
+            "stability": 17.0,
+            "physics": 18.5,
+            "scenario": 14.3,
+            "total": 79.6
           },
           "mark": ""
         },
@@ -1208,11 +1207,11 @@
           "recent_runs": "1着ダ1800 / 7着ダ1800 / 1着ダ1800",
           "distance_untested": false,
           "scores": {
-            "ability": 31.5,
-            "stability": 19.3,
-            "physics": 17.3,
-            "scenario": 12.3,
-            "total": 80.4
+            "ability": 29.6,
+            "stability": 18.1,
+            "physics": 18.5,
+            "scenario": 13.0,
+            "total": 79.2
           },
           "mark": ""
         },
@@ -1229,11 +1228,11 @@
           "recent_runs": "5着ダ1800 / 6着ダ1600 / 8着ダ1800",
           "distance_untested": false,
           "scores": {
-            "ability": 27.7,
-            "stability": 20.5,
-            "physics": 18.0,
-            "scenario": 13.7,
-            "total": 79.9
+            "ability": 26.0,
+            "stability": 19.3,
+            "physics": 19.3,
+            "scenario": 14.3,
+            "total": 78.9
           },
           "mark": ""
         },
@@ -1250,32 +1249,11 @@
           "recent_runs": "8着ダ2100 / 6着ダ1800 / 2着ダ1800",
           "distance_untested": false,
           "scores": {
-            "ability": 29.8,
-            "stability": 19.0,
-            "physics": 17.3,
-            "scenario": 13.7,
-            "total": 79.8
-          },
-          "mark": ""
-        },
-        {
-          "gate": 3,
-          "number": 5,
-          "name": "リヒトミューレ",
-          "sex_age": "牡3",
-          "weight": 57.0,
-          "jockey": "亀田",
-          "trainer": "栗東中村",
-          "horse_weight": "518(+2)",
-          "running_style": "差",
-          "recent_runs": "12着ダ1800 / 6着ダ1800 / 1着ダ1800",
-          "distance_untested": false,
-          "scores": {
-            "ability": 30.5,
-            "stability": 17.8,
-            "physics": 17.3,
-            "scenario": 13.7,
-            "total": 79.3
+            "ability": 28.0,
+            "stability": 17.9,
+            "physics": 18.5,
+            "scenario": 14.3,
+            "total": 78.7
           },
           "mark": ""
         },
@@ -1292,11 +1270,32 @@
           "recent_runs": "1着ダ1700 / 10着ダ1700 / 1着ダ1700",
           "distance_untested": false,
           "scores": {
-            "ability": 30.0,
-            "stability": 17.8,
-            "physics": 18.0,
-            "scenario": 13.3,
-            "total": 79.1
+            "ability": 28.2,
+            "stability": 16.8,
+            "physics": 19.3,
+            "scenario": 14.1,
+            "total": 78.4
+          },
+          "mark": ""
+        },
+        {
+          "gate": 3,
+          "number": 5,
+          "name": "リヒトミューレ",
+          "sex_age": "牡3",
+          "weight": 57.0,
+          "jockey": "亀田",
+          "trainer": "栗東中村",
+          "horse_weight": "518(+2)",
+          "running_style": "差",
+          "recent_runs": "12着ダ1800 / 6着ダ1800 / 1着ダ1800",
+          "distance_untested": false,
+          "scores": {
+            "ability": 28.7,
+            "stability": 16.7,
+            "physics": 18.5,
+            "scenario": 14.3,
+            "total": 78.2
           },
           "mark": ""
         },
@@ -1313,11 +1312,11 @@
           "recent_runs": "13着ダ2100 / 4着ダ1800 / 7着ダ1800",
           "distance_untested": false,
           "scores": {
-            "ability": 26.5,
-            "stability": 15.5,
-            "physics": 18.0,
-            "scenario": 13.7,
-            "total": 73.7
+            "ability": 24.9,
+            "stability": 14.6,
+            "physics": 19.3,
+            "scenario": 14.3,
+            "total": 73.1
           },
           "mark": ""
         },
@@ -1334,11 +1333,11 @@
           "recent_runs": "8着ダ1800 / 14着ダ1600 / 10着芝1400",
           "distance_untested": false,
           "scores": {
-            "ability": 26.5,
-            "stability": 12.4,
-            "physics": 17.9,
-            "scenario": 12.7,
-            "total": 69.5
+            "ability": 24.9,
+            "stability": 11.7,
+            "physics": 19.2,
+            "scenario": 13.2,
+            "total": 69.0
           },
           "mark": ""
         }
@@ -1357,9 +1356,9 @@
       "is_handicap": true,
       "is_international": true,
       "condition": "ダート1800m / 稍重 / 16頭",
-      "confidence": 86.9,
+      "confidence": 85.0,
       "buy_threshold": 87.0,
-      "gap_5_6": 2.3,
+      "gap_5_6": 2.1,
       "caution_notes": [
         "ハンデ戦",
         "国際戦",
@@ -1396,11 +1395,11 @@
           "recent_runs": "1着ダ1600 / 2着ダ1700 / 2着ダ1600",
           "distance_untested": false,
           "scores": {
-            "ability": 38.5,
-            "stability": 23.5,
-            "physics": 18.0,
-            "scenario": 13.7,
-            "total": 93.7
+            "ability": 36.2,
+            "stability": 22.1,
+            "physics": 19.3,
+            "scenario": 14.3,
+            "total": 91.9
           },
           "mark": "◎"
         },
@@ -1417,11 +1416,11 @@
           "recent_runs": "4着ダ1600 / 2着ダ1600 / 1着ダ1700",
           "distance_untested": false,
           "scores": {
-            "ability": 38.5,
-            "stability": 23.5,
-            "physics": 17.9,
-            "scenario": 13.3,
-            "total": 93.2
+            "ability": 36.2,
+            "stability": 22.1,
+            "physics": 19.2,
+            "scenario": 14.1,
+            "total": 91.6
           },
           "mark": "○"
         },
@@ -1438,11 +1437,11 @@
           "recent_runs": "4着ダ1900 / 5着ダ2100 / 3着ダ1700",
           "distance_untested": false,
           "scores": {
-            "ability": 32.1,
-            "stability": 23.5,
-            "physics": 17.3,
-            "scenario": 13.7,
-            "total": 86.6
+            "ability": 30.2,
+            "stability": 22.1,
+            "physics": 18.5,
+            "scenario": 14.3,
+            "total": 85.1
           },
           "mark": "▲"
         },
@@ -1459,11 +1458,11 @@
           "recent_runs": "1着ダ1800 / 12着ダ1600 / 1着ダ1800",
           "distance_untested": false,
           "scores": {
-            "ability": 35.4,
-            "stability": 18.6,
-            "physics": 18.5,
-            "scenario": 12.7,
-            "total": 85.2
+            "ability": 33.3,
+            "stability": 17.5,
+            "physics": 19.8,
+            "scenario": 13.2,
+            "total": 83.8
           },
           "mark": "☆"
         },
@@ -1480,11 +1479,11 @@
           "recent_runs": "9着ダ1900 / 7着ダ1700 / 3着ダ1700",
           "distance_untested": false,
           "scores": {
-            "ability": 29.8,
-            "stability": 19.8,
-            "physics": 18.0,
-            "scenario": 13.7,
-            "total": 81.3
+            "ability": 28.0,
+            "stability": 18.6,
+            "physics": 19.3,
+            "scenario": 14.3,
+            "total": 80.2
           },
           "mark": "△1"
         },
@@ -1501,11 +1500,11 @@
           "recent_runs": "14着ダ1700 / 1着ダ1700 / 10着ダ1800",
           "distance_untested": false,
           "scores": {
-            "ability": 31.0,
-            "stability": 17.4,
-            "physics": 17.3,
-            "scenario": 13.3,
-            "total": 79.0
+            "ability": 29.1,
+            "stability": 16.4,
+            "physics": 18.5,
+            "scenario": 14.1,
+            "total": 78.1
           },
           "mark": "△2"
         },
@@ -1522,11 +1521,11 @@
           "recent_runs": "1着ダ2100 / 7着ダ2100 / 5着ダ1900",
           "distance_untested": false,
           "scores": {
-            "ability": 30.9,
-            "stability": 16.6,
-            "physics": 17.8,
-            "scenario": 13.7,
-            "total": 79.0
+            "ability": 29.0,
+            "stability": 15.6,
+            "physics": 19.0,
+            "scenario": 14.3,
+            "total": 77.9
           },
           "mark": ""
         },
@@ -1543,11 +1542,11 @@
           "recent_runs": "7着ダ2100 / 8着ダ1800 / 3着ダ2100",
           "distance_untested": false,
           "scores": {
-            "ability": 30.6,
-            "stability": 16.3,
-            "physics": 17.9,
-            "scenario": 12.7,
-            "total": 77.5
+            "ability": 28.8,
+            "stability": 15.3,
+            "physics": 19.2,
+            "scenario": 13.2,
+            "total": 76.5
           },
           "mark": ""
         },
@@ -1564,11 +1563,11 @@
           "recent_runs": "3着ダ1700 / 16着ダ1800 / 2着ダ1700",
           "distance_untested": false,
           "scores": {
-            "ability": 28.3,
-            "stability": 18.1,
-            "physics": 17.3,
-            "scenario": 13.3,
-            "total": 77.0
+            "ability": 26.6,
+            "stability": 17.0,
+            "physics": 18.5,
+            "scenario": 14.1,
+            "total": 76.2
           },
           "mark": ""
         },
@@ -1585,11 +1584,11 @@
           "recent_runs": "9着ダ1700 / 13着ダ1900 / 6着ダ1800",
           "distance_untested": false,
           "scores": {
-            "ability": 28.2,
-            "stability": 17.1,
-            "physics": 17.3,
-            "scenario": 13.7,
-            "total": 76.3
+            "ability": 26.5,
+            "stability": 16.1,
+            "physics": 18.5,
+            "scenario": 14.3,
+            "total": 75.4
           },
           "mark": ""
         },
@@ -1606,11 +1605,11 @@
           "recent_runs": "11着ダ1600 / 5着ダ1600 / 6着ダ1400",
           "distance_untested": false,
           "scores": {
-            "ability": 28.4,
-            "stability": 16.3,
-            "physics": 18.5,
-            "scenario": 12.7,
-            "total": 75.9
+            "ability": 26.7,
+            "stability": 15.3,
+            "physics": 19.8,
+            "scenario": 13.2,
+            "total": 75.0
           },
           "mark": ""
         },
@@ -1627,11 +1626,11 @@
           "recent_runs": "15着ダ1700 / 6着ダ1870 / 1着ダ1700",
           "distance_untested": false,
           "scores": {
-            "ability": 28.2,
-            "stability": 15.5,
-            "physics": 18.5,
-            "scenario": 12.3,
-            "total": 74.5
+            "ability": 26.5,
+            "stability": 14.6,
+            "physics": 19.8,
+            "scenario": 13.0,
+            "total": 73.9
           },
           "mark": ""
         },
@@ -1648,11 +1647,11 @@
           "recent_runs": "12着ダ2100 / 3着ダ1800 / 12着ダ2100",
           "distance_untested": false,
           "scores": {
-            "ability": 27.4,
-            "stability": 15.4,
-            "physics": 17.3,
-            "scenario": 13.3,
-            "total": 73.4
+            "ability": 25.8,
+            "stability": 14.5,
+            "physics": 18.5,
+            "scenario": 14.1,
+            "total": 72.9
           },
           "mark": ""
         },
@@ -1669,11 +1668,11 @@
           "recent_runs": "7着ダ1900 / 14着芝2400 / 10着芝2200",
           "distance_untested": false,
           "scores": {
-            "ability": 26.5,
-            "stability": 13.9,
-            "physics": 17.3,
-            "scenario": 13.7,
-            "total": 71.4
+            "ability": 24.9,
+            "stability": 13.1,
+            "physics": 18.5,
+            "scenario": 14.3,
+            "total": 70.8
           },
           "mark": ""
         },
@@ -1690,11 +1689,11 @@
           "recent_runs": "14着ダ2000 / 13着ダ2100 / 10着ダ1700",
           "distance_untested": false,
           "scores": {
-            "ability": 26.5,
-            "stability": 12.0,
-            "physics": 18.0,
-            "scenario": 13.7,
-            "total": 70.2
+            "ability": 24.9,
+            "stability": 11.3,
+            "physics": 19.3,
+            "scenario": 14.3,
+            "total": 69.8
           },
           "mark": ""
         },
@@ -1711,11 +1710,11 @@
           "recent_runs": "8着ダ2100 / 14着ダ1800 / 14着ダ2000",
           "distance_untested": false,
           "scores": {
-            "ability": 26.5,
-            "stability": 12.4,
-            "physics": 17.3,
-            "scenario": 13.3,
-            "total": 69.5
+            "ability": 24.9,
+            "stability": 11.7,
+            "physics": 18.5,
+            "scenario": 14.1,
+            "total": 69.2
           },
           "mark": ""
         }
@@ -1734,12 +1733,12 @@
       "is_handicap": false,
       "is_international": false,
       "condition": "ダート2000m / 良 / 12頭",
-      "confidence": 90.4,
+      "confidence": 88.6,
       "buy_threshold": 84.5,
-      "gap_5_6": 2.0,
+      "gap_5_6": 1.9,
       "caution_notes": [],
       "skip_reason": "",
-      "rank": "S",
+      "rank": "A+",
       "action": "BUY",
       "combo_count": 10,
       "stake_amount": 1000,
@@ -1769,11 +1768,11 @@
           "recent_runs": "3着ダ1900 / 1着ダ1800 / 3着ダ1800",
           "distance_untested": false,
           "scores": {
-            "ability": 38.5,
-            "stability": 23.5,
-            "physics": 17.9,
-            "scenario": 12.2,
-            "total": 92.1
+            "ability": 36.2,
+            "stability": 22.1,
+            "physics": 19.2,
+            "scenario": 12.7,
+            "total": 90.2
           },
           "mark": "◎"
         },
@@ -1790,11 +1789,11 @@
           "recent_runs": "1着ダ2100 / 3着ダ2100 / 3着ダ1800",
           "distance_untested": false,
           "scores": {
-            "ability": 36.4,
-            "stability": 23.5,
-            "physics": 18.0,
-            "scenario": 12.2,
-            "total": 90.1
+            "ability": 34.2,
+            "stability": 22.1,
+            "physics": 19.3,
+            "scenario": 12.7,
+            "total": 88.3
           },
           "mark": "○"
         },
@@ -1811,11 +1810,11 @@
           "recent_runs": "2着ダ1800 / 4着ダ1800 / 7着ダ1800",
           "distance_untested": false,
           "scores": {
-            "ability": 34.3,
-            "stability": 22.0,
-            "physics": 17.3,
-            "scenario": 14.2,
-            "total": 87.8
+            "ability": 32.2,
+            "stability": 20.7,
+            "physics": 18.5,
+            "scenario": 15.0,
+            "total": 86.4
           },
           "mark": "▲"
         },
@@ -1832,11 +1831,11 @@
           "recent_runs": "6着ダ2100 / 1着ダ2000 / 1着ダ1800",
           "distance_untested": false,
           "scores": {
-            "ability": 35.4,
-            "stability": 20.5,
-            "physics": 18.0,
-            "scenario": 12.2,
-            "total": 86.1
+            "ability": 33.3,
+            "stability": 19.3,
+            "physics": 19.3,
+            "scenario": 12.7,
+            "total": 84.6
           },
           "mark": "☆"
         },
@@ -1853,11 +1852,11 @@
           "recent_runs": "2着ダ2100 / 2着ダ1900 / 2着ダ1800",
           "distance_untested": false,
           "scores": {
-            "ability": 33.3,
-            "stability": 22.0,
-            "physics": 18.0,
-            "scenario": 12.2,
-            "total": 85.5
+            "ability": 31.3,
+            "stability": 20.7,
+            "physics": 19.3,
+            "scenario": 12.7,
+            "total": 84.0
           },
           "mark": "△1"
         },
@@ -1874,11 +1873,11 @@
           "recent_runs": "3着ダ1800 / 3着ダ1900 / 5着ダ1700",
           "distance_untested": false,
           "scores": {
-            "ability": 31.4,
-            "stability": 22.0,
-            "physics": 17.9,
-            "scenario": 12.2,
-            "total": 83.5
+            "ability": 29.5,
+            "stability": 20.7,
+            "physics": 19.2,
+            "scenario": 12.7,
+            "total": 82.1
           },
           "mark": "△2"
         },
@@ -1895,11 +1894,11 @@
           "recent_runs": "1着ダ2400 / 1着ダ2400 / 10着芝2600",
           "distance_untested": false,
           "scores": {
-            "ability": 30.9,
-            "stability": 19.3,
-            "physics": 18.0,
-            "scenario": 12.2,
-            "total": 80.4
+            "ability": 29.0,
+            "stability": 18.1,
+            "physics": 19.3,
+            "scenario": 12.7,
+            "total": 79.1
           },
           "mark": ""
         },
@@ -1916,11 +1915,11 @@
           "recent_runs": "5着ダ1800 / 1着ダ1800 / 12着芝2000",
           "distance_untested": false,
           "scores": {
-            "ability": 31.3,
-            "stability": 19.3,
-            "physics": 17.3,
-            "scenario": 12.2,
-            "total": 80.1
+            "ability": 29.4,
+            "stability": 18.1,
+            "physics": 18.5,
+            "scenario": 12.7,
+            "total": 78.7
           },
           "mark": ""
         },
@@ -1937,11 +1936,11 @@
           "recent_runs": "9着芝2400 / 5着芝2000 / 5着芝2600",
           "distance_untested": true,
           "scores": {
-            "ability": 30.8,
-            "stability": 19.8,
-            "physics": 15.0,
-            "scenario": 12.2,
-            "total": 77.8
+            "ability": 29.0,
+            "stability": 18.6,
+            "physics": 16.1,
+            "scenario": 12.7,
+            "total": 76.4
           },
           "mark": ""
         },
@@ -1958,11 +1957,11 @@
           "recent_runs": "10着ダ2100 / 5着ダ2100 / 10着ダ1900",
           "distance_untested": false,
           "scores": {
-            "ability": 27.1,
-            "stability": 15.4,
-            "physics": 17.3,
-            "scenario": 14.2,
-            "total": 74.0
+            "ability": 25.5,
+            "stability": 14.5,
+            "physics": 18.5,
+            "scenario": 15.0,
+            "total": 73.5
           },
           "mark": ""
         },
@@ -1979,11 +1978,11 @@
           "recent_runs": "12着ダ1800 / 13着ダ1800 / 14着ダ1900",
           "distance_untested": false,
           "scores": {
-            "ability": 26.5,
-            "stability": 15.4,
-            "physics": 18.0,
-            "scenario": 12.2,
-            "total": 72.1
+            "ability": 24.9,
+            "stability": 14.5,
+            "physics": 19.3,
+            "scenario": 12.7,
+            "total": 71.4
           },
           "mark": ""
         },
@@ -2000,11 +1999,11 @@
           "recent_runs": "13着ダ1800 / 10着ダ1900 / 9着ダ1800",
           "distance_untested": false,
           "scores": {
-            "ability": 27.9,
-            "stability": 13.9,
-            "physics": 18.0,
-            "scenario": 12.2,
-            "total": 72.0
+            "ability": 26.2,
+            "stability": 13.1,
+            "physics": 19.3,
+            "scenario": 12.7,
+            "total": 71.3
           },
           "mark": ""
         }
@@ -2023,7 +2022,7 @@
       "is_handicap": false,
       "is_international": false,
       "condition": "芝1200m / 良 / 11頭",
-      "confidence": 79.5,
+      "confidence": 78.1,
       "buy_threshold": 84.5,
       "gap_5_6": 0.1,
       "caution_notes": [
@@ -2035,7 +2034,7 @@
       "combo_count": 10,
       "stake_amount": 1000,
       "box_numbers": [
-        5,
+        3,
         7,
         8,
         9,
@@ -2060,11 +2059,11 @@
           "recent_runs": "6着芝1200 / 4着芝1200 / 13着芝1200",
           "distance_untested": false,
           "scores": {
-            "ability": 33.3,
-            "stability": 19.3,
-            "physics": 17.3,
-            "scenario": 14.2,
-            "total": 84.1
+            "ability": 31.3,
+            "stability": 18.1,
+            "physics": 18.5,
+            "scenario": 15.0,
+            "total": 82.9
           },
           "mark": "◎"
         },
@@ -2081,11 +2080,11 @@
           "recent_runs": "15着芝1600 / 4着芝1600 / 6着芝1400",
           "distance_untested": false,
           "scores": {
-            "ability": 34.3,
-            "stability": 19.3,
-            "physics": 17.3,
-            "scenario": 12.2,
-            "total": 83.1
+            "ability": 32.2,
+            "stability": 18.1,
+            "physics": 18.5,
+            "scenario": 12.6,
+            "total": 81.4
           },
           "mark": "○"
         },
@@ -2102,11 +2101,11 @@
           "recent_runs": "12着ダ1200 / 8着ダ1150 / 1着ダ1000",
           "distance_untested": true,
           "scores": {
-            "ability": 36.2,
-            "stability": 19.3,
-            "physics": 15.0,
-            "scenario": 12.2,
-            "total": 82.7
+            "ability": 34.0,
+            "stability": 18.1,
+            "physics": 16.1,
+            "scenario": 12.6,
+            "total": 80.8
           },
           "mark": "▲"
         },
@@ -2123,34 +2122,13 @@
           "recent_runs": "6着ダ1400 / 14着ダ1400 / 1着ダ1300",
           "distance_untested": true,
           "scores": {
-            "ability": 30.9,
-            "stability": 18.6,
-            "physics": 15.0,
-            "scenario": 14.2,
-            "total": 78.7
+            "ability": 29.0,
+            "stability": 17.5,
+            "physics": 16.1,
+            "scenario": 15.0,
+            "total": 77.6
           },
           "mark": "☆"
-        },
-        {
-          "gate": 5,
-          "number": 5,
-          "name": "カウンターセブン",
-          "sex_age": "セ4",
-          "weight": 58.0,
-          "jockey": "河原田",
-          "trainer": "美浦村田",
-          "horse_weight": "496(-4)",
-          "running_style": "差",
-          "recent_runs": "9着芝1200 / 3着芝1200 / 14着芝1000",
-          "distance_untested": false,
-          "scores": {
-            "ability": 31.7,
-            "stability": 16.6,
-            "physics": 17.3,
-            "scenario": 12.2,
-            "total": 77.8
-          },
-          "mark": "△1"
         },
         {
           "gate": 3,
@@ -2165,11 +2143,32 @@
           "recent_runs": "16着芝1200 / 3着芝1200 / 12着芝1200",
           "distance_untested": false,
           "scores": {
-            "ability": 30.7,
-            "stability": 16.6,
-            "physics": 18.2,
-            "scenario": 12.2,
-            "total": 77.7
+            "ability": 28.9,
+            "stability": 15.6,
+            "physics": 19.5,
+            "scenario": 12.6,
+            "total": 76.6
+          },
+          "mark": "△1"
+        },
+        {
+          "gate": 5,
+          "number": 5,
+          "name": "カウンターセブン",
+          "sex_age": "セ4",
+          "weight": 58.0,
+          "jockey": "河原田",
+          "trainer": "美浦村田",
+          "horse_weight": "496(-4)",
+          "running_style": "差",
+          "recent_runs": "9着芝1200 / 3着芝1200 / 14着芝1000",
+          "distance_untested": false,
+          "scores": {
+            "ability": 29.8,
+            "stability": 15.6,
+            "physics": 18.5,
+            "scenario": 12.6,
+            "total": 76.5
           },
           "mark": "△2"
         },
@@ -2186,11 +2185,11 @@
           "recent_runs": "6着芝1200 / 13着芝1400 / 8着芝1200",
           "distance_untested": false,
           "scores": {
-            "ability": 31.2,
-            "stability": 16.3,
-            "physics": 17.3,
-            "scenario": 12.2,
-            "total": 77.0
+            "ability": 29.3,
+            "stability": 15.3,
+            "physics": 18.5,
+            "scenario": 12.6,
+            "total": 75.7
           },
           "mark": ""
         },
@@ -2207,11 +2206,11 @@
           "recent_runs": "9着芝1000 / 7着芝1000 / 10着芝1200",
           "distance_untested": false,
           "scores": {
-            "ability": 29.6,
-            "stability": 15.1,
-            "physics": 18.2,
-            "scenario": 12.2,
-            "total": 75.1
+            "ability": 27.8,
+            "stability": 14.2,
+            "physics": 19.5,
+            "scenario": 12.6,
+            "total": 74.1
           },
           "mark": ""
         },
@@ -2228,11 +2227,11 @@
           "recent_runs": "15着芝1400 / 4着芝1400 / 17着芝1400",
           "distance_untested": false,
           "scores": {
-            "ability": 28.0,
-            "stability": 12.7,
-            "physics": 17.9,
-            "scenario": 14.2,
-            "total": 72.8
+            "ability": 26.3,
+            "stability": 11.9,
+            "physics": 19.2,
+            "scenario": 15.0,
+            "total": 72.4
           },
           "mark": ""
         },
@@ -2249,11 +2248,11 @@
           "recent_runs": "13着芝1400 / 16着芝1400 / 10着芝1400",
           "distance_untested": false,
           "scores": {
-            "ability": 29.0,
-            "stability": 12.4,
-            "physics": 17.3,
-            "scenario": 12.2,
-            "total": 70.9
+            "ability": 27.3,
+            "stability": 11.7,
+            "physics": 18.5,
+            "scenario": 12.6,
+            "total": 70.1
           },
           "mark": ""
         },
@@ -2270,11 +2269,11 @@
           "recent_runs": "8着芝1200 / 17着芝1400 / 16着芝1400",
           "distance_untested": false,
           "scores": {
-            "ability": 26.5,
-            "stability": 12.4,
-            "physics": 18.2,
-            "scenario": 12.2,
-            "total": 69.3
+            "ability": 24.9,
+            "stability": 11.7,
+            "physics": 19.5,
+            "scenario": 12.6,
+            "total": 68.7
           },
           "mark": ""
         }
@@ -2293,15 +2292,15 @@
       "is_handicap": false,
       "is_international": true,
       "condition": "ダート1200m / 稍重 / 16頭",
-      "confidence": 84.4,
+      "confidence": 82.6,
       "buy_threshold": 87.0,
-      "gap_5_6": 0.2,
+      "gap_5_6": 0.0,
       "caution_notes": [
         "国際戦",
         "多頭数16頭以上",
-        "5-6位僅差(0.2点)"
+        "5-6位僅差(0.0点)"
       ],
-      "skip_reason": "厳選見送り（基準87.0点未満 / 国際戦・多頭数16頭以上・5-6位僅差(0.2点)）",
+      "skip_reason": "厳選見送り（基準87.0点未満 / 国際戦・多頭数16頭以上・5-6位僅差(0.0点)）",
       "rank": "A",
       "action": "SKIP",
       "combo_count": 10,
@@ -2332,11 +2331,11 @@
           "recent_runs": "1着ダ1200 / 1着ダ1200 / 1着ダ1200",
           "distance_untested": false,
           "scores": {
-            "ability": 38.5,
-            "stability": 23.9,
-            "physics": 17.3,
-            "scenario": 11.8,
-            "total": 91.5
+            "ability": 36.2,
+            "stability": 22.5,
+            "physics": 18.5,
+            "scenario": 12.5,
+            "total": 89.7
           },
           "mark": "◎"
         },
@@ -2353,11 +2352,11 @@
           "recent_runs": "1着ダ1400 / 1着ダ1200 / 1着ダ1200",
           "distance_untested": false,
           "scores": {
-            "ability": 38.5,
-            "stability": 22.0,
-            "physics": 18.0,
-            "scenario": 11.8,
-            "total": 90.3
+            "ability": 36.2,
+            "stability": 20.7,
+            "physics": 19.3,
+            "scenario": 12.5,
+            "total": 88.7
           },
           "mark": "○"
         },
@@ -2374,11 +2373,11 @@
           "recent_runs": "1着ダ1200 / 4着ダ1200 / 2着ダ1200",
           "distance_untested": false,
           "scores": {
-            "ability": 36.5,
-            "stability": 23.5,
-            "physics": 17.9,
-            "scenario": 11.8,
-            "total": 89.7
+            "ability": 34.3,
+            "stability": 22.1,
+            "physics": 19.2,
+            "scenario": 12.5,
+            "total": 88.1
           },
           "mark": "▲"
         },
@@ -2395,11 +2394,11 @@
           "recent_runs": "1着ダ1400 / 1着ダ1200 / 1着ダ1200",
           "distance_untested": false,
           "scores": {
-            "ability": 36.2,
-            "stability": 19.3,
-            "physics": 17.9,
-            "scenario": 14.2,
-            "total": 87.6
+            "ability": 34.0,
+            "stability": 18.1,
+            "physics": 19.2,
+            "scenario": 14.8,
+            "total": 86.1
           },
           "mark": "☆"
         },
@@ -2416,34 +2415,13 @@
           "recent_runs": "12着ダ1400 / 6着ダ1200 / 1着ダ1200",
           "distance_untested": false,
           "scores": {
-            "ability": 34.4,
-            "stability": 17.8,
-            "physics": 17.3,
-            "scenario": 14.2,
-            "total": 83.7
+            "ability": 32.3,
+            "stability": 16.7,
+            "physics": 18.5,
+            "scenario": 14.8,
+            "total": 82.3
           },
           "mark": "△1"
-        },
-        {
-          "gate": 3,
-          "number": 6,
-          "name": "ジョーローリット",
-          "sex_age": "牝5",
-          "weight": 55.0,
-          "jockey": "菅原明",
-          "trainer": "栗東中竹",
-          "horse_weight": "494(-8)",
-          "running_style": "逃",
-          "recent_runs": "5着ダ1200 / 2着ダ1200 / 3着ダ1200",
-          "distance_untested": false,
-          "scores": {
-            "ability": 33.6,
-            "stability": 20.8,
-            "physics": 17.3,
-            "scenario": 11.8,
-            "total": 83.5
-          },
-          "mark": "△2"
         },
         {
           "gate": 6,
@@ -2458,11 +2436,32 @@
           "recent_runs": "3着ダ1200 / 6着ダ1200 / 5着ダ1400",
           "distance_untested": false,
           "scores": {
-            "ability": 31.1,
-            "stability": 20.2,
-            "physics": 18.0,
-            "scenario": 14.2,
-            "total": 83.5
+            "ability": 29.2,
+            "stability": 19.0,
+            "physics": 19.3,
+            "scenario": 14.8,
+            "total": 82.3
+          },
+          "mark": "△2"
+        },
+        {
+          "gate": 3,
+          "number": 6,
+          "name": "ジョーローリット",
+          "sex_age": "牝5",
+          "weight": 55.0,
+          "jockey": "菅原明",
+          "trainer": "栗東中竹",
+          "horse_weight": "494(-8)",
+          "running_style": "逃",
+          "recent_runs": "5着ダ1200 / 2着ダ1200 / 3着ダ1200",
+          "distance_untested": false,
+          "scores": {
+            "ability": 31.6,
+            "stability": 19.6,
+            "physics": 18.5,
+            "scenario": 12.5,
+            "total": 82.2
           },
           "mark": ""
         },
@@ -2479,11 +2478,11 @@
           "recent_runs": "12着ダ1200 / 2着ダ1150 / 6着ダ1200",
           "distance_untested": false,
           "scores": {
-            "ability": 30.5,
-            "stability": 19.3,
-            "physics": 17.3,
-            "scenario": 14.2,
-            "total": 81.3
+            "ability": 28.7,
+            "stability": 18.1,
+            "physics": 18.5,
+            "scenario": 14.8,
+            "total": 80.1
           },
           "mark": ""
         },
@@ -2500,11 +2499,11 @@
           "recent_runs": "2着ダ1200 / 7着ダ1200 / 15着ダ1200",
           "distance_untested": false,
           "scores": {
-            "ability": 30.6,
-            "stability": 19.0,
-            "physics": 18.0,
-            "scenario": 11.8,
-            "total": 79.4
+            "ability": 28.8,
+            "stability": 17.9,
+            "physics": 19.3,
+            "scenario": 12.5,
+            "total": 78.5
           },
           "mark": ""
         },
@@ -2521,11 +2520,11 @@
           "recent_runs": "10着ダ1200 / 2着ダ1200 / 7着ダ1200",
           "distance_untested": false,
           "scores": {
-            "ability": 31.7,
-            "stability": 17.8,
-            "physics": 17.3,
-            "scenario": 11.8,
-            "total": 78.6
+            "ability": 29.8,
+            "stability": 16.7,
+            "physics": 18.5,
+            "scenario": 12.5,
+            "total": 77.5
           },
           "mark": ""
         },
@@ -2542,11 +2541,11 @@
           "recent_runs": "16着芝1200 / 1着芝1000 / 11着芝1200",
           "distance_untested": true,
           "scores": {
-            "ability": 33.2,
-            "stability": 15.4,
-            "physics": 15.7,
-            "scenario": 14.2,
-            "total": 78.5
+            "ability": 31.2,
+            "stability": 14.5,
+            "physics": 16.8,
+            "scenario": 14.8,
+            "total": 77.3
           },
           "mark": ""
         },
@@ -2563,11 +2562,11 @@
           "recent_runs": "2着ダ1200 / 5着ダ1400 / 10着ダ1400",
           "distance_untested": false,
           "scores": {
-            "ability": 29.9,
-            "stability": 18.1,
-            "physics": 17.3,
-            "scenario": 11.8,
-            "total": 77.1
+            "ability": 28.1,
+            "stability": 17.0,
+            "physics": 18.5,
+            "scenario": 12.5,
+            "total": 76.1
           },
           "mark": ""
         },
@@ -2584,11 +2583,11 @@
           "recent_runs": "5着芝1200 / 6着芝1200 / 4着芝1200",
           "distance_untested": true,
           "scores": {
-            "ability": 31.8,
-            "stability": 17.8,
-            "physics": 15.0,
-            "scenario": 11.8,
-            "total": 76.4
+            "ability": 29.9,
+            "stability": 16.7,
+            "physics": 16.1,
+            "scenario": 12.5,
+            "total": 75.2
           },
           "mark": ""
         },
@@ -2605,11 +2604,11 @@
           "recent_runs": "5着ダ1200 / 6着ダ1200 / 11着ダ1400",
           "distance_untested": false,
           "scores": {
-            "ability": 27.8,
-            "stability": 15.1,
-            "physics": 18.0,
-            "scenario": 14.2,
-            "total": 75.1
+            "ability": 26.1,
+            "stability": 14.2,
+            "physics": 19.3,
+            "scenario": 14.8,
+            "total": 74.4
           },
           "mark": ""
         },
@@ -2626,11 +2625,11 @@
           "recent_runs": "14着ダ1200 / 1着ダ1200 / 12着ダ1400",
           "distance_untested": false,
           "scores": {
-            "ability": 28.8,
-            "stability": 14.3,
-            "physics": 17.3,
-            "scenario": 11.8,
-            "total": 72.2
+            "ability": 27.1,
+            "stability": 13.4,
+            "physics": 18.5,
+            "scenario": 12.5,
+            "total": 71.5
           },
           "mark": ""
         },
@@ -2647,11 +2646,11 @@
           "recent_runs": "4着芝1200 / 17着芝1200 / 10着芝1200",
           "distance_untested": true,
           "scores": {
-            "ability": 29.0,
-            "stability": 14.3,
-            "physics": 15.7,
-            "scenario": 11.8,
-            "total": 70.8
+            "ability": 27.3,
+            "stability": 13.4,
+            "physics": 16.8,
+            "scenario": 12.5,
+            "total": 70.0
           },
           "mark": ""
         }
@@ -2670,7 +2669,7 @@
       "is_handicap": false,
       "is_international": true,
       "condition": "芝1600m / 良 / 18頭",
-      "confidence": 86.1,
+      "confidence": 84.3,
       "buy_threshold": 87.0,
       "gap_5_6": 0.0,
       "caution_notes": [
@@ -2709,11 +2708,11 @@
           "recent_runs": "2着芝1600 / 1着芝1600",
           "distance_untested": false,
           "scores": {
-            "ability": 38.5,
-            "stability": 23.5,
-            "physics": 18.2,
-            "scenario": 14.2,
-            "total": 94.4
+            "ability": 36.2,
+            "stability": 22.1,
+            "physics": 19.5,
+            "scenario": 14.7,
+            "total": 92.5
           },
           "mark": "◎"
         },
@@ -2730,11 +2729,11 @@
           "recent_runs": "1着芝1600",
           "distance_untested": false,
           "scores": {
-            "ability": 38.5,
-            "stability": 23.5,
-            "physics": 17.3,
-            "scenario": 14.2,
-            "total": 93.5
+            "ability": 36.2,
+            "stability": 22.1,
+            "physics": 18.5,
+            "scenario": 14.7,
+            "total": 91.5
           },
           "mark": "○"
         },
@@ -2751,11 +2750,11 @@
           "recent_runs": "1着芝1400 / 1着芝1200",
           "distance_untested": false,
           "scores": {
-            "ability": 38.5,
-            "stability": 23.9,
-            "physics": 18.2,
-            "scenario": 11.8,
-            "total": 92.4
+            "ability": 36.2,
+            "stability": 22.5,
+            "physics": 19.5,
+            "scenario": 12.6,
+            "total": 90.8
           },
           "mark": "▲"
         },
@@ -2772,11 +2771,11 @@
           "recent_runs": "1着芝1400 / 1着芝1400",
           "distance_untested": false,
           "scores": {
-            "ability": 38.5,
-            "stability": 23.9,
-            "physics": 17.9,
-            "scenario": 11.8,
-            "total": 92.1
+            "ability": 36.2,
+            "stability": 22.5,
+            "physics": 19.2,
+            "scenario": 12.6,
+            "total": 90.5
           },
           "mark": "☆"
         },
@@ -2793,11 +2792,11 @@
           "recent_runs": "3着芝1600 / 1着芝1600",
           "distance_untested": false,
           "scores": {
-            "ability": 38.5,
-            "stability": 23.5,
-            "physics": 18.2,
-            "scenario": 11.8,
-            "total": 92.0
+            "ability": 36.2,
+            "stability": 22.1,
+            "physics": 19.5,
+            "scenario": 12.6,
+            "total": 90.4
           },
           "mark": "△1"
         },
@@ -2814,11 +2813,11 @@
           "recent_runs": "1着芝1600 / 2着芝1400",
           "distance_untested": false,
           "scores": {
-            "ability": 38.5,
-            "stability": 23.5,
-            "physics": 18.2,
-            "scenario": 11.8,
-            "total": 92.0
+            "ability": 36.2,
+            "stability": 22.1,
+            "physics": 19.5,
+            "scenario": 12.6,
+            "total": 90.4
           },
           "mark": "△2"
         },
@@ -2835,11 +2834,11 @@
           "recent_runs": "1着芝1600 / 1着芝1800",
           "distance_untested": false,
           "scores": {
-            "ability": 38.5,
-            "stability": 23.5,
-            "physics": 18.2,
-            "scenario": 11.8,
-            "total": 92.0
+            "ability": 36.2,
+            "stability": 22.1,
+            "physics": 19.5,
+            "scenario": 12.6,
+            "total": 90.4
           },
           "mark": ""
         },
@@ -2856,11 +2855,11 @@
           "recent_runs": "1着芝1600 / 1着芝1800",
           "distance_untested": false,
           "scores": {
-            "ability": 38.5,
-            "stability": 23.5,
-            "physics": 17.3,
-            "scenario": 11.8,
-            "total": 91.1
+            "ability": 36.2,
+            "stability": 22.1,
+            "physics": 18.5,
+            "scenario": 12.6,
+            "total": 89.4
           },
           "mark": ""
         },
@@ -2877,11 +2876,11 @@
           "recent_runs": "2着芝1600 / 1着芝1800",
           "distance_untested": false,
           "scores": {
-            "ability": 38.5,
-            "stability": 23.5,
-            "physics": 17.3,
-            "scenario": 11.8,
-            "total": 91.1
+            "ability": 36.2,
+            "stability": 22.1,
+            "physics": 18.5,
+            "scenario": 12.6,
+            "total": 89.4
           },
           "mark": ""
         },
@@ -2898,11 +2897,11 @@
           "recent_runs": "2着芝1400 / 1着芝1200 / 1着芝1200",
           "distance_untested": false,
           "scores": {
-            "ability": 38.5,
-            "stability": 23.5,
-            "physics": 17.3,
-            "scenario": 11.8,
-            "total": 91.1
+            "ability": 36.2,
+            "stability": 22.1,
+            "physics": 18.5,
+            "scenario": 12.6,
+            "total": 89.4
           },
           "mark": ""
         },
@@ -2919,11 +2918,11 @@
           "recent_runs": "1着芝1400 / 1着芝1400",
           "distance_untested": false,
           "scores": {
-            "ability": 38.5,
-            "stability": 23.5,
-            "physics": 17.3,
-            "scenario": 11.8,
-            "total": 91.1
+            "ability": 36.2,
+            "stability": 22.1,
+            "physics": 18.5,
+            "scenario": 12.6,
+            "total": 89.4
           },
           "mark": ""
         },
@@ -2940,11 +2939,11 @@
           "recent_runs": "1着芝2000 / 1着芝1800 / 2着芝1800",
           "distance_untested": false,
           "scores": {
-            "ability": 38.5,
-            "stability": 23.5,
-            "physics": 17.3,
-            "scenario": 11.8,
-            "total": 91.1
+            "ability": 36.2,
+            "stability": 22.1,
+            "physics": 18.5,
+            "scenario": 12.6,
+            "total": 89.4
           },
           "mark": ""
         },
@@ -2961,11 +2960,11 @@
           "recent_runs": "1着芝1600 / 2着芝1600 / 3着芝1800",
           "distance_untested": false,
           "scores": {
-            "ability": 37.5,
-            "stability": 23.5,
-            "physics": 18.2,
-            "scenario": 11.8,
-            "total": 91.0
+            "ability": 35.2,
+            "stability": 22.1,
+            "physics": 19.5,
+            "scenario": 12.6,
+            "total": 89.4
           },
           "mark": ""
         },
@@ -2982,11 +2981,11 @@
           "recent_runs": "3着芝1600 / 2着芝1600 / 1着芝1800",
           "distance_untested": false,
           "scores": {
-            "ability": 38.3,
-            "stability": 23.5,
-            "physics": 17.3,
-            "scenario": 11.8,
-            "total": 90.9
+            "ability": 36.0,
+            "stability": 22.1,
+            "physics": 18.5,
+            "scenario": 12.6,
+            "total": 89.2
           },
           "mark": ""
         },
@@ -3003,11 +3002,11 @@
           "recent_runs": "5着芝1400 / 2着芝1200 / 1着芝1200",
           "distance_untested": false,
           "scores": {
-            "ability": 37.0,
-            "stability": 23.5,
-            "physics": 17.9,
-            "scenario": 11.8,
-            "total": 90.2
+            "ability": 34.8,
+            "stability": 22.1,
+            "physics": 19.2,
+            "scenario": 12.6,
+            "total": 88.7
           },
           "mark": ""
         },
@@ -3024,11 +3023,11 @@
           "recent_runs": "1着芝1400 / 4着芝1400",
           "distance_untested": false,
           "scores": {
-            "ability": 36.8,
-            "stability": 23.5,
-            "physics": 17.3,
-            "scenario": 11.8,
-            "total": 89.4
+            "ability": 34.6,
+            "stability": 22.1,
+            "physics": 18.5,
+            "scenario": 12.6,
+            "total": 87.8
           },
           "mark": ""
         },
@@ -3045,11 +3044,11 @@
           "recent_runs": "2着芝1800 / 3着芝1800 / 1着芝1800",
           "distance_untested": false,
           "scores": {
-            "ability": 35.5,
-            "stability": 23.9,
-            "physics": 17.3,
-            "scenario": 11.8,
-            "total": 88.5
+            "ability": 33.4,
+            "stability": 22.5,
+            "physics": 18.5,
+            "scenario": 12.6,
+            "total": 87.0
           },
           "mark": ""
         },
@@ -3066,11 +3065,11 @@
           "recent_runs": "7着芝1600 / 5着芝1600 / 1着芝1500",
           "distance_untested": false,
           "scores": {
-            "ability": 33.0,
-            "stability": 21.6,
-            "physics": 17.3,
-            "scenario": 14.2,
-            "total": 86.1
+            "ability": 31.0,
+            "stability": 20.3,
+            "physics": 18.5,
+            "scenario": 14.7,
+            "total": 84.5
           },
           "mark": ""
         }
@@ -3089,7 +3088,7 @@
       "is_handicap": false,
       "is_international": false,
       "condition": "芝1600m / 良 / 15頭",
-      "confidence": 88.3,
+      "confidence": 86.8,
       "buy_threshold": 84.5,
       "gap_5_6": 0.4,
       "caution_notes": [
@@ -3126,11 +3125,11 @@
           "recent_runs": "1着芝1800 / 3着芝2000 / 2着芝2000",
           "distance_untested": false,
           "scores": {
-            "ability": 37.2,
-            "stability": 23.9,
-            "physics": 18.2,
-            "scenario": 13.3,
-            "total": 92.6
+            "ability": 35.0,
+            "stability": 22.5,
+            "physics": 19.5,
+            "scenario": 14.2,
+            "total": 91.2
           },
           "mark": "◎"
         },
@@ -3147,11 +3146,11 @@
           "recent_runs": "1着芝1500 / 4着芝1500 / 2着芝1500",
           "distance_untested": false,
           "scores": {
-            "ability": 36.8,
-            "stability": 23.9,
-            "physics": 18.2,
-            "scenario": 12.3,
-            "total": 91.2
+            "ability": 34.6,
+            "stability": 22.5,
+            "physics": 19.5,
+            "scenario": 13.1,
+            "total": 89.7
           },
           "mark": "○"
         },
@@ -3168,11 +3167,11 @@
           "recent_runs": "1着ダ1400 / 1着ダ1400 / 2着ダ1400",
           "distance_untested": true,
           "scores": {
-            "ability": 38.5,
-            "stability": 23.5,
-            "physics": 15.0,
-            "scenario": 12.3,
-            "total": 89.3
+            "ability": 36.2,
+            "stability": 22.1,
+            "physics": 16.1,
+            "scenario": 13.1,
+            "total": 87.5
           },
           "mark": "▲"
         },
@@ -3189,11 +3188,11 @@
           "recent_runs": "8着芝1600 / 4着芝1800 / 4着芝2000",
           "distance_untested": false,
           "scores": {
-            "ability": 33.5,
-            "stability": 22.0,
-            "physics": 17.3,
-            "scenario": 13.3,
-            "total": 86.1
+            "ability": 31.5,
+            "stability": 20.7,
+            "physics": 18.5,
+            "scenario": 14.2,
+            "total": 84.9
           },
           "mark": "☆"
         },
@@ -3210,11 +3209,11 @@
           "recent_runs": "11着芝2000 / 9着芝1600 / 1着芝1600",
           "distance_untested": false,
           "scores": {
-            "ability": 31.4,
-            "stability": 19.3,
-            "physics": 18.2,
-            "scenario": 13.7,
-            "total": 82.6
+            "ability": 29.5,
+            "stability": 18.1,
+            "physics": 19.5,
+            "scenario": 14.2,
+            "total": 81.3
           },
           "mark": "△1"
         },
@@ -3231,11 +3230,11 @@
           "recent_runs": "14着芝2000 / 1着芝1800 / 9着芝1600",
           "distance_untested": false,
           "scores": {
-            "ability": 32.1,
-            "stability": 18.6,
-            "physics": 17.8,
-            "scenario": 13.7,
-            "total": 82.2
+            "ability": 30.2,
+            "stability": 17.5,
+            "physics": 19.0,
+            "scenario": 14.2,
+            "total": 80.9
           },
           "mark": "△2"
         },
@@ -3252,11 +3251,11 @@
           "recent_runs": "7着芝1500 / 4着芝1800 / 5着芝2000",
           "distance_untested": false,
           "scores": {
-            "ability": 29.9,
-            "stability": 20.2,
-            "physics": 17.8,
-            "scenario": 13.3,
-            "total": 81.2
+            "ability": 28.1,
+            "stability": 19.0,
+            "physics": 19.0,
+            "scenario": 14.2,
+            "total": 80.3
           },
           "mark": ""
         },
@@ -3273,11 +3272,11 @@
           "recent_runs": "8着芝1800 / 3着芝1800 / 5着芝1800",
           "distance_untested": false,
           "scores": {
-            "ability": 29.7,
-            "stability": 17.8,
-            "physics": 17.9,
-            "scenario": 12.7,
-            "total": 78.1
+            "ability": 27.9,
+            "stability": 16.7,
+            "physics": 19.2,
+            "scenario": 13.1,
+            "total": 76.9
           },
           "mark": ""
         },
@@ -3294,11 +3293,11 @@
           "recent_runs": "13着芝1400 / 6着芝1400 / 15着芝1600",
           "distance_untested": false,
           "scores": {
-            "ability": 29.6,
-            "stability": 15.5,
-            "physics": 18.4,
-            "scenario": 12.7,
-            "total": 76.2
+            "ability": 27.8,
+            "stability": 14.6,
+            "physics": 19.7,
+            "scenario": 13.1,
+            "total": 75.2
           },
           "mark": ""
         },
@@ -3315,11 +3314,11 @@
           "recent_runs": "15着芝1800 / 6着芝1600 / 5着芝1800",
           "distance_untested": false,
           "scores": {
-            "ability": 28.8,
-            "stability": 16.3,
-            "physics": 17.3,
-            "scenario": 13.7,
-            "total": 76.1
+            "ability": 27.1,
+            "stability": 15.3,
+            "physics": 18.5,
+            "scenario": 14.2,
+            "total": 75.1
           },
           "mark": ""
         },
@@ -3336,11 +3335,11 @@
           "recent_runs": "15着芝1400 / 13着芝1500 / 7着芝1500",
           "distance_untested": false,
           "scores": {
-            "ability": 28.0,
-            "stability": 15.5,
-            "physics": 17.3,
-            "scenario": 13.3,
-            "total": 74.1
+            "ability": 26.3,
+            "stability": 14.6,
+            "physics": 18.5,
+            "scenario": 14.2,
+            "total": 73.6
           },
           "mark": ""
         },
@@ -3357,11 +3356,11 @@
           "recent_runs": "8着芝1600 / 12着芝1200 / 5着芝1200",
           "distance_untested": false,
           "scores": {
-            "ability": 27.8,
-            "stability": 15.1,
-            "physics": 17.3,
-            "scenario": 12.7,
-            "total": 72.9
+            "ability": 26.1,
+            "stability": 14.2,
+            "physics": 18.5,
+            "scenario": 13.1,
+            "total": 71.9
           },
           "mark": ""
         },
@@ -3378,11 +3377,11 @@
           "recent_runs": "7着芝1600 / 9着ダ1700 / 9着芝1500",
           "distance_untested": false,
           "scores": {
-            "ability": 26.5,
-            "stability": 13.6,
-            "physics": 18.2,
-            "scenario": 13.7,
-            "total": 72.0
+            "ability": 24.9,
+            "stability": 12.8,
+            "physics": 19.5,
+            "scenario": 14.2,
+            "total": 71.4
           },
           "mark": ""
         },
@@ -3399,11 +3398,11 @@
           "recent_runs": "10着芝1400 / 9着芝1800 / 15着芝1800",
           "distance_untested": false,
           "scores": {
-            "ability": 27.4,
-            "stability": 12.0,
-            "physics": 18.2,
-            "scenario": 13.7,
-            "total": 71.3
+            "ability": 25.8,
+            "stability": 11.3,
+            "physics": 19.5,
+            "scenario": 14.2,
+            "total": 70.8
           },
           "mark": ""
         },
@@ -3420,11 +3419,11 @@
           "recent_runs": "16着芝1400 / 17着芝1400 / 9着芝1600",
           "distance_untested": false,
           "scores": {
-            "ability": 27.1,
-            "stability": 12.8,
-            "physics": 17.3,
-            "scenario": 13.7,
-            "total": 70.9
+            "ability": 25.5,
+            "stability": 12.1,
+            "physics": 18.5,
+            "scenario": 14.2,
+            "total": 70.3
           },
           "mark": ""
         }
@@ -3443,15 +3442,15 @@
       "is_handicap": false,
       "is_international": false,
       "condition": "芝1800m / 良 / 16頭",
-      "confidence": 87.3,
+      "confidence": 86.0,
       "buy_threshold": 87.0,
-      "gap_5_6": 1.1,
+      "gap_5_6": 1.3,
       "caution_notes": [
         "多頭数16頭以上"
       ],
-      "skip_reason": "",
-      "rank": "A+",
-      "action": "BUY",
+      "skip_reason": "厳選見送り（基準87.0点未満 / 多頭数16頭以上）",
+      "rank": "A",
+      "action": "SKIP",
       "combo_count": 10,
       "stake_amount": 1000,
       "box_numbers": [
@@ -3480,11 +3479,11 @@
           "recent_runs": "4着芝1600 / 1着芝1600 / 3着芝1600",
           "distance_untested": false,
           "scores": {
-            "ability": 36.7,
-            "stability": 23.9,
-            "physics": 17.3,
-            "scenario": 13.3,
-            "total": 91.2
+            "ability": 34.5,
+            "stability": 22.5,
+            "physics": 18.5,
+            "scenario": 14.2,
+            "total": 89.7
           },
           "mark": "◎"
         },
@@ -3501,11 +3500,11 @@
           "recent_runs": "3着芝1800 / 3着芝1800 / 7着芝1600",
           "distance_untested": false,
           "scores": {
-            "ability": 36.4,
-            "stability": 22.0,
-            "physics": 18.2,
-            "scenario": 13.3,
-            "total": 89.9
+            "ability": 34.2,
+            "stability": 20.7,
+            "physics": 19.5,
+            "scenario": 14.2,
+            "total": 88.6
           },
           "mark": "○"
         },
@@ -3522,11 +3521,11 @@
           "recent_runs": "6着芝1800 / 4着芝2000 / 2着芝1800",
           "distance_untested": false,
           "scores": {
-            "ability": 34.1,
-            "stability": 20.5,
-            "physics": 18.2,
-            "scenario": 13.3,
-            "total": 86.1
+            "ability": 32.1,
+            "stability": 19.3,
+            "physics": 19.5,
+            "scenario": 14.2,
+            "total": 85.1
           },
           "mark": "▲"
         },
@@ -3543,11 +3542,11 @@
           "recent_runs": "5着芝1800 / 6着芝2000 / 7着芝1800",
           "distance_untested": false,
           "scores": {
-            "ability": 34.0,
-            "stability": 20.2,
-            "physics": 18.2,
-            "scenario": 13.7,
-            "total": 86.1
+            "ability": 32.0,
+            "stability": 19.0,
+            "physics": 19.5,
+            "scenario": 14.2,
+            "total": 84.7
           },
           "mark": "☆"
         },
@@ -3564,11 +3563,11 @@
           "recent_runs": "2着芝1800 / 11着芝2000 / 4着芝2000",
           "distance_untested": false,
           "scores": {
-            "ability": 33.5,
-            "stability": 20.4,
-            "physics": 17.3,
-            "scenario": 13.3,
-            "total": 84.5
+            "ability": 31.5,
+            "stability": 19.2,
+            "physics": 18.5,
+            "scenario": 14.2,
+            "total": 83.4
           },
           "mark": "△1"
         },
@@ -3585,11 +3584,11 @@
           "recent_runs": "1着ダ1800 / 3着ダ1600 / 1着ダ1600",
           "distance_untested": true,
           "scores": {
-            "ability": 35.8,
-            "stability": 19.3,
-            "physics": 15.0,
-            "scenario": 13.3,
-            "total": 83.4
+            "ability": 33.7,
+            "stability": 18.1,
+            "physics": 16.1,
+            "scenario": 14.2,
+            "total": 82.1
           },
           "mark": "△2"
         },
@@ -3606,11 +3605,11 @@
           "recent_runs": "7着芝1800 / 1着芝1800 / 2着芝1800",
           "distance_untested": false,
           "scores": {
-            "ability": 33.8,
-            "stability": 18.6,
-            "physics": 17.3,
-            "scenario": 13.7,
-            "total": 83.4
+            "ability": 31.8,
+            "stability": 17.5,
+            "physics": 18.5,
+            "scenario": 14.2,
+            "total": 82.0
           },
           "mark": ""
         },
@@ -3627,11 +3626,11 @@
           "recent_runs": "5着芝1600 / 4着芝1800 / 6着芝2000",
           "distance_untested": false,
           "scores": {
-            "ability": 31.0,
-            "stability": 22.0,
-            "physics": 17.8,
-            "scenario": 12.3,
-            "total": 83.1
+            "ability": 29.1,
+            "stability": 20.7,
+            "physics": 19.0,
+            "scenario": 13.1,
+            "total": 81.9
           },
           "mark": ""
         },
@@ -3648,11 +3647,11 @@
           "recent_runs": "5着芝2000 / 8着芝2000 / 6着芝1800",
           "distance_untested": false,
           "scores": {
-            "ability": 30.9,
-            "stability": 19.0,
-            "physics": 17.9,
-            "scenario": 13.7,
-            "total": 81.5
+            "ability": 29.0,
+            "stability": 17.9,
+            "physics": 19.2,
+            "scenario": 14.2,
+            "total": 80.3
           },
           "mark": ""
         },
@@ -3669,11 +3668,11 @@
           "recent_runs": "7着芝1600 / 4着芝1600 / 9着ダ1700",
           "distance_untested": false,
           "scores": {
-            "ability": 31.9,
-            "stability": 17.8,
-            "physics": 17.3,
-            "scenario": 13.3,
-            "total": 80.3
+            "ability": 30.0,
+            "stability": 16.7,
+            "physics": 18.5,
+            "scenario": 14.2,
+            "total": 79.4
           },
           "mark": ""
         },
@@ -3690,11 +3689,11 @@
           "recent_runs": "4着芝1600 / 6着芝1800 / 7着芝2000",
           "distance_untested": false,
           "scores": {
-            "ability": 32.1,
-            "stability": 17.8,
-            "physics": 17.3,
-            "scenario": 12.7,
-            "total": 79.9
+            "ability": 30.2,
+            "stability": 16.7,
+            "physics": 18.5,
+            "scenario": 13.1,
+            "total": 78.5
           },
           "mark": ""
         },
@@ -3711,11 +3710,11 @@
           "recent_runs": "16着芝2000 / 6着ダ1800 / 3着芝2000",
           "distance_untested": false,
           "scores": {
-            "ability": 29.6,
-            "stability": 17.8,
-            "physics": 18.2,
-            "scenario": 13.3,
-            "total": 78.9
+            "ability": 27.8,
+            "stability": 16.7,
+            "physics": 19.5,
+            "scenario": 14.2,
+            "total": 78.2
           },
           "mark": ""
         },
@@ -3732,11 +3731,11 @@
           "recent_runs": "9着芝2000 / 5着芝1800 / 7着芝1800",
           "distance_untested": false,
           "scores": {
-            "ability": 29.3,
-            "stability": 17.8,
-            "physics": 17.9,
-            "scenario": 12.7,
-            "total": 77.7
+            "ability": 27.5,
+            "stability": 16.7,
+            "physics": 19.2,
+            "scenario": 13.1,
+            "total": 76.5
           },
           "mark": ""
         },
@@ -3753,11 +3752,11 @@
           "recent_runs": "17着芝2000 / 9着芝1800 / 13着芝1400",
           "distance_untested": false,
           "scores": {
-            "ability": 30.1,
-            "stability": 13.9,
-            "physics": 18.2,
-            "scenario": 12.7,
-            "total": 74.9
+            "ability": 28.3,
+            "stability": 13.1,
+            "physics": 19.5,
+            "scenario": 13.1,
+            "total": 74.0
           },
           "mark": ""
         },
@@ -3774,11 +3773,11 @@
           "recent_runs": "9着ダ1700 / 12着芝2000 / 9着ダ1800",
           "distance_untested": false,
           "scores": {
-            "ability": 26.5,
-            "stability": 13.6,
-            "physics": 18.2,
-            "scenario": 13.3,
-            "total": 71.6
+            "ability": 24.9,
+            "stability": 12.8,
+            "physics": 19.5,
+            "scenario": 14.2,
+            "total": 71.4
           },
           "mark": ""
         },
@@ -3795,11 +3794,11 @@
           "recent_runs": "16着ダ1600 / 10着芝1600 / 14着芝1800",
           "distance_untested": false,
           "scores": {
-            "ability": 26.5,
-            "stability": 12.4,
-            "physics": 17.3,
-            "scenario": 13.7,
-            "total": 69.9
+            "ability": 24.9,
+            "stability": 11.7,
+            "physics": 18.5,
+            "scenario": 14.2,
+            "total": 69.3
           },
           "mark": ""
         }
@@ -3818,14 +3817,14 @@
       "is_handicap": true,
       "is_international": false,
       "condition": "芝1600m / 良 / 10頭",
-      "confidence": 84.5,
+      "confidence": 82.9,
       "buy_threshold": 87.0,
-      "gap_5_6": 0.4,
+      "gap_5_6": 0.3,
       "caution_notes": [
         "ハンデ戦",
-        "5-6位僅差(0.4点)"
+        "5-6位僅差(0.3点)"
       ],
-      "skip_reason": "厳選見送り（基準87.0点未満 / ハンデ戦・5-6位僅差(0.4点)）",
+      "skip_reason": "厳選見送り（基準87.0点未満 / ハンデ戦・5-6位僅差(0.3点)）",
       "rank": "A",
       "action": "SKIP",
       "combo_count": 10,
@@ -3856,11 +3855,11 @@
           "recent_runs": "1着芝1600 / 2着芝1800 / 2着芝1600",
           "distance_untested": false,
           "scores": {
-            "ability": 37.6,
-            "stability": 23.5,
-            "physics": 18.2,
-            "scenario": 13.7,
-            "total": 93.0
+            "ability": 35.3,
+            "stability": 22.1,
+            "physics": 19.5,
+            "scenario": 14.6,
+            "total": 91.5
           },
           "mark": "◎"
         },
@@ -3877,11 +3876,11 @@
           "recent_runs": "1着芝1600 / 2着芝1600 / 2着芝1600",
           "distance_untested": false,
           "scores": {
-            "ability": 37.4,
-            "stability": 23.9,
-            "physics": 17.3,
-            "scenario": 13.7,
-            "total": 92.3
+            "ability": 35.2,
+            "stability": 22.5,
+            "physics": 18.5,
+            "scenario": 14.6,
+            "total": 90.8
           },
           "mark": "○"
         },
@@ -3898,11 +3897,11 @@
           "recent_runs": "5着芝1600 / 7着芝1800 / 3着芝1600",
           "distance_untested": false,
           "scores": {
-            "ability": 34.0,
-            "stability": 21.6,
-            "physics": 18.7,
-            "scenario": 12.7,
-            "total": 87.0
+            "ability": 32.0,
+            "stability": 20.3,
+            "physics": 20.0,
+            "scenario": 13.1,
+            "total": 85.4
           },
           "mark": "▲"
         },
@@ -3919,11 +3918,11 @@
           "recent_runs": "10着芝1600 / 12着芝1200 / 1着芝1400",
           "distance_untested": false,
           "scores": {
-            "ability": 35.6,
-            "stability": 18.1,
-            "physics": 17.8,
-            "scenario": 13.7,
-            "total": 85.2
+            "ability": 33.5,
+            "stability": 17.0,
+            "physics": 19.0,
+            "scenario": 14.6,
+            "total": 84.1
           },
           "mark": "☆"
         },
@@ -3940,11 +3939,11 @@
           "recent_runs": "7着芝1600 / 8着芝1800 / 1着芝1600",
           "distance_untested": false,
           "scores": {
-            "ability": 34.4,
-            "stability": 19.8,
-            "physics": 17.3,
-            "scenario": 13.7,
-            "total": 85.2
+            "ability": 32.3,
+            "stability": 18.6,
+            "physics": 18.5,
+            "scenario": 14.6,
+            "total": 84.0
           },
           "mark": "△1"
         },
@@ -3961,11 +3960,11 @@
           "recent_runs": "6着芝1600 / 5着芝1600 / 1着芝1800",
           "distance_untested": false,
           "scores": {
-            "ability": 33.5,
-            "stability": 19.8,
-            "physics": 17.8,
-            "scenario": 13.7,
-            "total": 84.8
+            "ability": 31.5,
+            "stability": 18.6,
+            "physics": 19.0,
+            "scenario": 14.6,
+            "total": 83.7
           },
           "mark": "△2"
         },
@@ -3982,11 +3981,11 @@
           "recent_runs": "3着芝1600 / 6着芝1600 / 1着芝1600",
           "distance_untested": false,
           "scores": {
-            "ability": 33.5,
-            "stability": 19.3,
-            "physics": 17.3,
-            "scenario": 13.7,
-            "total": 83.8
+            "ability": 31.5,
+            "stability": 18.1,
+            "physics": 18.5,
+            "scenario": 14.2,
+            "total": 82.3
           },
           "mark": ""
         },
@@ -4003,11 +4002,11 @@
           "recent_runs": "8着芝1600 / 7着芝1600 / 3着芝1600",
           "distance_untested": false,
           "scores": {
-            "ability": 31.7,
-            "stability": 19.0,
-            "physics": 18.4,
-            "scenario": 13.7,
-            "total": 82.8
+            "ability": 29.8,
+            "stability": 17.9,
+            "physics": 19.7,
+            "scenario": 14.6,
+            "total": 82.0
           },
           "mark": ""
         },
@@ -4024,11 +4023,11 @@
           "recent_runs": "12着芝1200 / 10着芝1200 / 8着芝1200",
           "distance_untested": true,
           "scores": {
-            "ability": 29.5,
-            "stability": 13.6,
-            "physics": 16.4,
-            "scenario": 12.7,
-            "total": 72.2
+            "ability": 27.7,
+            "stability": 12.8,
+            "physics": 17.6,
+            "scenario": 13.1,
+            "total": 71.2
           },
           "mark": ""
         },
@@ -4045,11 +4044,11 @@
           "recent_runs": "6着芝1800 / 5着ダ1400 / 12着ダ1600",
           "distance_untested": false,
           "scores": {
-            "ability": 26.5,
-            "stability": 13.9,
-            "physics": 17.8,
-            "scenario": 12.7,
-            "total": 70.9
+            "ability": 24.9,
+            "stability": 13.1,
+            "physics": 19.0,
+            "scenario": 13.1,
+            "total": 70.1
           },
           "mark": ""
         }
