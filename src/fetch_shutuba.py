@@ -1,16 +1,18 @@
 import csv
+import datetime
 import os
 import re
 import time
-from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import List, Dict, Any, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 import requests
 from bs4 import BeautifulSoup
 
+JST = datetime.timezone(datetime.timedelta(hours=9))
+
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
 }
 
 VENUE_MAP = {
@@ -20,16 +22,53 @@ VENUE_MAP = {
 
 TARGET_RACE_NUMBERS = {9, 10, 11, 12}  # 自動抽出時の対象レース番号（9R〜12R）
 
+OVERSEAS_KEYWORDS = (
+    "アスコット", "ヨーク", "ニューマ", "エプソム", "グッドウ", "サンダウ", "ドンカス",
+    "ロンシャン", "パリロン", "シャンティ", "サンクル", "ドーヴィ", "カラ", "レパーズ",
+    "メイダン", "ドバイ", "キングア", "サウジ", "リヤド", "シャティ", "香港", "ハッピー",
+    "デルマー", "チャーチ", "サンタア", "キーンラ", "ベルモン", "サラトガ", "ブリーダー",
+    "ランドウ", "フレミン", "コーフィ", "ムーニー", "ローズヒ", "海外", "豪", "英", "仏", "愛", "米", "独", "首", "沙",
+)
 
-def fetch_html(url: str) -> Optional[BeautifulSoup]:
-    try:
-        resp = requests.get(url, headers=HEADERS, timeout=15)
-        if resp.status_code != 200:
-            return None
-        resp.encoding = resp.apparent_encoding or "EUC-JP"
-        return BeautifulSoup(resp.text, "html.parser")
-    except Exception:
-        return None
+BABA_LABEL_MAP = {
+    "良": "良",
+    "稍": "稍重",
+    "稍重": "稍重",
+    "重": "重",
+    "不": "不良",
+    "不良": "不良",
+}
+
+
+def _norm_horse_name(name: str) -> str:
+    return re.sub(r"\s+", "", str(name or "")).strip()
+
+
+def _is_overseas_run(p_txt: str) -> bool:
+    t = str(p_txt or "")
+    return any(kw in t for kw in OVERSEAS_KEYWORDS)
+
+
+def fetch_html(url: str, default_enc: str = "euc_jp", retries: int = 3) -> str:
+    """既存ジェミ予想で稼働実績のあるHTML取得・文字コード復元処理"""
+    for i in range(retries):
+        try:
+            res = requests.get(url, headers=HEADERS, timeout=15)
+            if res.status_code >= 400:
+                return ""
+            raw = res.content
+            if b"utf-8" in raw[:1200].lower() or b"utf8" in raw[:1200].lower():
+                return raw.decode("utf-8", errors="replace")
+            for enc in (default_enc, "cp932", "euc_jp", "utf-8"):
+                try:
+                    return raw.decode(enc)
+                except UnicodeDecodeError:
+                    continue
+            return raw.decode(default_enc, errors="replace")
+        except Exception as e:
+            print(f"[RETRY {i + 1}/{retries}] {url}: {e}")
+            time.sleep(1.0)
+    return ""
 
 
 def get_target_race_ids(target_file: Path, date_str: str) -> List[str]:
@@ -43,86 +82,90 @@ def get_target_race_ids(target_file: Path, date_str: str) -> List[str]:
         if manual_ids:
             return manual_ids
 
-    # 2. 手動指定が空なら開催日のレース一覧からJRA 9R〜12Rを自動抽出
-    url = f"https://race.netkeiba.com/top/race_list_sub.html?kaisai_date={date_str}"
-    soup = fetch_html(url)
-    if not soup:
+    # 2. 手動指定が空なら開催日のレース一覧からJRA 9R〜12Rを自動抽出（UTF-8）
+    list_url = f"https://race.netkeiba.com/top/race_list_sub.html?kaisai_date={date_str}"
+    html = fetch_html(list_url, default_enc="utf-8")
+    if not html:
+        print(f"[WARN] {date_str}: レース一覧を取得できませんでした。")
         return []
 
+    r_ids = re.findall(r"race_id=(\d{12})", html)
     found_ids: List[str] = []
     seen = set()
-    for a in soup.select("a[href*='race_id=']"):
-        m = re.search(r"race_id=(\d{12})", a.get("href", ""))
-        if not m:
-            continue
-        rid = m.group(1)
+    for rid in sorted(set(r_ids)):
         venue_code = rid[4:6]
-        race_no = int(rid[10:12])
+        race_no = int(rid[-2:])
         if venue_code in VENUE_MAP and race_no in TARGET_RACE_NUMBERS and rid not in seen:
             seen.add(rid)
             found_ids.append(rid)
 
-    return sorted(found_ids)
+    return found_ids
 
 
-def parse_past_runs(row: Any, race_date: datetime, target_surface: str, target_dist: int) -> Dict[str, Any]:
-    past_cells = row.select("td.Past")
+def _extract_weight(tr_el: Any) -> float:
+    for td_el in tr_el.select("td"):
+        txt = td_el.get_text(strip=True)
+        if re.match(r"^\d{2}\.\d$", txt):
+            val = float(txt)
+            if 48.0 <= val <= 64.0:
+                return val
+    return 56.0
+
+
+def _extract_corner_pass(p_txt: str) -> Tuple[int, int, str]:
+    for m in re.finditer(r"(?<![0-9./-])(\d{1,2}(?:-\d{1,2}){1,3})(?![0-9./-])", str(p_txt or "")):
+        parts = [int(x) for x in m.group(1).split("-")]
+        if all(1 <= x <= 18 for x in parts):
+            return parts[0], parts[-1], m.group(1)
+    return 0, 0, ""
+
+
+def summarize_past_runs(
+    past_runs: List[Dict[str, Any]],
+    corner_positions: List[int],
+    race_date: datetime.datetime,
+    target_surface: str,
+    target_dist: int,
+) -> Dict[str, Any]:
     finishes: List[int] = []
     gaps: List[float] = []
-    front_scores: List[float] = []
     early_1111_count = 0
     same_dist_ok = False
     overseas_missing_gap = False
     days_since_last: Optional[int] = None
 
-    for idx, cell in enumerate(past_cells[:5]):
-        text = cell.get_text(" ", strip=True)
-        if not text:
-            continue
+    for idx, run in enumerate(past_runs[:5]):
+        rk = int(run.get("rank", 0) or 0)
+        if rk > 0:
+            finishes.append(rk)
 
-        # 日付抽出（前走からの休養日数を算出）
         if idx == 0:
-            dm = re.search(r"(\d{4})\.(\d{2})\.(\d{2})", text)
-            if dm:
+            d_str = str(run.get("dateStr", "")).strip()
+            if re.match(r"^\d{4}-\d{2}-\d{2}$", d_str):
                 try:
-                    last_dt = datetime(int(dm.group(1)), int(dm.group(2)), int(dm.group(3)))
+                    last_dt = datetime.datetime.strptime(d_str, "%Y-%m-%d")
                     days_since_last = (race_date - last_dt).days
                 except ValueError:
                     pass
 
-        # 着順抽出
-        num_el = cell.select_one(".Num")
-        if num_el:
-            fm = re.search(r"\d+", num_el.get_text(strip=True))
-            if fm:
-                finishes.append(int(fm.group()))
+        dist_val = int(run.get("dist", 0) or 0)
+        run_surface = "dirt" if bool(run.get("isDirt", False)) else "turf"
+        if dist_val > 0 and run_surface == target_surface and abs(dist_val - target_dist) <= 200:
+            same_dist_ok = True
 
-        # 距離・馬場抽出
-        dist_m = re.search(r"(芝|ダ)(\d{3,4})", text)
-        if dist_m:
-            s_type = "turf" if dist_m.group(1) == "芝" else "dirt"
-            d_val = int(dist_m.group(2))
-            if s_type == target_surface and abs(d_val - target_dist) <= 200:
-                same_dist_ok = True
-
-        # 通過順位抽出（例: 1-1-1-1 や 5-5-4-3）
-        pass_m = re.search(r"\b(\d{1,2}-\d{1,2}(?:-\d{1,2})*)\b", text)
-        if pass_m:
-            parts = [int(x) for x in pass_m.group(1).split("-")]
-            if all(p == 1 for p in parts):
+        pass_str = str(run.get("passStr", "")).strip()
+        if pass_str:
+            parts = [int(x) for x in pass_str.split("-")]
+            if parts and all(p == 1 for p in parts):
                 early_1111_count += 1
-            front_scores.append(sum(parts) / len(parts))
 
-        # 着差抽出（例: (0.3) や (-0.1)）
-        gap_m = re.search(r"\(([+-]?\d+\.\d+)\)", text)
-        if gap_m:
-            gaps.append(float(gap_m.group(1)))
-        elif any(k in text for k in ["海外", "香港", "ドバイ", "仏", "英", "米", "豪", "サウジ"]):
+        if bool(run.get("hasMargin", False)):
+            gaps.append(float(run.get("margin", 0.0)))
+        elif bool(run.get("isOverseas", False)):
             overseas_missing_gap = True
 
-    # 脚質判定
-    if front_scores:
-        avg_pos = sum(front_scores) / len(front_scores)
+    if corner_positions:
+        avg_pos = sum(corner_positions) / len(corner_positions)
         if avg_pos <= 2.2:
             style = "逃"
         elif avg_pos <= 5.5:
@@ -139,8 +182,8 @@ def parse_past_runs(row: Any, race_date: datetime, target_surface: str, target_d
         "gaps": gaps,
         "style": style,
         "early_1111_count": early_1111_count,
-        "distance_untested": not same_dist_ok,
-        "tetsuo_protected": days_since_last is not None and days_since_last >= 90,
+        "distance_untested": (len(past_runs) > 0 and not same_dist_ok),
+        "tetsuo_protected": (days_since_last is not None and days_since_last >= 90),
         "overseas_missing_gap": overseas_missing_gap,
     }
 
@@ -206,79 +249,197 @@ def compute_ver21_raw_scores(
     return ability, stability, physics, scenario
 
 
-def scrape_shutuba_race(race_id: str, race_date: datetime) -> List[Dict[str, Any]]:
-    url = f"https://race.netkeiba.com/race/shutuba_past.html?race_id={race_id}"
-    soup = fetch_html(url)
-    if not soup:
-        return []
+def scrape_shutuba_race(race_id: str, race_date: datetime.datetime) -> Tuple[List[Dict[str, Any]], str]:
+    """通常出馬表(shutuba.html)＋過去5走馬柱(shutuba_past.html)を既存ロジックで結合取得"""
+    url_basic = f"https://race.netkeiba.com/race/shutuba.html?race_id={race_id}"
+    html = fetch_html(url_basic, default_enc="euc_jp")
 
-    race_name_el = soup.select_one(".RaceName")
-    race_name = race_name_el.get_text(strip=True) if race_name_el else f"{int(race_id[10:12])}R"
-    venue = VENUE_MAP.get(race_id[4:6], "JRA")
-    race_no = int(race_id[10:12])
+    url_past = f"https://race.netkeiba.com/race/shutuba_past.html?race_id={race_id}"
+    html_past = fetch_html(url_past, default_enc="euc_jp")
 
-    data01 = soup.select_one(".RaceData01")
-    data01_txt = data01.get_text(" ", strip=True) if data01 else ""
-    data02 = soup.select_one(".RaceData02")
-    data02_txt = data02.get_text(" ", strip=True) if data02 else ""
+    if not html or "HorseList" not in html:
+        html = html_past
 
-    time_m = re.search(r"(\d{2}:\d{2})発走", data01_txt)
-    default_times = {9: "14:25", 10: "15:00", 11: "15:35", 12: "16:10"}
-    start_time = time_m.group(1) if time_m else default_times.get(race_no, "15:00")
+    if not html:
+        return [], "HTML取得失敗"
 
-    sd_m = re.search(r"(芝|ダ)(\d{3,4})m", data01_txt)
-    surface = "turf" if (sd_m and sd_m.group(1) == "芝") else "dirt"
-    distance = int(sd_m.group(2)) if sd_m else 1600
+    soup = BeautifulSoup(html, "html.parser")
 
-    going_m = re.search(r"馬場:(良|稍重|稍|重|不良)", data01_txt)
-    going_raw = going_m.group(1) if going_m else "良"
-    going = "稍重" if going_raw == "稍" else going_raw
+    v_code = race_id[4:6]
+    venue = VENUE_MAP.get(v_code, "JRA")
+    race_no = int(race_id[-2:])
 
-    is_handicap = "ハンデ" in data02_txt
+    r_name_el = soup.select_one(".RaceName")
+    race_name = r_name_el.get_text(strip=True) if r_name_el else f"{race_no}R"
+    race_name = re.sub(r"[\r\n\t]+", "", race_name).strip()
+
+    r_data01 = soup.select_one(".RaceData01")
+    data01_txt = r_data01.get_text(" ", strip=True) if r_data01 else ""
+
+    r_data02 = soup.select_one(".RaceData02")
+    data02_txt = r_data02.get_text(" ", strip=True) if r_data02 else ""
+
+    is_handicap = ("ハンデ" in data02_txt) or ("ハンデ" in race_name)
     is_international = "国際" in data02_txt
 
-    horse_rows = soup.select("table.Shutuba_Past5_Table tr.HorseList")
-    if not horse_rows:
-        return []
+    default_times = {9: "14:25", 10: "15:00", 11: "15:35", 12: "16:10"}
+    m_time = re.search(r"(\d{1,2}:\d{2})\s*発走", data01_txt)
+    start_time = m_time.group(1) if m_time else default_times.get(race_no, "15:00")
+    if len(start_time) == 4:
+        start_time = "0" + start_time
 
-    temp_horses = []
-    for row in horse_rows:
-        # 取消・除外馬をスキップ
-        if "Cancel" in (row.get("class") or []):
+    m_course = re.search(r"(芝|ダ|障)[^\d]*(\d{3,4})m", data01_txt)
+    surface = "turf" if (m_course and m_course.group(1) == "芝") else "dirt"
+    distance = int(m_course.group(2)) if m_course else 1600
+
+    m_baba = re.search(r"馬場[:：]?\s*(良|稍重|稍|重|不良|不)", data01_txt)
+    if not m_baba:
+        m_baba = re.search(r"\s(良|稍重|稍|重|不良|不)(?:\s|$)", data01_txt)
+    going = BABA_LABEL_MAP.get(m_baba.group(1), "良") if m_baba else "良"
+
+    # 過去5走ページから馬名キーで過去成績マップを作成（既存アプリの稼働ロジック）
+    past_map: Dict[str, Dict[str, Any]] = {}
+    if html_past and ("Shutuba_Past5_Table" in html_past or "HorseList" in html_past or "Past" in html_past):
+        soup_past = BeautifulSoup(html_past, "html.parser")
+        past_rows = soup_past.select("table.Shutuba_Past5_Table tbody tr, table.Shutuba_Past5_Table tr, tr.HorseList")
+        for ptr in past_rows:
+            p_name_el = ptr.select_one(".Horse02 a, .HorseName a, .Horse_Name a, .HorseName, .Horse_Info a")
+            p_name = p_name_el.get_text(strip=True) if p_name_el else ""
+            p_name_key = _norm_horse_name(p_name)
+            if not p_name_key:
+                continue
+
+            p_runs: List[Dict[str, Any]] = []
+            c_pos: List[int] = []
+            for p_td in ptr.select("td.Past")[:5]:
+                p_txt = p_td.get_text(" ", strip=True)
+                if not p_txt or len(p_txt) < 6:
+                    continue
+
+                rank_num = 0
+                rank_el = p_td.select_one(".Num")
+                if rank_el and rank_el.get_text(strip=True).isdigit():
+                    rank_num = int(rank_el.get_text(strip=True))
+                else:
+                    d1_spans = p_td.select(".Data01 span")
+                    if len(d1_spans) >= 2 and d1_spans[1].get_text(strip=True).isdigit():
+                        rank_num = int(d1_spans[1].get_text(strip=True))
+
+                m_dist = re.search(r"(芝|ダ|障)\s*(\d{3,4})", p_txt)
+                is_dirt_run = (m_dist.group(1) == "ダ") if m_dist else ("ダ" in p_txt)
+                dist_val = int(m_dist.group(2)) if m_dist else 0
+
+                m_margin = re.search(r"\((-?\d\.\d)\)", p_txt)
+                has_margin = m_margin is not None
+                margin_val = float(m_margin.group(1)) if m_margin else 0.0
+
+                pass1_val, pass4_val, pass_str = _extract_corner_pass(p_txt)
+                if pass1_val > 0:
+                    c_pos.append(pass1_val)
+
+                m_pdate = re.search(r"(\d{4})\.(\d{2})\.(\d{2})", p_txt)
+                run_date_str = f"{m_pdate.group(1)}-{m_pdate.group(2)}-{m_pdate.group(3)}" if m_pdate else ""
+
+                p_runs.append({
+                    "rank": rank_num if rank_num > 0 else 6,
+                    "dist": dist_val,
+                    "isDirt": is_dirt_run,
+                    "margin": margin_val,
+                    "hasMargin": has_margin,
+                    "pass1": pass1_val,
+                    "pass4": pass4_val,
+                    "passStr": pass_str,
+                    "isOverseas": _is_overseas_run(p_txt),
+                    "dateStr": run_date_str,
+                })
+
+            if p_runs:
+                past_map[p_name_key] = {
+                    "pastRuns": p_runs,
+                    "corner_positions": c_pos,
+                }
+
+    # 通常出馬表から出走馬一覧を抽出
+    raw_rows_data: List[Dict[str, Any]] = []
+    seen_names = set()
+    rows = soup.select("tr.HorseList")
+    has_official_umaban = False
+
+    for tr in rows:
+        if "Cancel" in (tr.get("class") or []) or "除外" in tr.get_text() or "取消" in tr.get_text():
             continue
 
-        gate_el = row.select_one("td[class^='Waku']")
-        umaban_el = row.select_one("td.Umaban")
-        if not gate_el or not umaban_el:
+        name_el = tr.select_one(".HorseName a, .Horse_Name a, .HorseName")
+        h_name = name_el.get_text(strip=True) if name_el else ""
+        if not h_name or h_name in seen_names:
             continue
+        seen_names.add(h_name)
 
-        gate_digits = re.sub(r"[^\d]", "", gate_el.get_text(strip=True))
-        num_digits = re.sub(r"[^\d]", "", umaban_el.get_text(strip=True))
-        if not gate_digits or not num_digits:
-            continue
+        if len(raw_rows_data) >= 18:
+            break
 
-        name_el = row.select_one(".Horse02 a") or row.select_one(".HorseName a")
-        horse_name = name_el.get_text(strip=True) if name_el else f"馬{num_digits}"
+        uma_td = tr.select_one("td[class*='Umaban']")
+        uma_txt = uma_td.get_text(strip=True) if uma_td else ""
+        if uma_txt.isdigit() and 1 <= int(uma_txt) <= 18:
+            umaban = int(uma_txt)
+            has_official_umaban = True
+        else:
+            umaban = 0
 
-        jockey_el = row.select_one(".Jockey a")
+        waku_td = tr.select_one("td[class*='Waku']")
+        waku_txt = waku_td.get_text(strip=True) if waku_td else ""
+        waku = int(waku_txt) if (waku_txt.isdigit() and 1 <= int(waku_txt) <= 8) else 0
+
+        jockey_el = tr.select_one(".Jockey a, .Jockey")
         jockey = jockey_el.get_text(strip=True) if jockey_el else "未定"
+        jockey = re.sub(r"[▲△☆◇★\s]+", "", jockey)[:6] or "未定"
 
-        # 斤量抽出（40.0〜62.9の小数パターン）
-        w_m = re.search(r"\b(5\d\.\d|6[0-2]\.\d|4\d\.\d)\b", row.get_text(" ", strip=True))
-        weight = float(w_m.group(1)) if w_m else 56.0
+        weight_kg = _extract_weight(tr)
 
-        past = parse_past_runs(row, race_date, surface, distance)
-        temp_horses.append({
-            "gate": int(gate_digits),
-            "number": int(num_digits),
-            "horse_name": horse_name,
+        h_name_key = _norm_horse_name(h_name)
+        p_info = past_map.get(h_name_key, {"pastRuns": [], "corner_positions": []})
+
+        raw_rows_data.append({
+            "umaban": umaban,
+            "waku": waku,
+            "name": h_name,
             "jockey": jockey,
-            "weight": weight,
-            "past": past,
+            "weight": weight_kg,
+            "pastRuns": p_info["pastRuns"],
+            "corner_positions": p_info["corner_positions"],
         })
 
-    if not temp_horses:
-        return []
+    if len(raw_rows_data) < 5:
+        return [], f"出走頭数不足 ({len(raw_rows_data)}頭)"
+
+    official_uma_cnt = sum(1 for item in raw_rows_data if 1 <= item["umaban"] <= 18)
+    if (not has_official_umaban) or (official_uma_cnt < len(raw_rows_data)):
+        return [], "枠順未確定（正式馬番なし）"
+
+    # 各馬の過去5走サマリとペース推定
+    temp_horses = []
+    matched_past_cnt = 0
+    for idx, item in enumerate(raw_rows_data, 1):
+        umaban = item["umaban"] if 1 <= item["umaban"] <= 18 else idx
+        waku = item["waku"] if 1 <= item["waku"] <= 8 else min(8, (umaban - 1) // 2 + 1)
+        if item["pastRuns"]:
+            matched_past_cnt += 1
+
+        past = summarize_past_runs(
+            item["pastRuns"],
+            item["corner_positions"],
+            race_date,
+            surface,
+            distance,
+        )
+        temp_horses.append({
+            "gate": waku,
+            "number": umaban,
+            "horse_name": item["name"],
+            "jockey": item["jockey"],
+            "weight": item["weight"],
+            "past": past,
+        })
 
     field_size = len(temp_horses)
     escapers = sum(1 for h in temp_horses if h["past"]["style"] == "逃")
@@ -321,7 +482,7 @@ def scrape_shutuba_race(race_id: str, race_date: datetime) -> List[Dict[str, Any
             "adjustment": 0.0,
         })
 
-    return records
+    return records, f"{venue}{race_no}R {race_name} / 過去走紐づけ:{matched_past_cnt}/{field_size}頭"
 
 
 def sync_results_input_csv(results_csv: Path, race_ids: List[str]) -> None:
@@ -360,14 +521,13 @@ def sync_results_input_csv(results_csv: Path, race_ids: List[str]) -> None:
 
 def main() -> None:
     base = Path(__file__).resolve().parent.parent
-    jst = timezone(timedelta(hours=9))
-    now_jst = datetime.now(jst)
+    now_jst = datetime.datetime.now(JST)
 
     date_str = os.environ.get("TARGET_DATE", "").strip()
     if not re.fullmatch(r"\d{8}", date_str):
         date_str = now_jst.strftime("%Y%m%d")
 
-    race_date = datetime.strptime(date_str, "%Y%m%d")
+    race_date = datetime.datetime.strptime(date_str, "%Y%m%d")
     race_ids = get_target_race_ids(base / "data" / "target_races.txt", date_str)
 
     if not race_ids:
@@ -378,14 +538,14 @@ def main() -> None:
     fetched_race_ids: List[str] = []
 
     for rid in race_ids:
-        recs = scrape_shutuba_race(rid, race_date)
+        recs, detail = scrape_shutuba_race(rid, race_date)
         if recs:
             all_records.extend(recs)
             fetched_race_ids.append(rid)
-            print(f"[OK] {rid}: {len(recs)}頭を取得")
+            print(f"[OK] {rid}: {len(recs)}頭を取得 ({detail})")
         else:
-            print(f"[SKIP] {rid}: 出馬表を取得できませんでした")
-        time.sleep(1.5)  # サーバー負荷軽減のための待機
+            print(f"[SKIP] {rid}: 取得スキップ ({detail})")
+        time.sleep(0.5)
 
     if not all_records:
         print("[INFO] 有効な出馬表が0件のため既存CSVを保持します。")
