@@ -1,15 +1,771 @@
 {
   "version": "JEMI-YOSOU-2-AUTO-V2.1",
-  "total_races": 2,
+  "total_races": 12,
   "races": [
     {
-      "race_id": "20261213_CK10",
-      "race_name": "犬山特別",
+      "race_id": "202607040409",
+      "race_name": "西尾特別",
       "venue": "中京",
-      "race_no": 10,
-      "start_time": "14:35",
-      "condition": "ダート1800m / 稍重 / 15頭",
-      "confidence": 85.2,
+      "race_no": 9,
+      "start_time": "14:00",
+      "condition": "芝2000m / 良 / 17頭",
+      "confidence": 87.4,
+      "rank": "A+",
+      "action": "BUY",
+      "penalties_applied": 0.0,
+      "scenarios": {
+        "high": 30,
+        "average": 50,
+        "slow": 20
+      },
+      "box_numbers": [
+        2,
+        3,
+        4,
+        7,
+        11
+      ],
+      "combo_count": 10,
+      "stake_amount": 1000,
+      "combos": [
+        [
+          2,
+          3,
+          4
+        ],
+        [
+          2,
+          3,
+          7
+        ],
+        [
+          2,
+          3,
+          11
+        ],
+        [
+          2,
+          4,
+          7
+        ],
+        [
+          2,
+          4,
+          11
+        ],
+        [
+          2,
+          7,
+          11
+        ],
+        [
+          3,
+          4,
+          7
+        ],
+        [
+          3,
+          4,
+          11
+        ],
+        [
+          3,
+          7,
+          11
+        ],
+        [
+          4,
+          7,
+          11
+        ]
+      ],
+      "horses": [
+        {
+          "gate": 1,
+          "number": 2,
+          "name": "ダイチノナポリ",
+          "jockey": "高倉",
+          "weight": 55.0,
+          "style": "先",
+          "scores": {
+            "ability": 36.8,
+            "stability": 23.5,
+            "physics": 17.9,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 91.7
+          },
+          "tags": [],
+          "mark": "◎"
+        },
+        {
+          "gate": 6,
+          "number": 11,
+          "name": "カトマンズゴールド",
+          "jockey": "亀田",
+          "weight": 55.0,
+          "style": "先",
+          "scores": {
+            "ability": 34.8,
+            "stability": 21.6,
+            "physics": 17.3,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 87.2
+          },
+          "tags": [
+            "鉄砲保護"
+          ],
+          "mark": "○"
+        },
+        {
+          "gate": 2,
+          "number": 3,
+          "name": "サッポロイクコ",
+          "jockey": "菊沢",
+          "weight": 55.0,
+          "style": "差",
+          "scores": {
+            "ability": 35.1,
+            "stability": 20.4,
+            "physics": 17.9,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 86.9
+          },
+          "tags": [],
+          "mark": "▲"
+        },
+        {
+          "gate": 4,
+          "number": 7,
+          "name": "サトノレクタス",
+          "jockey": "荻野琢",
+          "weight": 55.0,
+          "style": "追",
+          "scores": {
+            "ability": 32.5,
+            "stability": 23.5,
+            "physics": 17.9,
+            "scenario": 12.5,
+            "adjustment": 0.0,
+            "total": 86.4
+          },
+          "tags": [
+            "鉄砲保護"
+          ],
+          "mark": "☆"
+        },
+        {
+          "gate": 2,
+          "number": 4,
+          "name": "エイシンウィスパー",
+          "jockey": "鮫島駿",
+          "weight": 55.0,
+          "style": "逃",
+          "scores": {
+            "ability": 32.4,
+            "stability": 22.0,
+            "physics": 17.9,
+            "scenario": 12.5,
+            "adjustment": 0.0,
+            "total": 84.8
+          },
+          "tags": [],
+          "mark": "△1"
+        },
+        {
+          "gate": 3,
+          "number": 5,
+          "name": "ウィンターガーデン",
+          "jockey": "丸山",
+          "weight": 56.0,
+          "style": "差",
+          "scores": {
+            "ability": 31.6,
+            "stability": 20.5,
+            "physics": 17.9,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 83.5
+          },
+          "tags": [],
+          "mark": "△2"
+        },
+        {
+          "gate": 6,
+          "number": 12,
+          "name": "ムーンストラック",
+          "jockey": "丸田",
+          "weight": 56.0,
+          "style": "差",
+          "scores": {
+            "ability": 33.1,
+            "stability": 19.0,
+            "physics": 17.3,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 82.9
+          },
+          "tags": [],
+          "mark": "△3"
+        },
+        {
+          "gate": 5,
+          "number": 9,
+          "name": "バースデイフライト",
+          "jockey": "松本",
+          "weight": 55.0,
+          "style": "差",
+          "scores": {
+            "ability": 32.7,
+            "stability": 19.3,
+            "physics": 17.3,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 82.8
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 8,
+          "number": 16,
+          "name": "ワダツミ",
+          "jockey": "西塚",
+          "weight": 55.0,
+          "style": "追",
+          "scores": {
+            "ability": 33.1,
+            "stability": 19.3,
+            "physics": 17.3,
+            "scenario": 12.5,
+            "adjustment": 0.0,
+            "total": 82.2
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 4,
+          "number": 8,
+          "name": "エイカイコバチ",
+          "jockey": "小崎",
+          "weight": 55.0,
+          "style": "差",
+          "scores": {
+            "ability": 31.8,
+            "stability": 18.6,
+            "physics": 17.9,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 81.8
+          },
+          "tags": [
+            "鉄砲保護"
+          ],
+          "mark": "—"
+        },
+        {
+          "gate": 8,
+          "number": 17,
+          "name": "サウンドファミリエ",
+          "jockey": "河原田",
+          "weight": 55.0,
+          "style": "差",
+          "scores": {
+            "ability": 31.7,
+            "stability": 19.3,
+            "physics": 17.3,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 81.8
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 5,
+          "number": 10,
+          "name": "ノーザンタイタン",
+          "jockey": "富田",
+          "weight": 55.0,
+          "style": "差",
+          "scores": {
+            "ability": 31.2,
+            "stability": 19.0,
+            "physics": 17.3,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 81.0
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 7,
+          "number": 13,
+          "name": "ストロベリーツリー",
+          "jockey": "角田和",
+          "weight": 55.0,
+          "style": "先",
+          "scores": {
+            "ability": 30.6,
+            "stability": 19.3,
+            "physics": 17.3,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 80.7
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 7,
+          "number": 14,
+          "name": "インテンスゲイズ",
+          "jockey": "石神道",
+          "weight": 55.0,
+          "style": "差",
+          "scores": {
+            "ability": 31.8,
+            "stability": 17.8,
+            "physics": 17.3,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 80.4
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 3,
+          "number": 6,
+          "name": "ゼータレティクル",
+          "jockey": "国分優",
+          "weight": 55.0,
+          "style": "差",
+          "scores": {
+            "ability": 31.7,
+            "stability": 16.3,
+            "physics": 17.9,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 79.4
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 1,
+          "number": 1,
+          "name": "オリーボーレン",
+          "jockey": "永島",
+          "weight": 56.0,
+          "style": "先",
+          "scores": {
+            "ability": 29.4,
+            "stability": 18.1,
+            "physics": 17.9,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 78.9
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 8,
+          "number": 15,
+          "name": "リトルスカーレット",
+          "jockey": "酒井",
+          "weight": 56.0,
+          "style": "差",
+          "scores": {
+            "ability": 29.4,
+            "stability": 15.1,
+            "physics": 17.3,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 75.3
+          },
+          "tags": [],
+          "mark": "—"
+        }
+      ]
+    },
+    {
+      "race_id": "202606050409",
+      "race_name": "霞ケ浦特別",
+      "venue": "中山",
+      "race_no": 9,
+      "start_time": "14:10",
+      "condition": "芝1800m / 良 / 15頭",
+      "confidence": 88.5,
+      "rank": "A+",
+      "action": "BUY",
+      "penalties_applied": 0.0,
+      "scenarios": {
+        "high": 30,
+        "average": 50,
+        "slow": 20
+      },
+      "box_numbers": [
+        7,
+        9,
+        10,
+        13,
+        14
+      ],
+      "combo_count": 10,
+      "stake_amount": 1000,
+      "combos": [
+        [
+          7,
+          9,
+          10
+        ],
+        [
+          7,
+          9,
+          13
+        ],
+        [
+          7,
+          9,
+          14
+        ],
+        [
+          7,
+          10,
+          13
+        ],
+        [
+          7,
+          10,
+          14
+        ],
+        [
+          7,
+          13,
+          14
+        ],
+        [
+          9,
+          10,
+          13
+        ],
+        [
+          9,
+          10,
+          14
+        ],
+        [
+          9,
+          13,
+          14
+        ],
+        [
+          10,
+          13,
+          14
+        ]
+      ],
+      "horses": [
+        {
+          "gate": 7,
+          "number": 13,
+          "name": "フリーヤ",
+          "jockey": "横山武",
+          "weight": 55.0,
+          "style": "差",
+          "scores": {
+            "ability": 37.0,
+            "stability": 23.5,
+            "physics": 17.3,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 91.3
+          },
+          "tags": [],
+          "mark": "◎"
+        },
+        {
+          "gate": 4,
+          "number": 7,
+          "name": "ミッドセンチュリー",
+          "jockey": "嶋田",
+          "weight": 58.0,
+          "style": "差",
+          "scores": {
+            "ability": 35.2,
+            "stability": 23.5,
+            "physics": 17.9,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 90.1
+          },
+          "tags": [],
+          "mark": "○"
+        },
+        {
+          "gate": 8,
+          "number": 14,
+          "name": "ドッグウッド",
+          "jockey": "マーカンド",
+          "weight": 57.0,
+          "style": "差",
+          "scores": {
+            "ability": 33.9,
+            "stability": 23.5,
+            "physics": 17.3,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 88.2
+          },
+          "tags": [],
+          "mark": "▲"
+        },
+        {
+          "gate": 5,
+          "number": 9,
+          "name": "ワザモノ",
+          "jockey": "丹内",
+          "weight": 58.0,
+          "style": "差",
+          "scores": {
+            "ability": 35.6,
+            "stability": 21.6,
+            "physics": 17.3,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 88.0
+          },
+          "tags": [
+            "鉄砲保護"
+          ],
+          "mark": "☆"
+        },
+        {
+          "gate": 6,
+          "number": 10,
+          "name": "ヤマニンガラッシア",
+          "jockey": "大野",
+          "weight": 58.0,
+          "style": "先",
+          "scores": {
+            "ability": 32.4,
+            "stability": 21.6,
+            "physics": 17.3,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 84.8
+          },
+          "tags": [
+            "鉄砲保護"
+          ],
+          "mark": "△1"
+        },
+        {
+          "gate": 3,
+          "number": 5,
+          "name": "ウィンターベル",
+          "jockey": "プーシャン",
+          "weight": 58.0,
+          "style": "先",
+          "scores": {
+            "ability": 32.5,
+            "stability": 19.8,
+            "physics": 17.9,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 83.7
+          },
+          "tags": [],
+          "mark": "△2"
+        },
+        {
+          "gate": 3,
+          "number": 4,
+          "name": "スワローシチー",
+          "jockey": "杉原",
+          "weight": 58.0,
+          "style": "追",
+          "scores": {
+            "ability": 32.6,
+            "stability": 19.0,
+            "physics": 17.9,
+            "scenario": 12.5,
+            "adjustment": 0.0,
+            "total": 82.0
+          },
+          "tags": [],
+          "mark": "△3"
+        },
+        {
+          "gate": 6,
+          "number": 11,
+          "name": "ウェイクフィールド",
+          "jockey": "田辺",
+          "weight": 57.0,
+          "style": "逃",
+          "scores": {
+            "ability": 33.8,
+            "stability": 18.1,
+            "physics": 17.3,
+            "scenario": 12.5,
+            "adjustment": 0.0,
+            "total": 81.7
+          },
+          "tags": [
+            "1-1-1-1先行"
+          ],
+          "mark": "—"
+        },
+        {
+          "gate": 1,
+          "number": 1,
+          "name": "スタニングヴュー",
+          "jockey": "伊藤",
+          "weight": 56.0,
+          "style": "先",
+          "scores": {
+            "ability": 31.0,
+            "stability": 19.0,
+            "physics": 17.9,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 81.4
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 4,
+          "number": 6,
+          "name": "カクウチ",
+          "jockey": "秋山稔",
+          "weight": 57.0,
+          "style": "先",
+          "scores": {
+            "ability": 30.9,
+            "stability": 17.5,
+            "physics": 17.9,
+            "scenario": 14.5,
+            "adjustment": 0.0,
+            "total": 80.8
+          },
+          "tags": [
+            "1-1-1-1先行"
+          ],
+          "mark": "—"
+        },
+        {
+          "gate": 2,
+          "number": 2,
+          "name": "マイネルフォルツァ",
+          "jockey": "石橋脩",
+          "weight": 58.0,
+          "style": "差",
+          "scores": {
+            "ability": 30.6,
+            "stability": 18.6,
+            "physics": 17.9,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 80.6
+          },
+          "tags": [
+            "鉄砲保護"
+          ],
+          "mark": "—"
+        },
+        {
+          "gate": 7,
+          "number": 12,
+          "name": "ペッレグリーニ",
+          "jockey": "木幡巧",
+          "weight": 58.0,
+          "style": "差",
+          "scores": {
+            "ability": 28.4,
+            "stability": 18.0,
+            "physics": 17.3,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 77.2
+          },
+          "tags": [
+            "鉄砲保護"
+          ],
+          "mark": "—"
+        },
+        {
+          "gate": 8,
+          "number": 15,
+          "name": "キーウェーブ",
+          "jockey": "古川吉",
+          "weight": 58.0,
+          "style": "差",
+          "scores": {
+            "ability": 28.4,
+            "stability": 17.8,
+            "physics": 17.3,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 77.0
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 5,
+          "number": 8,
+          "name": "メランジェ",
+          "jockey": "原",
+          "weight": 56.0,
+          "style": "追",
+          "scores": {
+            "ability": 30.3,
+            "stability": 16.3,
+            "physics": 17.3,
+            "scenario": 12.5,
+            "adjustment": 0.0,
+            "total": 76.4
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 2,
+          "number": 3,
+          "name": "バセリーナ",
+          "jockey": "柴田大",
+          "weight": 58.0,
+          "style": "追",
+          "scores": {
+            "ability": 27.8,
+            "stability": 18.0,
+            "physics": 17.9,
+            "scenario": 12.5,
+            "adjustment": 0.0,
+            "total": 76.2
+          },
+          "tags": [
+            "鉄砲保護"
+          ],
+          "mark": "—"
+        }
+      ]
+    },
+    {
+      "race_id": "202609050409",
+      "race_name": "オリオンS",
+      "venue": "阪神",
+      "race_no": 9,
+      "start_time": "14:20",
+      "condition": "芝2200m / 良 / 9頭",
+      "confidence": 89.0,
       "rank": "A+",
       "action": "BUY",
       "penalties_applied": 0.0,
@@ -20,8 +776,258 @@
       },
       "box_numbers": [
         1,
+        2,
+        4,
+        6,
+        9
+      ],
+      "combo_count": 10,
+      "stake_amount": 1000,
+      "combos": [
+        [
+          1,
+          2,
+          4
+        ],
+        [
+          1,
+          2,
+          6
+        ],
+        [
+          1,
+          2,
+          9
+        ],
+        [
+          1,
+          4,
+          6
+        ],
+        [
+          1,
+          4,
+          9
+        ],
+        [
+          1,
+          6,
+          9
+        ],
+        [
+          2,
+          4,
+          6
+        ],
+        [
+          2,
+          4,
+          9
+        ],
+        [
+          2,
+          6,
+          9
+        ],
+        [
+          4,
+          6,
+          9
+        ]
+      ],
+      "horses": [
+        {
+          "gate": 6,
+          "number": 6,
+          "name": "ブラックオリンピア",
+          "jockey": "川田",
+          "weight": 56.0,
+          "style": "先",
+          "scores": {
+            "ability": 38.5,
+            "stability": 23.5,
+            "physics": 17.3,
+            "scenario": 14.4,
+            "adjustment": 0.0,
+            "total": 93.7
+          },
+          "tags": [],
+          "mark": "◎"
+        },
+        {
+          "gate": 1,
+          "number": 1,
+          "name": "チェルヴァーラ",
+          "jockey": "西村淳",
+          "weight": 56.0,
+          "style": "差",
+          "scores": {
+            "ability": 38.5,
+            "stability": 23.5,
+            "physics": 17.9,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 91.9
+          },
+          "tags": [],
+          "mark": "○"
+        },
+        {
+          "gate": 4,
+          "number": 4,
+          "name": "サトノソティラス",
+          "jockey": "松山",
+          "weight": 58.0,
+          "style": "差",
+          "scores": {
+            "ability": 36.2,
+            "stability": 23.5,
+            "physics": 17.9,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 89.6
+          },
+          "tags": [
+            "鉄砲保護"
+          ],
+          "mark": "▲"
+        },
+        {
+          "gate": 8,
+          "number": 9,
+          "name": "サダムオプシス",
+          "jockey": "幸",
+          "weight": 58.0,
+          "style": "追",
+          "scores": {
+            "ability": 33.0,
+            "stability": 23.5,
+            "physics": 17.3,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 85.8
+          },
+          "tags": [
+            "鉄砲保護"
+          ],
+          "mark": "☆"
+        },
+        {
+          "gate": 2,
+          "number": 2,
+          "name": "ショウナンサムデイ",
+          "jockey": "池添",
+          "weight": 56.0,
+          "style": "先",
+          "scores": {
+            "ability": 32.7,
+            "stability": 20.5,
+            "physics": 17.9,
+            "scenario": 14.4,
+            "adjustment": 0.0,
+            "total": 85.5
+          },
+          "tags": [],
+          "mark": "△1"
+        },
+        {
+          "gate": 5,
+          "number": 5,
+          "name": "カエルム",
+          "jockey": "津村",
+          "weight": 58.0,
+          "style": "追",
+          "scores": {
+            "ability": 31.8,
+            "stability": 18.0,
+            "physics": 17.3,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 79.1
+          },
+          "tags": [
+            "鉄砲保護"
+          ],
+          "mark": "△2"
+        },
+        {
+          "gate": 7,
+          "number": 7,
+          "name": "ピンクジン",
+          "jockey": "佐々木",
+          "weight": 56.0,
+          "style": "差",
+          "scores": {
+            "ability": 29.5,
+            "stability": 18.0,
+            "physics": 17.3,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 76.8
+          },
+          "tags": [
+            "鉄砲保護"
+          ],
+          "mark": "△3"
+        },
+        {
+          "gate": 3,
+          "number": 3,
+          "name": "キントリヒ",
+          "jockey": "田口",
+          "weight": 58.0,
+          "style": "差",
+          "scores": {
+            "ability": 28.3,
+            "stability": 15.1,
+            "physics": 17.9,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 73.3
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 8,
+          "number": 8,
+          "name": "ボンドロア",
+          "jockey": "横山典",
+          "weight": 58.0,
+          "style": "先",
+          "scores": {
+            "ability": 27.9,
+            "stability": 13.9,
+            "physics": 15.5,
+            "scenario": 14.4,
+            "adjustment": 0.0,
+            "total": 71.7
+          },
+          "tags": [],
+          "mark": "—"
+        }
+      ]
+    },
+    {
+      "race_id": "202607040410",
+      "race_name": "犬山特別",
+      "venue": "中京",
+      "race_no": 10,
+      "start_time": "14:35",
+      "condition": "ダート1800m / 稍重 / 15頭",
+      "confidence": 88.2,
+      "rank": "A+",
+      "action": "BUY",
+      "penalties_applied": 0.0,
+      "scenarios": {
+        "high": 30,
+        "average": 50,
+        "slow": 20
+      },
+      "box_numbers": [
         6,
         7,
+        9,
         10,
         13
       ],
@@ -29,34 +1035,9 @@
       "stake_amount": 1000,
       "combos": [
         [
-          1,
           6,
-          7
-        ],
-        [
-          1,
-          6,
-          10
-        ],
-        [
-          1,
-          6,
-          13
-        ],
-        [
-          1,
           7,
-          10
-        ],
-        [
-          1,
-          7,
-          13
-        ],
-        [
-          1,
-          10,
-          13
+          9
         ],
         [
           6,
@@ -66,6 +1047,16 @@
         [
           6,
           7,
+          13
+        ],
+        [
+          6,
+          9,
+          10
+        ],
+        [
+          6,
+          9,
           13
         ],
         [
@@ -75,47 +1066,26 @@
         ],
         [
           7,
+          9,
+          10
+        ],
+        [
+          7,
+          9,
+          13
+        ],
+        [
+          7,
+          10,
+          13
+        ],
+        [
+          9,
           10,
           13
         ]
       ],
       "horses": [
-        {
-          "gate": 7,
-          "number": 13,
-          "name": "アトモス",
-          "jockey": "角田和",
-          "weight": 57.0,
-          "style": "先",
-          "scores": {
-            "ability": 36.0,
-            "stability": 23.0,
-            "physics": 15.0,
-            "scenario": 14.0,
-            "adjustment": 0.0,
-            "total": 88.0
-          },
-          "tags": [],
-          "mark": "◎"
-        },
-        {
-          "gate": 4,
-          "number": 6,
-          "name": "ソウルアンドジャズ",
-          "jockey": "川須",
-          "weight": 58.0,
-          "style": "先",
-          "scores": {
-            "ability": 35.0,
-            "stability": 21.0,
-            "physics": 17.0,
-            "scenario": 13.0,
-            "adjustment": 0.0,
-            "total": 86.0
-          },
-          "tags": [],
-          "mark": "○"
-        },
         {
           "gate": 6,
           "number": 10,
@@ -124,17 +1094,17 @@
           "weight": 58.0,
           "style": "差",
           "scores": {
-            "ability": 36.0,
-            "stability": 21.0,
-            "physics": 15.0,
-            "scenario": 13.0,
+            "ability": 38.4,
+            "stability": 23.5,
+            "physics": 17.9,
+            "scenario": 13.5,
             "adjustment": 0.0,
-            "total": 85.0
+            "total": 93.3
           },
           "tags": [
             "鉄砲保護"
           ],
-          "mark": "▲"
+          "mark": "◎"
         },
         {
           "gate": 4,
@@ -144,15 +1114,143 @@
           "weight": 57.0,
           "style": "先",
           "scores": {
-            "ability": 35.0,
-            "stability": 21.0,
-            "physics": 16.0,
-            "scenario": 12.0,
+            "ability": 35.5,
+            "stability": 23.5,
+            "physics": 17.3,
+            "scenario": 13.5,
             "adjustment": 0.0,
-            "total": 84.0
+            "total": 89.8
+          },
+          "tags": [],
+          "mark": "○"
+        },
+        {
+          "gate": 4,
+          "number": 6,
+          "name": "ソウルアンドジャズ",
+          "jockey": "川須",
+          "weight": 58.0,
+          "style": "先",
+          "scores": {
+            "ability": 32.9,
+            "stability": 23.5,
+            "physics": 17.3,
+            "scenario": 14.5,
+            "adjustment": 0.0,
+            "total": 88.2
+          },
+          "tags": [
+            "1-1-1-1先行"
+          ],
+          "mark": "▲"
+        },
+        {
+          "gate": 5,
+          "number": 9,
+          "name": "マシン",
+          "jockey": "富田",
+          "weight": 57.0,
+          "style": "先",
+          "scores": {
+            "ability": 33.9,
+            "stability": 20.5,
+            "physics": 17.9,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 85.8
           },
           "tags": [],
           "mark": "☆"
+        },
+        {
+          "gate": 7,
+          "number": 13,
+          "name": "アトモス",
+          "jockey": "角田和",
+          "weight": 57.0,
+          "style": "先",
+          "scores": {
+            "ability": 33.0,
+            "stability": 19.3,
+            "physics": 17.9,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 83.7
+          },
+          "tags": [],
+          "mark": "△1"
+        },
+        {
+          "gate": 6,
+          "number": 11,
+          "name": "ヴァイヴァーイ",
+          "jockey": "国分優",
+          "weight": 55.0,
+          "style": "先",
+          "scores": {
+            "ability": 34.1,
+            "stability": 18.1,
+            "physics": 17.9,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 83.6
+          },
+          "tags": [],
+          "mark": "△2"
+        },
+        {
+          "gate": 2,
+          "number": 3,
+          "name": "オオツカ",
+          "jockey": "小崎",
+          "weight": 57.0,
+          "style": "先",
+          "scores": {
+            "ability": 31.7,
+            "stability": 20.5,
+            "physics": 17.3,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 83.0
+          },
+          "tags": [],
+          "mark": "△3"
+        },
+        {
+          "gate": 2,
+          "number": 2,
+          "name": "ホウオウストライク",
+          "jockey": "松本",
+          "weight": 57.0,
+          "style": "逃",
+          "scores": {
+            "ability": 31.5,
+            "stability": 19.3,
+            "physics": 17.3,
+            "scenario": 12.5,
+            "adjustment": 0.0,
+            "total": 80.6
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 3,
+          "number": 4,
+          "name": "リアライズオーラム",
+          "jockey": "菊沢",
+          "weight": 58.0,
+          "style": "差",
+          "scores": {
+            "ability": 31.7,
+            "stability": 18.1,
+            "physics": 17.3,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 80.6
+          },
+          "tags": [],
+          "mark": "—"
         },
         {
           "gate": 1,
@@ -162,33 +1260,15 @@
           "weight": 56.0,
           "style": "差",
           "scores": {
-            "ability": 34.0,
-            "stability": 20.0,
-            "physics": 16.0,
-            "scenario": 13.0,
-            "adjustment": 0.0,
-            "total": 83.0
-          },
-          "tags": [],
-          "mark": "△1"
-        },
-        {
-          "gate": 2,
-          "number": 3,
-          "name": "オオツカ",
-          "jockey": "小崎",
-          "weight": 57.0,
-          "style": "差",
-          "scores": {
-            "ability": 34.0,
+            "ability": 29.8,
             "stability": 19.0,
-            "physics": 16.0,
-            "scenario": 13.0,
+            "physics": 17.3,
+            "scenario": 13.5,
             "adjustment": 0.0,
-            "total": 82.0
+            "total": 79.6
           },
           "tags": [],
-          "mark": "△2"
+          "mark": "—"
         },
         {
           "gate": 7,
@@ -198,26 +1278,474 @@
           "weight": 58.0,
           "style": "差",
           "scores": {
-            "ability": 33.0,
-            "stability": 17.0,
-            "physics": 14.0,
-            "scenario": 13.0,
+            "ability": 27.7,
+            "stability": 20.5,
+            "physics": 17.9,
+            "scenario": 13.5,
             "adjustment": 0.0,
-            "total": 77.0
+            "total": 79.6
           },
           "tags": [],
-          "mark": "△3"
+          "mark": "—"
+        },
+        {
+          "gate": 8,
+          "number": 14,
+          "name": "ローゾフィア",
+          "jockey": "荻野琢",
+          "weight": 55.0,
+          "style": "先",
+          "scores": {
+            "ability": 30.0,
+            "stability": 18.0,
+            "physics": 17.9,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 79.4
+          },
+          "tags": [
+            "鉄砲保護"
+          ],
+          "mark": "—"
+        },
+        {
+          "gate": 3,
+          "number": 5,
+          "name": "リヒトミューレ",
+          "jockey": "亀田",
+          "weight": 57.0,
+          "style": "差",
+          "scores": {
+            "ability": 30.5,
+            "stability": 17.8,
+            "physics": 17.3,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 79.1
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 8,
+          "number": 15,
+          "name": "メイケイロゼッタ",
+          "jockey": "酒井",
+          "weight": 58.0,
+          "style": "差",
+          "scores": {
+            "ability": 26.5,
+            "stability": 15.5,
+            "physics": 17.9,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 73.4
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 5,
+          "number": 8,
+          "name": "スカイビート",
+          "jockey": "西塚",
+          "weight": 56.0,
+          "style": "追",
+          "scores": {
+            "ability": 26.5,
+            "stability": 12.4,
+            "physics": 17.9,
+            "scenario": 12.5,
+            "adjustment": 0.0,
+            "total": 69.3
+          },
+          "tags": [],
+          "mark": "—"
         }
       ]
     },
     {
-      "race_id": "20261213_HS10",
+      "race_id": "202606050410",
+      "race_name": "師走S",
+      "venue": "中山",
+      "race_no": 10,
+      "start_time": "14:45",
+      "condition": "ダート1800m / 稍重 / 16頭",
+      "confidence": 83.8,
+      "rank": "A",
+      "action": "SKIP",
+      "penalties_applied": 4.0,
+      "scenarios": {
+        "high": 30,
+        "average": 50,
+        "slow": 20
+      },
+      "box_numbers": [
+        1,
+        9,
+        12,
+        13,
+        14
+      ],
+      "combo_count": 10,
+      "stake_amount": 1000,
+      "combos": [
+        [
+          1,
+          9,
+          12
+        ],
+        [
+          1,
+          9,
+          13
+        ],
+        [
+          1,
+          9,
+          14
+        ],
+        [
+          1,
+          12,
+          13
+        ],
+        [
+          1,
+          12,
+          14
+        ],
+        [
+          1,
+          13,
+          14
+        ],
+        [
+          9,
+          12,
+          13
+        ],
+        [
+          9,
+          12,
+          14
+        ],
+        [
+          9,
+          13,
+          14
+        ],
+        [
+          12,
+          13,
+          14
+        ]
+      ],
+      "horses": [
+        {
+          "gate": 5,
+          "number": 9,
+          "name": "ヘニーガイスト",
+          "jockey": "マーカンド",
+          "weight": 57.0,
+          "style": "先",
+          "scores": {
+            "ability": 38.5,
+            "stability": 23.5,
+            "physics": 17.9,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 93.4
+          },
+          "tags": [],
+          "mark": "◎"
+        },
+        {
+          "gate": 7,
+          "number": 13,
+          "name": "サムシャイン",
+          "jockey": "横山和",
+          "weight": 56.0,
+          "style": "差",
+          "scores": {
+            "ability": 38.5,
+            "stability": 23.5,
+            "physics": 17.9,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 93.4
+          },
+          "tags": [],
+          "mark": "○"
+        },
+        {
+          "gate": 1,
+          "number": 1,
+          "name": "メリークリスマス",
+          "jockey": "三浦",
+          "weight": 56.0,
+          "style": "差",
+          "scores": {
+            "ability": 32.1,
+            "stability": 23.5,
+            "physics": 17.3,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 86.4
+          },
+          "tags": [],
+          "mark": "▲"
+        },
+        {
+          "gate": 6,
+          "number": 12,
+          "name": "レディーフランシス",
+          "jockey": "大野",
+          "weight": 53.0,
+          "style": "追",
+          "scores": {
+            "ability": 35.4,
+            "stability": 18.6,
+            "physics": 18.4,
+            "scenario": 12.5,
+            "adjustment": 0.0,
+            "total": 84.9
+          },
+          "tags": [],
+          "mark": "☆"
+        },
+        {
+          "gate": 7,
+          "number": 14,
+          "name": "ヒルノハンブルク",
+          "jockey": "プーシャン",
+          "weight": 56.0,
+          "style": "差",
+          "scores": {
+            "ability": 29.8,
+            "stability": 19.8,
+            "physics": 17.9,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 81.0
+          },
+          "tags": [],
+          "mark": "△1"
+        },
+        {
+          "gate": 4,
+          "number": 8,
+          "name": "ワイドブリザード",
+          "jockey": "戸崎圭",
+          "weight": 57.0,
+          "style": "先",
+          "scores": {
+            "ability": 31.0,
+            "stability": 17.4,
+            "physics": 17.3,
+            "scenario": 14.5,
+            "adjustment": 0.0,
+            "total": 80.2
+          },
+          "tags": [
+            "1-1-1-1先行"
+          ],
+          "mark": "△2"
+        },
+        {
+          "gate": 2,
+          "number": 3,
+          "name": "シャルクハフト",
+          "jockey": "原",
+          "weight": 54.0,
+          "style": "差",
+          "scores": {
+            "ability": 30.9,
+            "stability": 16.6,
+            "physics": 17.8,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 78.8
+          },
+          "tags": [],
+          "mark": "△3"
+        },
+        {
+          "gate": 5,
+          "number": 10,
+          "name": "ロードプレジール",
+          "jockey": "高杉",
+          "weight": 56.0,
+          "style": "追",
+          "scores": {
+            "ability": 30.6,
+            "stability": 16.3,
+            "physics": 17.9,
+            "scenario": 12.5,
+            "adjustment": 0.0,
+            "total": 77.3
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 3,
+          "number": 6,
+          "name": "スナークラファエロ",
+          "jockey": "木幡巧",
+          "weight": 56.0,
+          "style": "先",
+          "scores": {
+            "ability": 28.3,
+            "stability": 18.1,
+            "physics": 17.3,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 77.2
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 1,
+          "number": 2,
+          "name": "チュウワクリスエス",
+          "jockey": "原田和",
+          "weight": 56.0,
+          "style": "差",
+          "scores": {
+            "ability": 28.2,
+            "stability": 18.0,
+            "physics": 17.3,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 77.0
+          },
+          "tags": [
+            "鉄砲保護"
+          ],
+          "mark": "—"
+        },
+        {
+          "gate": 6,
+          "number": 11,
+          "name": "トリリオンボーイ",
+          "jockey": "吉田隼",
+          "weight": 54.0,
+          "style": "追",
+          "scores": {
+            "ability": 28.4,
+            "stability": 16.3,
+            "physics": 18.4,
+            "scenario": 12.5,
+            "adjustment": 0.0,
+            "total": 75.6
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 8,
+          "number": 15,
+          "name": "オーケーバーディー",
+          "jockey": "横山琉",
+          "weight": 53.0,
+          "style": "逃",
+          "scores": {
+            "ability": 28.2,
+            "stability": 15.5,
+            "physics": 18.4,
+            "scenario": 12.5,
+            "adjustment": 0.0,
+            "total": 74.6
+          },
+          "tags": [
+            "1-1-1-1先行"
+          ],
+          "mark": "—"
+        },
+        {
+          "gate": 2,
+          "number": 4,
+          "name": "ピカピカサンダー",
+          "jockey": "荻野極",
+          "weight": 55.0,
+          "style": "先",
+          "scores": {
+            "ability": 27.4,
+            "stability": 15.4,
+            "physics": 17.3,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 73.6
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 4,
+          "number": 7,
+          "name": "リビアングラス",
+          "jockey": "Ｍデムーロ",
+          "weight": 56.0,
+          "style": "差",
+          "scores": {
+            "ability": 26.5,
+            "stability": 13.9,
+            "physics": 17.3,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 71.2
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 8,
+          "number": 16,
+          "name": "ダイシンピスケス",
+          "jockey": "江田照",
+          "weight": 55.0,
+          "style": "差",
+          "scores": {
+            "ability": 26.5,
+            "stability": 12.0,
+            "physics": 17.9,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 69.9
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 3,
+          "number": 5,
+          "name": "ピュアキアン",
+          "jockey": "吉田豊",
+          "weight": 56.0,
+          "style": "先",
+          "scores": {
+            "ability": 26.5,
+            "stability": 12.4,
+            "physics": 17.3,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 69.7
+          },
+          "tags": [],
+          "mark": "—"
+        }
+      ]
+    },
+    {
+      "race_id": "202609050410",
       "race_name": "灘S",
       "venue": "阪神",
       "race_no": 10,
-      "start_time": "15:00",
+      "start_time": "15:01",
       "condition": "ダート2000m / 良 / 12頭",
-      "confidence": 86.6,
+      "confidence": 88.1,
       "rank": "A+",
       "action": "BUY",
       "penalties_applied": 0.0,
@@ -229,7 +1757,7 @@
       "box_numbers": [
         4,
         5,
-        6,
+        7,
         9,
         10
       ],
@@ -239,7 +1767,7 @@
         [
           4,
           5,
-          6
+          7
         ],
         [
           4,
@@ -253,12 +1781,12 @@
         ],
         [
           4,
-          6,
+          7,
           9
         ],
         [
           4,
-          6,
+          7,
           10
         ],
         [
@@ -268,12 +1796,12 @@
         ],
         [
           5,
-          6,
+          7,
           9
         ],
         [
           5,
-          6,
+          7,
           10
         ],
         [
@@ -282,30 +1810,12 @@
           10
         ],
         [
-          6,
+          7,
           9,
           10
         ]
       ],
       "horses": [
-        {
-          "gate": 7,
-          "number": 9,
-          "name": "ペンナヴェローチェ",
-          "jockey": "ルメール",
-          "weight": 58.0,
-          "style": "先",
-          "scores": {
-            "ability": 37.0,
-            "stability": 23.0,
-            "physics": 17.0,
-            "scenario": 14.0,
-            "adjustment": 0.0,
-            "total": 91.0
-          },
-          "tags": [],
-          "mark": "◎"
-        },
         {
           "gate": 5,
           "number": 5,
@@ -314,12 +1824,30 @@
           "weight": 57.0,
           "style": "差",
           "scores": {
-            "ability": 36.0,
-            "stability": 23.0,
-            "physics": 17.0,
-            "scenario": 13.0,
+            "ability": 38.5,
+            "stability": 23.5,
+            "physics": 17.9,
+            "scenario": 12.0,
             "adjustment": 0.0,
-            "total": 89.0
+            "total": 91.9
+          },
+          "tags": [],
+          "mark": "◎"
+        },
+        {
+          "gate": 7,
+          "number": 10,
+          "name": "ボクマダネムイヨ",
+          "jockey": "西村淳",
+          "weight": 57.0,
+          "style": "差",
+          "scores": {
+            "ability": 36.4,
+            "stability": 23.5,
+            "physics": 17.9,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 89.8
           },
           "tags": [],
           "mark": "○"
@@ -330,35 +1858,53 @@
           "name": "ダンツシタン",
           "jockey": "松山",
           "weight": 57.0,
-          "style": "差",
+          "style": "先",
           "scores": {
-            "ability": 35.0,
-            "stability": 21.0,
-            "physics": 17.0,
-            "scenario": 13.0,
+            "ability": 34.3,
+            "stability": 22.0,
+            "physics": 17.3,
+            "scenario": 14.4,
             "adjustment": 0.0,
-            "total": 86.0
+            "total": 88.0
           },
           "tags": [],
           "mark": "▲"
         },
         {
-          "gate": 7,
-          "number": 10,
-          "name": "ボクマダネムイヨ",
-          "jockey": "西村淳",
+          "gate": 6,
+          "number": 7,
+          "name": "サンライズオスカー",
+          "jockey": "藤懸",
           "weight": 57.0,
-          "style": "先",
+          "style": "差",
           "scores": {
-            "ability": 35.0,
-            "stability": 21.0,
-            "physics": 16.0,
-            "scenario": 13.0,
+            "ability": 35.4,
+            "stability": 20.5,
+            "physics": 17.9,
+            "scenario": 12.0,
             "adjustment": 0.0,
-            "total": 85.0
+            "total": 85.8
           },
           "tags": [],
           "mark": "☆"
+        },
+        {
+          "gate": 7,
+          "number": 9,
+          "name": "ペンナヴェローチェ",
+          "jockey": "ルメール",
+          "weight": 58.0,
+          "style": "差",
+          "scores": {
+            "ability": 33.3,
+            "stability": 22.0,
+            "physics": 17.9,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 85.2
+          },
+          "tags": [],
+          "mark": "△1"
         },
         {
           "gate": 5,
@@ -368,17 +1914,17 @@
           "weight": 58.0,
           "style": "追",
           "scores": {
-            "ability": 34.0,
-            "stability": 19.0,
-            "physics": 17.0,
+            "ability": 31.4,
+            "stability": 21.6,
+            "physics": 17.9,
             "scenario": 12.0,
             "adjustment": 0.0,
-            "total": 82.0
+            "total": 82.9
           },
           "tags": [
             "鉄砲保護"
           ],
-          "mark": "△1"
+          "mark": "△2"
         },
         {
           "gate": 6,
@@ -386,17 +1932,53 @@
           "name": "ニヒトツーゼーア",
           "jockey": "キング",
           "weight": 58.0,
-          "style": "先",
+          "style": "差",
           "scores": {
-            "ability": 33.0,
-            "stability": 19.0,
-            "physics": 16.0,
+            "ability": 30.9,
+            "stability": 19.3,
+            "physics": 17.9,
             "scenario": 12.0,
             "adjustment": 0.0,
-            "total": 80.0
+            "total": 80.1
           },
           "tags": [],
-          "mark": "△2"
+          "mark": "△3"
+        },
+        {
+          "gate": 2,
+          "number": 2,
+          "name": "ハギノコラソン",
+          "jockey": "坂井",
+          "weight": 56.0,
+          "style": "差",
+          "scores": {
+            "ability": 31.3,
+            "stability": 19.3,
+            "physics": 17.3,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 79.9
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 1,
+          "number": 1,
+          "name": "スピードリッチ",
+          "jockey": "佐々木",
+          "weight": 58.0,
+          "style": "差",
+          "scores": {
+            "ability": 30.8,
+            "stability": 19.8,
+            "physics": 15.5,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 78.1
+          },
+          "tags": [],
+          "mark": "—"
         },
         {
           "gate": 3,
@@ -406,15 +1988,2133 @@
           "weight": 58.0,
           "style": "逃",
           "scores": {
-            "ability": 30.0,
-            "stability": 13.0,
-            "physics": 14.0,
-            "scenario": 13.0,
+            "ability": 27.1,
+            "stability": 15.4,
+            "physics": 17.3,
+            "scenario": 14.4,
             "adjustment": 0.0,
-            "total": 70.0
+            "total": 74.2
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 8,
+          "number": 12,
+          "name": "ポルポラジール",
+          "jockey": "田山",
+          "weight": 58.0,
+          "style": "差",
+          "scores": {
+            "ability": 26.5,
+            "stability": 15.4,
+            "physics": 17.9,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 71.8
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 8,
+          "number": 11,
+          "name": "アークドール",
+          "jockey": "浜中",
+          "weight": 58.0,
+          "style": "追",
+          "scores": {
+            "ability": 27.9,
+            "stability": 13.9,
+            "physics": 17.9,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 71.7
+          },
+          "tags": [],
+          "mark": "—"
+        }
+      ]
+    },
+    {
+      "race_id": "202607040411",
+      "race_name": "知立S",
+      "venue": "中京",
+      "race_no": 11,
+      "start_time": "15:11",
+      "condition": "芝1200m / 良 / 11頭",
+      "confidence": 81.4,
+      "rank": "A",
+      "action": "SKIP",
+      "penalties_applied": 0.0,
+      "scenarios": {
+        "high": 10,
+        "average": 40,
+        "slow": 50
+      },
+      "box_numbers": [
+        5,
+        7,
+        8,
+        9,
+        10
+      ],
+      "combo_count": 10,
+      "stake_amount": 1000,
+      "combos": [
+        [
+          5,
+          7,
+          8
+        ],
+        [
+          5,
+          7,
+          9
+        ],
+        [
+          5,
+          7,
+          10
+        ],
+        [
+          5,
+          8,
+          9
+        ],
+        [
+          5,
+          8,
+          10
+        ],
+        [
+          5,
+          9,
+          10
+        ],
+        [
+          7,
+          8,
+          9
+        ],
+        [
+          7,
+          8,
+          10
+        ],
+        [
+          7,
+          9,
+          10
+        ],
+        [
+          8,
+          9,
+          10
+        ]
+      ],
+      "horses": [
+        {
+          "gate": 7,
+          "number": 9,
+          "name": "メルトユアハート",
+          "jockey": "松本",
+          "weight": 56.0,
+          "style": "先",
+          "scores": {
+            "ability": 33.3,
+            "stability": 19.3,
+            "physics": 17.3,
+            "scenario": 14.4,
+            "adjustment": 0.0,
+            "total": 84.3
+          },
+          "tags": [],
+          "mark": "◎"
+        },
+        {
+          "gate": 6,
+          "number": 7,
+          "name": "クロナ",
+          "jockey": "長岡",
+          "weight": 57.0,
+          "style": "差",
+          "scores": {
+            "ability": 36.2,
+            "stability": 19.3,
+            "physics": 15.5,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 83.0
+          },
+          "tags": [],
+          "mark": "○"
+        },
+        {
+          "gate": 7,
+          "number": 8,
+          "name": "ノクナレア",
+          "jockey": "荻野琢",
+          "weight": 56.0,
+          "style": "差",
+          "scores": {
+            "ability": 34.3,
+            "stability": 19.3,
+            "physics": 17.3,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 82.9
+          },
+          "tags": [],
+          "mark": "▲"
+        },
+        {
+          "gate": 8,
+          "number": 10,
+          "name": "エイプリルインパリ",
+          "jockey": "小崎",
+          "weight": 56.0,
+          "style": "先",
+          "scores": {
+            "ability": 30.9,
+            "stability": 18.6,
+            "physics": 15.5,
+            "scenario": 14.4,
+            "adjustment": 0.0,
+            "total": 79.4
+          },
+          "tags": [],
+          "mark": "☆"
+        },
+        {
+          "gate": 5,
+          "number": 5,
+          "name": "カウンターセブン",
+          "jockey": "河原田",
+          "weight": 58.0,
+          "style": "差",
+          "scores": {
+            "ability": 31.7,
+            "stability": 16.6,
+            "physics": 17.3,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 77.6
+          },
+          "tags": [],
+          "mark": "△1"
+        },
+        {
+          "gate": 3,
+          "number": 3,
+          "name": "メイショウピース",
+          "jockey": "丸山",
+          "weight": 56.0,
+          "style": "差",
+          "scores": {
+            "ability": 30.7,
+            "stability": 16.6,
+            "physics": 17.9,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 77.2
+          },
+          "tags": [],
+          "mark": "△2"
+        },
+        {
+          "gate": 8,
+          "number": 11,
+          "name": "ヴェサリウス",
+          "jockey": "菊沢",
+          "weight": 58.0,
+          "style": "差",
+          "scores": {
+            "ability": 31.2,
+            "stability": 16.3,
+            "physics": 17.3,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 76.8
           },
           "tags": [],
           "mark": "△3"
+        },
+        {
+          "gate": 2,
+          "number": 2,
+          "name": "トールキン",
+          "jockey": "亀田",
+          "weight": 58.0,
+          "style": "追",
+          "scores": {
+            "ability": 29.6,
+            "stability": 15.1,
+            "physics": 17.9,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 74.6
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 4,
+          "number": 4,
+          "name": "コスモアディラート",
+          "jockey": "国分優",
+          "weight": 58.0,
+          "style": "逃",
+          "scores": {
+            "ability": 28.0,
+            "stability": 12.7,
+            "physics": 17.9,
+            "scenario": 15.0,
+            "adjustment": 0.0,
+            "total": 73.6
+          },
+          "tags": [
+            "1-1-1-1先行"
+          ],
+          "mark": "—"
+        },
+        {
+          "gate": 6,
+          "number": 6,
+          "name": "エイムフォーエース",
+          "jockey": "酒井",
+          "weight": 58.0,
+          "style": "追",
+          "scores": {
+            "ability": 29.0,
+            "stability": 12.4,
+            "physics": 17.3,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 70.7
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 1,
+          "number": 1,
+          "name": "ルミノメテオール",
+          "jockey": "石神道",
+          "weight": 56.0,
+          "style": "差",
+          "scores": {
+            "ability": 26.5,
+            "stability": 12.4,
+            "physics": 17.9,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 68.8
+          },
+          "tags": [],
+          "mark": "—"
+        }
+      ]
+    },
+    {
+      "race_id": "202606050411",
+      "race_name": "カペラS",
+      "venue": "中山",
+      "race_no": 11,
+      "start_time": "15:20",
+      "condition": "ダート1200m / 稍重 / 16頭",
+      "confidence": 88.7,
+      "rank": "A+",
+      "action": "BUY",
+      "penalties_applied": 0.0,
+      "scenarios": {
+        "high": 50,
+        "average": 40,
+        "slow": 10
+      },
+      "box_numbers": [
+        3,
+        6,
+        9,
+        10,
+        14
+      ],
+      "combo_count": 10,
+      "stake_amount": 1000,
+      "combos": [
+        [
+          3,
+          6,
+          9
+        ],
+        [
+          3,
+          6,
+          10
+        ],
+        [
+          3,
+          6,
+          14
+        ],
+        [
+          3,
+          9,
+          10
+        ],
+        [
+          3,
+          9,
+          14
+        ],
+        [
+          3,
+          10,
+          14
+        ],
+        [
+          6,
+          9,
+          10
+        ],
+        [
+          6,
+          9,
+          14
+        ],
+        [
+          6,
+          10,
+          14
+        ],
+        [
+          9,
+          10,
+          14
+        ]
+      ],
+      "horses": [
+        {
+          "gate": 2,
+          "number": 3,
+          "name": "ドラゴンウェルズ",
+          "jockey": "戸崎圭",
+          "weight": 58.0,
+          "style": "先",
+          "scores": {
+            "ability": 38.5,
+            "stability": 23.5,
+            "physics": 17.3,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 91.3
+          },
+          "tags": [
+            "鉄砲保護"
+          ],
+          "mark": "◎"
+        },
+        {
+          "gate": 7,
+          "number": 14,
+          "name": "ベストグリーン",
+          "jockey": "横山和",
+          "weight": 57.0,
+          "style": "逃",
+          "scores": {
+            "ability": 38.5,
+            "stability": 22.0,
+            "physics": 17.9,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 90.4
+          },
+          "tags": [
+            "1-1-1-1先行"
+          ],
+          "mark": "○"
+        },
+        {
+          "gate": 5,
+          "number": 10,
+          "name": "エコロレーヴ",
+          "jockey": "マーカンド",
+          "weight": 56.0,
+          "style": "逃",
+          "scores": {
+            "ability": 36.5,
+            "stability": 23.5,
+            "physics": 17.9,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 89.9
+          },
+          "tags": [
+            "1-1-1-1先行"
+          ],
+          "mark": "▲"
+        },
+        {
+          "gate": 5,
+          "number": 9,
+          "name": "マーゴットゲイン",
+          "jockey": "木幡巧",
+          "weight": 57.0,
+          "style": "差",
+          "scores": {
+            "ability": 36.2,
+            "stability": 19.3,
+            "physics": 17.9,
+            "scenario": 14.0,
+            "adjustment": 0.0,
+            "total": 87.4
+          },
+          "tags": [],
+          "mark": "☆"
+        },
+        {
+          "gate": 3,
+          "number": 6,
+          "name": "ジョーローリット",
+          "jockey": "菅原明",
+          "weight": 55.0,
+          "style": "逃",
+          "scores": {
+            "ability": 33.6,
+            "stability": 20.8,
+            "physics": 17.3,
+            "scenario": 13.0,
+            "adjustment": 0.0,
+            "total": 84.7
+          },
+          "tags": [
+            "1-1-1-1先行"
+          ],
+          "mark": "△1"
+        },
+        {
+          "gate": 4,
+          "number": 7,
+          "name": "ブレーザー",
+          "jockey": "田辺",
+          "weight": 57.0,
+          "style": "差",
+          "scores": {
+            "ability": 34.4,
+            "stability": 17.8,
+            "physics": 17.3,
+            "scenario": 14.0,
+            "adjustment": 0.0,
+            "total": 83.5
+          },
+          "tags": [],
+          "mark": "△2"
+        },
+        {
+          "gate": 6,
+          "number": 12,
+          "name": "クロジシジョー",
+          "jockey": "菱田",
+          "weight": 57.0,
+          "style": "差",
+          "scores": {
+            "ability": 31.1,
+            "stability": 19.8,
+            "physics": 17.9,
+            "scenario": 14.0,
+            "adjustment": 0.0,
+            "total": 82.8
+          },
+          "tags": [
+            "鉄砲保護"
+          ],
+          "mark": "△3"
+        },
+        {
+          "gate": 3,
+          "number": 5,
+          "name": "ガビーズシスター",
+          "jockey": "吉田隼",
+          "weight": 55.0,
+          "style": "差",
+          "scores": {
+            "ability": 30.5,
+            "stability": 19.3,
+            "physics": 17.3,
+            "scenario": 14.0,
+            "adjustment": 0.0,
+            "total": 81.1
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 8,
+          "number": 16,
+          "name": "ドンアミティエ",
+          "jockey": "荻野極",
+          "weight": 57.0,
+          "style": "先",
+          "scores": {
+            "ability": 30.6,
+            "stability": 18.6,
+            "physics": 17.9,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 79.1
+          },
+          "tags": [
+            "鉄砲保護"
+          ],
+          "mark": "—"
+        },
+        {
+          "gate": 1,
+          "number": 2,
+          "name": "サンライズアムール",
+          "jockey": "古川吉",
+          "weight": 57.0,
+          "style": "先",
+          "scores": {
+            "ability": 31.7,
+            "stability": 17.8,
+            "physics": 17.3,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 78.8
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 8,
+          "number": 15,
+          "name": "モズナナスター",
+          "jockey": "柴田大",
+          "weight": 55.0,
+          "style": "差",
+          "scores": {
+            "ability": 33.2,
+            "stability": 15.4,
+            "physics": 16.1,
+            "scenario": 14.0,
+            "adjustment": 0.0,
+            "total": 78.7
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 4,
+          "number": 8,
+          "name": "ヤマニンチェルキ",
+          "jockey": "横山武",
+          "weight": 58.0,
+          "style": "先",
+          "scores": {
+            "ability": 29.9,
+            "stability": 18.1,
+            "physics": 17.3,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 77.3
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 2,
+          "number": 4,
+          "name": "クラスペディア",
+          "jockey": "川又",
+          "weight": 57.0,
+          "style": "先",
+          "scores": {
+            "ability": 31.8,
+            "stability": 17.8,
+            "physics": 15.5,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 77.1
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 7,
+          "number": 13,
+          "name": "モンドプリューム",
+          "jockey": "武藤",
+          "weight": 57.0,
+          "style": "差",
+          "scores": {
+            "ability": 27.8,
+            "stability": 15.1,
+            "physics": 17.9,
+            "scenario": 14.0,
+            "adjustment": 0.0,
+            "total": 74.8
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 1,
+          "number": 1,
+          "name": "ナムラフランク",
+          "jockey": "原",
+          "weight": 57.0,
+          "style": "先",
+          "scores": {
+            "ability": 28.8,
+            "stability": 14.3,
+            "physics": 17.3,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 72.4
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 6,
+          "number": 11,
+          "name": "インビンシブルパパ",
+          "jockey": "小沢",
+          "weight": 57.0,
+          "style": "逃",
+          "scores": {
+            "ability": 29.0,
+            "stability": 14.3,
+            "physics": 16.1,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 71.4
+          },
+          "tags": [
+            "1-1-1-1先行"
+          ],
+          "mark": "—"
+        }
+      ]
+    },
+    {
+      "race_id": "202609050411",
+      "race_name": "阪神JF",
+      "venue": "阪神",
+      "race_no": 11,
+      "start_time": "15:40",
+      "condition": "芝1600m / 良 / 18頭",
+      "confidence": 89.0,
+      "rank": "A+",
+      "action": "BUY",
+      "penalties_applied": 0.0,
+      "scenarios": {
+        "high": 50,
+        "average": 40,
+        "slow": 10
+      },
+      "box_numbers": [
+        1,
+        3,
+        5,
+        7,
+        18
+      ],
+      "combo_count": 10,
+      "stake_amount": 1000,
+      "combos": [
+        [
+          1,
+          3,
+          5
+        ],
+        [
+          1,
+          3,
+          7
+        ],
+        [
+          1,
+          3,
+          18
+        ],
+        [
+          1,
+          5,
+          7
+        ],
+        [
+          1,
+          5,
+          18
+        ],
+        [
+          1,
+          7,
+          18
+        ],
+        [
+          3,
+          5,
+          7
+        ],
+        [
+          3,
+          5,
+          18
+        ],
+        [
+          3,
+          7,
+          18
+        ],
+        [
+          5,
+          7,
+          18
+        ]
+      ],
+      "horses": [
+        {
+          "gate": 2,
+          "number": 3,
+          "name": "ローズサルーテ",
+          "jockey": "小林美",
+          "weight": 55.0,
+          "style": "差",
+          "scores": {
+            "ability": 38.5,
+            "stability": 23.5,
+            "physics": 17.9,
+            "scenario": 14.0,
+            "adjustment": 0.0,
+            "total": 93.9
+          },
+          "tags": [],
+          "mark": "◎"
+        },
+        {
+          "gate": 8,
+          "number": 18,
+          "name": "ワンダフルワールド",
+          "jockey": "斎藤",
+          "weight": 55.0,
+          "style": "差",
+          "scores": {
+            "ability": 38.5,
+            "stability": 23.5,
+            "physics": 17.3,
+            "scenario": 14.0,
+            "adjustment": 0.0,
+            "total": 93.3
+          },
+          "tags": [],
+          "mark": "○"
+        },
+        {
+          "gate": 3,
+          "number": 5,
+          "name": "シルバーウィル",
+          "jockey": "浜中",
+          "weight": 55.0,
+          "style": "逃",
+          "scores": {
+            "ability": 38.5,
+            "stability": 23.5,
+            "physics": 17.9,
+            "scenario": 13.0,
+            "adjustment": 0.0,
+            "total": 92.9
+          },
+          "tags": [
+            "1-1-1-1先行"
+          ],
+          "mark": "▲"
+        },
+        {
+          "gate": 4,
+          "number": 7,
+          "name": "ルークウォーム",
+          "jockey": "津村",
+          "weight": 55.0,
+          "style": "逃",
+          "scores": {
+            "ability": 38.5,
+            "stability": 23.5,
+            "physics": 17.9,
+            "scenario": 13.0,
+            "adjustment": 0.0,
+            "total": 92.9
+          },
+          "tags": [
+            "鉄砲保護",
+            "1-1-1-1先行"
+          ],
+          "mark": "☆"
+        },
+        {
+          "gate": 1,
+          "number": 1,
+          "name": "ジーティーマイカ",
+          "jockey": "松山",
+          "weight": 55.0,
+          "style": "先",
+          "scores": {
+            "ability": 38.5,
+            "stability": 23.5,
+            "physics": 17.9,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 91.9
+          },
+          "tags": [
+            "鉄砲保護"
+          ],
+          "mark": "△1"
+        },
+        {
+          "gate": 1,
+          "number": 2,
+          "name": "ラプチュラス",
+          "jockey": "国分恭",
+          "weight": 55.0,
+          "style": "先",
+          "scores": {
+            "ability": 38.5,
+            "stability": 23.5,
+            "physics": 17.9,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 91.9
+          },
+          "tags": [],
+          "mark": "△2"
+        },
+        {
+          "gate": 2,
+          "number": 4,
+          "name": "タンタフェリチア",
+          "jockey": "吉村",
+          "weight": 55.0,
+          "style": "先",
+          "scores": {
+            "ability": 38.5,
+            "stability": 23.5,
+            "physics": 17.9,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 91.9
+          },
+          "tags": [],
+          "mark": "△3"
+        },
+        {
+          "gate": 5,
+          "number": 9,
+          "name": "プルヴィナル",
+          "jockey": "ルメール",
+          "weight": 55.0,
+          "style": "先",
+          "scores": {
+            "ability": 38.5,
+            "stability": 23.5,
+            "physics": 17.3,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 91.3
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 6,
+          "number": 12,
+          "name": "リサナウト",
+          "jockey": "坂井",
+          "weight": 55.0,
+          "style": "先",
+          "scores": {
+            "ability": 38.5,
+            "stability": 23.5,
+            "physics": 17.3,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 91.3
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 7,
+          "number": 13,
+          "name": "フェリチタ",
+          "jockey": "キング",
+          "weight": 55.0,
+          "style": "先",
+          "scores": {
+            "ability": 38.5,
+            "stability": 23.5,
+            "physics": 17.3,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 91.3
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 7,
+          "number": 15,
+          "name": "ラムラベイ",
+          "jockey": "松若",
+          "weight": 55.0,
+          "style": "先",
+          "scores": {
+            "ability": 38.5,
+            "stability": 23.5,
+            "physics": 17.3,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 91.3
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 8,
+          "number": 16,
+          "name": "ビップヴィーナス",
+          "jockey": "西村淳",
+          "weight": 55.0,
+          "style": "先",
+          "scores": {
+            "ability": 38.5,
+            "stability": 23.5,
+            "physics": 17.3,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 91.3
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 8,
+          "number": 17,
+          "name": "シティオブドリーム",
+          "jockey": "横山典",
+          "weight": 55.0,
+          "style": "逃",
+          "scores": {
+            "ability": 38.3,
+            "stability": 23.5,
+            "physics": 17.3,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 91.1
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 3,
+          "number": 6,
+          "name": "レイクイーン",
+          "jockey": "藤懸",
+          "weight": 55.0,
+          "style": "先",
+          "scores": {
+            "ability": 37.5,
+            "stability": 23.5,
+            "physics": 17.9,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 90.9
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 4,
+          "number": 8,
+          "name": "イモージェン",
+          "jockey": "北村友",
+          "weight": 55.0,
+          "style": "先",
+          "scores": {
+            "ability": 37.0,
+            "stability": 23.5,
+            "physics": 17.9,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 90.4
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 6,
+          "number": 11,
+          "name": "サルーミアモール",
+          "jockey": "幸",
+          "weight": 55.0,
+          "style": "先",
+          "scores": {
+            "ability": 36.8,
+            "stability": 23.5,
+            "physics": 17.3,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 89.6
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 7,
+          "number": 14,
+          "name": "コスモハナミズキ",
+          "jockey": "佐々木",
+          "weight": 55.0,
+          "style": "先",
+          "scores": {
+            "ability": 35.5,
+            "stability": 23.5,
+            "physics": 17.3,
+            "scenario": 12.0,
+            "adjustment": 0.0,
+            "total": 88.3
+          },
+          "tags": [
+            "鉄砲保護",
+            "1-1-1-1先行"
+          ],
+          "mark": "—"
+        },
+        {
+          "gate": 5,
+          "number": 10,
+          "name": "タプティ",
+          "jockey": "池添",
+          "weight": 55.0,
+          "style": "差",
+          "scores": {
+            "ability": 33.0,
+            "stability": 21.6,
+            "physics": 17.3,
+            "scenario": 14.0,
+            "adjustment": 0.0,
+            "total": 85.9
+          },
+          "tags": [],
+          "mark": "—"
+        }
+      ]
+    },
+    {
+      "race_id": "202607040412",
+      "race_name": "3歳以上1勝クラス",
+      "venue": "中京",
+      "race_no": 12,
+      "start_time": "16:01",
+      "condition": "芝1600m / 良 / 15頭",
+      "confidence": 88.4,
+      "rank": "A+",
+      "action": "BUY",
+      "penalties_applied": 0.0,
+      "scenarios": {
+        "high": 30,
+        "average": 50,
+        "slow": 20
+      },
+      "box_numbers": [
+        1,
+        3,
+        5,
+        11,
+        15
+      ],
+      "combo_count": 10,
+      "stake_amount": 1000,
+      "combos": [
+        [
+          1,
+          3,
+          5
+        ],
+        [
+          1,
+          3,
+          11
+        ],
+        [
+          1,
+          3,
+          15
+        ],
+        [
+          1,
+          5,
+          11
+        ],
+        [
+          1,
+          5,
+          15
+        ],
+        [
+          1,
+          11,
+          15
+        ],
+        [
+          3,
+          5,
+          11
+        ],
+        [
+          3,
+          5,
+          15
+        ],
+        [
+          3,
+          11,
+          15
+        ],
+        [
+          5,
+          11,
+          15
+        ]
+      ],
+      "horses": [
+        {
+          "gate": 1,
+          "number": 1,
+          "name": "ショウナンマルチ",
+          "jockey": "鮫島駿",
+          "weight": 57.0,
+          "style": "先",
+          "scores": {
+            "ability": 37.2,
+            "stability": 23.5,
+            "physics": 17.9,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 92.1
+          },
+          "tags": [
+            "鉄砲保護"
+          ],
+          "mark": "◎"
+        },
+        {
+          "gate": 3,
+          "number": 5,
+          "name": "ペカリーナ",
+          "jockey": "長岡",
+          "weight": 55.0,
+          "style": "逃",
+          "scores": {
+            "ability": 36.8,
+            "stability": 23.5,
+            "physics": 17.9,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 91.7
+          },
+          "tags": [
+            "鉄砲保護",
+            "1-1-1-1先行"
+          ],
+          "mark": "○"
+        },
+        {
+          "gate": 6,
+          "number": 11,
+          "name": "イーブンパー",
+          "jockey": "丸田",
+          "weight": 57.0,
+          "style": "逃",
+          "scores": {
+            "ability": 38.5,
+            "stability": 23.5,
+            "physics": 15.5,
+            "scenario": 12.5,
+            "adjustment": 0.0,
+            "total": 90.0
+          },
+          "tags": [
+            "1-1-1-1先行"
+          ],
+          "mark": "▲"
+        },
+        {
+          "gate": 8,
+          "number": 15,
+          "name": "コレオシークエンス",
+          "jockey": "菊沢",
+          "weight": 57.0,
+          "style": "先",
+          "scores": {
+            "ability": 33.5,
+            "stability": 22.0,
+            "physics": 17.3,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 86.3
+          },
+          "tags": [
+            "1-1-1-1先行"
+          ],
+          "mark": "☆"
+        },
+        {
+          "gate": 2,
+          "number": 3,
+          "name": "スリラーナイト",
+          "jockey": "松本",
+          "weight": 55.0,
+          "style": "差",
+          "scores": {
+            "ability": 31.4,
+            "stability": 19.3,
+            "physics": 17.9,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 82.1
+          },
+          "tags": [],
+          "mark": "△1"
+        },
+        {
+          "gate": 7,
+          "number": 13,
+          "name": "フジサン",
+          "jockey": "河原田",
+          "weight": 52.0,
+          "style": "差",
+          "scores": {
+            "ability": 32.1,
+            "stability": 18.6,
+            "physics": 17.8,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 82.0
+          },
+          "tags": [],
+          "mark": "△2"
+        },
+        {
+          "gate": 5,
+          "number": 8,
+          "name": "アルディスティーノ",
+          "jockey": "今村",
+          "weight": 54.0,
+          "style": "先",
+          "scores": {
+            "ability": 29.9,
+            "stability": 19.8,
+            "physics": 17.8,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 81.0
+          },
+          "tags": [
+            "鉄砲保護"
+          ],
+          "mark": "△3"
+        },
+        {
+          "gate": 4,
+          "number": 6,
+          "name": "ショウナンダイン",
+          "jockey": "丸山",
+          "weight": 57.0,
+          "style": "追",
+          "scores": {
+            "ability": 29.7,
+            "stability": 17.8,
+            "physics": 17.9,
+            "scenario": 12.5,
+            "adjustment": 0.0,
+            "total": 77.9
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 4,
+          "number": 7,
+          "name": "オタルグリーン",
+          "jockey": "柴田裕",
+          "weight": 54.0,
+          "style": "追",
+          "scores": {
+            "ability": 29.6,
+            "stability": 15.5,
+            "physics": 18.4,
+            "scenario": 12.5,
+            "adjustment": 0.0,
+            "total": 76.0
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 5,
+          "number": 9,
+          "name": "ゴーゴータカシ",
+          "jockey": "石神道",
+          "weight": 56.0,
+          "style": "差",
+          "scores": {
+            "ability": 28.8,
+            "stability": 16.3,
+            "physics": 17.3,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 75.9
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 7,
+          "number": 12,
+          "name": "フェーダーローター",
+          "jockey": "小崎",
+          "weight": 55.0,
+          "style": "差",
+          "scores": {
+            "ability": 27.1,
+            "stability": 18.0,
+            "physics": 17.3,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 75.9
+          },
+          "tags": [
+            "鉄砲保護"
+          ],
+          "mark": "—"
+        },
+        {
+          "gate": 6,
+          "number": 10,
+          "name": "コスモレッド",
+          "jockey": "酒井",
+          "weight": 55.0,
+          "style": "先",
+          "scores": {
+            "ability": 28.0,
+            "stability": 15.5,
+            "physics": 17.3,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 74.3
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 8,
+          "number": 14,
+          "name": "バム",
+          "jockey": "小林脩",
+          "weight": 58.0,
+          "style": "追",
+          "scores": {
+            "ability": 27.8,
+            "stability": 15.1,
+            "physics": 17.3,
+            "scenario": 12.5,
+            "adjustment": 0.0,
+            "total": 72.7
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 2,
+          "number": 2,
+          "name": "ホワイトオーキッド",
+          "jockey": "西塚",
+          "weight": 55.0,
+          "style": "差",
+          "scores": {
+            "ability": 26.5,
+            "stability": 13.6,
+            "physics": 17.9,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 71.5
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 3,
+          "number": 4,
+          "name": "エナジーショット",
+          "jockey": "富田",
+          "weight": 56.0,
+          "style": "差",
+          "scores": {
+            "ability": 27.4,
+            "stability": 12.0,
+            "physics": 17.9,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 70.8
+          },
+          "tags": [],
+          "mark": "—"
+        }
+      ]
+    },
+    {
+      "race_id": "202606050412",
+      "race_name": "3歳以上1勝クラス",
+      "venue": "中山",
+      "race_no": 12,
+      "start_time": "16:15",
+      "condition": "芝1800m / 良 / 16頭",
+      "confidence": 87.5,
+      "rank": "A+",
+      "action": "BUY",
+      "penalties_applied": 0.0,
+      "scenarios": {
+        "high": 30,
+        "average": 50,
+        "slow": 20
+      },
+      "box_numbers": [
+        1,
+        4,
+        6,
+        13,
+        14
+      ],
+      "combo_count": 10,
+      "stake_amount": 1000,
+      "combos": [
+        [
+          1,
+          4,
+          6
+        ],
+        [
+          1,
+          4,
+          13
+        ],
+        [
+          1,
+          4,
+          14
+        ],
+        [
+          1,
+          6,
+          13
+        ],
+        [
+          1,
+          6,
+          14
+        ],
+        [
+          1,
+          13,
+          14
+        ],
+        [
+          4,
+          6,
+          13
+        ],
+        [
+          4,
+          6,
+          14
+        ],
+        [
+          4,
+          13,
+          14
+        ],
+        [
+          6,
+          13,
+          14
+        ]
+      ],
+      "horses": [
+        {
+          "gate": 7,
+          "number": 13,
+          "name": "マカレイ",
+          "jockey": "戸崎圭",
+          "weight": 55.0,
+          "style": "先",
+          "scores": {
+            "ability": 36.7,
+            "stability": 23.5,
+            "physics": 17.3,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 91.0
+          },
+          "tags": [
+            "鉄砲保護"
+          ],
+          "mark": "◎"
+        },
+        {
+          "gate": 1,
+          "number": 1,
+          "name": "サンヴィクトワール",
+          "jockey": "プーシャン",
+          "weight": 55.0,
+          "style": "先",
+          "scores": {
+            "ability": 36.4,
+            "stability": 22.0,
+            "physics": 17.9,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 89.8
+          },
+          "tags": [],
+          "mark": "○"
+        },
+        {
+          "gate": 2,
+          "number": 4,
+          "name": "ホールドザデイ",
+          "jockey": "横山和",
+          "weight": 55.0,
+          "style": "先",
+          "scores": {
+            "ability": 34.1,
+            "stability": 20.5,
+            "physics": 17.9,
+            "scenario": 14.5,
+            "adjustment": 0.0,
+            "total": 87.0
+          },
+          "tags": [
+            "1-1-1-1先行"
+          ],
+          "mark": "▲"
+        },
+        {
+          "gate": 3,
+          "number": 6,
+          "name": "リスレジャンデール",
+          "jockey": "三浦",
+          "weight": 55.0,
+          "style": "差",
+          "scores": {
+            "ability": 34.0,
+            "stability": 19.8,
+            "physics": 17.9,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 85.2
+          },
+          "tags": [
+            "鉄砲保護"
+          ],
+          "mark": "☆"
+        },
+        {
+          "gate": 7,
+          "number": 14,
+          "name": "メリザンド",
+          "jockey": "マーカンド",
+          "weight": 56.0,
+          "style": "先",
+          "scores": {
+            "ability": 33.5,
+            "stability": 20.4,
+            "physics": 17.3,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 84.7
+          },
+          "tags": [
+            "1-1-1-1先行"
+          ],
+          "mark": "△1"
+        },
+        {
+          "gate": 6,
+          "number": 11,
+          "name": "ドゥーニ",
+          "jockey": "原田和",
+          "weight": 57.0,
+          "style": "先",
+          "scores": {
+            "ability": 35.8,
+            "stability": 19.3,
+            "physics": 15.5,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 84.1
+          },
+          "tags": [
+            "1-1-1-1先行"
+          ],
+          "mark": "△2"
+        },
+        {
+          "gate": 6,
+          "number": 12,
+          "name": "セーヌデローヴ",
+          "jockey": "石川",
+          "weight": 57.0,
+          "style": "差",
+          "scores": {
+            "ability": 33.8,
+            "stability": 18.6,
+            "physics": 17.3,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 83.2
+          },
+          "tags": [],
+          "mark": "△3"
+        },
+        {
+          "gate": 8,
+          "number": 15,
+          "name": "ポポラヴィスタ",
+          "jockey": "遠藤",
+          "weight": 52.0,
+          "style": "逃",
+          "scores": {
+            "ability": 31.0,
+            "stability": 21.6,
+            "physics": 17.8,
+            "scenario": 12.5,
+            "adjustment": 0.0,
+            "total": 82.9
+          },
+          "tags": [
+            "鉄砲保護",
+            "1-1-1-1先行"
+          ],
+          "mark": "—"
+        },
+        {
+          "gate": 4,
+          "number": 8,
+          "name": "ウインドラート",
+          "jockey": "木幡巧",
+          "weight": 58.0,
+          "style": "差",
+          "scores": {
+            "ability": 30.9,
+            "stability": 19.0,
+            "physics": 17.9,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 81.3
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 8,
+          "number": 16,
+          "name": "シックスパック",
+          "jockey": "丹内",
+          "weight": 58.0,
+          "style": "先",
+          "scores": {
+            "ability": 31.9,
+            "stability": 17.8,
+            "physics": 17.3,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 80.5
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 5,
+          "number": 10,
+          "name": "ゴバド",
+          "jockey": "菱田",
+          "weight": 55.0,
+          "style": "追",
+          "scores": {
+            "ability": 32.1,
+            "stability": 17.8,
+            "physics": 17.3,
+            "scenario": 12.5,
+            "adjustment": 0.0,
+            "total": 79.7
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 1,
+          "number": 2,
+          "name": "トレベルオール",
+          "jockey": "大野",
+          "weight": 58.0,
+          "style": "先",
+          "scores": {
+            "ability": 29.6,
+            "stability": 17.8,
+            "physics": 17.9,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 78.8
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 4,
+          "number": 7,
+          "name": "アレクレア",
+          "jockey": "松岡",
+          "weight": 56.0,
+          "style": "追",
+          "scores": {
+            "ability": 29.3,
+            "stability": 17.8,
+            "physics": 17.9,
+            "scenario": 12.5,
+            "adjustment": 0.0,
+            "total": 77.5
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 2,
+          "number": 3,
+          "name": "ダイユウアレグロ",
+          "jockey": "小沢大仁",
+          "weight": 57.0,
+          "style": "追",
+          "scores": {
+            "ability": 30.1,
+            "stability": 13.9,
+            "physics": 17.9,
+            "scenario": 12.5,
+            "adjustment": 0.0,
+            "total": 74.4
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 3,
+          "number": 5,
+          "name": "ウーバーストロング",
+          "jockey": "木幡育",
+          "weight": 58.0,
+          "style": "先",
+          "scores": {
+            "ability": 26.5,
+            "stability": 13.6,
+            "physics": 17.9,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 71.5
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 5,
+          "number": 9,
+          "name": "クモヒトツナイ",
+          "jockey": "水沼",
+          "weight": 55.0,
+          "style": "差",
+          "scores": {
+            "ability": 26.5,
+            "stability": 12.4,
+            "physics": 17.3,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 69.7
+          },
+          "tags": [],
+          "mark": "—"
+        }
+      ]
+    },
+    {
+      "race_id": "202609050412",
+      "race_name": "甲東特別",
+      "venue": "阪神",
+      "race_no": 12,
+      "start_time": "16:25",
+      "condition": "芝1600m / 良 / 10頭",
+      "confidence": 88.5,
+      "rank": "A+",
+      "action": "BUY",
+      "penalties_applied": 0.0,
+      "scenarios": {
+        "high": 30,
+        "average": 50,
+        "slow": 20
+      },
+      "box_numbers": [
+        2,
+        3,
+        5,
+        7,
+        10
+      ],
+      "combo_count": 10,
+      "stake_amount": 1000,
+      "combos": [
+        [
+          2,
+          3,
+          5
+        ],
+        [
+          2,
+          3,
+          7
+        ],
+        [
+          2,
+          3,
+          10
+        ],
+        [
+          2,
+          5,
+          7
+        ],
+        [
+          2,
+          5,
+          10
+        ],
+        [
+          2,
+          7,
+          10
+        ],
+        [
+          3,
+          5,
+          7
+        ],
+        [
+          3,
+          5,
+          10
+        ],
+        [
+          3,
+          7,
+          10
+        ],
+        [
+          5,
+          7,
+          10
+        ]
+      ],
+      "horses": [
+        {
+          "gate": 3,
+          "number": 3,
+          "name": "ダークマルス",
+          "jockey": "松山",
+          "weight": 55.0,
+          "style": "先",
+          "scores": {
+            "ability": 37.6,
+            "stability": 23.5,
+            "physics": 17.9,
+            "scenario": 13.9,
+            "adjustment": 0.0,
+            "total": 92.9
+          },
+          "tags": [],
+          "mark": "◎"
+        },
+        {
+          "gate": 7,
+          "number": 7,
+          "name": "レッドフェルメール",
+          "jockey": "西村淳",
+          "weight": 56.0,
+          "style": "先",
+          "scores": {
+            "ability": 37.4,
+            "stability": 23.5,
+            "physics": 17.3,
+            "scenario": 13.9,
+            "adjustment": 0.0,
+            "total": 92.1
+          },
+          "tags": [
+            "鉄砲保護"
+          ],
+          "mark": "○"
+        },
+        {
+          "gate": 2,
+          "number": 2,
+          "name": "モアニ",
+          "jockey": "田山",
+          "weight": 52.0,
+          "style": "追",
+          "scores": {
+            "ability": 34.0,
+            "stability": 21.6,
+            "physics": 18.4,
+            "scenario": 12.5,
+            "adjustment": 0.0,
+            "total": 86.5
+          },
+          "tags": [],
+          "mark": "▲"
+        },
+        {
+          "gate": 5,
+          "number": 5,
+          "name": "コルテオソレイユ",
+          "jockey": "浜中",
+          "weight": 55.0,
+          "style": "先",
+          "scores": {
+            "ability": 34.4,
+            "stability": 19.8,
+            "physics": 17.3,
+            "scenario": 13.9,
+            "adjustment": 0.0,
+            "total": 85.4
+          },
+          "tags": [],
+          "mark": "☆"
+        },
+        {
+          "gate": 8,
+          "number": 10,
+          "name": "タナブイハチターボ",
+          "jockey": "斎藤",
+          "weight": 54.0,
+          "style": "先",
+          "scores": {
+            "ability": 35.6,
+            "stability": 18.1,
+            "physics": 17.8,
+            "scenario": 13.9,
+            "adjustment": 0.0,
+            "total": 85.4
+          },
+          "tags": [],
+          "mark": "△1"
+        },
+        {
+          "gate": 8,
+          "number": 9,
+          "name": "オックスアイ",
+          "jockey": "吉村",
+          "weight": 54.0,
+          "style": "先",
+          "scores": {
+            "ability": 33.5,
+            "stability": 19.8,
+            "physics": 17.8,
+            "scenario": 13.9,
+            "adjustment": 0.0,
+            "total": 85.0
+          },
+          "tags": [],
+          "mark": "△2"
+        },
+        {
+          "gate": 6,
+          "number": 6,
+          "name": "アイガーリー",
+          "jockey": "ルメール",
+          "weight": 55.0,
+          "style": "差",
+          "scores": {
+            "ability": 33.5,
+            "stability": 19.3,
+            "physics": 17.3,
+            "scenario": 13.5,
+            "adjustment": 0.0,
+            "total": 83.6
+          },
+          "tags": [],
+          "mark": "△3"
+        },
+        {
+          "gate": 4,
+          "number": 4,
+          "name": "クイックバイオ",
+          "jockey": "幸",
+          "weight": 53.0,
+          "style": "先",
+          "scores": {
+            "ability": 31.7,
+            "stability": 19.0,
+            "physics": 18.4,
+            "scenario": 13.9,
+            "adjustment": 0.0,
+            "total": 83.0
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 1,
+          "number": 1,
+          "name": "メイショウミリオレ",
+          "jockey": "田口",
+          "weight": 52.0,
+          "style": "追",
+          "scores": {
+            "ability": 29.5,
+            "stability": 13.6,
+            "physics": 16.6,
+            "scenario": 12.5,
+            "adjustment": 0.0,
+            "total": 72.2
+          },
+          "tags": [],
+          "mark": "—"
+        },
+        {
+          "gate": 7,
+          "number": 8,
+          "name": "アンヘリータス",
+          "jockey": "藤懸",
+          "weight": 51.0,
+          "style": "追",
+          "scores": {
+            "ability": 26.5,
+            "stability": 13.9,
+            "physics": 17.8,
+            "scenario": 12.5,
+            "adjustment": 0.0,
+            "total": 70.7
+          },
+          "tags": [],
+          "mark": "—"
         }
       ]
     }
