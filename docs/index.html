@@ -54,15 +54,17 @@
       gap: 12px;
     }
 
-    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-badge {
       padding: 5px 10px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.04em;
       color: #060913;
       background: linear-gradient(135deg, var(--cyan), var(--emerald));
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .brand h1 { margin: 0; font-size: 18px; letter-spacing: 0.04em; }
     .brand-sub { font-size: 11px; color: var(--text-sub); }
@@ -84,6 +86,32 @@
     .gold { color: var(--amber); }
 
     .container { max-width: 1260px; margin: 18px auto 0; padding: 0 16px; }
+
+    /* スマホ幅での見やすさ最適化（ヘッダー固定解除＆2列コンパクトKPI） */
+    @media (max-width: 768px) {
+      .topbar {
+        position: static;
+        padding: 12px 14px;
+      }
+      .topbar-inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .kpi-strip {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+      .kpi-box {
+        min-width: 0;
+        padding: 7px 10px;
+      }
+      .kpi-val { font-size: 14px; }
+      .container { margin-top: 12px; padding: 0 12px; }
+      .mode-tabs { gap: 6px; }
+      .mode-tab { flex: 1 1 auto; text-align: center; padding: 9px 10px; font-size: 12px; }
+    }
 
     /* メインタブ */
     .mode-tabs {
@@ -142,6 +170,7 @@
       background: rgba(15, 23, 42, 0.8);
       color: #cbd5e1;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .venue-tab.active {
@@ -202,7 +231,6 @@
     .btn-reset { color: var(--amber); border-color: rgba(245, 158, 11, 0.35); }
     .status-line { font-size: 12px; color: var(--text-sub); margin-bottom: 14px; min-height: 18px; }
 
-    /* レースカード一覧（全頭出馬表が見やすい広めグリッド） */
     .race-grid-wide {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(540px, 1fr));
@@ -215,7 +243,7 @@
 
     .race-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
       gap: 18px;
     }
 
@@ -241,6 +269,7 @@
     .race-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .race-title { font-size: 16px; font-weight: 800; margin: 0; }
     .race-meta { font-size: 12px; color: var(--text-sub); margin-top: 3px; }
+    .skip-note { font-size: 11px; color: #fda4af; margin-top: 4px; }
 
     .rank-pill {
       padding: 4px 10px;
@@ -248,6 +277,7 @@
       font-size: 11px;
       font-weight: 800;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .rank-BUY, .rank-S { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.5); }
@@ -267,6 +297,7 @@
       border: 1px solid rgba(148, 163, 184, 0.22);
       border-radius: 12px;
       background: var(--bg-panel);
+      -webkit-overflow-scrolling: touch;
     }
 
     .shutuba-table {
@@ -292,13 +323,8 @@
       vertical-align: middle;
     }
 
-    .shutuba-table tr.in-box-row {
-      background: rgba(56, 189, 248, 0.09);
-    }
-
-    .shutuba-table tr.hit-horse-row {
-      background: rgba(16, 185, 129, 0.18);
-    }
+    .shutuba-table tr.in-box-row { background: rgba(56, 189, 248, 0.09); }
+    .shutuba-table tr.hit-horse-row { background: rgba(16, 185, 129, 0.18); }
 
     .waku-badge {
       display: inline-block;
@@ -345,7 +371,7 @@
     }
     .verifier-head { display: flex; justify-content: space-between; align-items: center; }
     .verifier-title { font-size: 11px; font-weight: 700; color: var(--cyan); }
-    .btn-card-load { padding: 4px 9px; font-size: 11px; border-radius: 8px; background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.45); color: var(--cyan); }
+    .btn-card-load { padding: 4px 9px; font-size: 11px; border-radius: 8px; background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.45); color: var(--cyan); white-space: nowrap; }
 
     .result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .result-cell { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 9px; padding: 7px 6px; text-align: center; }
@@ -394,8 +420,8 @@
       background: var(--bg-card);
       border: 1px solid var(--border-glass);
       border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
     }
 
     .review-panel h2 { margin: 0 0 10px; font-size: 16px; color: var(--cyan); }
@@ -403,13 +429,13 @@
       background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(56, 189, 248, 0.14));
       border: 1px solid rgba(16, 185, 129, 0.45);
       border-radius: 12px;
-      padding: 14px 16px;
-      font-size: 14px;
+      padding: 14px 15px;
+      font-size: 13px;
       line-height: 1.7;
       margin-bottom: 14px;
     }
 
-    .proposal-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+    .proposal-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
     .proposal-card {
       background: var(--bg-panel);
       border: 1px solid rgba(125, 211, 252, 0.22);
@@ -419,25 +445,34 @@
       flex-direction: column;
       gap: 6px;
     }
-    .prop-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .prop-title { font-size: 14px; font-weight: 800; color: #fff; }
-    .prio-高 { background: rgba(244, 63, 94, 0.2); color: #fda4af; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; }
-    .prio-中 { background: rgba(245, 158, 11, 0.2); color: #fcd34d; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; }
-    .prio-低 { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+    .prop-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .prop-title { font-size: 14px; font-weight: 800; color: #fff; line-height: 1.4; }
+    .prio-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .prio-高 { background: rgba(244, 63, 94, 0.2); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.35); }
+    .prio-中 { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .prio-低 { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
     .prop-body { font-size: 12px; color: #cbd5e1; line-height: 1.6; }
-    .prop-badge { font-size: 11px; color: var(--emerald); font-weight: 700; }
+    .prop-badge { font-size: 11px; color: var(--emerald); font-weight: 700; margin-top: 2px; }
 
     .param-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 10px; }
     .param-box { background: var(--bg-panel); border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 10px; padding: 9px 11px; }
     .param-name { font-size: 11px; color: var(--text-sub); }
-    .param-val { font-size: 16px; font-weight: 800; color: var(--cyan); margin-top: 2px; }
+    .param-val { font-size: 15px; font-weight: 800; color: var(--cyan); margin-top: 2px; }
+    .param-hint { font-size: 10px; color: var(--text-sub); margin-top: 2px; }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <span class="brand-badge" id="brand-badge">AUTO V2.1 学習</span>
+        <span class="brand-badge" id="brand-badge">AUTO V2.2</span>
         <div>
           <h1>ジェミ予想2</h1>
           <div class="brand-sub" id="brand-sub">全頭新聞出馬表 × 会場別タブ × 自動学習＆修正提案</div>
@@ -499,7 +534,6 @@
 
     <!-- 通常レースビュー -->
     <section class="view-section active" id="view-normal">
-      <!-- 開催場所タブ -->
       <div class="venue-tabs" id="venue-tabs"></div>
 
       <div class="toolbar">
@@ -599,7 +633,6 @@
       document.getElementById("w5-status-line").textContent = msg;
     }
 
-    /* ========= 通算KPI表示（④） ========= */
     function updateKPIs() {
       let todayStake = 0, todayRet = 0, todayBuy = 0, todayHits = 0;
       racesData.forEach((race) => {
@@ -643,13 +676,10 @@
       document.getElementById("kpi-learn-cnt").textContent = `学習済: ${learnedCnt}戦`;
     }
 
-    /* ========= 開催場所タブ（②） ========= */
     function renderVenueTabs() {
       const wrap = document.getElementById("venue-tabs");
       const counts = {};
-      racesData.forEach((r) => {
-        counts[r.venue] = (counts[r.venue] || 0) + 1;
-      });
+      racesData.forEach((r) => { counts[r.venue] = (counts[r.venue] || 0) + 1; });
       const venues = Object.keys(counts);
 
       let html = `<button class="venue-tab ${currentVenue === "ALL" ? "active" : ""}" data-venue="ALL">全会場 (${racesData.length}R)</button>`;
@@ -682,7 +712,6 @@
       return { status: "MISS", hit: false, returnYen: 0, text: `不的中（BOX内 ${matchCount}/3頭一致）` };
     }
 
-    /* ========= 通常レース＋全頭新聞出馬表（①） ========= */
     function renderRaces() {
       const grid = document.getElementById("race-grid");
       grid.innerHTML = "";
@@ -755,13 +784,17 @@
           </div>
         ` : "";
 
+        const skipHtml = race.skip_reason ? `<div class="skip-note">${race.skip_reason}</div>` : "";
+        const gapTxt = race.gap_5_6 !== undefined ? ` ／ 5-6位差 ${race.gap_5_6}点` : "";
+
         const card = document.createElement("article");
         card.className = `race-card ${ev.hit ? "is-hit" : ""}`;
         card.innerHTML = `
           <div class="race-header">
             <div>
               <h2 class="race-title">${race.start_time} ${race.venue}${race.race_no}R ${race.race_name}</h2>
-              <div class="race-meta">${race.condition} ／ 信頼度 <strong>${race.confidence}点</strong></div>
+              <div class="race-meta">${race.condition} ／ 信頼度 <strong>${race.confidence}点</strong>${gapTxt}</div>
+              ${skipHtml}
             </div>
             <span class="rank-pill rank-${race.action}">
               ${race.action === "BUY" ? `${race.rank} 購入対象` : `${race.rank} 見送り`}
@@ -820,7 +853,6 @@
       });
     }
 
-    /* ========= WIN5専用AI ========= */
     function applyW5Preset(presetKey) {
       if (!win5Data || !win5Data.legs) return;
       const counts = (win5Data.presets && win5Data.presets[presetKey]) || win5Data.legs.map((l) => l.ai_picks_count || 2);
@@ -1006,7 +1038,13 @@
       });
     }
 
-    /* ========= 本日の結果・学習＆修正提案ビュー（③・⑤） ========= */
+    function formatStyleBias(val) {
+      const n = Number(val || 0);
+      const sign = n > 0 ? "+" : "";
+      const dir = n > 0.01 ? "先行寄り" : (n < -0.01 ? "差し寄り" : "フラット");
+      return { text: `${sign}${n.toFixed(2)}点`, hint: `${dir}（＋先行 / −差し）` };
+    }
+
     function renderReview() {
       const sumEl = document.getElementById("rev-ai-summary");
       const propEl = document.getElementById("rev-proposals");
@@ -1028,11 +1066,11 @@
         <div class="proposal-card">
           <div class="prop-head">
             <span class="prop-title">${p.title}</span>
-            <span class="prio-${p.priority || "中"}">重要度: ${p.priority || "中"}</span>
+            <span class="prio-badge prio-${p.priority || "中"}">重要度: ${p.priority || "中"}</span>
           </div>
           <div class="prop-body"><strong>根拠：</strong>${p.evidence}</div>
           <div class="prop-body"><strong>提案：</strong>${p.suggestion}</div>
-          <div class="prop-badge">${p.auto_applied ? "✅ 次回の自動学習パラメータへ反映済み" : "💡 運用ルール見直し候補"}</div>
+          <div class="prop-badge">${p.auto_applied ? "✅ 次回の自動学習・厳選ルールへ反映済み" : "💡 運用ルール見直し候補"}</div>
         </div>
       `).join("");
 
@@ -1040,27 +1078,31 @@
       const p = ls.params || {};
       paramMetaEl.textContent = `学習済み確定レース数: ${ls.learned_races_count || 0}戦 ／ 最終分析: ${reviewData.updated_at || "—"}`;
 
+      const turfStyle = formatStyleBias(p.turf_style_bias);
+      const dirtStyle = formatStyleBias(p.dirt_style_bias);
+
       const paramDefs = [
-        ["能力ウェイト", p.w_ability, "倍"],
-        ["安定性ウェイト", p.w_stability, "倍"],
-        ["物理ウェイト", p.w_physics, "倍"],
-        ["展開ウェイト", p.w_scenario, "倍"],
-        ["逃げ・先行バイアス", p.front_bias, "点"],
-        ["差し・追込バイアス", p.closer_bias, "点"],
-        ["芝・内枠バイアス", p.turf_inner_bias, "点"],
-        ["ダ・外枠バイアス", p.dirt_outer_bias, "点"],
-        ["距離初挑戦の減点", p.untested_penalty, "点"],
+        ["能力ウェイト", p.w_ability !== undefined ? `${Number(p.w_ability).toFixed(3)}倍` : "—", "基準 1.000倍"],
+        ["安定性ウェイト", p.w_stability !== undefined ? `${Number(p.w_stability).toFixed(3)}倍` : "—", "基準 1.000倍"],
+        ["物理ウェイト", p.w_physics !== undefined ? `${Number(p.w_physics).toFixed(3)}倍` : "—", "基準 1.000倍"],
+        ["展開ウェイト", p.w_scenario !== undefined ? `${Number(p.w_scenario).toFixed(3)}倍` : "—", "基準 1.000倍"],
+        ["芝・脚質バイアス", turfStyle.text, turfStyle.hint],
+        ["ダ・脚質バイアス", dirtStyle.text, dirtStyle.hint],
+        ["芝・内枠バイアス", p.turf_inner_bias !== undefined ? `${Number(p.turf_inner_bias) >= 0 ? "+" : ""}${Number(p.turf_inner_bias).toFixed(2)}点` : "—", "1〜3枠の加点"],
+        ["ダ・外枠バイアス", p.dirt_outer_bias !== undefined ? `${Number(p.dirt_outer_bias) >= 0 ? "+" : ""}${Number(p.dirt_outer_bias).toFixed(2)}点` : "—", "6〜8枠の加点"],
+        ["距離初挑戦の減点", p.untested_penalty !== undefined ? `${Number(p.untested_penalty).toFixed(2)}点` : "—", "基準 0.50点"],
       ];
-      paramsEl.innerHTML = paramDefs.map(([label, val, unit]) => `
+      paramsEl.innerHTML = paramDefs.map(([label, val, hint]) => `
         <div class="param-box">
           <div class="param-name">${label}</div>
-          <div class="param-val">${val !== undefined ? val : "—"}<span style="font-size:11px;margin-left:2px;">${unit}</span></div>
+          <div class="param-val">${val}</div>
+          <div class="param-hint">${hint}</div>
         </div>
       `).join("");
 
       const reviews = reviewData.race_reviews || [];
       if (reviews.length === 0) {
-        listEl.innerHTML = `<div style="font-size:13px;color:var(--text-sub);">確定済みのレースがまだありません。レース終了後に自動で原因分析が表示されます。</div>`;
+        listEl.innerHTML = `<div style="font-size:13px;color:var(--text-sub);">確定済みのレースがまだありません。</div>`;
         return;
       }
 
@@ -1068,12 +1110,13 @@
         const causesHtml = (r.cause_labels || []).length
           ? `<div class="filter-tags">${r.cause_labels.map((c) => `<span class="filter-tag">${c}</span>`).join("")}</div>`
           : "";
+        const actLabel = r.action === "BUY" ? "購入対象" : "見送り";
         return `
           <article class="race-card ${r.is_hit ? "is-hit" : "is-miss"}">
             <div class="race-header">
               <div>
                 <h3 class="race-title">${r.start_time} ${r.venue}${r.race_no}R ${r.race_name}</h3>
-                <div class="race-meta">${r.condition} ／ BOX: ${r.box_numbers.join("-")}</div>
+                <div class="race-meta">${r.condition} ／ ${actLabel} ／ BOX: ${r.box_numbers.join("-")}</div>
               </div>
               <span class="rank-pill ${r.is_hit ? "rank-BUY" : "rank-SKIP"}">${r.is_hit ? "的中" : "不的中"}</span>
             </div>
@@ -1090,7 +1133,6 @@
       }).join("");
     }
 
-    /* ========= データ読み込み ========= */
     async function fetchLatestResults(targetRaceId = null) {
       setStatus("最新の結果・学習データを読み込み中...");
       try {
@@ -1130,7 +1172,6 @@
       }
     }
 
-    /* ========= イベント登録 ========= */
     document.querySelectorAll("[data-tab]").forEach((btn) => {
       btn.addEventListener("click", () => {
         activeTab = btn.dataset.tab;
@@ -1140,7 +1181,7 @@
         document.getElementById("view-review").classList.toggle("active", activeTab === "review");
         document.getElementById("kpi-normal").style.display = activeTab === "win5" ? "none" : "flex";
         document.getElementById("kpi-win5").style.display = activeTab === "win5" ? "flex" : "none";
-        document.getElementById("brand-badge").textContent = activeTab === "win5" ? "WIN5 AI V2.1" : (activeTab === "review" ? "AI LEARNING" : "AUTO V2.1 学習");
+        document.getElementById("brand-badge").textContent = activeTab === "win5" ? "WIN5 AI V2.1" : (activeTab === "review" ? "AI LEARNING" : "AUTO V2.2");
       });
     });
 
