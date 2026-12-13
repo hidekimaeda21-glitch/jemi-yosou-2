@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ジェミ予想2 | AUTO ENGINE & LIVE VERIFIER</title>
+  <style>
+    :root {
+      --bg-deep: #060913;
+      --bg-card: rgba(16, 24, 45, 0.72);
+      --bg-panel: rgba(9, 14, 28, 0.85);
+      --border-glass: rgba(125, 211, 252, 0.18);
+      --text-main: #f1f5f9;
+      --text-sub: #94a3b8;
+      --cyan: #38bdf8;
+      --violet: #a855f7;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 12% 15%, rgba(56, 189, 248, 0.16), transparent 42%),
+        radial-gradient(circle at 88% 20%, rgba(168, 85, 247, 0.16), transparent 45%),
+        radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.10), transparent 50%),
+        var(--bg-deep);
+      padding-bottom: 64px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(16px);
+      background: rgba(6, 9, 19, 0.82);
+      border-bottom: 1px solid var(--border-glass);
+      padding: 14px 20px;
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #060913;
+      background: linear-gradient(135deg, var(--cyan), var(--emerald));
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 19px;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .kpi-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .kpi-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 12px;
+      padding: 8px 14px;
+      min-width: 116px;
+    }
+
+    .kpi-label {
+      font-size: 10px;
+      color: var(--text-sub);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .kpi-val {
+      font-size: 16px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .pos { color: var(--emerald); }
+    .neg { color: var(--rose); }
+
+    .container {
+      max-width: 1180px;
+      margin: 24px auto 0;
+      padding: 0 18px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border-glass);
+      background: var(--bg-card);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.18s ease;
+    }
+
+    button:hover {
+      border-color: var(--cyan);
+      transform: translateY(-1px);
+    }
+
+    button.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(168, 85, 247, 0.25));
+      border-color: var(--cyan);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.22);
+    }
+
+    .btn-reset {
+      color: var(--amber);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .race-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 20px;
+    }
+
+    .race-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-glass);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .race-card.is-hit {
+      border-color: rgba(16, 185, 129, 0.65);
+      box-shadow: 0 0 26px rgba(16, 185, 129, 0.18);
+    }
+
+    .race-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .race-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .race-meta {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 4px;
+    }
+
+    .rank-pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .rank-BUY {
+      background: rgba(56, 189, 248, 0.18);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+    }
+
+    .rank-SKIP {
+      background: rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .pace-bar {
+      display: flex;
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .pace-high { background: var(--rose); }
+    .pace-avg { background: var(--cyan); }
+    .pace-slow { background: var(--violet); }
+
+    .pace-legend {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-sub);
+      margin-top: 4px;
+    }
+
+    .picks-mini {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pick-chip {
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: var(--bg-panel);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* 買い目欄 */
+    .bet-box {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.10), rgba(168, 85, 247, 0.10));
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .bet-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .bet-nums {
+      margin-top: 6px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #fff;
+    }
+
+    /* 買い目直下の結果入力＆即時答え合わせ欄 */
+    .verifier-box {
+      background: var(--bg-panel);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .verifier-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--cyan);
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+
+    .inputs-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .input-cell label {
+      display: block;
+      font-size: 10px;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+    }
+
+    .input-cell input {
+      width: 100%;
+      padding: 7px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(15, 23, 42, 0.9);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .input-cell input:focus {
+      outline: none;
+      border-color: var(--cyan);
+    }
+
+    .judge-banner {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .judge-wait {
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--text-sub);
+    }
+
+    .judge-hit {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.5);
+    }
+
+    .judge-miss {
+      background: rgba(244, 63, 94, 0.14);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.35);
+    }
+
+    @media (max-width: 480px) {
+      .inputs-row { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">AUTO V2.1</span>
+        <div>
+          <h1>ジェミ予想2</h1>
+          <div class="brand-sub">全自動スコアリング × 買い目直下リアルタイム答え合わせ</div>
+        </div>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-box">
+          <div class="kpi-label">投資合計</div>
+          <div class="kpi-val" id="kpi-stake">¥0</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">回収合計</div>
+          <div class="kpi-val" id="kpi-return">¥0</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">純損益</div>
+          <div class="kpi-val" id="kpi-profit">¥0</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">回収率 / 的中</div>
+          <div class="kpi-val" id="kpi-rate">0.0% (0/0)</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="toolbar">
+      <div class="filter-group">
+        <button class="active" data-filter="ALL">全レース</button>
+        <button data-filter="BUY">購入対象のみ</button>
+        <button data-filter="HIT">的中レースのみ</button>
+      </div>
+      <button class="btn-reset" id="btn-clear-results">結果入力をリセット</button>
+    </div>
+
+    <section class="race-grid" id="race-grid"></section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "jemi_yosou_2_results_v1";
+    let racesData = [];
+    let currentFilter = "ALL";
+    let savedResults = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+
+    function persistResults() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(savedResults));
+    }
+
+    function evaluateRace(race, res) {
+      const n1 = parseInt(res.p1, 10);
+      const n2 = parseInt(res.p2, 10);
+      const n3 = parseInt(res.p3, 10);
+      const payout = parseInt(res.payout, 10) || 0;
+
+      const hasThree = !Number.isNaN(n1) && !Number.isNaN(n2) && !Number.isNaN(n3);
+      if (!hasThree) {
+        return { status: "WAIT", hit: false, returnYen: 0, text: "1〜3着の馬番を入力すると即判定します" };
+      }
+
+      const boxSet = new Set(race.box_numbers);
+      const trioSet = new Set([n1, n2, n3]);
+      const hit = trioSet.size === 3 && [n1, n2, n3].every((n) => boxSet.has(n));
+
+      if (hit) {
+        const finalReturn = payout > 0 ? payout : 0;
+        return {
+          status: "HIT",
+          hit: true,
+          returnYen: finalReturn,
+          text: payout > 0
+            ? `3連複 BOX 的中！（払戻 ¥${finalReturn.toLocaleString()}）`
+            : "3連複 BOX 的中！（払戻額を入力すると収支反映）",
+        };
+      }
+
+      const matchCount = [n1, n2, n3].filter((n) => boxSet.has(n)).length;
+      return {
+        status: "MISS",
+        hit: false,
+        returnYen: 0,
+        text: `不的中（BOX内 ${matchCount}/3頭一致）`,
+      };
+    }
+
+    function updateKPIs() {
+      let totalStake = 0;
+      let totalReturn = 0;
+      let buyCount = 0;
+      let hitCount = 0;
+
+      racesData.forEach((race) => {
+        const res = savedResults[race.race_id] || {};
+        const ev = evaluateRace(race, res);
+        if (race.action === "BUY") {
+          totalStake += race.stake_amount;
+          buyCount += 1;
+          if (ev.hit) {
+            totalReturn += ev.returnYen;
+            hitCount += 1;
+          }
+        }
+      });
+
+      const profit = totalReturn - totalStake;
+      const roi = totalStake > 0 ? ((totalReturn / totalStake) * 100).toFixed(1) : "0.0";
+
+      document.getElementById("kpi-stake").textContent = `¥${totalStake.toLocaleString()}`;
+      document.getElementById("kpi-return").textContent = `¥${totalReturn.toLocaleString()}`;
+
+      const profitEl = document.getElementById("kpi-profit");
+      profitEl.textContent = `${profit >= 0 ? "+" : ""}¥${profit.toLocaleString()}`;
+      profitEl.className = `kpi-val ${profit > 0 ? "pos" : profit < 0 ? "neg" : ""}`;
+
+      document.getElementById("kpi-rate").textContent = `${roi}% (${hitCount}/${buyCount})`;
+    }
+
+    function renderRaces() {
+      const grid = document.getElementById("race-grid");
+      grid.innerHTML = "";
+
+      racesData.forEach((race) => {
+        const res = savedResults[race.race_id] || { p1: "", p2: "", p3: "", payout: "" };
+        const ev = evaluateRace(race, res);
+
+        if (currentFilter === "BUY" && race.action !== "BUY") return;
+        if (currentFilter === "HIT" && !ev.hit) return;
+
+        const card = document.createElement("article");
+        card.className = `race-card ${ev.hit ? "is-hit" : ""}`;
+
+        const topChips = race.horses.slice(0, 5).map((h) =>
+          `<span class="pick-chip"><strong>${h.mark}</strong> ${h.number}番 ${h.name} (${h.scores.total}点)</span>`
+        ).join("");
+
+        const bannerClass = ev.status === "HIT" ? "judge-hit" : ev.status === "MISS" ? "judge-miss" : "judge-wait";
+        const diffText = ev.status === "WAIT"
+          ? "未入力"
+          : race.action === "BUY"
+            ? `${ev.returnYen - race.stake_amount >= 0 ? "+" : ""}¥${(ev.returnYen - race.stake_amount).toLocaleString()}`
+            : "見送り参考";
+
+        card.innerHTML = `
+          <div class="race-header">
+            <div>
+              <h2 class="race-title">${race.start_time} ${race.venue}${race.race_no}R ${race.race_name}</h2>
+              <div class="race-meta">${race.condition} ／ 信頼度 <strong>${race.confidence}点</strong></div>
+            </div>
+            <span class="rank-pill rank-${race.action}">
+              ${race.action === "BUY" ? `${race.rank} 購入対象` : `${race.rank} 見送り`}
+            </span>
+          </div>
+
+          <div>
+            <div class="pace-bar">
+              <div class="pace-high" style="width:${race.scenarios.high}%"></div>
+              <div class="pace-avg" style="width:${race.scenarios.average}%"></div>
+              <div class="pace-slow" style="width:${race.scenarios.slow}%"></div>
+            </div>
+            <div class="pace-legend">
+              <span>H:${race.scenarios.high}%</span>
+              <span>M:${race.scenarios.average}%</span>
+              <span>S:${race.scenarios.slow}%</span>
+            </div>
+          </div>
+
+          <div class="picks-mini">${topChips}</div>
+
+          <div class="bet-box">
+            <div class="bet-top">
+              <span>買い目：3連複 5頭BOX（${race.combo_count}点）</span>
+              <span>${race.action === "BUY" ? `投資 ¥${race.stake_amount.toLocaleString()}` : "参考買い目"}</span>
+            </div>
+            <div class="bet-nums">${race.box_numbers.join(" - ")}</div>
+          </div>
+
+          <div class="verifier-box">
+            <div class="verifier-title">▼ 結果入力＆即時答え合わせ</div>
+            <div class="inputs-row">
+              <div class="input-cell">
+                <label>1着馬番</label>
+                <input type="number" min="1" max="18" data-rid="${race.race_id}" data-field="p1" value="${res.p1 || ""}" placeholder="1着" />
+              </div>
+              <div class="input-cell">
+                <label>2着馬番</label>
+                <input type="number" min="1" max="18" data-rid="${race.race_id}" data-field="p2" value="${res.p2 || ""}" placeholder="2着" />
+              </div>
+              <div class="input-cell">
+                <label>3着馬番</label>
+                <input type="number" min="1" max="18" data-rid="${race.race_id}" data-field="p3" value="${res.p3 || ""}" placeholder="3着" />
+              </div>
+              <div class="input-cell">
+                <label>払戻金(円)</label>
+                <input type="number" min="0" step="10" data-rid="${race.race_id}" data-field="payout" value="${res.payout || ""}" placeholder="例:5080" />
+              </div>
+            </div>
+            <div class="judge-banner ${bannerClass}">
+              <span>${ev.text}</span>
+              <span>${diffText}</span>
+            </div>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+
+      grid.querySelectorAll("input").forEach((inp) => {
+        inp.addEventListener("input", (e) => {
+          const rid = e.target.dataset.rid;
+          const field = e.target.dataset.field;
+          savedResults[rid] = savedResults[rid] || {};
+          savedResults[rid][field] = e.target.value;
+          persistResults();
+          updateKPIs();
+          renderRaces();
+        });
+      });
+    }
+
+    document.querySelectorAll("[data-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-filter]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderRaces();
+      });
+    });
+
+    document.getElementById("btn-clear-results").addEventListener("click", () => {
+      savedResults = {};
+      persistResults();
+      updateKPIs();
+      renderRaces();
+    });
+
+    async function init() {
+      const resp = await fetch("./predictions.json");
+      const data = await resp.json();
+      racesData = data.races || [];
+      updateKPIs();
+      renderRaces();
+    }
+
+    init();
+  </script>
+</body>
+</html>
