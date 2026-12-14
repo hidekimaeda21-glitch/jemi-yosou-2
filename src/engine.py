@@ -174,11 +174,6 @@ def simulate_race_monte_carlo(
     is_handicap: bool = False,
     n_trials: int = 1000,
 ) -> Tuple[Dict[int, Dict[str, float]], Dict[str, int]]:
-    """
-    【ステージ2】モンテカルロ・シミュレーション（1,000回）
-    ・展開・ペース・枠順・進路詰まり・学習バイアスをこの関数内だけで一元計算し評価重複を防止。
-    ・現実の勝率・複勝率に近づけるため標準偏差を 5.8（多頭数/ハンデ戦は 6.2）に調整。
-    """
     n_horses = len(horses)
     if n_horses == 0:
         return {}, {"high": 33, "average": 34, "slow": 33}
@@ -188,8 +183,6 @@ def simulate_race_monte_carlo(
 
     closer_bias, straight_type, frame_bias = get_course_sim_profile(venue, surface, distance)
     style_axis = params["turf_style_bias"] if surface == "turf" else params["dirt_style_bias"]
-
-    # 現実的な着順ブレ幅（標準偏差）：基本 5.8、紛れやすい16頭以上またはハンデ戦は 6.2
     noise_sigma = 6.2 if (n_horses >= 16 or is_handicap) else 5.8
 
     nige_cnt = sum(1 for h in horses if h["running_style"] in ("逃", "逃げ"))
@@ -216,7 +209,6 @@ def simulate_race_monte_carlo(
             style = h["running_style"]
             base_power = h["base_power"]
 
-            # 1) ペース × 脚質 × 直線長 × 学習済み脚質バイアス
             if style in ("逃", "逃げ"):
                 style_eff = -pace_idx * 0.95 - (0.50 if nige_cnt >= 3 and pace_idx > 0.5 else 0.0)
                 if pace_idx < -0.5:
@@ -232,7 +224,6 @@ def simulate_race_monte_carlo(
                 if pace_idx <= -0.65 and straight_type == "short":
                     style_eff -= 1.00
 
-            # 2) 枠順 × 脚質 × 馬場コース物理 × 学習済み枠バイアス（進路詰まりリスク含む）
             gate_eff = 0.0
             if surface == "turf":
                 if gate <= 3:
@@ -251,7 +242,6 @@ def simulate_race_monte_carlo(
             if gate in (7, 8) and style in ("逃", "逃げ") and frame_bias > 0.3:
                 gate_eff -= 0.95
 
-            # 3) 当日の気配・展開ブレ（現実水準の正規分布ノイズ）
             noise = rng.gauss(0.0, noise_sigma)
             trial_scores.append((base_power + style_eff + gate_eff + noise, num))
 
@@ -285,6 +275,8 @@ def score_race(
     now_jst: datetime.datetime,
 ) -> Dict[str, Any]:
     first = rows[0]
+    raw_date = (first.get("race_date") or "").strip()
+    race_date = raw_date if re.fullmatch(r"\d{8}", raw_date) else ""
     venue = (first.get("venue") or "").strip()
     race_no = safe_int(first.get("race_no"), 10)
     race_name = (first.get("race_name") or f"{race_no}R").strip()
@@ -299,7 +291,6 @@ def score_race(
     surface_jp = "芝" if surface == "turf" else "ダート"
     condition = f"{surface_jp}{distance}m / {going} / {field_size}頭"
 
-    # 【ステージ1】重複なしの馬単体「基礎地力」を算出
     horses_out: List[Dict[str, Any]] = []
     for r in rows:
         gate = safe_int(r.get("gate"), 1)
@@ -322,7 +313,6 @@ def score_race(
         dist_untested = safe_bool(r.get("distance_untested"))
 
         ability = round(max(20.0, min(40.0, ability_raw * params["w_ability"])), 1)
-
         stab_adj = (0.4 if tetsuo_protected else 0.0) + (0.4 if overseas_missing else 0.0)
         stability = round(max(10.0, min(25.0, stability_raw * params["w_stability"] + stab_adj)), 1)
 
@@ -335,7 +325,6 @@ def score_race(
 
         feat = horse_features.get(norm_horse_name(name), {})
         video_bonus, video_memo = calc_video_qualitative_bonus(feat, now_jst)
-
         base_power = round(ability + stability + physics + video_bonus + adjustment, 1)
 
         horses_out.append({
@@ -362,7 +351,6 @@ def score_race(
             },
         })
 
-    # 【ステージ2】展開・枠順込みの1,000回モンテカルロ・シミュレーション
     sim_stats, scenarios = simulate_race_monte_carlo(
         race_id, venue, surface, distance, horses_out, params,
         is_handicap=is_handicap, n_trials=1000
@@ -375,7 +363,6 @@ def score_race(
         h["scores"]["sim_win_rate"] = st["win_rate"]
         h["scores"]["sim_place_rate"] = st["place_rate"]
 
-    # 【ステージ3】1,000回試走の「3着内確率」降順で印とBOXを決定
     horses_out.sort(
         key=lambda h: (h["sim_place_rate"], h["sim_win_rate"], h["base_power"], -h["number"]),
         reverse=True,
@@ -390,7 +377,6 @@ def score_race(
     sixth_place = horses_out[5]["sim_place_rate"] if len(horses_out) > 5 else 10.0
     gap_5_6 = round(max(0.0, fifth_place - sixth_place), 1)
 
-    # キャリブレーション済み信頼度計算（標準偏差5.8〜6.2の確率分布に整合）
     confidence = (
         76.0
         + (top5_place_sum - 170.0) * 0.20
@@ -447,6 +433,7 @@ def score_race(
     box_numbers = sorted(h["number"] for h in top5)
 
     return {
+        "race_date": race_date,
         "race_id": race_id,
         "venue": venue,
         "race_no": race_no,
@@ -494,11 +481,13 @@ def main() -> None:
                     grouped.setdefault(rid, []).append(row)
 
     races_list = [score_race(rid, rows, params, horse_features, now_jst) for rid, rows in grouped.items() if rows]
-    races_list.sort(key=lambda r: (r["start_time"], r["race_no"], r["venue"]))
+    races_list.sort(key=lambda r: (r["race_date"], r["start_time"], r["race_no"], r["venue"]))
+    available_dates = sorted({r["race_date"] for r in races_list if r["race_date"]})
 
     payload = {
         "version": "Ver.3.1 Calibrated Sim1000 + Video",
         "updated_at": now_jst.strftime("%Y-%m-%d %H:%M:%S JST"),
+        "available_dates": available_dates,
         "learning_races_count": learning["learned_count"],
         "video_features_count": len(horse_features),
         "learning_params": params,
@@ -509,7 +498,7 @@ def main() -> None:
     out_path = base / "docs" / "predictions.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"[ENGINE OK] Ver.3.1 {len(races_list)}レース採点完了（標準偏差5.8-6.2 / 映像DB:{len(horse_features)}頭 / 学習済:{learning['learned_count']}戦）")
+    print(f"[ENGINE OK] Ver.3.1 {len(races_list)}レース採点完了（日程:{available_dates or ['最新開催']} / 映像DB:{len(horse_features)}頭）")
 
 
 if __name__ == "__main__":
