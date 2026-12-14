@@ -1,16 +1,16 @@
 {
   "version": "Ver.3.0 No-Overlap Sim1000 + Video",
-  "updated_at": "2026-12-14 09:31:23 JST",
+  "updated_at": "2026-12-14 09:32:20 JST",
   "learning_races_count": 12,
   "video_features_count": 904,
   "learning_params": {
-    "w_ability": 0.94,
-    "w_stability": 0.94,
-    "w_physics": 1.07,
+    "w_ability": 0.995,
+    "w_stability": 0.995,
+    "w_physics": 1.01,
     "turf_style_bias": 0.0,
-    "dirt_style_bias": -0.12,
-    "turf_inner_bias": 0.3,
-    "dirt_outer_bias": 0.1,
+    "dirt_style_bias": -0.08,
+    "turf_inner_bias": 0.18,
+    "dirt_outer_bias": 0.06,
     "untested_penalty": 0.5
   },
   "total_races": 12,
@@ -30,7 +30,7 @@
       "condition": "芝2000m / 良 / 17頭",
       "confidence": 95.0,
       "buy_threshold": 87.0,
-      "gap_5_6": 18.9,
+      "gap_5_6": 18.7,
       "sim_trials": 1000,
       "caution_notes": [
         "多頭数16頭以上"
@@ -68,18 +68,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 75.2,
+          "base_power": 77.5,
           "scores": {
-            "ability": 34.6,
-            "stability": 22.1,
-            "physics": 18.5,
+            "ability": 36.6,
+            "stability": 23.4,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 75.2,
-            "sim_win_rate": 53.2,
-            "sim_place_rate": 83.5
+            "total": 77.5,
+            "sim_win_rate": 55.2,
+            "sim_place_rate": 84.9
           },
-          "sim_win_rate": 53.2,
-          "sim_place_rate": 83.5,
+          "sim_win_rate": 55.2,
+          "sim_place_rate": 84.9,
           "mark": "◎"
         },
         {
@@ -96,18 +96,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 71.9,
+          "base_power": 74.0,
           "scores": {
-            "ability": 32.7,
-            "stability": 20.7,
-            "physics": 18.5,
+            "ability": 34.6,
+            "stability": 21.9,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 71.9,
-            "sim_win_rate": 12.7,
-            "sim_place_rate": 47.6
+            "total": 74.0,
+            "sim_win_rate": 12.9,
+            "sim_place_rate": 49.7
           },
-          "sim_win_rate": 12.7,
-          "sim_place_rate": 47.6,
+          "sim_win_rate": 12.9,
+          "sim_place_rate": 49.7,
           "mark": "○"
         },
         {
@@ -124,18 +124,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 71.5,
+          "base_power": 73.6,
           "scores": {
-            "ability": 30.5,
-            "stability": 22.5,
-            "physics": 18.5,
+            "ability": 32.3,
+            "stability": 23.8,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 71.5,
-            "sim_win_rate": 10.8,
-            "sim_place_rate": 40.6
+            "total": 73.6,
+            "sim_win_rate": 11.2,
+            "sim_place_rate": 42.5
           },
-          "sim_win_rate": 10.8,
-          "sim_place_rate": 40.6,
+          "sim_win_rate": 11.2,
+          "sim_place_rate": 42.5,
           "mark": "▲"
         },
         {
@@ -152,18 +152,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 70.7,
+          "base_power": 72.7,
           "scores": {
-            "ability": 33.0,
-            "stability": 19.2,
-            "physics": 18.5,
+            "ability": 34.9,
+            "stability": 20.3,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 70.7,
-            "sim_win_rate": 10.1,
-            "sim_place_rate": 40.1
+            "total": 72.7,
+            "sim_win_rate": 9.7,
+            "sim_place_rate": 39.2
           },
-          "sim_win_rate": 10.1,
-          "sim_place_rate": 40.1,
+          "sim_win_rate": 9.7,
+          "sim_place_rate": 39.2,
           "mark": "☆"
         },
         {
@@ -180,18 +180,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 69.7,
+          "base_power": 71.6,
           "scores": {
-            "ability": 30.5,
-            "stability": 20.7,
-            "physics": 18.5,
+            "ability": 32.2,
+            "stability": 21.9,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 69.7,
-            "sim_win_rate": 6.9,
-            "sim_place_rate": 30.6
+            "total": 71.6,
+            "sim_win_rate": 5.8,
+            "sim_place_rate": 29.5
           },
-          "sim_win_rate": 6.9,
-          "sim_place_rate": 30.6,
+          "sim_win_rate": 5.8,
+          "sim_place_rate": 29.5,
           "mark": "△1"
         },
         {
@@ -208,18 +208,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 67.5,
+          "base_power": 69.3,
           "scores": {
-            "ability": 29.7,
-            "stability": 19.3,
-            "physics": 18.5,
+            "ability": 31.4,
+            "stability": 20.4,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 67.5,
-            "sim_win_rate": 1.2,
-            "sim_place_rate": 11.7
+            "total": 69.3,
+            "sim_win_rate": 0.9,
+            "sim_place_rate": 10.8
           },
-          "sim_win_rate": 1.2,
-          "sim_place_rate": 11.7,
+          "sim_win_rate": 0.9,
+          "sim_place_rate": 10.8,
           "mark": "△2"
         },
         {
@@ -236,46 +236,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 67.5,
+          "base_power": 69.3,
           "scores": {
-            "ability": 31.1,
-            "stability": 17.9,
-            "physics": 18.5,
+            "ability": 32.9,
+            "stability": 18.9,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 67.5,
-            "sim_win_rate": 0.8,
-            "sim_place_rate": 9.7
+            "total": 69.3,
+            "sim_win_rate": 0.7,
+            "sim_place_rate": 9.1
           },
-          "sim_win_rate": 0.8,
-          "sim_place_rate": 9.7,
-          "mark": ""
-        },
-        {
-          "gate": 5,
-          "number": 9,
-          "name": "バースデイフライト",
-          "sex_age": "牝3",
-          "weight": 55.0,
-          "jockey": "松本",
-          "trainer": "栗東新谷",
-          "horse_weight": "460(+2)",
-          "running_style": "差",
-          "recent_runs": "12着芝2000 / 4着芝1800 / 6着芝1600",
-          "distance_untested": false,
-          "video_bonus": 0.0,
-          "video_memo": "",
-          "base_power": 67.3,
-          "scores": {
-            "ability": 30.7,
-            "stability": 18.1,
-            "physics": 18.5,
-            "video": 0.0,
-            "total": 67.3,
-            "sim_win_rate": 0.9,
-            "sim_place_rate": 8.5
-          },
-          "sim_win_rate": 0.9,
-          "sim_place_rate": 8.5,
+          "sim_win_rate": 0.7,
+          "sim_place_rate": 9.1,
           "mark": ""
         },
         {
@@ -292,18 +264,46 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 67.7,
+          "base_power": 69.6,
           "scores": {
-            "ability": 31.1,
-            "stability": 18.1,
-            "physics": 18.5,
+            "ability": 32.9,
+            "stability": 19.2,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 67.7,
+            "total": 69.6,
             "sim_win_rate": 1.4,
-            "sim_place_rate": 8.3
+            "sim_place_rate": 8.5
           },
           "sim_win_rate": 1.4,
-          "sim_place_rate": 8.3,
+          "sim_place_rate": 8.5,
+          "mark": ""
+        },
+        {
+          "gate": 5,
+          "number": 9,
+          "name": "バースデイフライト",
+          "sex_age": "牝3",
+          "weight": 55.0,
+          "jockey": "松本",
+          "trainer": "栗東新谷",
+          "horse_weight": "460(+2)",
+          "running_style": "差",
+          "recent_runs": "12着芝2000 / 4着芝1800 / 6着芝1600",
+          "distance_untested": false,
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "base_power": 69.2,
+          "scores": {
+            "ability": 32.5,
+            "stability": 19.2,
+            "physics": 17.5,
+            "video": 0.0,
+            "total": 69.2,
+            "sim_win_rate": 0.7,
+            "sim_place_rate": 8.5
+          },
+          "sim_win_rate": 0.7,
+          "sim_place_rate": 8.5,
           "mark": ""
         },
         {
@@ -320,18 +320,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 66.3,
+          "base_power": 68.0,
           "scores": {
-            "ability": 29.9,
-            "stability": 17.9,
-            "physics": 18.5,
+            "ability": 31.6,
+            "stability": 18.9,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 66.3,
-            "sim_win_rate": 0.9,
-            "sim_place_rate": 4.8
+            "total": 68.0,
+            "sim_win_rate": 0.8,
+            "sim_place_rate": 4.4
           },
-          "sim_win_rate": 0.9,
-          "sim_place_rate": 4.8,
+          "sim_win_rate": 0.8,
+          "sim_place_rate": 4.4,
           "mark": ""
         },
         {
@@ -348,18 +348,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 66.4,
+          "base_power": 68.2,
           "scores": {
-            "ability": 29.8,
-            "stability": 18.1,
-            "physics": 18.5,
+            "ability": 31.5,
+            "stability": 19.2,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 66.4,
+            "total": 68.2,
             "sim_win_rate": 0.5,
-            "sim_place_rate": 4.6
+            "sim_place_rate": 4.4
           },
           "sim_win_rate": 0.5,
-          "sim_place_rate": 4.6,
+          "sim_place_rate": 4.4,
           "mark": ""
         },
         {
@@ -376,18 +376,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 65.7,
+          "base_power": 67.4,
           "scores": {
-            "ability": 29.3,
-            "stability": 17.9,
-            "physics": 18.5,
+            "ability": 31.0,
+            "stability": 18.9,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 65.7,
-            "sim_win_rate": 0.2,
-            "sim_place_rate": 3.7
+            "total": 67.4,
+            "sim_win_rate": 0.1,
+            "sim_place_rate": 3.1
           },
-          "sim_win_rate": 0.2,
-          "sim_place_rate": 3.7,
+          "sim_win_rate": 0.1,
+          "sim_place_rate": 3.1,
           "mark": ""
         },
         {
@@ -404,46 +404,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 65.4,
+          "base_power": 67.1,
           "scores": {
-            "ability": 28.8,
-            "stability": 18.1,
-            "physics": 18.5,
+            "ability": 30.4,
+            "stability": 19.2,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 65.4,
-            "sim_win_rate": 0.3,
-            "sim_place_rate": 2.3
+            "total": 67.1,
+            "sim_win_rate": 0.1,
+            "sim_place_rate": 2.0
           },
-          "sim_win_rate": 0.3,
-          "sim_place_rate": 2.3,
-          "mark": ""
-        },
-        {
-          "gate": 3,
-          "number": 6,
-          "name": "ゼータレティクル",
-          "sex_age": "牝3",
-          "weight": 55.0,
-          "jockey": "国分優",
-          "trainer": "美浦小手川",
-          "horse_weight": "448(-2)",
-          "running_style": "差",
-          "recent_runs": "11着芝2200 / 9着芝1800 / 1着芝1700",
-          "distance_untested": false,
-          "video_bonus": 0.0,
-          "video_memo": "",
-          "base_power": 63.6,
-          "scores": {
-            "ability": 29.8,
-            "stability": 15.3,
-            "physics": 18.5,
-            "video": 0.0,
-            "total": 63.6,
-            "sim_win_rate": 0.0,
-            "sim_place_rate": 1.5
-          },
-          "sim_win_rate": 0.0,
-          "sim_place_rate": 1.5,
+          "sim_win_rate": 0.1,
+          "sim_place_rate": 2.0,
           "mark": ""
         },
         {
@@ -460,18 +432,46 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 65.1,
+          "base_power": 66.8,
           "scores": {
-            "ability": 29.9,
-            "stability": 16.7,
-            "physics": 18.5,
+            "ability": 31.6,
+            "stability": 17.7,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 65.1,
-            "sim_win_rate": 0.1,
-            "sim_place_rate": 1.4
+            "total": 66.8,
+            "sim_win_rate": 0.0,
+            "sim_place_rate": 1.3
           },
-          "sim_win_rate": 0.1,
-          "sim_place_rate": 1.4,
+          "sim_win_rate": 0.0,
+          "sim_place_rate": 1.3,
+          "mark": ""
+        },
+        {
+          "gate": 3,
+          "number": 6,
+          "name": "ゼータレティクル",
+          "sex_age": "牝3",
+          "weight": 55.0,
+          "jockey": "国分優",
+          "trainer": "美浦小手川",
+          "horse_weight": "448(-2)",
+          "running_style": "差",
+          "recent_runs": "11着芝2200 / 9着芝1800 / 1着芝1700",
+          "distance_untested": false,
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "base_power": 65.2,
+          "scores": {
+            "ability": 31.5,
+            "stability": 16.2,
+            "physics": 17.5,
+            "video": 0.0,
+            "total": 65.2,
+            "sim_win_rate": 0.0,
+            "sim_place_rate": 1.1
+          },
+          "sim_win_rate": 0.0,
+          "sim_place_rate": 1.1,
           "mark": ""
         },
         {
@@ -488,18 +488,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 63.1,
+          "base_power": 64.8,
           "scores": {
-            "ability": 27.6,
-            "stability": 17.0,
-            "physics": 18.5,
+            "ability": 29.3,
+            "stability": 18.0,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 63.1,
+            "total": 64.8,
             "sim_win_rate": 0.0,
-            "sim_place_rate": 1.1
+            "sim_place_rate": 1.0
           },
           "sim_win_rate": 0.0,
-          "sim_place_rate": 1.1,
+          "sim_place_rate": 1.0,
           "mark": ""
         },
         {
@@ -516,13 +516,13 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 60.3,
+          "base_power": 61.8,
           "scores": {
-            "ability": 27.6,
-            "stability": 14.2,
-            "physics": 18.5,
+            "ability": 29.3,
+            "stability": 15.0,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 60.3,
+            "total": 61.8,
             "sim_win_rate": 0.0,
             "sim_place_rate": 0.0
           },
@@ -583,18 +583,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 75.4,
+          "base_power": 77.7,
           "scores": {
-            "ability": 34.8,
-            "stability": 22.1,
-            "physics": 18.5,
+            "ability": 36.8,
+            "stability": 23.4,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 75.4,
-            "sim_win_rate": 34.3,
-            "sim_place_rate": 73.1
+            "total": 77.7,
+            "sim_win_rate": 37.3,
+            "sim_place_rate": 76.3
           },
-          "sim_win_rate": 34.3,
-          "sim_place_rate": 73.1,
+          "sim_win_rate": 37.3,
+          "sim_place_rate": 76.3,
           "mark": "◎"
         },
         {
@@ -611,18 +611,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 73.7,
+          "base_power": 75.9,
           "scores": {
-            "ability": 33.1,
-            "stability": 22.1,
-            "physics": 18.5,
+            "ability": 35.0,
+            "stability": 23.4,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 73.7,
-            "sim_win_rate": 23.2,
-            "sim_place_rate": 63.7
+            "total": 75.9,
+            "sim_win_rate": 24.0,
+            "sim_place_rate": 65.1
           },
-          "sim_win_rate": 23.2,
-          "sim_place_rate": 63.7,
+          "sim_win_rate": 24.0,
+          "sim_place_rate": 65.1,
           "mark": "○"
         },
         {
@@ -639,18 +639,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 72.7,
+          "base_power": 74.8,
           "scores": {
-            "ability": 33.5,
-            "stability": 20.7,
-            "physics": 18.5,
+            "ability": 35.4,
+            "stability": 21.9,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 72.7,
-            "sim_win_rate": 16.1,
-            "sim_place_rate": 51.1
+            "total": 74.8,
+            "sim_win_rate": 15.5,
+            "sim_place_rate": 52.1
           },
-          "sim_win_rate": 16.1,
-          "sim_place_rate": 51.1,
+          "sim_win_rate": 15.5,
+          "sim_place_rate": 52.1,
           "mark": "▲"
         },
         {
@@ -667,18 +667,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 72.5,
+          "base_power": 74.6,
           "scores": {
-            "ability": 31.9,
-            "stability": 22.1,
-            "physics": 18.5,
+            "ability": 33.7,
+            "stability": 23.4,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 72.5,
-            "sim_win_rate": 13.9,
-            "sim_place_rate": 45.0
+            "total": 74.6,
+            "sim_win_rate": 13.3,
+            "sim_place_rate": 46.0
           },
-          "sim_win_rate": 13.9,
-          "sim_place_rate": 45.0,
+          "sim_win_rate": 13.3,
+          "sim_place_rate": 46.0,
           "mark": "☆"
         },
         {
@@ -695,18 +695,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 69.7,
+          "base_power": 71.6,
           "scores": {
-            "ability": 30.5,
-            "stability": 20.7,
-            "physics": 18.5,
+            "ability": 32.2,
+            "stability": 21.9,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 69.7,
-            "sim_win_rate": 4.6,
-            "sim_place_rate": 24.3
+            "total": 71.6,
+            "sim_win_rate": 4.1,
+            "sim_place_rate": 23.0
           },
-          "sim_win_rate": 4.6,
-          "sim_place_rate": 24.3,
+          "sim_win_rate": 4.1,
+          "sim_place_rate": 23.0,
           "mark": "△1"
         },
         {
@@ -723,18 +723,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 67.6,
+          "base_power": 69.5,
           "scores": {
-            "ability": 30.5,
-            "stability": 18.6,
-            "physics": 18.5,
+            "ability": 32.3,
+            "stability": 19.7,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 67.6,
-            "sim_win_rate": 3.2,
-            "sim_place_rate": 14.7
+            "total": 69.5,
+            "sim_win_rate": 2.8,
+            "sim_place_rate": 13.4
           },
-          "sim_win_rate": 3.2,
-          "sim_place_rate": 14.7,
+          "sim_win_rate": 2.8,
+          "sim_place_rate": 13.4,
           "mark": "△2"
         },
         {
@@ -751,18 +751,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 67.3,
+          "base_power": 69.1,
           "scores": {
-            "ability": 31.8,
-            "stability": 17.0,
-            "physics": 18.5,
+            "ability": 33.6,
+            "stability": 18.0,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 67.3,
-            "sim_win_rate": 2.5,
-            "sim_place_rate": 9.7
+            "total": 69.1,
+            "sim_win_rate": 1.5,
+            "sim_place_rate": 9.3
           },
-          "sim_win_rate": 2.5,
-          "sim_place_rate": 9.7,
+          "sim_win_rate": 1.5,
+          "sim_place_rate": 9.3,
           "mark": ""
         },
         {
@@ -779,18 +779,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 67.0,
+          "base_power": 68.8,
           "scores": {
-            "ability": 30.6,
-            "stability": 17.9,
-            "physics": 18.5,
+            "ability": 32.4,
+            "stability": 18.9,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 67.0,
-            "sim_win_rate": 1.2,
-            "sim_place_rate": 7.9
+            "total": 68.8,
+            "sim_win_rate": 0.8,
+            "sim_place_rate": 6.9
           },
-          "sim_win_rate": 1.2,
-          "sim_place_rate": 7.9,
+          "sim_win_rate": 0.8,
+          "sim_place_rate": 6.9,
           "mark": ""
         },
         {
@@ -807,18 +807,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 65.5,
+          "base_power": 67.2,
           "scores": {
-            "ability": 29.1,
-            "stability": 17.9,
-            "physics": 18.5,
+            "ability": 30.8,
+            "stability": 18.9,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 65.5,
+            "total": 67.2,
             "sim_win_rate": 0.3,
-            "sim_place_rate": 5.2
+            "sim_place_rate": 3.8
           },
           "sim_win_rate": 0.3,
-          "sim_place_rate": 5.2,
+          "sim_place_rate": 3.8,
           "mark": ""
         },
         {
@@ -835,18 +835,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 65.2,
+          "base_power": 66.8,
           "scores": {
-            "ability": 28.8,
-            "stability": 17.9,
-            "physics": 18.5,
+            "ability": 30.4,
+            "stability": 18.9,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 65.2,
-            "sim_win_rate": 0.3,
-            "sim_place_rate": 2.5
+            "total": 66.8,
+            "sim_win_rate": 0.1,
+            "sim_place_rate": 1.9
           },
-          "sim_win_rate": 0.3,
-          "sim_place_rate": 2.5,
+          "sim_win_rate": 0.1,
+          "sim_place_rate": 1.9,
           "mark": ""
         },
         {
@@ -863,18 +863,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 63.9,
+          "base_power": 65.6,
           "scores": {
-            "ability": 29.0,
-            "stability": 16.4,
-            "physics": 18.5,
+            "ability": 30.7,
+            "stability": 17.4,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 63.9,
-            "sim_win_rate": 0.1,
-            "sim_place_rate": 1.4
+            "total": 65.6,
+            "sim_win_rate": 0.0,
+            "sim_place_rate": 1.2
           },
-          "sim_win_rate": 0.1,
-          "sim_place_rate": 1.4,
+          "sim_win_rate": 0.0,
+          "sim_place_rate": 1.2,
           "mark": ""
         },
         {
@@ -891,18 +891,18 @@
           "distance_untested": false,
           "video_bonus": 2.0,
           "video_memo": "11/22 東京12R(3歳以上2勝クラス): ドスロー(PCI:107.3)後方届かず",
-          "base_power": 64.3,
+          "base_power": 65.8,
           "scores": {
-            "ability": 28.5,
-            "stability": 15.3,
-            "physics": 18.5,
+            "ability": 30.1,
+            "stability": 16.2,
+            "physics": 17.5,
             "video": 2.0,
-            "total": 64.3,
+            "total": 65.8,
             "sim_win_rate": 0.2,
-            "sim_place_rate": 1.1
+            "sim_place_rate": 0.7
           },
           "sim_win_rate": 0.2,
-          "sim_place_rate": 1.1,
+          "sim_place_rate": 0.7,
           "mark": ""
         },
         {
@@ -919,13 +919,13 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 61.9,
+          "base_power": 63.5,
           "scores": {
-            "ability": 26.7,
-            "stability": 16.7,
-            "physics": 18.5,
+            "ability": 28.3,
+            "stability": 17.7,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 61.9,
+            "total": 63.5,
             "sim_win_rate": 0.0,
             "sim_place_rate": 0.2
           },
@@ -947,13 +947,13 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 61.3,
+          "base_power": 62.8,
           "scores": {
-            "ability": 26.7,
-            "stability": 16.1,
-            "physics": 18.5,
+            "ability": 28.3,
+            "stability": 17.0,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 61.3,
+            "total": 62.8,
             "sim_win_rate": 0.1,
             "sim_place_rate": 0.1
           },
@@ -975,13 +975,13 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 58.9,
+          "base_power": 60.3,
           "scores": {
-            "ability": 26.1,
-            "stability": 14.3,
-            "physics": 18.5,
+            "ability": 27.7,
+            "stability": 15.1,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 58.9,
+            "total": 60.3,
             "sim_win_rate": 0.0,
             "sim_place_rate": 0.0
           },
@@ -1006,7 +1006,7 @@
       "condition": "芝2200m / 良 / 9頭",
       "confidence": 95.0,
       "buy_threshold": 84.5,
-      "gap_5_6": 10.6,
+      "gap_5_6": 9.0,
       "sim_trials": 1000,
       "caution_notes": [],
       "skip_reason": "",
@@ -1042,18 +1042,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 76.8,
+          "base_power": 79.2,
           "scores": {
-            "ability": 36.2,
-            "stability": 22.1,
-            "physics": 18.5,
+            "ability": 38.3,
+            "stability": 23.4,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 76.8,
-            "sim_win_rate": 38.6,
-            "sim_place_rate": 89.6
+            "total": 79.2,
+            "sim_win_rate": 39.8,
+            "sim_place_rate": 90.6
           },
-          "sim_win_rate": 38.6,
-          "sim_place_rate": 89.6,
+          "sim_win_rate": 39.8,
+          "sim_place_rate": 90.6,
           "mark": "◎"
         },
         {
@@ -1070,18 +1070,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 76.8,
+          "base_power": 79.2,
           "scores": {
-            "ability": 36.2,
-            "stability": 22.1,
-            "physics": 18.5,
+            "ability": 38.3,
+            "stability": 23.4,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 76.8,
-            "sim_win_rate": 37.2,
-            "sim_place_rate": 89.0
+            "total": 79.2,
+            "sim_win_rate": 37.1,
+            "sim_place_rate": 89.4
           },
-          "sim_win_rate": 37.2,
-          "sim_place_rate": 89.0,
+          "sim_win_rate": 37.1,
+          "sim_place_rate": 89.4,
           "mark": "○"
         },
         {
@@ -1098,18 +1098,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 75.0,
+          "base_power": 77.3,
           "scores": {
-            "ability": 34.0,
-            "stability": 22.5,
-            "physics": 18.5,
+            "ability": 36.0,
+            "stability": 23.8,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 75.0,
-            "sim_win_rate": 19.9,
-            "sim_place_rate": 77.8
+            "total": 77.3,
+            "sim_win_rate": 19.6,
+            "sim_place_rate": 79.1
           },
-          "sim_win_rate": 19.9,
-          "sim_place_rate": 77.8,
+          "sim_win_rate": 19.6,
+          "sim_place_rate": 79.1,
           "mark": "▲"
         },
         {
@@ -1126,18 +1126,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 72.0,
+          "base_power": 74.1,
           "scores": {
-            "ability": 31.0,
-            "stability": 22.5,
-            "physics": 18.5,
+            "ability": 32.8,
+            "stability": 23.8,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 72.0,
-            "sim_win_rate": 3.7,
-            "sim_place_rate": 30.4
+            "total": 74.1,
+            "sim_win_rate": 3.1,
+            "sim_place_rate": 30.2
           },
-          "sim_win_rate": 3.7,
-          "sim_place_rate": 30.4,
+          "sim_win_rate": 3.1,
+          "sim_place_rate": 30.2,
           "mark": "☆"
         },
         {
@@ -1154,18 +1154,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 68.5,
+          "base_power": 70.4,
           "scores": {
-            "ability": 30.7,
-            "stability": 19.3,
-            "physics": 18.5,
+            "ability": 32.5,
+            "stability": 20.4,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 68.5,
-            "sim_win_rate": 0.6,
-            "sim_place_rate": 11.8
+            "total": 70.4,
+            "sim_win_rate": 0.4,
+            "sim_place_rate": 9.8
           },
-          "sim_win_rate": 0.6,
-          "sim_place_rate": 11.8,
+          "sim_win_rate": 0.4,
+          "sim_place_rate": 9.8,
           "mark": "△1"
         },
         {
@@ -1182,18 +1182,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 65.2,
+          "base_power": 66.8,
           "scores": {
-            "ability": 29.9,
-            "stability": 16.8,
-            "physics": 18.5,
+            "ability": 31.6,
+            "stability": 17.7,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 65.2,
+            "total": 66.8,
             "sim_win_rate": 0.0,
-            "sim_place_rate": 1.2
+            "sim_place_rate": 0.8
           },
           "sim_win_rate": 0.0,
-          "sim_place_rate": 1.2,
+          "sim_place_rate": 0.8,
           "mark": "△2"
         },
         {
@@ -1210,18 +1210,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 61.2,
+          "base_power": 62.7,
           "scores": {
-            "ability": 27.7,
-            "stability": 15.0,
-            "physics": 18.5,
+            "ability": 29.4,
+            "stability": 15.8,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 61.2,
+            "total": 62.7,
             "sim_win_rate": 0.0,
-            "sim_place_rate": 0.2
+            "sim_place_rate": 0.1
           },
           "sim_win_rate": 0.0,
-          "sim_place_rate": 0.2,
+          "sim_place_rate": 0.1,
           "mark": ""
         },
         {
@@ -1238,13 +1238,13 @@
           "distance_untested": false,
           "video_bonus": 2.0,
           "video_memo": "11/21 京都10R(比叡S): ドスロー(PCI:104.4)後方届かず",
-          "base_power": 61.3,
+          "base_power": 62.7,
           "scores": {
-            "ability": 26.6,
-            "stability": 14.2,
-            "physics": 18.5,
+            "ability": 28.2,
+            "stability": 15.0,
+            "physics": 17.5,
             "video": 2.0,
-            "total": 61.3,
+            "total": 62.7,
             "sim_win_rate": 0.0,
             "sim_place_rate": 0.0
           },
@@ -1266,13 +1266,13 @@
           "distance_untested": true,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 55.4,
+          "base_power": 56.8,
           "scores": {
-            "ability": 26.2,
-            "stability": 13.1,
-            "physics": 16.1,
+            "ability": 27.8,
+            "stability": 13.8,
+            "physics": 15.2,
             "video": 0.0,
-            "total": 55.4,
+            "total": 56.8,
             "sim_win_rate": 0.0,
             "sim_place_rate": 0.0
           },
@@ -1297,7 +1297,7 @@
       "condition": "ダート1800m / 稍重 / 15頭",
       "confidence": 95.0,
       "buy_threshold": 84.5,
-      "gap_5_6": 2.2,
+      "gap_5_6": 2.5,
       "sim_trials": 1000,
       "caution_notes": [],
       "skip_reason": "",
@@ -1333,18 +1333,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 77.1,
+          "base_power": 79.5,
           "scores": {
-            "ability": 36.1,
-            "stability": 22.5,
-            "physics": 18.5,
+            "ability": 38.2,
+            "stability": 23.8,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 77.1,
-            "sim_win_rate": 64.6,
-            "sim_place_rate": 94.3
+            "total": 79.5,
+            "sim_win_rate": 66.2,
+            "sim_place_rate": 95.8
           },
-          "sim_win_rate": 64.6,
-          "sim_place_rate": 94.3,
+          "sim_win_rate": 66.2,
+          "sim_place_rate": 95.8,
           "mark": "◎"
         },
         {
@@ -1361,18 +1361,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 74.0,
+          "base_power": 76.2,
           "scores": {
-            "ability": 33.4,
-            "stability": 22.1,
-            "physics": 18.5,
+            "ability": 35.3,
+            "stability": 23.4,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 74.0,
-            "sim_win_rate": 20.9,
-            "sim_place_rate": 72.6
+            "total": 76.2,
+            "sim_win_rate": 20.7,
+            "sim_place_rate": 75.1
           },
-          "sim_win_rate": 20.9,
-          "sim_place_rate": 72.6,
+          "sim_win_rate": 20.7,
+          "sim_place_rate": 75.1,
           "mark": "○"
         },
         {
@@ -1389,18 +1389,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 71.5,
+          "base_power": 73.6,
           "scores": {
-            "ability": 30.9,
-            "stability": 22.1,
-            "physics": 18.5,
+            "ability": 32.7,
+            "stability": 23.4,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 71.5,
-            "sim_win_rate": 7.7,
-            "sim_place_rate": 46.9
+            "total": 73.6,
+            "sim_win_rate": 7.4,
+            "sim_place_rate": 49.3
           },
-          "sim_win_rate": 7.7,
-          "sim_place_rate": 46.9,
+          "sim_win_rate": 7.4,
+          "sim_place_rate": 49.3,
           "mark": "▲"
         },
         {
@@ -1417,18 +1417,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 69.7,
+          "base_power": 71.6,
           "scores": {
-            "ability": 31.9,
-            "stability": 19.3,
-            "physics": 18.5,
+            "ability": 33.7,
+            "stability": 20.4,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 69.7,
-            "sim_win_rate": 3.6,
-            "sim_place_rate": 27.3
+            "total": 71.6,
+            "sim_win_rate": 3.2,
+            "sim_place_rate": 27.1
           },
-          "sim_win_rate": 3.6,
-          "sim_place_rate": 27.3,
+          "sim_win_rate": 3.2,
+          "sim_place_rate": 27.1,
           "mark": "☆"
         },
         {
@@ -1445,18 +1445,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 67.6,
+          "base_power": 69.5,
           "scores": {
-            "ability": 31.0,
-            "stability": 18.1,
-            "physics": 18.5,
+            "ability": 32.8,
+            "stability": 19.2,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 67.6,
-            "sim_win_rate": 1.0,
-            "sim_place_rate": 14.9
+            "total": 69.5,
+            "sim_win_rate": 0.9,
+            "sim_place_rate": 14.0
           },
-          "sim_win_rate": 1.0,
-          "sim_place_rate": 14.9,
+          "sim_win_rate": 0.9,
+          "sim_place_rate": 14.0,
           "mark": "△1"
         },
         {
@@ -1473,18 +1473,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 67.6,
+          "base_power": 69.4,
           "scores": {
-            "ability": 32.1,
-            "stability": 17.0,
-            "physics": 18.5,
+            "ability": 33.9,
+            "stability": 18.0,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 67.6,
-            "sim_win_rate": 1.1,
-            "sim_place_rate": 12.7
+            "total": 69.4,
+            "sim_win_rate": 0.8,
+            "sim_place_rate": 11.5
           },
-          "sim_win_rate": 1.1,
-          "sim_place_rate": 12.7,
+          "sim_win_rate": 0.8,
+          "sim_place_rate": 11.5,
           "mark": "△2"
         },
         {
@@ -1501,18 +1501,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 67.6,
+          "base_power": 69.4,
           "scores": {
-            "ability": 29.8,
-            "stability": 19.3,
-            "physics": 18.5,
+            "ability": 31.5,
+            "stability": 20.4,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 67.6,
-            "sim_win_rate": 0.6,
-            "sim_place_rate": 9.2
+            "total": 69.4,
+            "sim_win_rate": 0.5,
+            "sim_place_rate": 9.1
           },
-          "sim_win_rate": 0.6,
-          "sim_place_rate": 9.2,
+          "sim_win_rate": 0.5,
+          "sim_place_rate": 9.1,
           "mark": ""
         },
         {
@@ -1529,18 +1529,18 @@
           "distance_untested": false,
           "video_bonus": 3.0,
           "video_memo": "11/28 東京9R(セレブレイション賞): 上がり1位(35.7秒)も8着・不発・ドスロー(PCI:107.2)後方届かず",
-          "base_power": 67.4,
+          "base_power": 69.1,
           "scores": {
-            "ability": 28.0,
-            "stability": 17.9,
-            "physics": 18.5,
+            "ability": 29.7,
+            "stability": 18.9,
+            "physics": 17.5,
             "video": 3.0,
-            "total": 67.4,
+            "total": 69.1,
             "sim_win_rate": 0.3,
-            "sim_place_rate": 8.7
+            "sim_place_rate": 7.2
           },
           "sim_win_rate": 0.3,
-          "sim_place_rate": 8.7,
+          "sim_place_rate": 7.2,
           "mark": ""
         },
         {
@@ -1557,18 +1557,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 66.2,
+          "base_power": 68.0,
           "scores": {
-            "ability": 29.6,
-            "stability": 18.1,
-            "physics": 18.5,
+            "ability": 31.3,
+            "stability": 19.2,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 66.2,
-            "sim_win_rate": 0.1,
-            "sim_place_rate": 5.0
+            "total": 68.0,
+            "sim_win_rate": 0.0,
+            "sim_place_rate": 4.6
           },
-          "sim_win_rate": 0.1,
-          "sim_place_rate": 5.0,
+          "sim_win_rate": 0.0,
+          "sim_place_rate": 4.6,
           "mark": ""
         },
         {
@@ -1585,18 +1585,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 65.3,
+          "base_power": 67.0,
           "scores": {
-            "ability": 29.8,
-            "stability": 17.0,
-            "physics": 18.5,
+            "ability": 31.5,
+            "stability": 18.0,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 65.3,
-            "sim_win_rate": 0.1,
-            "sim_place_rate": 3.6
+            "total": 67.0,
+            "sim_win_rate": 0.0,
+            "sim_place_rate": 2.4
           },
-          "sim_win_rate": 0.1,
-          "sim_place_rate": 3.6,
+          "sim_win_rate": 0.0,
+          "sim_place_rate": 2.4,
           "mark": ""
         },
         {
@@ -1613,18 +1613,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 63.5,
+          "base_power": 65.1,
           "scores": {
-            "ability": 28.2,
-            "stability": 16.8,
-            "physics": 18.5,
+            "ability": 29.9,
+            "stability": 17.7,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 63.5,
+            "total": 65.1,
             "sim_win_rate": 0.0,
-            "sim_place_rate": 1.8
+            "sim_place_rate": 1.6
           },
           "sim_win_rate": 0.0,
-          "sim_place_rate": 1.8,
+          "sim_place_rate": 1.6,
           "mark": ""
         },
         {
@@ -1641,18 +1641,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 63.8,
+          "base_power": 65.5,
           "scores": {
-            "ability": 26.0,
-            "stability": 19.3,
-            "physics": 18.5,
+            "ability": 27.6,
+            "stability": 20.4,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 63.8,
+            "total": 65.5,
             "sim_win_rate": 0.0,
-            "sim_place_rate": 1.6
+            "sim_place_rate": 1.3
           },
           "sim_win_rate": 0.0,
-          "sim_place_rate": 1.6,
+          "sim_place_rate": 1.3,
           "mark": ""
         },
         {
@@ -1669,18 +1669,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 63.9,
+          "base_power": 65.5,
           "scores": {
-            "ability": 28.7,
-            "stability": 16.7,
-            "physics": 18.5,
+            "ability": 30.3,
+            "stability": 17.7,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 63.9,
+            "total": 65.5,
             "sim_win_rate": 0.0,
-            "sim_place_rate": 1.4
+            "sim_place_rate": 1.0
           },
           "sim_win_rate": 0.0,
-          "sim_place_rate": 1.4,
+          "sim_place_rate": 1.0,
           "mark": ""
         },
         {
@@ -1697,13 +1697,13 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 58.0,
+          "base_power": 59.3,
           "scores": {
-            "ability": 24.9,
-            "stability": 14.6,
-            "physics": 18.5,
+            "ability": 26.4,
+            "stability": 15.4,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 58.0,
+            "total": 59.3,
             "sim_win_rate": 0.0,
             "sim_place_rate": 0.0
           },
@@ -1725,13 +1725,13 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 55.1,
+          "base_power": 56.2,
           "scores": {
-            "ability": 24.9,
-            "stability": 11.7,
-            "physics": 18.5,
+            "ability": 26.4,
+            "stability": 12.3,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 55.1,
+            "total": 56.2,
             "sim_win_rate": 0.0,
             "sim_place_rate": 0.0
           },
@@ -1756,7 +1756,7 @@
       "condition": "ダート1800m / 稍重 / 16頭",
       "confidence": 95.0,
       "buy_threshold": 87.0,
-      "gap_5_6": 1.8,
+      "gap_5_6": 2.7,
       "sim_trials": 1000,
       "caution_notes": [
         "ハンデ戦",
@@ -1785,34 +1785,6 @@
       },
       "horses": [
         {
-          "gate": 7,
-          "number": 13,
-          "name": "サムシャイン",
-          "sex_age": "牡4",
-          "weight": 56.0,
-          "jockey": "横山和",
-          "trainer": "美浦鈴木慎",
-          "horse_weight": "486(+2)",
-          "running_style": "差",
-          "recent_runs": "1着ダ1600 / 2着ダ1700 / 2着ダ1600",
-          "distance_untested": false,
-          "video_bonus": 0.0,
-          "video_memo": "",
-          "base_power": 76.8,
-          "scores": {
-            "ability": 36.2,
-            "stability": 22.1,
-            "physics": 18.5,
-            "video": 0.0,
-            "total": 76.8,
-            "sim_win_rate": 49.3,
-            "sim_place_rate": 96.1
-          },
-          "sim_win_rate": 49.3,
-          "sim_place_rate": 96.1,
-          "mark": "◎"
-        },
-        {
           "gate": 5,
           "number": 9,
           "name": "ヘニーガイスト",
@@ -1826,18 +1798,46 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 76.8,
+          "base_power": 79.2,
           "scores": {
-            "ability": 36.2,
-            "stability": 22.1,
-            "physics": 18.5,
+            "ability": 38.3,
+            "stability": 23.4,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 76.8,
-            "sim_win_rate": 45.5,
-            "sim_place_rate": 96.1
+            "total": 79.2,
+            "sim_win_rate": 46.7,
+            "sim_place_rate": 97.2
           },
-          "sim_win_rate": 45.5,
-          "sim_place_rate": 96.1,
+          "sim_win_rate": 46.7,
+          "sim_place_rate": 97.2,
+          "mark": "◎"
+        },
+        {
+          "gate": 7,
+          "number": 13,
+          "name": "サムシャイン",
+          "sex_age": "牡4",
+          "weight": 56.0,
+          "jockey": "横山和",
+          "trainer": "美浦鈴木慎",
+          "horse_weight": "486(+2)",
+          "running_style": "差",
+          "recent_runs": "1着ダ1600 / 2着ダ1700 / 2着ダ1600",
+          "distance_untested": false,
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "base_power": 79.2,
+          "scores": {
+            "ability": 38.3,
+            "stability": 23.4,
+            "physics": 17.5,
+            "video": 0.0,
+            "total": 79.2,
+            "sim_win_rate": 49.5,
+            "sim_place_rate": 96.9
+          },
+          "sim_win_rate": 49.5,
+          "sim_place_rate": 96.9,
           "mark": "○"
         },
         {
@@ -1854,18 +1854,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 70.8,
+          "base_power": 72.8,
           "scores": {
-            "ability": 30.2,
-            "stability": 22.1,
-            "physics": 18.5,
+            "ability": 31.9,
+            "stability": 23.4,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 70.8,
-            "sim_win_rate": 2.7,
-            "sim_place_rate": 48.4
+            "total": 72.8,
+            "sim_win_rate": 2.1,
+            "sim_place_rate": 50.6
           },
-          "sim_win_rate": 2.7,
-          "sim_place_rate": 48.4,
+          "sim_win_rate": 2.1,
+          "sim_place_rate": 50.6,
           "mark": "▲"
         },
         {
@@ -1882,18 +1882,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 69.8,
+          "base_power": 71.7,
           "scores": {
-            "ability": 33.3,
-            "stability": 17.5,
-            "physics": 19.0,
+            "ability": 35.2,
+            "stability": 18.5,
+            "physics": 18.0,
             "video": 0.0,
-            "total": 69.8,
-            "sim_win_rate": 2.3,
-            "sim_place_rate": 37.3
+            "total": 71.7,
+            "sim_win_rate": 1.5,
+            "sim_place_rate": 35.9
           },
-          "sim_win_rate": 2.3,
-          "sim_place_rate": 37.3,
+          "sim_win_rate": 1.5,
+          "sim_place_rate": 35.9,
           "mark": "☆"
         },
         {
@@ -1910,18 +1910,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 65.1,
+          "base_power": 66.9,
           "scores": {
-            "ability": 28.0,
-            "stability": 18.6,
-            "physics": 18.5,
+            "ability": 29.7,
+            "stability": 19.7,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 65.1,
+            "total": 66.9,
             "sim_win_rate": 0.2,
-            "sim_place_rate": 6.3
+            "sim_place_rate": 6.2
           },
           "sim_win_rate": 0.2,
-          "sim_place_rate": 6.3,
+          "sim_place_rate": 6.2,
           "mark": "△1"
         },
         {
@@ -1938,18 +1938,18 @@
           "distance_untested": false,
           "video_bonus": 2.0,
           "video_memo": "10/18 東京11R(ブラジルC): ドスロー(PCI:101.3)後方届かず",
-          "base_power": 64.6,
+          "base_power": 66.1,
           "scores": {
-            "ability": 28.8,
-            "stability": 15.3,
-            "physics": 18.5,
+            "ability": 30.4,
+            "stability": 16.2,
+            "physics": 17.5,
             "video": 2.0,
-            "total": 64.6,
+            "total": 66.1,
             "sim_win_rate": 0.0,
-            "sim_place_rate": 4.5
+            "sim_place_rate": 3.5
           },
           "sim_win_rate": 0.0,
-          "sim_place_rate": 4.5,
+          "sim_place_rate": 3.5,
           "mark": "△2"
         },
         {
@@ -1966,46 +1966,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 64.0,
+          "base_power": 65.6,
           "scores": {
-            "ability": 29.1,
-            "stability": 16.4,
-            "physics": 18.5,
+            "ability": 30.8,
+            "stability": 17.3,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 64.0,
+            "total": 65.6,
             "sim_win_rate": 0.0,
-            "sim_place_rate": 3.9
+            "sim_place_rate": 3.5
           },
           "sim_win_rate": 0.0,
-          "sim_place_rate": 3.9,
-          "mark": ""
-        },
-        {
-          "gate": 6,
-          "number": 11,
-          "name": "トリリオンボーイ",
-          "sex_age": "セ4",
-          "weight": 54.0,
-          "jockey": "吉田隼",
-          "trainer": "美浦武井",
-          "horse_weight": "488(0)",
-          "running_style": "追",
-          "recent_runs": "11着ダ1600 / 5着ダ1600 / 6着ダ1400",
-          "distance_untested": false,
-          "video_bonus": 3.0,
-          "video_memo": "11/14 東京11R(武蔵野S): 上がり最速(34.8秒)も11着・脚余し・ドスロー(PCI:105.3)後方届かず",
-          "base_power": 64.0,
-          "scores": {
-            "ability": 26.7,
-            "stability": 15.3,
-            "physics": 19.0,
-            "video": 3.0,
-            "total": 64.0,
-            "sim_win_rate": 0.0,
-            "sim_place_rate": 2.5
-          },
-          "sim_win_rate": 0.0,
-          "sim_place_rate": 2.5,
+          "sim_place_rate": 3.5,
           "mark": ""
         },
         {
@@ -2022,18 +1994,46 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 63.6,
+          "base_power": 65.2,
           "scores": {
-            "ability": 29.0,
-            "stability": 15.6,
-            "physics": 19.0,
+            "ability": 30.7,
+            "stability": 16.5,
+            "physics": 18.0,
             "video": 0.0,
-            "total": 63.6,
+            "total": 65.2,
             "sim_win_rate": 0.0,
-            "sim_place_rate": 2.5
+            "sim_place_rate": 2.4
           },
           "sim_win_rate": 0.0,
-          "sim_place_rate": 2.5,
+          "sim_place_rate": 2.4,
+          "mark": ""
+        },
+        {
+          "gate": 6,
+          "number": 11,
+          "name": "トリリオンボーイ",
+          "sex_age": "セ4",
+          "weight": 54.0,
+          "jockey": "吉田隼",
+          "trainer": "美浦武井",
+          "horse_weight": "488(0)",
+          "running_style": "追",
+          "recent_runs": "11着ダ1600 / 5着ダ1600 / 6着ダ1400",
+          "distance_untested": false,
+          "video_bonus": 3.0,
+          "video_memo": "11/14 東京11R(武蔵野S): 上がり最速(34.8秒)も11着・脚余し・ドスロー(PCI:105.3)後方届かず",
+          "base_power": 65.5,
+          "scores": {
+            "ability": 28.3,
+            "stability": 16.2,
+            "physics": 18.0,
+            "video": 3.0,
+            "total": 65.5,
+            "sim_win_rate": 0.0,
+            "sim_place_rate": 1.9
+          },
+          "sim_win_rate": 0.0,
+          "sim_place_rate": 1.9,
           "mark": ""
         },
         {
@@ -2050,18 +2050,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 62.1,
+          "base_power": 63.7,
           "scores": {
-            "ability": 26.6,
-            "stability": 17.0,
-            "physics": 18.5,
+            "ability": 28.2,
+            "stability": 18.0,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 62.1,
+            "total": 63.7,
             "sim_win_rate": 0.0,
-            "sim_place_rate": 1.6
+            "sim_place_rate": 1.3
           },
           "sim_win_rate": 0.0,
-          "sim_place_rate": 1.6,
+          "sim_place_rate": 1.3,
           "mark": ""
         },
         {
@@ -2078,18 +2078,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 60.1,
+          "base_power": 61.5,
           "scores": {
-            "ability": 26.5,
-            "stability": 14.6,
-            "physics": 19.0,
+            "ability": 28.1,
+            "stability": 15.4,
+            "physics": 18.0,
             "video": 0.0,
-            "total": 60.1,
+            "total": 61.5,
             "sim_win_rate": 0.0,
-            "sim_place_rate": 0.5
+            "sim_place_rate": 0.4
           },
           "sim_win_rate": 0.0,
-          "sim_place_rate": 0.5,
+          "sim_place_rate": 0.4,
           "mark": ""
         },
         {
@@ -2106,41 +2106,13 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 61.1,
+          "base_power": 62.6,
           "scores": {
-            "ability": 26.5,
-            "stability": 16.1,
-            "physics": 18.5,
+            "ability": 28.1,
+            "stability": 17.0,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 61.1,
-            "sim_win_rate": 0.0,
-            "sim_place_rate": 0.1
-          },
-          "sim_win_rate": 0.0,
-          "sim_place_rate": 0.1,
-          "mark": ""
-        },
-        {
-          "gate": 2,
-          "number": 4,
-          "name": "ピカピカサンダー",
-          "sex_age": "牡4",
-          "weight": 55.0,
-          "jockey": "荻野極",
-          "trainer": "美浦鹿戸",
-          "horse_weight": "510(+6)",
-          "running_style": "先",
-          "recent_runs": "12着ダ2100 / 3着ダ1800 / 12着ダ2100",
-          "distance_untested": false,
-          "video_bonus": 0.0,
-          "video_memo": "",
-          "base_power": 58.8,
-          "scores": {
-            "ability": 25.8,
-            "stability": 14.5,
-            "physics": 18.5,
-            "video": 0.0,
-            "total": 58.8,
+            "total": 62.6,
             "sim_win_rate": 0.0,
             "sim_place_rate": 0.1
           },
@@ -2162,18 +2134,46 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 55.1,
+          "base_power": 56.2,
           "scores": {
-            "ability": 24.9,
-            "stability": 11.7,
-            "physics": 18.5,
+            "ability": 26.4,
+            "stability": 12.3,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 55.1,
+            "total": 56.2,
             "sim_win_rate": 0.0,
             "sim_place_rate": 0.1
           },
           "sim_win_rate": 0.0,
           "sim_place_rate": 0.1,
+          "mark": ""
+        },
+        {
+          "gate": 2,
+          "number": 4,
+          "name": "ピカピカサンダー",
+          "sex_age": "牡4",
+          "weight": 55.0,
+          "jockey": "荻野極",
+          "trainer": "美浦鹿戸",
+          "horse_weight": "510(+6)",
+          "running_style": "先",
+          "recent_runs": "12着ダ2100 / 3着ダ1800 / 12着ダ2100",
+          "distance_untested": false,
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "base_power": 60.1,
+          "scores": {
+            "ability": 27.3,
+            "stability": 15.3,
+            "physics": 17.5,
+            "video": 0.0,
+            "total": 60.1,
+            "sim_win_rate": 0.0,
+            "sim_place_rate": 0.0
+          },
+          "sim_win_rate": 0.0,
+          "sim_place_rate": 0.0,
           "mark": ""
         },
         {
@@ -2190,13 +2190,13 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 56.5,
+          "base_power": 57.7,
           "scores": {
-            "ability": 24.9,
-            "stability": 13.1,
-            "physics": 18.5,
+            "ability": 26.4,
+            "stability": 13.8,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 56.5,
+            "total": 57.7,
             "sim_win_rate": 0.0,
             "sim_place_rate": 0.0
           },
@@ -2218,13 +2218,13 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 54.7,
+          "base_power": 55.8,
           "scores": {
-            "ability": 24.9,
-            "stability": 11.3,
-            "physics": 18.5,
+            "ability": 26.4,
+            "stability": 11.9,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 54.7,
+            "total": 55.8,
             "sim_win_rate": 0.0,
             "sim_place_rate": 0.0
           },
@@ -2249,7 +2249,7 @@
       "condition": "ダート2000m / 良 / 12頭",
       "confidence": 95.0,
       "buy_threshold": 84.5,
-      "gap_5_6": 15.6,
+      "gap_5_6": 16.0,
       "sim_trials": 1000,
       "caution_notes": [],
       "skip_reason": "",
@@ -2288,18 +2288,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 76.8,
+          "base_power": 79.2,
           "scores": {
-            "ability": 36.2,
-            "stability": 22.1,
-            "physics": 18.5,
+            "ability": 38.3,
+            "stability": 23.4,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 76.8,
-            "sim_win_rate": 47.5,
-            "sim_place_rate": 88.5
+            "total": 79.2,
+            "sim_win_rate": 49.8,
+            "sim_place_rate": 90.7
           },
-          "sim_win_rate": 47.5,
-          "sim_place_rate": 88.5,
+          "sim_win_rate": 49.8,
+          "sim_place_rate": 90.7,
           "mark": "◎"
         },
         {
@@ -2316,18 +2316,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 74.8,
+          "base_power": 77.1,
           "scores": {
-            "ability": 34.2,
-            "stability": 22.1,
-            "physics": 18.5,
+            "ability": 36.2,
+            "stability": 23.4,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 74.8,
-            "sim_win_rate": 30.0,
-            "sim_place_rate": 76.2
+            "total": 77.1,
+            "sim_win_rate": 30.7,
+            "sim_place_rate": 77.5
           },
-          "sim_win_rate": 30.0,
-          "sim_place_rate": 76.2,
+          "sim_win_rate": 30.7,
+          "sim_place_rate": 77.5,
           "mark": "○"
         },
         {
@@ -2344,18 +2344,18 @@
           "distance_untested": false,
           "video_bonus": 0.9,
           "video_memo": "10/10 京都11R(御陵S): 上がり3位(35.8秒)も4着・不発",
-          "base_power": 72.3,
+          "base_power": 74.4,
           "scores": {
-            "ability": 32.2,
-            "stability": 20.7,
-            "physics": 18.5,
+            "ability": 34.1,
+            "stability": 21.9,
+            "physics": 17.5,
             "video": 0.9,
-            "total": 72.3,
-            "sim_win_rate": 10.8,
-            "sim_place_rate": 50.7
+            "total": 74.4,
+            "sim_win_rate": 10.2,
+            "sim_place_rate": 52.0
           },
-          "sim_win_rate": 10.8,
-          "sim_place_rate": 50.7,
+          "sim_win_rate": 10.2,
+          "sim_place_rate": 52.0,
           "mark": "▲"
         },
         {
@@ -2372,18 +2372,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 71.1,
+          "base_power": 73.1,
           "scores": {
-            "ability": 33.3,
-            "stability": 19.3,
-            "physics": 18.5,
+            "ability": 35.2,
+            "stability": 20.4,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 71.1,
-            "sim_win_rate": 5.1,
-            "sim_place_rate": 33.6
+            "total": 73.1,
+            "sim_win_rate": 3.9,
+            "sim_place_rate": 32.7
           },
-          "sim_win_rate": 5.1,
-          "sim_place_rate": 33.6,
+          "sim_win_rate": 3.9,
+          "sim_place_rate": 32.7,
           "mark": "☆"
         },
         {
@@ -2400,18 +2400,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 70.5,
+          "base_power": 72.5,
           "scores": {
-            "ability": 31.3,
-            "stability": 20.7,
-            "physics": 18.5,
+            "ability": 33.1,
+            "stability": 21.9,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 70.5,
-            "sim_win_rate": 4.3,
-            "sim_place_rate": 26.9
+            "total": 72.5,
+            "sim_win_rate": 3.6,
+            "sim_place_rate": 25.9
           },
-          "sim_win_rate": 4.3,
-          "sim_place_rate": 26.9,
+          "sim_win_rate": 3.6,
+          "sim_place_rate": 25.9,
           "mark": "△1"
         },
         {
@@ -2428,18 +2428,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 68.7,
+          "base_power": 70.6,
           "scores": {
-            "ability": 29.5,
-            "stability": 20.7,
-            "physics": 18.5,
+            "ability": 31.2,
+            "stability": 21.9,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 68.7,
-            "sim_win_rate": 1.1,
-            "sim_place_rate": 11.3
+            "total": 70.6,
+            "sim_win_rate": 0.8,
+            "sim_place_rate": 9.9
           },
-          "sim_win_rate": 1.1,
-          "sim_place_rate": 11.3,
+          "sim_win_rate": 0.8,
+          "sim_place_rate": 9.9,
           "mark": "△2"
         },
         {
@@ -2456,18 +2456,18 @@
           "distance_untested": false,
           "video_bonus": 1.8,
           "video_memo": "11/29 京都10R(花園S): ドスロー(PCI:100.5)後方届かず",
-          "base_power": 67.8,
+          "base_power": 69.6,
           "scores": {
-            "ability": 29.4,
-            "stability": 18.1,
-            "physics": 18.5,
+            "ability": 31.1,
+            "stability": 19.2,
+            "physics": 17.5,
             "video": 1.8,
-            "total": 67.8,
-            "sim_win_rate": 0.8,
-            "sim_place_rate": 8.2
+            "total": 69.6,
+            "sim_win_rate": 0.6,
+            "sim_place_rate": 7.2
           },
-          "sim_win_rate": 0.8,
-          "sim_place_rate": 8.2,
+          "sim_win_rate": 0.6,
+          "sim_place_rate": 7.2,
           "mark": ""
         },
         {
@@ -2484,18 +2484,18 @@
           "distance_untested": true,
           "video_bonus": 2.0,
           "video_memo": "11/21 京都10R(比叡S): ドスロー(PCI:104.0)後方届かず",
-          "base_power": 65.7,
+          "base_power": 67.5,
           "scores": {
-            "ability": 29.0,
-            "stability": 18.6,
-            "physics": 16.1,
+            "ability": 30.6,
+            "stability": 19.7,
+            "physics": 15.2,
             "video": 2.0,
-            "total": 65.7,
+            "total": 67.5,
             "sim_win_rate": 0.3,
-            "sim_place_rate": 2.5
+            "sim_place_rate": 2.2
           },
           "sim_win_rate": 0.3,
-          "sim_place_rate": 2.5,
+          "sim_place_rate": 2.2,
           "mark": ""
         },
         {
@@ -2512,18 +2512,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 65.6,
+          "base_power": 67.4,
           "scores": {
-            "ability": 29.0,
-            "stability": 18.1,
-            "physics": 18.5,
+            "ability": 30.7,
+            "stability": 19.2,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 65.6,
+            "total": 67.4,
             "sim_win_rate": 0.1,
-            "sim_place_rate": 2.0
+            "sim_place_rate": 1.9
           },
           "sim_win_rate": 0.1,
-          "sim_place_rate": 2.0,
+          "sim_place_rate": 1.9,
           "mark": ""
         },
         {
@@ -2540,18 +2540,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 58.5,
+          "base_power": 59.8,
           "scores": {
-            "ability": 25.5,
-            "stability": 14.5,
-            "physics": 18.5,
+            "ability": 27.0,
+            "stability": 15.3,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 58.5,
+            "total": 59.8,
             "sim_win_rate": 0.0,
-            "sim_place_rate": 0.1
+            "sim_place_rate": 0.0
           },
           "sim_win_rate": 0.0,
-          "sim_place_rate": 0.1,
+          "sim_place_rate": 0.0,
           "mark": ""
         },
         {
@@ -2568,13 +2568,13 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 57.9,
+          "base_power": 59.2,
           "scores": {
-            "ability": 24.9,
-            "stability": 14.5,
-            "physics": 18.5,
+            "ability": 26.4,
+            "stability": 15.3,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 57.9,
+            "total": 59.2,
             "sim_win_rate": 0.0,
             "sim_place_rate": 0.0
           },
@@ -2596,13 +2596,13 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 57.8,
+          "base_power": 59.1,
           "scores": {
-            "ability": 26.2,
-            "stability": 13.1,
-            "physics": 18.5,
+            "ability": 27.8,
+            "stability": 13.8,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 57.8,
+            "total": 59.1,
             "sim_win_rate": 0.0,
             "sim_place_rate": 0.0
           },
@@ -2627,7 +2627,7 @@
       "condition": "芝1200m / 良 / 11頭",
       "confidence": 95.0,
       "buy_threshold": 84.5,
-      "gap_5_6": 4.0,
+      "gap_5_6": 3.5,
       "sim_trials": 1000,
       "caution_notes": [],
       "skip_reason": "",
@@ -2667,18 +2667,18 @@
           "distance_untested": false,
           "video_bonus": 3.0,
           "video_memo": "11/07 福島11R(キビタキS): ドスロー(PCI:95.8)後方届かず・8枠外回りロスも0.4秒差",
-          "base_power": 70.9,
+          "base_power": 72.8,
           "scores": {
-            "ability": 31.3,
-            "stability": 18.1,
-            "physics": 18.5,
+            "ability": 33.1,
+            "stability": 19.2,
+            "physics": 17.5,
             "video": 3.0,
-            "total": 70.9,
-            "sim_win_rate": 41.0,
-            "sim_place_rate": 84.5
+            "total": 72.8,
+            "sim_win_rate": 39.5,
+            "sim_place_rate": 86.4
           },
-          "sim_win_rate": 41.0,
-          "sim_place_rate": 84.5,
+          "sim_win_rate": 39.5,
+          "sim_place_rate": 86.4,
           "mark": "◎"
         },
         {
@@ -2695,18 +2695,18 @@
           "distance_untested": true,
           "video_bonus": 3.0,
           "video_memo": "11/14 福島11R(フルーツラインC): 上がり最速(35.5秒)も8着・脚余し・ドスロー(PCI:99.3)後方届かず",
-          "base_power": 71.2,
+          "base_power": 73.4,
           "scores": {
-            "ability": 34.0,
-            "stability": 18.1,
-            "physics": 16.1,
+            "ability": 36.0,
+            "stability": 19.2,
+            "physics": 15.2,
             "video": 3.0,
-            "total": 71.2,
-            "sim_win_rate": 36.4,
-            "sim_place_rate": 82.8
+            "total": 73.4,
+            "sim_win_rate": 38.9,
+            "sim_place_rate": 85.1
           },
-          "sim_win_rate": 36.4,
-          "sim_place_rate": 82.8,
+          "sim_win_rate": 38.9,
+          "sim_place_rate": 85.1,
           "mark": "○"
         },
         {
@@ -2723,18 +2723,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 68.8,
+          "base_power": 70.8,
           "scores": {
-            "ability": 32.2,
-            "stability": 18.1,
-            "physics": 18.5,
+            "ability": 34.1,
+            "stability": 19.2,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 68.8,
+            "total": 70.8,
             "sim_win_rate": 15.8,
-            "sim_place_rate": 62.0
+            "sim_place_rate": 64.7
           },
           "sim_win_rate": 15.8,
-          "sim_place_rate": 62.0,
+          "sim_place_rate": 64.7,
           "mark": "▲"
         },
         {
@@ -2751,18 +2751,18 @@
           "distance_untested": false,
           "video_bonus": 3.0,
           "video_memo": "10/17 新潟11R(北陸S): 上がり2位(33.3秒)も6着・不発・ドスロー(PCI:105.7)後方届かず",
-          "base_power": 66.1,
+          "base_power": 67.7,
           "scores": {
-            "ability": 29.3,
-            "stability": 15.3,
-            "physics": 18.5,
+            "ability": 31.0,
+            "stability": 16.2,
+            "physics": 17.5,
             "video": 3.0,
-            "total": 66.1,
-            "sim_win_rate": 3.4,
-            "sim_place_rate": 31.2
+            "total": 67.7,
+            "sim_win_rate": 3.2,
+            "sim_place_rate": 28.8
           },
-          "sim_win_rate": 3.4,
-          "sim_place_rate": 31.2,
+          "sim_win_rate": 3.2,
+          "sim_place_rate": 28.8,
           "mark": "☆"
         },
         {
@@ -2779,47 +2779,19 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 63.9,
+          "base_power": 65.5,
           "scores": {
-            "ability": 29.8,
-            "stability": 15.6,
-            "physics": 18.5,
+            "ability": 31.5,
+            "stability": 16.5,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 63.9,
-            "sim_win_rate": 1.3,
-            "sim_place_rate": 13.0
+            "total": 65.5,
+            "sim_win_rate": 1.2,
+            "sim_place_rate": 12.1
           },
-          "sim_win_rate": 1.3,
-          "sim_place_rate": 13.0,
+          "sim_win_rate": 1.2,
+          "sim_place_rate": 12.1,
           "mark": "△1"
-        },
-        {
-          "gate": 3,
-          "number": 3,
-          "name": "メイショウピース",
-          "sex_age": "牝6",
-          "weight": 56.0,
-          "jockey": "丸山",
-          "trainer": "栗東高橋亮",
-          "horse_weight": "482(+2)",
-          "running_style": "差",
-          "recent_runs": "16着芝1200 / 3着芝1200 / 12着芝1200",
-          "distance_untested": false,
-          "video_bonus": 0.0,
-          "video_memo": "",
-          "base_power": 63.0,
-          "scores": {
-            "ability": 28.9,
-            "stability": 15.6,
-            "physics": 18.5,
-            "video": 0.0,
-            "total": 63.0,
-            "sim_win_rate": 0.5,
-            "sim_place_rate": 9.0
-          },
-          "sim_win_rate": 0.5,
-          "sim_place_rate": 9.0,
-          "mark": "△2"
         },
         {
           "gate": 8,
@@ -2835,18 +2807,46 @@
           "distance_untested": true,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 62.6,
+          "base_power": 64.4,
           "scores": {
-            "ability": 29.0,
-            "stability": 17.5,
-            "physics": 16.1,
+            "ability": 30.7,
+            "stability": 18.5,
+            "physics": 15.2,
             "video": 0.0,
-            "total": 62.6,
+            "total": 64.4,
             "sim_win_rate": 0.5,
-            "sim_place_rate": 8.7
+            "sim_place_rate": 8.6
           },
           "sim_win_rate": 0.5,
-          "sim_place_rate": 8.7,
+          "sim_place_rate": 8.6,
+          "mark": "△2"
+        },
+        {
+          "gate": 3,
+          "number": 3,
+          "name": "メイショウピース",
+          "sex_age": "牝6",
+          "weight": 56.0,
+          "jockey": "丸山",
+          "trainer": "栗東高橋亮",
+          "horse_weight": "482(+2)",
+          "running_style": "差",
+          "recent_runs": "16着芝1200 / 3着芝1200 / 12着芝1200",
+          "distance_untested": false,
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "base_power": 64.5,
+          "scores": {
+            "ability": 30.5,
+            "stability": 16.5,
+            "physics": 17.5,
+            "video": 0.0,
+            "total": 64.5,
+            "sim_win_rate": 0.4,
+            "sim_place_rate": 7.5
+          },
+          "sim_win_rate": 0.4,
+          "sim_place_rate": 7.5,
           "mark": ""
         },
         {
@@ -2863,46 +2863,18 @@
           "distance_untested": false,
           "video_bonus": 2.0,
           "video_memo": "10/25 新潟11R(ルミエールAD): ドスロー(PCI:103.2)後方届かず",
-          "base_power": 62.5,
+          "base_power": 64.0,
           "scores": {
-            "ability": 27.8,
-            "stability": 14.2,
-            "physics": 18.5,
+            "ability": 29.5,
+            "stability": 15.0,
+            "physics": 17.5,
             "video": 2.0,
-            "total": 62.5,
-            "sim_win_rate": 1.0,
-            "sim_place_rate": 8.3
+            "total": 64.0,
+            "sim_win_rate": 0.5,
+            "sim_place_rate": 6.5
           },
-          "sim_win_rate": 1.0,
-          "sim_place_rate": 8.3,
-          "mark": ""
-        },
-        {
-          "gate": 6,
-          "number": 6,
-          "name": "エイムフォーエース",
-          "sex_age": "牡5",
-          "weight": 58.0,
-          "jockey": "酒井",
-          "trainer": "美浦武井",
-          "horse_weight": "438(-2)",
-          "running_style": "追",
-          "recent_runs": "13着芝1400 / 16着芝1400 / 10着芝1400",
-          "distance_untested": false,
-          "video_bonus": 0.0,
-          "video_memo": "",
-          "base_power": 57.5,
-          "scores": {
-            "ability": 27.3,
-            "stability": 11.7,
-            "physics": 18.5,
-            "video": 0.0,
-            "total": 57.5,
-            "sim_win_rate": 0.0,
-            "sim_place_rate": 0.3
-          },
-          "sim_win_rate": 0.0,
-          "sim_place_rate": 0.3,
+          "sim_win_rate": 0.5,
+          "sim_place_rate": 6.5,
           "mark": ""
         },
         {
@@ -2919,18 +2891,46 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 56.7,
+          "base_power": 58.0,
           "scores": {
-            "ability": 26.3,
-            "stability": 11.9,
-            "physics": 18.5,
+            "ability": 27.9,
+            "stability": 12.6,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 56.7,
-            "sim_win_rate": 0.1,
+            "total": 58.0,
+            "sim_win_rate": 0.0,
             "sim_place_rate": 0.2
           },
-          "sim_win_rate": 0.1,
+          "sim_win_rate": 0.0,
           "sim_place_rate": 0.2,
+          "mark": ""
+        },
+        {
+          "gate": 6,
+          "number": 6,
+          "name": "エイムフォーエース",
+          "sex_age": "牡5",
+          "weight": 58.0,
+          "jockey": "酒井",
+          "trainer": "美浦武井",
+          "horse_weight": "438(-2)",
+          "running_style": "追",
+          "recent_runs": "13着芝1400 / 16着芝1400 / 10着芝1400",
+          "distance_untested": false,
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "base_power": 58.7,
+          "scores": {
+            "ability": 28.9,
+            "stability": 12.3,
+            "physics": 17.5,
+            "video": 0.0,
+            "total": 58.7,
+            "sim_win_rate": 0.0,
+            "sim_place_rate": 0.1
+          },
+          "sim_win_rate": 0.0,
+          "sim_place_rate": 0.1,
           "mark": ""
         },
         {
@@ -2947,13 +2947,13 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 55.1,
+          "base_power": 56.2,
           "scores": {
-            "ability": 24.9,
-            "stability": 11.7,
-            "physics": 18.5,
+            "ability": 26.4,
+            "stability": 12.3,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 55.1,
+            "total": 56.2,
             "sim_win_rate": 0.0,
             "sim_place_rate": 0.0
           },
@@ -2978,12 +2978,12 @@
       "condition": "ダート1200m / 稍重 / 16頭",
       "confidence": 95.0,
       "buy_threshold": 87.0,
-      "gap_5_6": 0.8,
+      "gap_5_6": 1.1,
       "sim_trials": 1000,
       "caution_notes": [
         "国際戦",
         "多頭数16頭以上",
-        "5-6位確率僅差(0.8%)"
+        "5-6位確率僅差(1.1%)"
       ],
       "skip_reason": "",
       "video_notes": [],
@@ -3018,18 +3018,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 77.2,
+          "base_power": 79.6,
           "scores": {
-            "ability": 36.2,
-            "stability": 22.5,
-            "physics": 18.5,
+            "ability": 38.3,
+            "stability": 23.8,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 77.2,
-            "sim_win_rate": 53.0,
-            "sim_place_rate": 89.6
+            "total": 79.6,
+            "sim_win_rate": 54.4,
+            "sim_place_rate": 91.2
           },
-          "sim_win_rate": 53.0,
-          "sim_place_rate": 89.6,
+          "sim_win_rate": 54.4,
+          "sim_place_rate": 91.2,
           "mark": "◎"
         },
         {
@@ -3046,18 +3046,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 75.4,
+          "base_power": 77.7,
           "scores": {
-            "ability": 36.2,
-            "stability": 20.7,
-            "physics": 18.5,
+            "ability": 38.3,
+            "stability": 21.9,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 75.4,
-            "sim_win_rate": 24.2,
-            "sim_place_rate": 74.3
+            "total": 77.7,
+            "sim_win_rate": 24.1,
+            "sim_place_rate": 76.7
           },
-          "sim_win_rate": 24.2,
-          "sim_place_rate": 74.3,
+          "sim_win_rate": 24.1,
+          "sim_place_rate": 76.7,
           "mark": "○"
         },
         {
@@ -3074,18 +3074,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 74.9,
+          "base_power": 77.2,
           "scores": {
-            "ability": 34.3,
-            "stability": 22.1,
-            "physics": 18.5,
+            "ability": 36.3,
+            "stability": 23.4,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 74.9,
+            "total": 77.2,
             "sim_win_rate": 14.3,
-            "sim_place_rate": 62.7
+            "sim_place_rate": 65.1
           },
           "sim_win_rate": 14.3,
-          "sim_place_rate": 62.7,
+          "sim_place_rate": 65.1,
           "mark": "▲"
         },
         {
@@ -3102,18 +3102,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 70.6,
+          "base_power": 72.7,
           "scores": {
-            "ability": 34.0,
-            "stability": 18.1,
-            "physics": 18.5,
+            "ability": 36.0,
+            "stability": 19.2,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 70.6,
-            "sim_win_rate": 5.5,
-            "sim_place_rate": 35.7
+            "total": 72.7,
+            "sim_win_rate": 4.9,
+            "sim_place_rate": 34.8
           },
-          "sim_win_rate": 5.5,
-          "sim_place_rate": 35.7,
+          "sim_win_rate": 4.9,
+          "sim_place_rate": 34.8,
           "mark": "☆"
         },
         {
@@ -3130,18 +3130,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 69.7,
+          "base_power": 71.6,
           "scores": {
-            "ability": 31.6,
-            "stability": 19.6,
-            "physics": 18.5,
+            "ability": 33.4,
+            "stability": 20.7,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 69.7,
-            "sim_win_rate": 0.8,
-            "sim_place_rate": 11.5
+            "total": 71.6,
+            "sim_win_rate": 0.6,
+            "sim_place_rate": 11.0
           },
-          "sim_win_rate": 0.8,
-          "sim_place_rate": 11.5,
+          "sim_win_rate": 0.6,
+          "sim_place_rate": 11.0,
           "mark": "△1"
         },
         {
@@ -3158,18 +3158,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 67.5,
+          "base_power": 69.4,
           "scores": {
-            "ability": 32.3,
-            "stability": 16.7,
-            "physics": 18.5,
+            "ability": 34.2,
+            "stability": 17.7,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 67.5,
-            "sim_win_rate": 0.7,
-            "sim_place_rate": 10.7
+            "total": 69.4,
+            "sim_win_rate": 0.4,
+            "sim_place_rate": 9.9
           },
-          "sim_win_rate": 0.7,
-          "sim_place_rate": 10.7,
+          "sim_win_rate": 0.4,
+          "sim_place_rate": 9.9,
           "mark": "△2"
         },
         {
@@ -3186,18 +3186,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 66.7,
+          "base_power": 68.5,
           "scores": {
-            "ability": 29.2,
-            "stability": 19.0,
-            "physics": 18.5,
+            "ability": 30.9,
+            "stability": 20.1,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 66.7,
+            "total": 68.5,
             "sim_win_rate": 0.9,
-            "sim_place_rate": 8.4
+            "sim_place_rate": 6.7
           },
           "sim_win_rate": 0.9,
-          "sim_place_rate": 8.4,
+          "sim_place_rate": 6.7,
           "mark": ""
         },
         {
@@ -3214,18 +3214,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 65.3,
+          "base_power": 67.0,
           "scores": {
-            "ability": 28.7,
-            "stability": 18.1,
-            "physics": 18.5,
+            "ability": 30.3,
+            "stability": 19.2,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 65.3,
-            "sim_win_rate": 0.5,
-            "sim_place_rate": 2.7
+            "total": 67.0,
+            "sim_win_rate": 0.3,
+            "sim_place_rate": 2.1
           },
-          "sim_win_rate": 0.5,
-          "sim_place_rate": 2.7,
+          "sim_win_rate": 0.3,
+          "sim_place_rate": 2.1,
           "mark": ""
         },
         {
@@ -3242,18 +3242,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 65.2,
+          "base_power": 66.8,
           "scores": {
-            "ability": 28.8,
-            "stability": 17.9,
-            "physics": 18.5,
+            "ability": 30.4,
+            "stability": 18.9,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 65.2,
+            "total": 66.8,
             "sim_win_rate": 0.0,
-            "sim_place_rate": 2.0
+            "sim_place_rate": 1.1
           },
           "sim_win_rate": 0.0,
-          "sim_place_rate": 2.0,
+          "sim_place_rate": 1.1,
           "mark": ""
         },
         {
@@ -3270,18 +3270,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 65.0,
+          "base_power": 66.7,
           "scores": {
-            "ability": 29.8,
-            "stability": 16.7,
-            "physics": 18.5,
+            "ability": 31.5,
+            "stability": 17.7,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 65.0,
+            "total": 66.7,
             "sim_win_rate": 0.0,
-            "sim_place_rate": 1.0
+            "sim_place_rate": 0.6
           },
           "sim_win_rate": 0.0,
-          "sim_place_rate": 1.0,
+          "sim_place_rate": 0.6,
           "mark": ""
         },
         {
@@ -3298,45 +3298,17 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 63.6,
+          "base_power": 65.3,
           "scores": {
-            "ability": 28.1,
-            "stability": 17.0,
-            "physics": 18.5,
+            "ability": 29.8,
+            "stability": 18.0,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 63.6,
+            "total": 65.3,
             "sim_win_rate": 0.1,
-            "sim_place_rate": 0.7
-          },
-          "sim_win_rate": 0.1,
-          "sim_place_rate": 0.7,
-          "mark": ""
-        },
-        {
-          "gate": 8,
-          "number": 15,
-          "name": "モズナナスター",
-          "sex_age": "牝4",
-          "weight": 55.0,
-          "jockey": "柴田大",
-          "trainer": "栗東矢作",
-          "horse_weight": "466(+2)",
-          "running_style": "差",
-          "recent_runs": "16着芝1200 / 1着芝1000 / 11着芝1200",
-          "distance_untested": true,
-          "video_bonus": 0.0,
-          "video_memo": "",
-          "base_power": 61.8,
-          "scores": {
-            "ability": 31.2,
-            "stability": 14.5,
-            "physics": 16.1,
-            "video": 0.0,
-            "total": 61.8,
-            "sim_win_rate": 0.0,
             "sim_place_rate": 0.4
           },
-          "sim_win_rate": 0.0,
+          "sim_win_rate": 0.1,
           "sim_place_rate": 0.4,
           "mark": ""
         },
@@ -3354,18 +3326,46 @@
           "distance_untested": true,
           "video_bonus": 1.3,
           "video_memo": "11/29 京都12R(京阪杯): 7枠外回りロスも0.3秒差",
-          "base_power": 64.0,
+          "base_power": 65.8,
           "scores": {
-            "ability": 29.9,
-            "stability": 16.7,
-            "physics": 16.1,
+            "ability": 31.6,
+            "stability": 17.7,
+            "physics": 15.2,
             "video": 1.3,
-            "total": 64.0,
+            "total": 65.8,
             "sim_win_rate": 0.0,
             "sim_place_rate": 0.3
           },
           "sim_win_rate": 0.0,
           "sim_place_rate": 0.3,
+          "mark": ""
+        },
+        {
+          "gate": 8,
+          "number": 15,
+          "name": "モズナナスター",
+          "sex_age": "牝4",
+          "weight": 55.0,
+          "jockey": "柴田大",
+          "trainer": "栗東矢作",
+          "horse_weight": "466(+2)",
+          "running_style": "差",
+          "recent_runs": "16着芝1200 / 1着芝1000 / 11着芝1200",
+          "distance_untested": true,
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "base_power": 63.5,
+          "scores": {
+            "ability": 33.0,
+            "stability": 15.3,
+            "physics": 15.2,
+            "video": 0.0,
+            "total": 63.5,
+            "sim_win_rate": 0.0,
+            "sim_place_rate": 0.1
+          },
+          "sim_win_rate": 0.0,
+          "sim_place_rate": 0.1,
           "mark": ""
         },
         {
@@ -3382,13 +3382,13 @@
           "distance_untested": false,
           "video_bonus": 1.8,
           "video_memo": "11/07 京都11R(室町S): 上がり1位(35.5秒)も5着・不発",
-          "base_power": 60.6,
+          "base_power": 62.0,
           "scores": {
-            "ability": 26.1,
-            "stability": 14.2,
-            "physics": 18.5,
+            "ability": 27.7,
+            "stability": 15.0,
+            "physics": 17.5,
             "video": 1.8,
-            "total": 60.6,
+            "total": 62.0,
             "sim_win_rate": 0.0,
             "sim_place_rate": 0.0
           },
@@ -3410,13 +3410,13 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 59.0,
+          "base_power": 60.4,
           "scores": {
-            "ability": 27.1,
-            "stability": 13.4,
-            "physics": 18.5,
+            "ability": 28.7,
+            "stability": 14.2,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 59.0,
+            "total": 60.4,
             "sim_win_rate": 0.0,
             "sim_place_rate": 0.0
           },
@@ -3438,13 +3438,13 @@
           "distance_untested": true,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 56.8,
+          "base_power": 58.3,
           "scores": {
-            "ability": 27.3,
-            "stability": 13.4,
-            "physics": 16.1,
+            "ability": 28.9,
+            "stability": 14.2,
+            "physics": 15.2,
             "video": 0.0,
-            "total": 56.8,
+            "total": 58.3,
             "sim_win_rate": 0.0,
             "sim_place_rate": 0.0
           },
@@ -3467,16 +3467,16 @@
       "is_handicap": false,
       "is_international": true,
       "condition": "芝1600m / 良 / 18頭",
-      "confidence": 71.7,
+      "confidence": 71.0,
       "buy_threshold": 87.0,
-      "gap_5_6": 1.1,
+      "gap_5_6": 0.3,
       "sim_trials": 1000,
       "caution_notes": [
         "国際戦",
         "多頭数16頭以上",
-        "5-6位確率僅差(1.1%)"
+        "5-6位確率僅差(0.3%)"
       ],
-      "skip_reason": "厳選見送り（基準87.0点未満 / 国際戦・多頭数16頭以上・5-6位確率僅差(1.1%)）",
+      "skip_reason": "厳選見送り（基準87.0点未満 / 国際戦・多頭数16頭以上・5-6位確率僅差(0.3%)）",
       "video_notes": [],
       "rank": "B",
       "action": "SKIP",
@@ -3509,17 +3509,17 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 76.8,
+          "base_power": 79.2,
           "scores": {
-            "ability": 36.2,
-            "stability": 22.1,
-            "physics": 18.5,
+            "ability": 38.3,
+            "stability": 23.4,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 76.8,
-            "sim_win_rate": 15.7,
+            "total": 79.2,
+            "sim_win_rate": 15.4,
             "sim_place_rate": 35.7
           },
-          "sim_win_rate": 15.7,
+          "sim_win_rate": 15.4,
           "sim_place_rate": 35.7,
           "mark": "◎"
         },
@@ -3537,18 +3537,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 76.8,
+          "base_power": 79.2,
           "scores": {
-            "ability": 36.2,
-            "stability": 22.1,
-            "physics": 18.5,
+            "ability": 38.3,
+            "stability": 23.4,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 76.8,
-            "sim_win_rate": 10.9,
-            "sim_place_rate": 28.6
+            "total": 79.2,
+            "sim_win_rate": 11.0,
+            "sim_place_rate": 29.3
           },
-          "sim_win_rate": 10.9,
-          "sim_place_rate": 28.6,
+          "sim_win_rate": 11.0,
+          "sim_place_rate": 29.3,
           "mark": "○"
         },
         {
@@ -3565,18 +3565,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 76.8,
+          "base_power": 79.2,
           "scores": {
-            "ability": 36.2,
-            "stability": 22.1,
-            "physics": 18.5,
+            "ability": 38.3,
+            "stability": 23.4,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 76.8,
+            "total": 79.2,
             "sim_win_rate": 10.8,
-            "sim_place_rate": 25.2
+            "sim_place_rate": 24.6
           },
           "sim_win_rate": 10.8,
-          "sim_place_rate": 25.2,
+          "sim_place_rate": 24.6,
           "mark": "▲"
         },
         {
@@ -3593,18 +3593,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 77.2,
+          "base_power": 79.6,
           "scores": {
-            "ability": 36.2,
-            "stability": 22.5,
-            "physics": 18.5,
+            "ability": 38.3,
+            "stability": 23.8,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 77.2,
-            "sim_win_rate": 8.4,
-            "sim_place_rate": 25.2
+            "total": 79.6,
+            "sim_win_rate": 8.3,
+            "sim_place_rate": 24.5
           },
-          "sim_win_rate": 8.4,
-          "sim_place_rate": 25.2,
+          "sim_win_rate": 8.3,
+          "sim_place_rate": 24.5,
           "mark": "☆"
         },
         {
@@ -3621,18 +3621,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 76.8,
+          "base_power": 79.2,
           "scores": {
-            "ability": 36.2,
-            "stability": 22.1,
-            "physics": 18.5,
+            "ability": 38.3,
+            "stability": 23.4,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 76.8,
+            "total": 79.2,
             "sim_win_rate": 6.8,
-            "sim_place_rate": 20.5
+            "sim_place_rate": 20.2
           },
           "sim_win_rate": 6.8,
-          "sim_place_rate": 20.5,
+          "sim_place_rate": 20.2,
           "mark": "△1"
         },
         {
@@ -3649,18 +3649,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 76.8,
+          "base_power": 79.2,
           "scores": {
-            "ability": 36.2,
-            "stability": 22.1,
-            "physics": 18.5,
+            "ability": 38.3,
+            "stability": 23.4,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 76.8,
-            "sim_win_rate": 4.8,
-            "sim_place_rate": 19.4
+            "total": 79.2,
+            "sim_win_rate": 4.9,
+            "sim_place_rate": 19.9
           },
-          "sim_win_rate": 4.8,
-          "sim_place_rate": 19.4,
+          "sim_win_rate": 4.9,
+          "sim_place_rate": 19.9,
           "mark": "△2"
         },
         {
@@ -3677,18 +3677,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 76.8,
+          "base_power": 79.2,
           "scores": {
-            "ability": 36.2,
-            "stability": 22.1,
-            "physics": 18.5,
+            "ability": 38.3,
+            "stability": 23.4,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 76.8,
-            "sim_win_rate": 4.9,
-            "sim_place_rate": 18.9
+            "total": 79.2,
+            "sim_win_rate": 5.0,
+            "sim_place_rate": 19.4
           },
-          "sim_win_rate": 4.9,
-          "sim_place_rate": 18.9,
+          "sim_win_rate": 5.0,
+          "sim_place_rate": 19.4,
           "mark": ""
         },
         {
@@ -3705,18 +3705,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 76.8,
+          "base_power": 79.2,
           "scores": {
-            "ability": 36.2,
-            "stability": 22.1,
-            "physics": 18.5,
+            "ability": 38.3,
+            "stability": 23.4,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 76.8,
-            "sim_win_rate": 5.5,
-            "sim_place_rate": 18.3
+            "total": 79.2,
+            "sim_win_rate": 5.6,
+            "sim_place_rate": 18.8
           },
-          "sim_win_rate": 5.5,
-          "sim_place_rate": 18.3,
+          "sim_win_rate": 5.6,
+          "sim_place_rate": 18.8,
           "mark": ""
         },
         {
@@ -3733,18 +3733,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 76.8,
+          "base_power": 79.2,
           "scores": {
-            "ability": 36.2,
-            "stability": 22.1,
-            "physics": 18.5,
+            "ability": 38.3,
+            "stability": 23.4,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 76.8,
-            "sim_win_rate": 6.6,
-            "sim_place_rate": 17.3
+            "total": 79.2,
+            "sim_win_rate": 6.7,
+            "sim_place_rate": 17.7
           },
-          "sim_win_rate": 6.6,
-          "sim_place_rate": 17.3,
+          "sim_win_rate": 6.7,
+          "sim_place_rate": 17.7,
           "mark": ""
         },
         {
@@ -3761,18 +3761,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 76.8,
+          "base_power": 79.2,
           "scores": {
-            "ability": 36.2,
-            "stability": 22.1,
-            "physics": 18.5,
+            "ability": 38.3,
+            "stability": 23.4,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 76.8,
+            "total": 79.2,
             "sim_win_rate": 4.5,
-            "sim_place_rate": 15.3
+            "sim_place_rate": 15.6
           },
           "sim_win_rate": 4.5,
-          "sim_place_rate": 15.3,
+          "sim_place_rate": 15.6,
           "mark": ""
         },
         {
@@ -3789,46 +3789,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 77.2,
+          "base_power": 79.6,
           "scores": {
-            "ability": 36.2,
-            "stability": 22.5,
-            "physics": 18.5,
+            "ability": 38.3,
+            "stability": 23.8,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 77.2,
-            "sim_win_rate": 4.5,
-            "sim_place_rate": 14.1
+            "total": 79.6,
+            "sim_win_rate": 4.6,
+            "sim_place_rate": 14.4
           },
-          "sim_win_rate": 4.5,
-          "sim_place_rate": 14.1,
-          "mark": ""
-        },
-        {
-          "gate": 3,
-          "number": 5,
-          "name": "シルバーウィル",
-          "sex_age": "牝2",
-          "weight": 55.0,
-          "jockey": "浜中",
-          "trainer": "栗東松永幹",
-          "horse_weight": "464(+4)",
-          "running_style": "逃",
-          "recent_runs": "1着芝1600 / 1着芝1800",
-          "distance_untested": false,
-          "video_bonus": 0.0,
-          "video_memo": "",
-          "base_power": 76.8,
-          "scores": {
-            "ability": 36.2,
-            "stability": 22.1,
-            "physics": 18.5,
-            "video": 0.0,
-            "total": 76.8,
-            "sim_win_rate": 4.1,
-            "sim_place_rate": 12.8
-          },
-          "sim_win_rate": 4.1,
-          "sim_place_rate": 12.8,
+          "sim_win_rate": 4.6,
+          "sim_place_rate": 14.4,
           "mark": ""
         },
         {
@@ -3845,18 +3817,46 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 75.8,
+          "base_power": 78.2,
           "scores": {
-            "ability": 35.2,
-            "stability": 22.1,
-            "physics": 18.5,
+            "ability": 37.3,
+            "stability": 23.4,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 75.8,
+            "total": 78.2,
             "sim_win_rate": 3.9,
             "sim_place_rate": 12.8
           },
           "sim_win_rate": 3.9,
           "sim_place_rate": 12.8,
+          "mark": ""
+        },
+        {
+          "gate": 3,
+          "number": 5,
+          "name": "シルバーウィル",
+          "sex_age": "牝2",
+          "weight": 55.0,
+          "jockey": "浜中",
+          "trainer": "栗東松永幹",
+          "horse_weight": "464(+4)",
+          "running_style": "逃",
+          "recent_runs": "1着芝1600 / 1着芝1800",
+          "distance_untested": false,
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "base_power": 79.2,
+          "scores": {
+            "ability": 38.3,
+            "stability": 23.4,
+            "physics": 17.5,
+            "video": 0.0,
+            "total": 79.2,
+            "sim_win_rate": 4.0,
+            "sim_place_rate": 12.5
+          },
+          "sim_win_rate": 4.0,
+          "sim_place_rate": 12.5,
           "mark": ""
         },
         {
@@ -3873,46 +3873,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 76.6,
+          "base_power": 79.0,
           "scores": {
-            "ability": 36.0,
-            "stability": 22.1,
-            "physics": 18.5,
+            "ability": 38.1,
+            "stability": 23.4,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 76.6,
-            "sim_win_rate": 2.6,
-            "sim_place_rate": 10.4
+            "total": 79.0,
+            "sim_win_rate": 2.7,
+            "sim_place_rate": 10.7
           },
-          "sim_win_rate": 2.6,
-          "sim_place_rate": 10.4,
-          "mark": ""
-        },
-        {
-          "gate": 6,
-          "number": 11,
-          "name": "サルーミアモール",
-          "sex_age": "牝2",
-          "weight": 55.0,
-          "jockey": "幸",
-          "trainer": "美浦加藤士",
-          "horse_weight": "442(+2)",
-          "running_style": "先",
-          "recent_runs": "1着芝1400 / 4着芝1400",
-          "distance_untested": false,
-          "video_bonus": 0.0,
-          "video_memo": "",
-          "base_power": 75.2,
-          "scores": {
-            "ability": 34.6,
-            "stability": 22.1,
-            "physics": 18.5,
-            "video": 0.0,
-            "total": 75.2,
-            "sim_win_rate": 2.2,
-            "sim_place_rate": 7.9
-          },
-          "sim_win_rate": 2.2,
-          "sim_place_rate": 7.9,
+          "sim_win_rate": 2.7,
+          "sim_place_rate": 10.7,
           "mark": ""
         },
         {
@@ -3929,18 +3901,46 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 75.4,
+          "base_power": 77.7,
           "scores": {
-            "ability": 34.8,
-            "stability": 22.1,
-            "physics": 18.5,
+            "ability": 36.8,
+            "stability": 23.4,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 75.4,
-            "sim_win_rate": 1.9,
-            "sim_place_rate": 7.9
+            "total": 77.7,
+            "sim_win_rate": 1.8,
+            "sim_place_rate": 8.0
           },
-          "sim_win_rate": 1.9,
-          "sim_place_rate": 7.9,
+          "sim_win_rate": 1.8,
+          "sim_place_rate": 8.0,
+          "mark": ""
+        },
+        {
+          "gate": 6,
+          "number": 11,
+          "name": "サルーミアモール",
+          "sex_age": "牝2",
+          "weight": 55.0,
+          "jockey": "幸",
+          "trainer": "美浦加藤士",
+          "horse_weight": "442(+2)",
+          "running_style": "先",
+          "recent_runs": "1着芝1400 / 4着芝1400",
+          "distance_untested": false,
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "base_power": 77.5,
+          "scores": {
+            "ability": 36.6,
+            "stability": 23.4,
+            "physics": 17.5,
+            "video": 0.0,
+            "total": 77.5,
+            "sim_win_rate": 2.1,
+            "sim_place_rate": 7.6
+          },
+          "sim_win_rate": 2.1,
+          "sim_place_rate": 7.6,
           "mark": ""
         },
         {
@@ -3957,18 +3957,18 @@
           "distance_untested": false,
           "video_bonus": 3.0,
           "video_memo": "10/24 東京11R(アルテミスS): 上がり2位(34.3秒)も5着・不発・ドスロー(PCI:109.0)後方届かず",
-          "base_power": 72.8,
+          "base_power": 74.8,
           "scores": {
-            "ability": 31.0,
-            "stability": 20.3,
-            "physics": 18.5,
+            "ability": 32.8,
+            "stability": 21.5,
+            "physics": 17.5,
             "video": 3.0,
-            "total": 72.8,
+            "total": 74.8,
             "sim_win_rate": 0.8,
-            "sim_place_rate": 5.2
+            "sim_place_rate": 4.2
           },
           "sim_win_rate": 0.8,
-          "sim_place_rate": 5.2,
+          "sim_place_rate": 4.2,
           "mark": ""
         },
         {
@@ -3985,18 +3985,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 74.4,
+          "base_power": 76.6,
           "scores": {
-            "ability": 33.4,
-            "stability": 22.5,
-            "physics": 18.5,
+            "ability": 35.3,
+            "stability": 23.8,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 74.4,
+            "total": 76.6,
             "sim_win_rate": 1.1,
-            "sim_place_rate": 4.5
+            "sim_place_rate": 4.1
           },
           "sim_win_rate": 1.1,
-          "sim_place_rate": 4.5,
+          "sim_place_rate": 4.1,
           "mark": ""
         }
       ]
@@ -4016,10 +4016,10 @@
       "condition": "芝1600m / 良 / 15頭",
       "confidence": 95.0,
       "buy_threshold": 84.5,
-      "gap_5_6": 0.2,
+      "gap_5_6": 0.4,
       "sim_trials": 1000,
       "caution_notes": [
-        "5-6位確率僅差(0.2%)"
+        "5-6位確率僅差(0.4%)"
       ],
       "skip_reason": "",
       "video_notes": [],
@@ -4029,9 +4029,9 @@
       "stake_amount": 1000,
       "box_numbers": [
         1,
-        3,
         5,
         11,
+        13,
         15
       ],
       "scenarios": {
@@ -4054,18 +4054,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 76.0,
+          "base_power": 78.3,
           "scores": {
-            "ability": 35.0,
-            "stability": 22.5,
-            "physics": 18.5,
+            "ability": 37.0,
+            "stability": 23.8,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 76.0,
-            "sim_win_rate": 40.7,
-            "sim_place_rate": 91.2
+            "total": 78.3,
+            "sim_win_rate": 40.4,
+            "sim_place_rate": 91.4
           },
-          "sim_win_rate": 40.7,
-          "sim_place_rate": 91.2,
+          "sim_win_rate": 40.4,
+          "sim_place_rate": 91.4,
           "mark": "◎"
         },
         {
@@ -4082,18 +4082,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 75.6,
+          "base_power": 77.9,
           "scores": {
-            "ability": 34.6,
-            "stability": 22.5,
-            "physics": 18.5,
+            "ability": 36.6,
+            "stability": 23.8,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 75.6,
-            "sim_win_rate": 33.4,
-            "sim_place_rate": 86.3
+            "total": 77.9,
+            "sim_win_rate": 32.5,
+            "sim_place_rate": 87.6
           },
-          "sim_win_rate": 33.4,
-          "sim_place_rate": 86.3,
+          "sim_win_rate": 32.5,
+          "sim_place_rate": 87.6,
           "mark": "○"
         },
         {
@@ -4110,18 +4110,18 @@
           "distance_untested": true,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 74.4,
+          "base_power": 76.9,
           "scores": {
-            "ability": 36.2,
-            "stability": 22.1,
-            "physics": 16.1,
+            "ability": 38.3,
+            "stability": 23.4,
+            "physics": 15.2,
             "video": 0.0,
-            "total": 74.4,
-            "sim_win_rate": 19.5,
-            "sim_place_rate": 72.0
+            "total": 76.9,
+            "sim_win_rate": 21.7,
+            "sim_place_rate": 76.0
           },
-          "sim_win_rate": 19.5,
-          "sim_place_rate": 72.0,
+          "sim_win_rate": 21.7,
+          "sim_place_rate": 76.0,
           "mark": "▲"
         },
         {
@@ -4138,47 +4138,19 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 70.7,
+          "base_power": 72.7,
           "scores": {
-            "ability": 31.5,
-            "stability": 20.7,
-            "physics": 18.5,
+            "ability": 33.3,
+            "stability": 21.9,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 70.7,
-            "sim_win_rate": 4.4,
-            "sim_place_rate": 28.5
+            "total": 72.7,
+            "sim_win_rate": 3.9,
+            "sim_place_rate": 27.1
           },
-          "sim_win_rate": 4.4,
-          "sim_place_rate": 28.5,
+          "sim_win_rate": 3.9,
+          "sim_place_rate": 27.1,
           "mark": "☆"
-        },
-        {
-          "gate": 2,
-          "number": 3,
-          "name": "スリラーナイト",
-          "sex_age": "牝3",
-          "weight": 55.0,
-          "jockey": "松本",
-          "trainer": "栗東長谷川",
-          "horse_weight": "440(+2)",
-          "running_style": "差",
-          "recent_runs": "11着芝2000 / 9着芝1600 / 1着芝1600",
-          "distance_untested": false,
-          "video_bonus": 0.0,
-          "video_memo": "",
-          "base_power": 66.1,
-          "scores": {
-            "ability": 29.5,
-            "stability": 18.1,
-            "physics": 18.5,
-            "video": 0.0,
-            "total": 66.1,
-            "sim_win_rate": 0.6,
-            "sim_place_rate": 8.1
-          },
-          "sim_win_rate": 0.6,
-          "sim_place_rate": 8.1,
-          "mark": "△1"
         },
         {
           "gate": 7,
@@ -4194,18 +4166,46 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 66.7,
+          "base_power": 68.4,
           "scores": {
-            "ability": 30.2,
-            "stability": 17.5,
-            "physics": 19.0,
+            "ability": 31.9,
+            "stability": 18.5,
+            "physics": 18.0,
             "video": 0.0,
-            "total": 66.7,
-            "sim_win_rate": 1.1,
-            "sim_place_rate": 7.9
+            "total": 68.4,
+            "sim_win_rate": 0.8,
+            "sim_place_rate": 6.7
           },
-          "sim_win_rate": 1.1,
-          "sim_place_rate": 7.9,
+          "sim_win_rate": 0.8,
+          "sim_place_rate": 6.7,
+          "mark": "△1"
+        },
+        {
+          "gate": 2,
+          "number": 3,
+          "name": "スリラーナイト",
+          "sex_age": "牝3",
+          "weight": 55.0,
+          "jockey": "松本",
+          "trainer": "栗東長谷川",
+          "horse_weight": "440(+2)",
+          "running_style": "差",
+          "recent_runs": "11着芝2000 / 9着芝1600 / 1着芝1600",
+          "distance_untested": false,
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "base_power": 67.9,
+          "scores": {
+            "ability": 31.2,
+            "stability": 19.2,
+            "physics": 17.5,
+            "video": 0.0,
+            "total": 67.9,
+            "sim_win_rate": 0.5,
+            "sim_place_rate": 6.3
+          },
+          "sim_win_rate": 0.5,
+          "sim_place_rate": 6.3,
           "mark": "△2"
         },
         {
@@ -4222,18 +4222,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 66.1,
+          "base_power": 67.9,
           "scores": {
-            "ability": 28.1,
-            "stability": 19.0,
-            "physics": 19.0,
+            "ability": 29.8,
+            "stability": 20.1,
+            "physics": 18.0,
             "video": 0.0,
-            "total": 66.1,
-            "sim_win_rate": 0.3,
-            "sim_place_rate": 4.1
+            "total": 67.9,
+            "sim_win_rate": 0.2,
+            "sim_place_rate": 3.4
           },
-          "sim_win_rate": 0.3,
-          "sim_place_rate": 4.1,
+          "sim_win_rate": 0.2,
+          "sim_place_rate": 3.4,
           "mark": ""
         },
         {
@@ -4250,18 +4250,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 63.1,
+          "base_power": 64.8,
           "scores": {
-            "ability": 27.9,
-            "stability": 16.7,
-            "physics": 18.5,
+            "ability": 29.6,
+            "stability": 17.7,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 63.1,
+            "total": 64.8,
             "sim_win_rate": 0.0,
-            "sim_place_rate": 1.1
+            "sim_place_rate": 0.7
           },
           "sim_win_rate": 0.0,
-          "sim_place_rate": 1.1,
+          "sim_place_rate": 0.7,
           "mark": ""
         },
         {
@@ -4278,13 +4278,13 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 61.4,
+          "base_power": 62.9,
           "scores": {
-            "ability": 27.8,
-            "stability": 14.6,
-            "physics": 19.0,
+            "ability": 29.5,
+            "stability": 15.4,
+            "physics": 18.0,
             "video": 0.0,
-            "total": 61.4,
+            "total": 62.9,
             "sim_win_rate": 0.0,
             "sim_place_rate": 0.6
           },
@@ -4306,13 +4306,13 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 60.9,
+          "base_power": 62.4,
           "scores": {
-            "ability": 27.1,
-            "stability": 15.3,
-            "physics": 18.5,
+            "ability": 28.7,
+            "stability": 16.2,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 60.9,
+            "total": 62.4,
             "sim_win_rate": 0.0,
             "sim_place_rate": 0.2
           },
@@ -4334,13 +4334,13 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 59.4,
+          "base_power": 60.8,
           "scores": {
-            "ability": 26.3,
-            "stability": 14.6,
-            "physics": 18.5,
+            "ability": 27.9,
+            "stability": 15.4,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 59.4,
+            "total": 60.8,
             "sim_win_rate": 0.0,
             "sim_place_rate": 0.0
           },
@@ -4362,13 +4362,13 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 58.8,
+          "base_power": 60.2,
           "scores": {
-            "ability": 26.1,
-            "stability": 14.2,
-            "physics": 18.5,
+            "ability": 27.7,
+            "stability": 15.0,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 58.8,
+            "total": 60.2,
             "sim_win_rate": 0.0,
             "sim_place_rate": 0.0
           },
@@ -4390,13 +4390,13 @@
           "distance_untested": false,
           "video_bonus": 1.8,
           "video_memo": "12/05 中京12R(3歳以上1勝クラス): ドスロー(PCI:101.4)後方届かず",
-          "base_power": 57.4,
+          "base_power": 58.5,
           "scores": {
-            "ability": 25.8,
-            "stability": 11.3,
-            "physics": 18.5,
+            "ability": 27.3,
+            "stability": 11.9,
+            "physics": 17.5,
             "video": 1.8,
-            "total": 57.4,
+            "total": 58.5,
             "sim_win_rate": 0.0,
             "sim_place_rate": 0.0
           },
@@ -4418,13 +4418,13 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 56.2,
+          "base_power": 57.4,
           "scores": {
-            "ability": 24.9,
-            "stability": 12.8,
-            "physics": 18.5,
+            "ability": 26.4,
+            "stability": 13.5,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 56.2,
+            "total": 57.4,
             "sim_win_rate": 0.0,
             "sim_place_rate": 0.0
           },
@@ -4446,13 +4446,13 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 56.1,
+          "base_power": 57.2,
           "scores": {
-            "ability": 25.5,
-            "stability": 12.1,
-            "physics": 18.5,
+            "ability": 27.0,
+            "stability": 12.7,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 56.1,
+            "total": 57.2,
             "sim_win_rate": 0.0,
             "sim_place_rate": 0.0
           },
@@ -4477,7 +4477,7 @@
       "condition": "芝1800m / 良 / 16頭",
       "confidence": 95.0,
       "buy_threshold": 87.0,
-      "gap_5_6": 6.4,
+      "gap_5_6": 5.8,
       "sim_trials": 1000,
       "caution_notes": [
         "多頭数16頭以上"
@@ -4515,18 +4515,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 75.5,
+          "base_power": 77.8,
           "scores": {
-            "ability": 34.5,
-            "stability": 22.5,
-            "physics": 18.5,
+            "ability": 36.5,
+            "stability": 23.8,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 75.5,
-            "sim_win_rate": 44.0,
-            "sim_place_rate": 83.3
+            "total": 77.8,
+            "sim_win_rate": 48.4,
+            "sim_place_rate": 86.7
           },
-          "sim_win_rate": 44.0,
-          "sim_place_rate": 83.3,
+          "sim_win_rate": 48.4,
+          "sim_place_rate": 86.7,
           "mark": "◎"
         },
         {
@@ -4543,18 +4543,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 73.4,
+          "base_power": 75.6,
           "scores": {
-            "ability": 34.2,
-            "stability": 20.7,
-            "physics": 18.5,
+            "ability": 36.2,
+            "stability": 21.9,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 73.4,
-            "sim_win_rate": 30.9,
-            "sim_place_rate": 74.7
+            "total": 75.6,
+            "sim_win_rate": 30.1,
+            "sim_place_rate": 76.5
           },
-          "sim_win_rate": 30.9,
-          "sim_place_rate": 74.7,
+          "sim_win_rate": 30.1,
+          "sim_place_rate": 76.5,
           "mark": "○"
         },
         {
@@ -4571,18 +4571,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 69.9,
+          "base_power": 71.8,
           "scores": {
-            "ability": 32.1,
-            "stability": 19.3,
-            "physics": 18.5,
+            "ability": 33.9,
+            "stability": 20.4,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 69.9,
-            "sim_win_rate": 7.3,
-            "sim_place_rate": 33.9
+            "total": 71.8,
+            "sim_win_rate": 6.4,
+            "sim_place_rate": 32.3
           },
-          "sim_win_rate": 7.3,
-          "sim_place_rate": 33.9,
+          "sim_win_rate": 6.4,
+          "sim_place_rate": 32.3,
           "mark": "▲"
         },
         {
@@ -4599,18 +4599,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 69.5,
+          "base_power": 71.4,
           "scores": {
-            "ability": 32.0,
-            "stability": 19.0,
-            "physics": 18.5,
+            "ability": 33.8,
+            "stability": 20.1,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 69.5,
-            "sim_win_rate": 6.4,
-            "sim_place_rate": 32.7
+            "total": 71.4,
+            "sim_win_rate": 5.3,
+            "sim_place_rate": 30.6
           },
-          "sim_win_rate": 6.4,
-          "sim_place_rate": 32.7,
+          "sim_win_rate": 5.3,
+          "sim_place_rate": 30.6,
           "mark": "☆"
         },
         {
@@ -4627,47 +4627,19 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 69.2,
+          "base_power": 71.1,
           "scores": {
-            "ability": 31.5,
-            "stability": 19.2,
-            "physics": 18.5,
+            "ability": 33.3,
+            "stability": 20.3,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 69.2,
-            "sim_win_rate": 4.4,
-            "sim_place_rate": 20.7
+            "total": 71.1,
+            "sim_win_rate": 3.5,
+            "sim_place_rate": 21.1
           },
-          "sim_win_rate": 4.4,
-          "sim_place_rate": 20.7,
+          "sim_win_rate": 3.5,
+          "sim_place_rate": 21.1,
           "mark": "△1"
-        },
-        {
-          "gate": 6,
-          "number": 12,
-          "name": "セーヌデローヴ",
-          "sex_age": "牡3",
-          "weight": 57.0,
-          "jockey": "石川",
-          "trainer": "美浦黒岩",
-          "horse_weight": "448(+6)",
-          "running_style": "差",
-          "recent_runs": "7着芝1800 / 1着芝1800 / 2着芝1800",
-          "distance_untested": false,
-          "video_bonus": 0.0,
-          "video_memo": "",
-          "base_power": 67.8,
-          "scores": {
-            "ability": 31.8,
-            "stability": 17.5,
-            "physics": 18.5,
-            "video": 0.0,
-            "total": 67.8,
-            "sim_win_rate": 2.9,
-            "sim_place_rate": 14.3
-          },
-          "sim_win_rate": 2.9,
-          "sim_place_rate": 14.3,
-          "mark": "△2"
         },
         {
           "gate": 6,
@@ -4683,18 +4655,46 @@
           "distance_untested": true,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 67.9,
+          "base_power": 70.0,
           "scores": {
-            "ability": 33.7,
-            "stability": 18.1,
-            "physics": 16.1,
+            "ability": 35.6,
+            "stability": 19.2,
+            "physics": 15.2,
             "video": 0.0,
-            "total": 67.9,
+            "total": 70.0,
             "sim_win_rate": 1.6,
-            "sim_place_rate": 13.9
+            "sim_place_rate": 15.3
           },
           "sim_win_rate": 1.6,
-          "sim_place_rate": 13.9,
+          "sim_place_rate": 15.3,
+          "mark": "△2"
+        },
+        {
+          "gate": 6,
+          "number": 12,
+          "name": "セーヌデローヴ",
+          "sex_age": "牡3",
+          "weight": 57.0,
+          "jockey": "石川",
+          "trainer": "美浦黒岩",
+          "horse_weight": "448(+6)",
+          "running_style": "差",
+          "recent_runs": "7着芝1800 / 1着芝1800 / 2着芝1800",
+          "distance_untested": false,
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "base_power": 69.6,
+          "scores": {
+            "ability": 33.6,
+            "stability": 18.5,
+            "physics": 17.5,
+            "video": 0.0,
+            "total": 69.6,
+            "sim_win_rate": 2.5,
+            "sim_place_rate": 13.2
+          },
+          "sim_win_rate": 2.5,
+          "sim_place_rate": 13.2,
           "mark": ""
         },
         {
@@ -4711,18 +4711,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 68.8,
+          "base_power": 70.7,
           "scores": {
-            "ability": 29.1,
-            "stability": 20.7,
-            "physics": 19.0,
+            "ability": 30.8,
+            "stability": 21.9,
+            "physics": 18.0,
             "video": 0.0,
-            "total": 68.8,
-            "sim_win_rate": 1.1,
-            "sim_place_rate": 12.3
+            "total": 70.7,
+            "sim_win_rate": 1.0,
+            "sim_place_rate": 12.1
           },
-          "sim_win_rate": 1.1,
-          "sim_place_rate": 12.3,
+          "sim_win_rate": 1.0,
+          "sim_place_rate": 12.1,
           "mark": ""
         },
         {
@@ -4739,18 +4739,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 65.4,
+          "base_power": 67.1,
           "scores": {
-            "ability": 29.0,
-            "stability": 17.9,
-            "physics": 18.5,
+            "ability": 30.7,
+            "stability": 18.9,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 65.4,
-            "sim_win_rate": 0.9,
-            "sim_place_rate": 4.9
+            "total": 67.1,
+            "sim_win_rate": 0.8,
+            "sim_place_rate": 4.4
           },
-          "sim_win_rate": 0.9,
-          "sim_place_rate": 4.9,
+          "sim_win_rate": 0.8,
+          "sim_place_rate": 4.4,
           "mark": ""
         },
         {
@@ -4767,18 +4767,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 65.4,
+          "base_power": 67.1,
           "scores": {
-            "ability": 30.2,
-            "stability": 16.7,
-            "physics": 18.5,
+            "ability": 31.9,
+            "stability": 17.7,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 65.4,
-            "sim_win_rate": 0.4,
-            "sim_place_rate": 4.1
+            "total": 67.1,
+            "sim_win_rate": 0.3,
+            "sim_place_rate": 3.6
           },
-          "sim_win_rate": 0.4,
-          "sim_place_rate": 4.1,
+          "sim_win_rate": 0.3,
+          "sim_place_rate": 3.6,
           "mark": ""
         },
         {
@@ -4795,18 +4795,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 65.2,
+          "base_power": 66.9,
           "scores": {
-            "ability": 30.0,
-            "stability": 16.7,
-            "physics": 18.5,
+            "ability": 31.7,
+            "stability": 17.7,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 65.2,
+            "total": 66.9,
             "sim_win_rate": 0.1,
-            "sim_place_rate": 3.1
+            "sim_place_rate": 2.6
           },
           "sim_win_rate": 0.1,
-          "sim_place_rate": 3.1,
+          "sim_place_rate": 2.6,
           "mark": ""
         },
         {
@@ -4823,18 +4823,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 63.0,
+          "base_power": 64.7,
           "scores": {
-            "ability": 27.8,
-            "stability": 16.7,
-            "physics": 18.5,
+            "ability": 29.5,
+            "stability": 17.7,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 63.0,
+            "total": 64.7,
             "sim_win_rate": 0.0,
-            "sim_place_rate": 1.3
+            "sim_place_rate": 1.0
           },
           "sim_win_rate": 0.0,
-          "sim_place_rate": 1.3,
+          "sim_place_rate": 1.0,
           "mark": ""
         },
         {
@@ -4851,18 +4851,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 62.7,
+          "base_power": 64.4,
           "scores": {
-            "ability": 27.5,
-            "stability": 16.7,
-            "physics": 18.5,
+            "ability": 29.2,
+            "stability": 17.7,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 62.7,
+            "total": 64.4,
             "sim_win_rate": 0.0,
-            "sim_place_rate": 0.7
+            "sim_place_rate": 0.5
           },
           "sim_win_rate": 0.0,
-          "sim_place_rate": 0.7,
+          "sim_place_rate": 0.5,
           "mark": ""
         },
         {
@@ -4879,13 +4879,13 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 59.9,
+          "base_power": 61.2,
           "scores": {
-            "ability": 28.3,
-            "stability": 13.1,
-            "physics": 18.5,
+            "ability": 29.9,
+            "stability": 13.8,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 59.9,
+            "total": 61.2,
             "sim_win_rate": 0.0,
             "sim_place_rate": 0.1
           },
@@ -4907,13 +4907,13 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 56.2,
+          "base_power": 57.4,
           "scores": {
-            "ability": 24.9,
-            "stability": 12.8,
-            "physics": 18.5,
+            "ability": 26.4,
+            "stability": 13.5,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 56.2,
+            "total": 57.4,
             "sim_win_rate": 0.0,
             "sim_place_rate": 0.0
           },
@@ -4935,13 +4935,13 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 55.1,
+          "base_power": 56.2,
           "scores": {
-            "ability": 24.9,
-            "stability": 11.7,
-            "physics": 18.5,
+            "ability": 26.4,
+            "stability": 12.3,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 55.1,
+            "total": 56.2,
             "sim_win_rate": 0.0,
             "sim_place_rate": 0.0
           },
@@ -4966,11 +4966,11 @@
       "condition": "芝1600m / 良 / 10頭",
       "confidence": 95.0,
       "buy_threshold": 87.0,
-      "gap_5_6": 0.3,
+      "gap_5_6": 0.8,
       "sim_trials": 1000,
       "caution_notes": [
         "ハンデ戦",
-        "5-6位確率僅差(0.3%)"
+        "5-6位確率僅差(0.8%)"
       ],
       "skip_reason": "",
       "video_notes": [
@@ -5007,18 +5007,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 76.2,
+          "base_power": 78.5,
           "scores": {
-            "ability": 35.2,
-            "stability": 22.5,
-            "physics": 18.5,
+            "ability": 37.2,
+            "stability": 23.8,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 76.2,
-            "sim_win_rate": 35.3,
-            "sim_place_rate": 84.4
+            "total": 78.5,
+            "sim_win_rate": 37.3,
+            "sim_place_rate": 87.2
           },
-          "sim_win_rate": 35.3,
-          "sim_place_rate": 84.4,
+          "sim_win_rate": 37.3,
+          "sim_place_rate": 87.2,
           "mark": "◎"
         },
         {
@@ -5035,18 +5035,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 75.9,
+          "base_power": 78.3,
           "scores": {
-            "ability": 35.3,
-            "stability": 22.1,
-            "physics": 18.5,
+            "ability": 37.4,
+            "stability": 23.4,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 75.9,
-            "sim_win_rate": 34.8,
-            "sim_place_rate": 82.9
+            "total": 78.3,
+            "sim_win_rate": 36.4,
+            "sim_place_rate": 84.5
           },
-          "sim_win_rate": 34.8,
-          "sim_place_rate": 82.9,
+          "sim_win_rate": 36.4,
+          "sim_place_rate": 84.5,
           "mark": "○"
         },
         {
@@ -5063,18 +5063,18 @@
           "distance_untested": false,
           "video_bonus": 3.0,
           "video_memo": "11/22 京都9R(花見小路特別): 上がり3位(33.2秒)も5着・不発・ドスロー(PCI:109.7)後方届かず",
-          "base_power": 74.3,
+          "base_power": 76.3,
           "scores": {
-            "ability": 32.0,
-            "stability": 20.3,
-            "physics": 19.0,
+            "ability": 33.8,
+            "stability": 21.5,
+            "physics": 18.0,
             "video": 3.0,
-            "total": 74.3,
-            "sim_win_rate": 23.9,
-            "sim_place_rate": 74.9
+            "total": 76.3,
+            "sim_win_rate": 21.5,
+            "sim_place_rate": 74.0
           },
-          "sim_win_rate": 23.9,
-          "sim_place_rate": 74.9,
+          "sim_win_rate": 21.5,
+          "sim_place_rate": 74.0,
           "mark": "▲"
         },
         {
@@ -5091,18 +5091,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 69.5,
+          "base_power": 71.4,
           "scores": {
-            "ability": 33.5,
-            "stability": 17.0,
-            "physics": 19.0,
+            "ability": 35.4,
+            "stability": 18.0,
+            "physics": 18.0,
             "video": 0.0,
-            "total": 69.5,
-            "sim_win_rate": 1.5,
-            "sim_place_rate": 15.3
+            "total": 71.4,
+            "sim_win_rate": 1.3,
+            "sim_place_rate": 14.6
           },
-          "sim_win_rate": 1.5,
-          "sim_place_rate": 15.3,
+          "sim_win_rate": 1.3,
+          "sim_place_rate": 14.6,
           "mark": "☆"
         },
         {
@@ -5119,18 +5119,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 69.4,
+          "base_power": 71.4,
           "scores": {
-            "ability": 32.3,
-            "stability": 18.6,
-            "physics": 18.5,
+            "ability": 34.2,
+            "stability": 19.7,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 69.4,
-            "sim_win_rate": 1.5,
-            "sim_place_rate": 14.3
+            "total": 71.4,
+            "sim_win_rate": 1.2,
+            "sim_place_rate": 13.9
           },
-          "sim_win_rate": 1.5,
-          "sim_place_rate": 14.3,
+          "sim_win_rate": 1.2,
+          "sim_place_rate": 13.9,
           "mark": "△1"
         },
         {
@@ -5147,18 +5147,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 69.1,
+          "base_power": 71.0,
           "scores": {
-            "ability": 31.5,
-            "stability": 18.6,
-            "physics": 19.0,
+            "ability": 33.3,
+            "stability": 19.7,
+            "physics": 18.0,
             "video": 0.0,
-            "total": 69.1,
-            "sim_win_rate": 1.6,
-            "sim_place_rate": 14.0
+            "total": 71.0,
+            "sim_win_rate": 1.3,
+            "sim_place_rate": 13.1
           },
-          "sim_win_rate": 1.6,
-          "sim_place_rate": 14.0,
+          "sim_win_rate": 1.3,
+          "sim_place_rate": 13.1,
           "mark": "△2"
         },
         {
@@ -5175,18 +5175,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 68.1,
+          "base_power": 70.0,
           "scores": {
-            "ability": 31.5,
-            "stability": 18.1,
-            "physics": 18.5,
+            "ability": 33.3,
+            "stability": 19.2,
+            "physics": 17.5,
             "video": 0.0,
-            "total": 68.1,
-            "sim_win_rate": 0.8,
-            "sim_place_rate": 10.3
+            "total": 70.0,
+            "sim_win_rate": 0.5,
+            "sim_place_rate": 10.0
           },
-          "sim_win_rate": 0.8,
-          "sim_place_rate": 10.3,
+          "sim_win_rate": 0.5,
+          "sim_place_rate": 10.0,
           "mark": ""
         },
         {
@@ -5203,46 +5203,18 @@
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 66.7,
+          "base_power": 68.4,
           "scores": {
-            "ability": 29.8,
-            "stability": 17.9,
-            "physics": 19.0,
+            "ability": 31.5,
+            "stability": 18.9,
+            "physics": 18.0,
             "video": 0.0,
-            "total": 66.7,
-            "sim_win_rate": 0.6,
-            "sim_place_rate": 3.8
+            "total": 68.4,
+            "sim_win_rate": 0.5,
+            "sim_place_rate": 2.7
           },
-          "sim_win_rate": 0.6,
-          "sim_place_rate": 3.8,
-          "mark": ""
-        },
-        {
-          "gate": 7,
-          "number": 8,
-          "name": "アンヘリータス",
-          "sex_age": "牝3",
-          "weight": 51.0,
-          "jockey": "藤懸",
-          "trainer": "栗東吉村",
-          "horse_weight": "420(-4)",
-          "running_style": "追",
-          "recent_runs": "6着芝1800 / 5着ダ1400 / 12着ダ1600",
-          "distance_untested": false,
-          "video_bonus": 0.0,
-          "video_memo": "",
-          "base_power": 57.0,
-          "scores": {
-            "ability": 24.9,
-            "stability": 13.1,
-            "physics": 19.0,
-            "video": 0.0,
-            "total": 57.0,
-            "sim_win_rate": 0.0,
-            "sim_place_rate": 0.1
-          },
-          "sim_win_rate": 0.0,
-          "sim_place_rate": 0.1,
+          "sim_win_rate": 0.5,
+          "sim_place_rate": 2.7,
           "mark": ""
         },
         {
@@ -5259,13 +5231,41 @@
           "distance_untested": true,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 57.1,
+          "base_power": 58.6,
           "scores": {
-            "ability": 27.7,
-            "stability": 12.8,
-            "physics": 16.6,
+            "ability": 29.4,
+            "stability": 13.5,
+            "physics": 15.7,
             "video": 0.0,
-            "total": 57.1,
+            "total": 58.6,
+            "sim_win_rate": 0.0,
+            "sim_place_rate": 0.0
+          },
+          "sim_win_rate": 0.0,
+          "sim_place_rate": 0.0,
+          "mark": ""
+        },
+        {
+          "gate": 7,
+          "number": 8,
+          "name": "アンヘリータス",
+          "sex_age": "牝3",
+          "weight": 51.0,
+          "jockey": "藤懸",
+          "trainer": "栗東吉村",
+          "horse_weight": "420(-4)",
+          "running_style": "追",
+          "recent_runs": "6着芝1800 / 5着ダ1400 / 12着ダ1600",
+          "distance_untested": false,
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "base_power": 58.2,
+          "scores": {
+            "ability": 26.4,
+            "stability": 13.8,
+            "physics": 18.0,
+            "video": 0.0,
+            "total": 58.2,
             "sim_win_rate": 0.0,
             "sim_place_rate": 0.0
           },
