@@ -11,15 +11,18 @@ on:
       - "docs/**"
       - ".github/workflows/auto_predict.yml"
   schedule:
-    - cron: "0 23 * * 5,6,0,1"    # 土日月火 JST 08:00 に出馬表＆予想＆WIN5を自動生成
-    - cron: "50 5 * * 6,0,1,2"    # 土日月火 JST 14:50 ごろに結果取得＆自動学習
-    - cron: "30 6 * * 6,0,1,2"    # 土日月火 JST 15:30 ごろに結果取得＆自動学習
-    - cron: "0 7 * * 6,0,1,2"     # 土日月火 JST 16:00 ごろに結果取得＆自動学習
-    - cron: "40 7 * * 6,0,1,2"    # 土日月火 JST 16:40 ごろに12Rまでの結果取得＆自動学習
+    - cron: "40 1 * * *"          # 毎日 JST 10:40（枠順確定の早期チェック・変則開催対応）
+    - cron: "20 2 * * *"          # 毎日 JST 11:20（netkeiba枠順反映後の本チェック）
+    - cron: "0 23 * * 5,6,0,1"    # 土日月火 JST 08:00（開催当日の馬場・出走取消の最終反映）
+    - cron: "50 5 * * 6,0,1,2"    # 土日月火 JST 14:50（結果取得＆自動学習）
+    - cron: "30 6 * * 6,0,1,2"    # 土日月火 JST 15:30（結果取得＆自動学習）
+    - cron: "0 7 * * 6,0,1,2"     # 土日月火 JST 16:00（結果取得＆自動学習）
+    - cron: "40 7 * * 6,0,1,2"    # 土日月火 JST 16:40（12Rまでの結果取得＆自動学習）
+    - cron: "40 8 * * 6,0"        # 土日 JST 17:40（当日終了後に翌日の確定済み枠順へ自動切替）
   workflow_dispatch:
     inputs:
       target_date:
-        description: "取得したい開催日（YYYYMMDD形式・空欄なら当日）"
+        description: "取得したい開催日（YYYYMMDD形式・空欄なら枠順確定済みの直近開催日を自動取得）"
         required: false
         default: ""
 
@@ -55,10 +58,10 @@ jobs:
           TARGET_DATE: ${{ github.event.inputs.target_date }}
         run: python src/fetch_shutuba.py
 
-      - name: Run Ver.3.0 prediction engine
+      - name: Run Ver.3.1 prediction engine
         run: python src/engine.py
 
-      - name: Run WIN5 Ver.3.0 engine
+      - name: Run WIN5 Ver.3.1 engine
         env:
           TARGET_DATE: ${{ github.event.inputs.target_date }}
         run: python src/win5_engine.py
@@ -73,7 +76,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/races_input.csv data/results_input.csv data/horse_features.json data/learning_state.json data/cumulative_stats.json docs/predictions.json docs/win5.json docs/results.json docs/review.json
+          git add data/races_input.csv data/results_input.csv data/active_date.txt data/horse_features.json data/learning_state.json data/cumulative_stats.json docs/predictions.json docs/win5.json docs/results.json docs/review.json
           if ! git diff --staged --quiet; then
             git commit -m "chore: auto-update shutuba, predictions, win5, results, and learning"
             git pull --rebase --autostash -X theirs origin main
