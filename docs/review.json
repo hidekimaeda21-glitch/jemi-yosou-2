@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14 09:34:54 JST",
+  "updated_at": "2026-12-14 09:45:33 JST",
   "cumulative": {
     "buy_races": 12,
     "hits": 2,
@@ -11,16 +11,16 @@
   },
   "today": {
     "confirmed_races": 12,
-    "buy_races": 11,
-    "skip_races": 1,
-    "hits": 2,
-    "hit_rate": 18.2,
-    "stake": 11000,
-    "return_yen": 5710,
-    "profit": -5290,
-    "roi": 51.9
+    "buy_races": 10,
+    "skip_races": 2,
+    "hits": 1,
+    "hit_rate": 10.0,
+    "stake": 10000,
+    "return_yen": 950,
+    "profit": -9050,
+    "roi": 9.5
   },
-  "ai_summary": "本日は購入対象 11戦（2的中・9不的中 / 回収率 51.9% / 収支 -5,290円）。見送り 1戦を含め全 12戦を分析した結果、最優先の改善点は「レース映像チェック推奨（伏兵の不利・余力確認）」と特定しました。安全上限内で次回へ反映済みです。",
+  "ai_summary": "本日は購入対象 10戦（1的中・9不的中 / 回収率 9.5% / 収支 -9,050円）。見送り 2戦を含め全 12戦を分析した結果、最優先の改善点は「レース映像チェック推奨（伏兵の不利・余力確認）」と特定しました。安全上限内で次回へ反映済みです。",
   "proposals": [
     {
       "priority": "中",
@@ -68,8 +68,8 @@
       "surface": "turf",
       "condition": "芝2000m / 良 / 17頭",
       "action": "BUY",
-      "confidence": 95.0,
-      "rank": "S",
+      "confidence": 87.7,
+      "rank": "A+",
       "box_numbers": [
         2,
         3,
@@ -97,7 +97,7 @@
           "number": 5,
           "name": "ウィンターガーデン",
           "pred_rank": 6,
-          "sim_place_rate": 10.8,
+          "sim_place_rate": 15.5,
           "style": "差",
           "gate": 3
         },
@@ -106,7 +106,7 @@
           "number": 13,
           "name": "ストロベリーツリー",
           "pred_rank": 13,
-          "sim_place_rate": 2.0,
+          "sim_place_rate": 6.5,
           "style": "先",
           "gate": 7
         }
@@ -138,7 +138,7 @@
       "surface": "turf",
       "condition": "芝1800m / 良 / 15頭",
       "action": "BUY",
-      "confidence": 95.0,
+      "confidence": 93.6,
       "rank": "S",
       "box_numbers": [
         7,
@@ -167,7 +167,7 @@
           "number": 6,
           "name": "カクウチ",
           "pred_rank": 11,
-          "sim_place_rate": 1.2,
+          "sim_place_rate": 5.3,
           "style": "先",
           "gate": 4
         }
@@ -220,7 +220,7 @@
           "number": 5,
           "name": "カエルム",
           "pred_rank": 6,
-          "sim_place_rate": 0.8,
+          "sim_place_rate": 6.8,
           "style": "追",
           "gate": 5
         }
@@ -281,7 +281,7 @@
       "surface": "dirt",
       "condition": "ダート1800m / 稍重 / 16頭",
       "action": "BUY",
-      "confidence": 95.0,
+      "confidence": 93.6,
       "rank": "S",
       "box_numbers": [
         1,
@@ -309,8 +309,8 @@
           "finish_pos": 3,
           "number": 3,
           "name": "シャルクハフト",
-          "pred_rank": 8,
-          "sim_place_rate": 2.4,
+          "pred_rank": 9,
+          "sim_place_rate": 7.0,
           "style": "差",
           "gate": 2
         }
@@ -323,11 +323,11 @@
       ],
       "cause_labels": [
         "ダ・差し追込台頭(3番:差)",
-        "物理適性上位の取りこぼし(3番:物理2位)",
+        "物理適性上位の取りこぼし(3番:物理3位)",
         "ハンデ戦の紛れ",
         "多頭数(16頭以上)の紛れ"
       ],
-      "ai_comment": "BOX漏れ：3着3番シャルクハフト(確率8位)。主因は【ダ・差し追込台頭(3番:差)、物理適性上位の取りこぼし(3番:物理2位)、ハンデ戦の紛れ】と分析。過学習防止ガード付きで次回へ微調整します。"
+      "ai_comment": "BOX漏れ：3着3番シャルクハフト(確率9位)。主因は【ダ・差し追込台頭(3番:差)、物理適性上位の取りこぼし(3番:物理3位)、ハンデ戦の紛れ】と分析。過学習防止ガード付きで次回へ微調整します。"
     },
     {
       "race_id": "202609050410",
@@ -367,7 +367,7 @@
           "number": 6,
           "name": "レヴァンテシチー",
           "pred_rank": 6,
-          "sim_place_rate": 9.9,
+          "sim_place_rate": 18.1,
           "style": "追",
           "gate": 5
         }
@@ -420,7 +420,7 @@
           "number": 4,
           "name": "コスモアディラート",
           "pred_rank": 9,
-          "sim_place_rate": 0.2,
+          "sim_place_rate": 3.5,
           "style": "逃",
           "gate": 4
         }
@@ -442,8 +442,8 @@
       "surface": "dirt",
       "condition": "ダート1200m / 稍重 / 16頭",
       "action": "BUY",
-      "confidence": 95.0,
-      "rank": "S",
+      "confidence": 87.9,
+      "rank": "A+",
       "box_numbers": [
         3,
         6,
@@ -471,7 +471,7 @@
           "number": 16,
           "name": "ドンアミティエ",
           "pred_rank": 9,
-          "sim_place_rate": 1.1,
+          "sim_place_rate": 7.1,
           "style": "先",
           "gate": 8
         }
@@ -497,13 +497,13 @@
       "surface": "turf",
       "condition": "芝1600m / 良 / 18頭",
       "action": "SKIP",
-      "confidence": 71.0,
+      "confidence": 55.1,
       "rank": "B",
       "box_numbers": [
         1,
         2,
         3,
-        4,
+        13,
         18
       ],
       "result": {
@@ -526,7 +526,7 @@
           "number": 5,
           "name": "シルバーウィル",
           "pred_rank": 13,
-          "sim_place_rate": 12.5,
+          "sim_place_rate": 13.8,
           "style": "逃",
           "gate": 3
         },
@@ -534,8 +534,8 @@
           "finish_pos": 3,
           "number": 9,
           "name": "プルヴィナル",
-          "pred_rank": 7,
-          "sim_place_rate": 19.4,
+          "pred_rank": 6,
+          "sim_place_rate": 19.2,
           "style": "先",
           "gate": 5
         }
@@ -552,10 +552,10 @@
         "芝内枠有利の過小評価(3枠5番)",
         "伏兵激走(確率13位・映像チェック推奨)",
         "芝・前残り取りこぼし(9番:先)",
-        "惜敗ボーダー(確率7位が馬券内)",
+        "惜敗ボーダー(確率6位が馬券内)",
         "多頭数(16頭以上)の紛れ"
       ],
-      "ai_comment": "BOX漏れ：2着5番シルバーウィル(確率13位)・3着9番プルヴィナル(確率7位)。主因は【芝・前残り取りこぼし(5番:逃)、芝内枠有利の過小評価(3枠5番)、伏兵激走(確率13位・映像チェック推奨)】と分析。過学習防止ガード付きで次回へ微調整します。"
+      "ai_comment": "BOX漏れ：2着5番シルバーウィル(確率13位)・3着9番プルヴィナル(確率6位)。主因は【芝・前残り取りこぼし(5番:逃)、芝内枠有利の過小評価(3枠5番)、伏兵激走(確率13位・映像チェック推奨)】と分析。過学習防止ガード付きで次回へ微調整します。"
     },
     {
       "race_id": "202607040412",
@@ -595,7 +595,7 @@
           "number": 2,
           "name": "ホワイトオーキッド",
           "pred_rank": 14,
-          "sim_place_rate": 0.0,
+          "sim_place_rate": 0.1,
           "style": "差",
           "gate": 2
         }
@@ -620,9 +620,9 @@
       "start_time": "16:15",
       "surface": "turf",
       "condition": "芝1800m / 良 / 16頭",
-      "action": "BUY",
-      "confidence": 95.0,
-      "rank": "S",
+      "action": "SKIP",
+      "confidence": 81.9,
+      "rank": "A",
       "box_numbers": [
         1,
         4,
@@ -641,9 +641,9 @@
       },
       "is_hit": true,
       "match_count": 3,
-      "stake": 1000,
-      "return_yen": 4760,
-      "profit": 3760,
+      "stake": 0,
+      "return_yen": 0,
+      "profit": 0,
       "missed_horses": [],
       "cause_codes": [],
       "cause_labels": [],
@@ -658,13 +658,13 @@
       "surface": "turf",
       "condition": "芝1600m / 良 / 10頭",
       "action": "BUY",
-      "confidence": 95.0,
+      "confidence": 90.7,
       "rank": "S",
       "box_numbers": [
         2,
         3,
-        5,
         7,
+        9,
         10
       ],
       "result": {
@@ -677,7 +677,7 @@
         "payout": 570
       },
       "is_hit": false,
-      "match_count": 2,
+      "match_count": 1,
       "stake": 1000,
       "return_yen": 0,
       "profit": -1000,
@@ -687,22 +687,36 @@
           "number": 6,
           "name": "アイガーリー",
           "pred_rank": 7,
-          "sim_place_rate": 10.0,
+          "sim_place_rate": 19.5,
           "style": "差",
           "gate": 6
+        },
+        {
+          "finish_pos": 3,
+          "number": 5,
+          "name": "コルテオソレイユ",
+          "pred_rank": 6,
+          "sim_place_rate": 22.5,
+          "style": "先",
+          "gate": 5
         }
       ],
       "cause_codes": [
         "TURF_CLOSER_MISSED",
         "BORDER_MISS",
+        "TURF_FRONT_MISSED",
+        "ABILITY_UNDERWEIGHTED",
         "HANDICAP_VOLATILITY"
       ],
       "cause_labels": [
         "芝・差し追込台頭(6番:差)",
         "惜敗ボーダー(確率7位が馬券内)",
+        "芝・前残り取りこぼし(5番:先)",
+        "能力上位の取りこぼし(5番:能力4位)",
+        "惜敗ボーダー(確率6位が馬券内)",
         "ハンデ戦の紛れ"
       ],
-      "ai_comment": "BOX漏れ：1着6番アイガーリー(確率7位)。主因は【芝・差し追込台頭(6番:差)、惜敗ボーダー(確率7位が馬券内)、ハンデ戦の紛れ】と分析。過学習防止ガード付きで次回へ微調整します。"
+      "ai_comment": "BOX漏れ：1着6番アイガーリー(確率7位)・3着5番コルテオソレイユ(確率6位)。主因は【芝・差し追込台頭(6番:差)、惜敗ボーダー(確率7位が馬券内)、芝・前残り取りこぼし(5番:先)】と分析。過学習防止ガード付きで次回へ微調整します。"
     }
   ]
 }
