@@ -1,14 +1,13 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "params": {
-    "w_ability": 0.94,
-    "w_stability": 0.94,
-    "w_physics": 1.07,
-    "w_scenario": 1.05,
+    "w_ability": 0.995,
+    "w_stability": 0.995,
+    "w_physics": 1.01,
     "turf_style_bias": 0.0,
-    "dirt_style_bias": -0.12,
-    "turf_inner_bias": 0.3,
-    "dirt_outer_bias": 0.1,
+    "dirt_style_bias": -0.08,
+    "turf_inner_bias": 0.18,
+    "dirt_outer_bias": 0.06,
     "untested_penalty": 0.5
   },
   "learned_race_ids": [
@@ -27,19 +26,17 @@
   ],
   "history": [
     {
-      "updated_at": "2026-12-14 08:41:08 JST",
+      "updated_at": "2026-12-14 09:31:25 JST",
       "learned_count": 12,
       "notes": [
-        "中京9R: 芝内枠バイアスを微増 (+0.10)",
-        "中京9R: 物理・展開ウェイトを微増",
-        "中山9R: 芝・脚質を先行寄りへ (+0.12)",
-        "阪神9R: 芝・脚質を差し寄りへ (-0.12)",
-        "中山10R: ダ・脚質を差し寄りへ (-0.12)",
-        "中山10R: 展開ウェイトを微増",
-        "阪神10R: ダ・脚質を差し寄りへ (-0.12)",
-        "中京11R: 芝・脚質を先行寄りへ (+0.12)"
+        "中山9R: 芝・脚質を先行寄りへ (+0.08)",
+        "阪神9R: 芝・脚質を差し寄りへ (-0.08)",
+        "中山10R: ダ・脚質を差し寄りへ (-0.08)",
+        "中山10R: 物理ウェイトを微調整 (+0.01)",
+        "阪神10R: ダ・脚質を差し寄りへ (-0.08)",
+        "中京11R: 芝・脚質を先行寄りへ (+0.08)"
       ]
     }
   ],
-  "updated_at": "2026-12-14 08:41:08 JST"
+  "updated_at": "2026-12-14 09:31:25 JST"
 }
