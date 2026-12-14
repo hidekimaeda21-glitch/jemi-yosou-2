@@ -1,6 +1,6 @@
 {
   "version": "WIN5専用 Ver.3.1 Calibrated Sim1000",
-  "updated_at": "2026-12-14 10:14:14 JST",
+  "updated_at": "2026-12-14 10:15:05 JST",
   "target_date": "20261214",
   "is_official_win5": true,
   "source_label": "netkeiba公式WIN5対象5レース",
@@ -45,6 +45,7 @@
   },
   "legs": [
     {
+      "race_date": "",
       "race_id": "202606050410",
       "venue": "中山",
       "race_no": 10,
@@ -446,6 +447,7 @@
       "ai_picks_count": 4
     },
     {
+      "race_date": "",
       "race_id": "202609050410",
       "venue": "阪神",
       "race_no": 10,
@@ -749,6 +751,7 @@
       "ai_picks_count": 1
     },
     {
+      "race_date": "",
       "race_id": "202607040411",
       "venue": "中京",
       "race_no": 11,
@@ -1031,6 +1034,7 @@
       "ai_picks_count": 1
     },
     {
+      "race_date": "",
       "race_id": "202606050411",
       "venue": "中山",
       "race_no": 11,
@@ -1425,6 +1429,7 @@
       "ai_picks_count": 2
     },
     {
+      "race_date": "",
       "race_id": "202609050411",
       "venue": "阪神",
       "race_no": 11,
