@@ -109,6 +109,19 @@ def load_races_from_csv(csv_path: Path) -> Dict[str, List[Dict[str, Any]]]:
     return grouped
 
 
+def resolve_target_date(base: Path, now_jst: datetime.datetime) -> str:
+    """手動指定 > fetch_shutuba.py が確定させた開催日(active_date.txt) > 当日"""
+    env_date = os.environ.get("TARGET_DATE", "").strip()
+    if re.fullmatch(r"\d{8}", env_date):
+        return env_date
+    active_file = base / "data" / "active_date.txt"
+    if active_file.exists():
+        txt = active_file.read_text(encoding="utf-8").strip()
+        if re.fullmatch(r"\d{8}", txt):
+            return txt
+    return now_jst.strftime("%Y%m%d")
+
+
 def evaluate_win5_race(
     race_id: str,
     rows: List[Dict[str, Any]],
@@ -116,10 +129,6 @@ def evaluate_win5_race(
     horse_features: Dict[str, Dict[str, Any]],
     now_jst: datetime.datetime,
 ) -> Dict[str, Any]:
-    """
-    WIN5専用 Ver.3.1（重複ゼロ＋キャリブレーション済み1,000回試走）
-    ・標準偏差 5.8（16頭以上・ハンデ戦は 6.2）で現実的な1着確率を算出
-    """
     first = rows[0]
     venue = (first.get("venue") or "").strip()
     race_no = safe_int(first.get("race_no"), 10)
@@ -205,7 +214,6 @@ def evaluate_win5_race(
             "tags": tags,
         })
 
-    # 1,000回モンテカルロ試走（現実水準の標準偏差 5.8 / 6.2）
     n_trials = 1000
     rng = random.Random(safe_int(race_id[-6:], 42) + 5555)
     closer_bias, straight_type, frame_bias = get_course_sim_profile(venue, surface, distance)
@@ -277,7 +285,6 @@ def evaluate_win5_race(
     dom_pace = max(pace_counts, key=pace_counts.get)
     pace_label = {"high": "ハイペース想定", "average": "平均ペース想定", "slow": "スローペース想定"}[dom_pace]
 
-    # キャリブレーション済みWIN5信頼度算出
     top1_w = evaluated_horses[0]["sim_win_rate"]
     top2_w = evaluated_horses[1]["sim_win_rate"] if len(evaluated_horses) > 1 else 0.0
     top3_w_sum = sum(h["sim_win_rate"] for h in evaluated_horses[:3])
@@ -437,9 +444,7 @@ def select_win5_races(
 def main() -> None:
     base = Path(__file__).resolve().parent.parent
     now_jst = datetime.datetime.now(JST)
-    date_str = os.environ.get("TARGET_DATE", "").strip()
-    if not re.fullmatch(r"\d{8}", date_str):
-        date_str = now_jst.strftime("%Y%m%d")
+    date_str = resolve_target_date(base, now_jst)
 
     learning = load_learning_state(base / "data" / "learning_state.json")
     horse_features = load_horse_features(base / "data" / "horse_features.json")
@@ -481,7 +486,7 @@ def main() -> None:
     out_path = base / "docs" / "win5.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"[WIN5 OK] Ver.3.1 {source_label} / 標準偏差5.8-6.2 / AI推奨 {payload['ai_total_combos']}点")
+    print(f"[WIN5 OK] 対象日:{date_str} / {source_label} / AI推奨 {payload['ai_total_combos']}点")
 
 
 if __name__ == "__main__":
