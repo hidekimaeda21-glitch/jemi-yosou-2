@@ -6,6 +6,7 @@ on:
       - "data/target_races.txt"
       - "data/races_input.csv"
       - "data/results_input.csv"
+      - "data/horse_features.json"
       - "src/**"
       - "docs/**"
       - ".github/workflows/auto_predict.yml"
@@ -54,10 +55,10 @@ jobs:
           TARGET_DATE: ${{ github.event.inputs.target_date }}
         run: python src/fetch_shutuba.py
 
-      - name: Run Ver.2.1 prediction engine
+      - name: Run Ver.3.0 prediction engine
         run: python src/engine.py
 
-      - name: Run WIN5 Ver.2.1 engine
+      - name: Run WIN5 Ver.3.0 engine
         env:
           TARGET_DATE: ${{ github.event.inputs.target_date }}
         run: python src/win5_engine.py
@@ -72,7 +73,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/races_input.csv data/results_input.csv data/learning_state.json data/cumulative_stats.json docs/predictions.json docs/win5.json docs/results.json docs/review.json
+          git add data/races_input.csv data/results_input.csv data/horse_features.json data/learning_state.json data/cumulative_stats.json docs/predictions.json docs/win5.json docs/results.json docs/review.json
           if ! git diff --staged --quiet; then
             git commit -m "chore: auto-update shutuba, predictions, win5, results, and learning"
             git pull --rebase --autostash -X theirs origin main
