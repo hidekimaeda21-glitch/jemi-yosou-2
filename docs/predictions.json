@@ -1,6 +1,7 @@
 {
   "version": "Ver.3.1 Calibrated Sim1000 + Video",
-  "updated_at": "2026-12-14 10:13:20 JST",
+  "updated_at": "2026-12-14 10:14:14 JST",
+  "available_dates": [],
   "learning_races_count": 12,
   "video_features_count": 904,
   "learning_params": {
@@ -16,6 +17,7 @@
   "total_races": 12,
   "races": [
     {
+      "race_date": "",
       "race_id": "202607040409",
       "venue": "中京",
       "race_no": 9,
@@ -533,6 +535,7 @@
       ]
     },
     {
+      "race_date": "",
       "race_id": "202606050409",
       "venue": "中山",
       "race_no": 9,
@@ -992,6 +995,7 @@
       ]
     },
     {
+      "race_date": "",
       "race_id": "202609050409",
       "venue": "阪神",
       "race_no": 9,
@@ -1283,6 +1287,7 @@
       ]
     },
     {
+      "race_date": "",
       "race_id": "202607040410",
       "venue": "中京",
       "race_no": 10,
@@ -1744,6 +1749,7 @@
       ]
     },
     {
+      "race_date": "",
       "race_id": "202606050410",
       "venue": "中山",
       "race_no": 10,
@@ -2237,6 +2243,7 @@
       ]
     },
     {
+      "race_date": "",
       "race_id": "202609050410",
       "venue": "阪神",
       "race_no": 10,
@@ -2615,6 +2622,7 @@
       ]
     },
     {
+      "race_date": "",
       "race_id": "202607040411",
       "venue": "中京",
       "race_no": 11,
@@ -2967,6 +2975,7 @@
       ]
     },
     {
+      "race_date": "",
       "race_id": "202606050411",
       "venue": "中山",
       "race_no": 11,
@@ -3458,6 +3467,7 @@
       ]
     },
     {
+      "race_date": "",
       "race_id": "202609050411",
       "venue": "阪神",
       "race_no": 11,
@@ -4005,6 +4015,7 @@
       ]
     },
     {
+      "race_date": "",
       "race_id": "202607040412",
       "venue": "中京",
       "race_no": 12,
@@ -4466,6 +4477,7 @@
       ]
     },
     {
+      "race_date": "",
       "race_id": "202606050412",
       "venue": "中山",
       "race_no": 12,
@@ -4956,6 +4968,7 @@
       ]
     },
     {
+      "race_date": "",
       "race_id": "202609050412",
       "venue": "阪神",
       "race_no": 12,
