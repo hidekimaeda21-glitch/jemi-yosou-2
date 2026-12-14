@@ -5,23 +5,43 @@ from typing import Any, Dict, List, Tuple
 
 JST = datetime.timezone(datetime.timedelta(hours=9))
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3  # Ver.3.0: 重複ゼロ＋正則化（過学習防止）
 
 DEFAULT_PARAMS = {
     "w_ability": 1.00,
     "w_stability": 1.00,
     "w_physics": 1.00,
-    "w_scenario": 1.00,
-    "turf_style_bias": 0.00,  # 芝：＋で逃げ・先行有利 / −で差し・追込有利
-    "dirt_style_bias": 0.00,  # ダ：＋で逃げ・先行有利 / −で差し・追込有利
+    "turf_style_bias": 0.00,
+    "dirt_style_bias": 0.00,
     "turf_inner_bias": 0.00,
     "dirt_outer_bias": 0.00,
     "untested_penalty": 0.50,
 }
 
+# 過学習を完全に防ぐ安全レンジ
+PARAM_BOUNDS = {
+    "w_ability": (0.90, 1.10),
+    "w_stability": (0.90, 1.10),
+    "w_physics": (0.90, 1.10),
+    "turf_style_bias": (-0.80, 0.80),
+    "dirt_style_bias": (-0.80, 0.80),
+    "turf_inner_bias": (-0.60, 0.60),
+    "dirt_outer_bias": (-0.60, 0.60),
+    "untested_penalty": (0.00, 1.00),
+}
 
-def clamp(val: float, lo: float, hi: float) -> float:
+
+def clamp_param(key: str, val: float) -> float:
+    lo, hi = PARAM_BOUNDS[key]
     return round(max(lo, min(hi, val)), 3)
+
+
+def apply_regularization(params: Dict[str, float], decay_ratio: float = 0.05) -> None:
+    """正則化：学習サイクルごとに全パラメータを基準値側へ5%引き戻し、過学習・張り付きを防止"""
+    for k, default_val in DEFAULT_PARAMS.items():
+        cur = float(params.get(k, default_val))
+        pulled = cur + (default_val - cur) * decay_ratio
+        params[k] = clamp_param(k, pulled)
 
 
 def load_json(path: Path, default: Any) -> Any:
@@ -39,7 +59,6 @@ def save_json(path: Path, data: Any) -> None:
 
 
 def analyze_single_race(race: Dict[str, Any], res: Dict[str, Any]) -> Dict[str, Any]:
-    """1レースの予想と確定結果を突き合わせ、不的中の原因と個別コメントを生成"""
     p1 = int(res.get("p1") or 0)
     p2 = int(res.get("p2") or 0)
     p3 = int(res.get("p3") or 0)
@@ -52,13 +71,10 @@ def analyze_single_race(race: Dict[str, Any], res: Dict[str, Any]) -> Dict[str, 
 
     horses = race.get("horses", [])
     surface = (race.get("surface") or "turf").lower()
-    rank_map: Dict[int, Tuple[int, Dict[str, Any]]] = {}
-    for idx, h in enumerate(horses, 1):
-        rank_map[int(h["number"])] = (idx, h)
+    rank_map: Dict[int, Tuple[int, Dict[str, Any]]] = {int(h["number"]): (idx, h) for idx, h in enumerate(horses, 1)}
 
-    # 4軸それぞれの項目別順位マップ（4ウェイト学習の根拠に使用）
     axis_ranks: Dict[str, Dict[int, int]] = {}
-    for axis_key in ("ability", "stability", "physics", "scenario"):
+    for axis_key in ("ability", "stability", "physics"):
         ordered = sorted(horses, key=lambda x: x["scores"].get(axis_key, 0.0), reverse=True)
         axis_ranks[axis_key] = {int(h["number"]): idx for idx, h in enumerate(ordered, 1)}
 
@@ -81,20 +97,17 @@ def analyze_single_race(race: Dict[str, Any], res: Dict[str, Any]) -> Dict[str, 
             ab_r = axis_ranks["ability"].get(num, 99)
             st_r = axis_ranks["stability"].get(num, 99)
             ph_r = axis_ranks["physics"].get(num, 99)
-            sc_r = axis_ranks["scenario"].get(num, 99)
 
             missed_horses.append({
                 "finish_pos": finish_pos,
                 "number": num,
                 "name": h.get("name", f"{num}番"),
                 "pred_rank": pred_rank,
-                "total_score": h["scores"]["total"],
+                "sim_place_rate": h.get("sim_place_rate", 0.0),
                 "style": style,
                 "gate": gate,
-                "jockey": h.get("jockey", ""),
             })
 
-            # 芝・ダート別の脚質漏れタグ
             prefix = "TURF" if surface == "turf" else "DIRT"
             surface_jp = "芝" if surface == "turf" else "ダ"
             if style in ("逃", "逃げ", "先", "先行"):
@@ -111,7 +124,6 @@ def analyze_single_race(race: Dict[str, Any], res: Dict[str, Any]) -> Dict[str, 
                 cause_codes.append("DIRT_OUTER_MISSED")
                 cause_labels.append(f"ダート外枠有利の過小評価({gate}枠{num}番)")
 
-            # 4軸の中で「総合順位より明確に高評価だった軸」を過小評価軸として検出
             if ab_r <= 5 and ab_r + 1 < pred_rank:
                 cause_codes.append("ABILITY_UNDERWEIGHTED")
                 cause_labels.append(f"能力上位の取りこぼし({num}番:能力{ab_r}位)")
@@ -121,9 +133,6 @@ def analyze_single_race(race: Dict[str, Any], res: Dict[str, Any]) -> Dict[str, 
             if ph_r <= 5 and ph_r + 1 < pred_rank:
                 cause_codes.append("PHYSICS_UNDERWEIGHTED")
                 cause_labels.append(f"物理適性上位の取りこぼし({num}番:物理{ph_r}位)")
-            if sc_r <= 5 and sc_r + 1 < pred_rank:
-                cause_codes.append("SCENARIO_UNDERWEIGHTED")
-                cause_labels.append(f"展開適性上位の取りこぼし({num}番:展開{sc_r}位)")
 
             if dist_untested:
                 cause_codes.append("UNTESTED_OVERPENALIZED")
@@ -131,10 +140,10 @@ def analyze_single_race(race: Dict[str, Any], res: Dict[str, Any]) -> Dict[str, 
 
             if pred_rank in (6, 7):
                 cause_codes.append("BORDER_MISS")
-                cause_labels.append(f"惜敗ボーダー(評価{pred_rank}位が馬券内)")
+                cause_labels.append(f"惜敗ボーダー(確率{pred_rank}位が馬券内)")
             elif pred_rank >= 10:
                 cause_codes.append("BIG_UPSET")
-                cause_labels.append(f"伏兵激走(評価{pred_rank}位)")
+                cause_labels.append(f"伏兵激走(確率{pred_rank}位・映像チェック推奨)")
 
         if race.get("is_handicap"):
             cause_codes.append("HANDICAP_VOLATILITY")
@@ -144,13 +153,13 @@ def analyze_single_race(race: Dict[str, Any], res: Dict[str, Any]) -> Dict[str, 
             cause_labels.append("多頭数(16頭以上)の紛れ")
 
     if is_hit:
-        comment = f"買い目BOX内での決着を的確に捕捉（払戻 ¥{payout:,}）。現行の評価バランスが機能しています。"
+        comment = f"1,000回試走の上位BOX内で的確に捕捉（払戻 ¥{payout:,}）。重複ゼロ設計が正常に機能しています。"
     else:
         uniq_labels = list(dict.fromkeys(cause_labels))[:3]
         if missed_horses:
-            m_txt = "・".join(f"{m['finish_pos']}着{m['number']}番{m['name']}(評価{m['pred_rank']}位)" for m in missed_horses)
+            m_txt = "・".join(f"{m['finish_pos']}着{m['number']}番{m['name']}(確率{m['pred_rank']}位)" for m in missed_horses)
             reason_txt = "、".join(uniq_labels) if uniq_labels else "混戦による着順入れ替わり"
-            comment = f"BOX漏れ：{m_txt}。主因は【{reason_txt}】と分析。次回以降の評価重みへ自動フィードバックします。"
+            comment = f"BOX漏れ：{m_txt}。主因は【{reason_txt}】と分析。過学習防止ガード付きで次回へ微調整します。"
         else:
             comment = "確定データの照合に失敗したか、極端な波乱決着となりました。"
 
@@ -192,7 +201,7 @@ def apply_learning_step(
     new_reviews: List[Dict[str, Any]],
     now_str: str,
 ) -> List[str]:
-    """未学習の確定レースから芝・ダート別の相対脚質バイアス＆4ウェイトを安全な歩幅で更新"""
+    """過学習防止（正則化＋小歩幅＋厳格クランプ）付きで未学習レースのみ反映"""
     params = dict(DEFAULT_PARAMS)
     saved_p = learning_state.get("params") or {}
     for k in DEFAULT_PARAMS:
@@ -200,86 +209,70 @@ def apply_learning_step(
             params[k] = float(saved_p[k])
 
     learned_ids = set(learning_state.get("learned_race_ids") or [])
+    unlearned = [rev for rev in new_reviews if rev["race_id"] not in learned_ids]
+    if not unlearned:
+        return []
+
+    # 学習前に全パラメータを5%基準値へ引き戻す（過去の偏り張り付き防止）
+    apply_regularization(params, decay_ratio=0.05)
+
     applied_notes: List[str] = []
-    newly_learned: List[str] = []
-
-    for rev in new_reviews:
-        rid = rev["race_id"]
-        if rid in learned_ids:
-            continue
-        newly_learned.append(rid)
-
+    for rev in unlearned:
+        learned_ids.add(rev["race_id"])
         if rev["is_hit"]:
             continue
 
         codes = set(rev["cause_codes"])
-
-        # 1. 芝・ダート別 ゼロサム脚質バイアス（先行＋なら差し−、拮抗時は動かさない）
         if "TURF_FRONT_MISSED" in codes and "TURF_CLOSER_MISSED" not in codes:
-            params["turf_style_bias"] = clamp(params["turf_style_bias"] + 0.12, -1.5, 1.5)
-            applied_notes.append(f"{rev['venue']}{rev['race_no']}R: 芝・脚質を先行寄りへ (+0.12)")
+            params["turf_style_bias"] = clamp_param("turf_style_bias", params["turf_style_bias"] + 0.08)
+            applied_notes.append(f"{rev['venue']}{rev['race_no']}R: 芝・脚質を先行寄りへ (+0.08)")
         elif "TURF_CLOSER_MISSED" in codes and "TURF_FRONT_MISSED" not in codes:
-            params["turf_style_bias"] = clamp(params["turf_style_bias"] - 0.12, -1.5, 1.5)
-            applied_notes.append(f"{rev['venue']}{rev['race_no']}R: 芝・脚質を差し寄りへ (-0.12)")
+            params["turf_style_bias"] = clamp_param("turf_style_bias", params["turf_style_bias"] - 0.08)
+            applied_notes.append(f"{rev['venue']}{rev['race_no']}R: 芝・脚質を差し寄りへ (-0.08)")
 
         if "DIRT_FRONT_MISSED" in codes and "DIRT_CLOSER_MISSED" not in codes:
-            params["dirt_style_bias"] = clamp(params["dirt_style_bias"] + 0.12, -1.5, 1.5)
-            applied_notes.append(f"{rev['venue']}{rev['race_no']}R: ダ・脚質を先行寄りへ (+0.12)")
+            params["dirt_style_bias"] = clamp_param("dirt_style_bias", params["dirt_style_bias"] + 0.08)
+            applied_notes.append(f"{rev['venue']}{rev['race_no']}R: ダ・脚質を先行寄りへ (+0.08)")
         elif "DIRT_CLOSER_MISSED" in codes and "DIRT_FRONT_MISSED" not in codes:
-            params["dirt_style_bias"] = clamp(params["dirt_style_bias"] - 0.12, -1.5, 1.5)
-            applied_notes.append(f"{rev['venue']}{rev['race_no']}R: ダ・脚質を差し寄りへ (-0.12)")
+            params["dirt_style_bias"] = clamp_param("dirt_style_bias", params["dirt_style_bias"] - 0.08)
+            applied_notes.append(f"{rev['venue']}{rev['race_no']}R: ダ・脚質を差し寄りへ (-0.08)")
 
-        # 2. 枠順・距離未経験バイアス
         if "TURF_INNER_MISSED" in codes:
-            params["turf_inner_bias"] = clamp(params["turf_inner_bias"] + 0.10, -1.2, 1.2)
-            applied_notes.append(f"{rev['venue']}{rev['race_no']}R: 芝内枠バイアスを微増 (+0.10)")
+            params["turf_inner_bias"] = clamp_param("turf_inner_bias", params["turf_inner_bias"] + 0.06)
         if "DIRT_OUTER_MISSED" in codes:
-            params["dirt_outer_bias"] = clamp(params["dirt_outer_bias"] + 0.10, -1.2, 1.2)
-            applied_notes.append(f"{rev['venue']}{rev['race_no']}R: ダ外枠バイアスを微増 (+0.10)")
+            params["dirt_outer_bias"] = clamp_param("dirt_outer_bias", params["dirt_outer_bias"] + 0.06)
         if "UNTESTED_OVERPENALIZED" in codes:
-            params["untested_penalty"] = clamp(params["untested_penalty"] - 0.08, 0.0, 1.5)
-            applied_notes.append(f"{rev['venue']}{rev['race_no']}R: 距離初挑戦の減点を緩和")
+            params["untested_penalty"] = clamp_param("untested_penalty", params["untested_penalty"] - 0.05)
 
-        # 3. 4軸ウェイトの相対調整（過小評価だった軸を微増し、他の軸を微減して全体バランスを保持）
         weight_triggers = [
             ("ABILITY_UNDERWEIGHTED", "w_ability", "能力"),
             ("STABILITY_UNDERWEIGHTED", "w_stability", "安定性"),
             ("PHYSICS_UNDERWEIGHTED", "w_physics", "物理"),
-            ("SCENARIO_UNDERWEIGHTED", "w_scenario", "展開"),
         ]
         hit_axes = [(w_key, label) for code, w_key, label in weight_triggers if code in codes]
-        if 1 <= len(hit_axes) <= 2:
-            all_w_keys = ["w_ability", "w_stability", "w_physics", "w_scenario"]
-            boosted = {w_key for w_key, _ in hit_axes}
-            other_keys = [k for k in all_w_keys if k not in boosted]
-            step_up = 0.015
-            step_down = round((step_up * len(boosted)) / max(1, len(other_keys)), 3)
-            for k in boosted:
-                params[k] = clamp(params[k] + step_up, 0.85, 1.15)
-            for k in other_keys:
-                params[k] = clamp(params[k] - step_down, 0.85, 1.15)
-            labels_str = "・".join(lbl for _, lbl in hit_axes)
-            applied_notes.append(f"{rev['venue']}{rev['race_no']}R: {labels_str}ウェイトを微増")
+        if len(hit_axes) == 1:
+            boost_k, lbl = hit_axes[0]
+            others = [k for k in ("w_ability", "w_stability", "w_physics") if k != boost_k]
+            params[boost_k] = clamp_param(boost_k, params[boost_k] + 0.010)
+            for k in others:
+                params[k] = clamp_param(k, params[k] - 0.005)
+            applied_notes.append(f"{rev['venue']}{rev['race_no']}R: {lbl}ウェイトを微調整 (+0.01)")
 
-    if newly_learned:
-        learned_ids.update(newly_learned)
-        history = list(learning_state.get("history") or [])
-        history.insert(0, {
-            "updated_at": now_str,
-            "learned_count": len(newly_learned),
-            "notes": applied_notes[:8] if applied_notes else ["的中傾向の記録のみ（パラメータ維持）"],
-        })
-        learning_state["schema_version"] = SCHEMA_VERSION
-        learning_state["params"] = params
-        learning_state["learned_race_ids"] = sorted(learned_ids)
-        learning_state["history"] = history[:20]
-        learning_state["updated_at"] = now_str
-
+    history = list(learning_state.get("history") or [])
+    history.insert(0, {
+        "updated_at": now_str,
+        "learned_count": len(unlearned),
+        "notes": applied_notes[:6] if applied_notes else ["正則化による安定維持のみ"],
+    })
+    learning_state["schema_version"] = SCHEMA_VERSION
+    learning_state["params"] = params
+    learning_state["learned_race_ids"] = sorted(learned_ids)
+    learning_state["history"] = history[:20]
+    learning_state["updated_at"] = now_str
     return applied_notes
 
 
 def build_proposals(race_reviews: List[Dict[str, Any]], today_stats: Dict[str, Any]) -> Tuple[str, List[Dict[str, Any]]]:
-    """本日の全レース分析結果から、矛盾のない総評と具体的な修正提案を生成"""
     if not race_reviews:
         return (
             "本日の確定結果がまだ読み込まれていません。レース確定後に自動集計と不的中原因の分析・修正提案が表示されます。",
@@ -294,122 +287,91 @@ def build_proposals(race_reviews: List[Dict[str, Any]], today_stats: Dict[str, A
 
     proposals: List[Dict[str, Any]] = []
 
-    # 芝の脚質傾向（先行と差しの差分が2件以上ある側だけを提案し矛盾を防止）
-    t_front = cause_freq.get("TURF_FRONT_MISSED", 0)
-    t_closer = cause_freq.get("TURF_CLOSER_MISSED", 0)
+    t_front, t_closer = cause_freq.get("TURF_FRONT_MISSED", 0), cause_freq.get("TURF_CLOSER_MISSED", 0)
     if t_front - t_closer >= 2:
         proposals.append({
             "priority": "高",
-            "title": "芝レース：逃げ・先行馬の粘り込み評価を引き上げ",
-            "evidence": f"芝の不的中レースで先行抜け {t_front}件に対し、差し抜けは {t_closer}件と前残り傾向が顕著でした。",
-            "suggestion": "芝の脚質バイアスを先行寄りへ自動調整済みです。次回の同開催芝コースでは先行脚質を優先してBOXに残します。",
+            "title": "芝レース：逃げ・先行馬のシミュレーション補正を微増",
+            "evidence": f"芝の不的中レースで先行抜け {t_front}件（差し抜け {t_closer}件）でした。",
+            "suggestion": "試走内の芝脚質バイアスを先行寄りへ小幅に調整済みです（重複防止のため基礎点には加算しません）。",
             "auto_applied": True,
         })
     elif t_closer - t_front >= 2:
         proposals.append({
             "priority": "高",
-            "title": "芝レース：差し・追込馬の末脚評価を強化",
-            "evidence": f"芝の不的中レースで差し・追込抜け {t_closer}件に対し、先行抜けは {t_front}件と外差し・末脚優位でした。",
-            "suggestion": "芝の脚質バイアスを差し寄りへ自動調整済みです。直線が長いコースでは後方脚質の展開加点を重視します。",
+            "title": "芝レース：差し・追込馬のシミュレーション補正を微増",
+            "evidence": f"芝の不的中レースで差し抜け {t_closer}件（先行抜け {t_front}件）でした。",
+            "suggestion": "試走内の芝脚質バイアスを差し寄りへ小幅に調整済みです。",
             "auto_applied": True,
         })
 
-    # ダートの脚質傾向（同様に差分2件以上のみ提案）
-    d_front = cause_freq.get("DIRT_FRONT_MISSED", 0)
-    d_closer = cause_freq.get("DIRT_CLOSER_MISSED", 0)
+    d_front, d_closer = cause_freq.get("DIRT_FRONT_MISSED", 0), cause_freq.get("DIRT_CLOSER_MISSED", 0)
     if d_front - d_closer >= 2:
         proposals.append({
             "priority": "高",
-            "title": "ダートレース：先行・好位抜け出し評価を強化",
-            "evidence": f"ダートの不的中レースで先行抜け {d_front}件（差し抜け {d_closer}件）と前残り傾向が強く出ました。",
-            "suggestion": "ダートの脚質バイアスを先行寄りへ自動調整済みです。ダート戦では好位で運べる馬を優先評価します。",
+            "title": "ダートレース：先行・好位抜け出し補正を微増",
+            "evidence": f"ダートの不的中レースで先行抜け {d_front}件（差し抜け {d_closer}件）でした。",
+            "suggestion": "試走内のダート脚質バイアスを先行寄りへ調整済みです。",
             "auto_applied": True,
         })
     elif d_closer - d_front >= 2:
         proposals.append({
             "priority": "高",
-            "title": "ダートレース：差し・捲り勢の評価を引き上げ",
-            "evidence": f"ダートの不的中レースで差し抜け {d_closer}件（先行抜け {d_front}件）とハイペース差し決着が目立ちました。",
-            "suggestion": "ダートの脚質バイアスを差し寄りへ自動調整済みです。タフな馬場や先行争い激化時は差し馬を厚めに拾います。",
+            "title": "ダートレース：差し・捲り勢の補正を微増",
+            "evidence": f"ダートの不的中レースで差し抜け {d_closer}件（先行抜け {d_front}件）でした。",
+            "suggestion": "試走内のダート脚質バイアスを差し寄りへ調整済みです。",
             "auto_applied": True,
         })
 
-    # 4軸ウェイトの過小評価傾向
     axis_counts = [
         ("ABILITY_UNDERWEIGHTED", "能力スコア"),
         ("STABILITY_UNDERWEIGHTED", "安定性スコア"),
-        ("PHYSICS_UNDERWEIGHTED", "コース物理スコア"),
-        ("SCENARIO_UNDERWEIGHTED", "展開シナリオスコア"),
+        ("PHYSICS_UNDERWEIGHTED", "距離・斤量物理スコア"),
     ]
     top_axis_code, top_axis_label = max(axis_counts, key=lambda x: cause_freq.get(x[0], 0))
     if cause_freq.get(top_axis_code, 0) >= 2:
-        cnt = cause_freq[top_axis_code]
         proposals.append({
             "priority": "高",
-            "title": f"{top_axis_label}上位馬の取りこぼし防止",
-            "evidence": f"{top_axis_label}では上位5頭に入りながら総合評価でBOX漏れした馬の好走が {cnt}件発生しました。",
-            "suggestion": f"該当ウェイトを自動で微増し他軸とのバランスを再配分済みです。次回は{top_axis_label}上位馬を優先してBOXに残します。",
+            "title": f"{top_axis_label}のウェイトバランスを微調整",
+            "evidence": f"{top_axis_label}上位でありながら試走確率でBOX漏れした好走が {cause_freq[top_axis_code]}件ありました。",
+            "suggestion": f"過学習ガード（0.90〜1.10倍制限・5%正則化）の範囲内で{top_axis_label}ウェイトを微増しました。",
             "auto_applied": True,
         })
 
-    if cause_freq.get("TURF_INNER_MISSED", 0) >= 2 or cause_freq.get("DIRT_OUTER_MISSED", 0) >= 2:
+    if cause_freq.get("BIG_UPSET", 0) >= 2:
         proposals.append({
             "priority": "中",
-            "title": "馬場・枠順バイアス（芝内枠／ダート外枠）の補正強化",
-            "evidence": f"芝内枠取りこぼし {cause_freq.get('TURF_INNER_MISSED', 0)}件 / ダート外枠取りこぼし {cause_freq.get('DIRT_OUTER_MISSED', 0)}件。",
-            "suggestion": "枠順バイアスの学習係数を自動更新済みです。次回の同開催場では内外の有利枠を物理スコアへより強く反映させます。",
-            "auto_applied": True,
-        })
-
-    if cause_freq.get("BORDER_MISS", 0) >= 2:
-        cnt = cause_freq["BORDER_MISS"]
-        proposals.append({
-            "priority": "中",
-            "title": "評価6〜7番手の「惜敗抜け」対策（5-6位僅差フィルター稼働中）",
-            "evidence": f"評価6〜7位馬に抜かれたレースが {cnt}戦発生しています。",
-            "suggestion": "5位と6位のスコア差が1.0点未満のレースは自動で信頼度を-3.0点減点し、混戦レースの無駄打ちを抑える設定を適用済みです。",
-            "auto_applied": True,
-        })
-
-    if cause_freq.get("HANDICAP_VOLATILITY", 0) >= 1 or cause_freq.get("LARGE_FIELD_VOLATILITY", 0) >= 2:
-        proposals.append({
-            "priority": "中",
-            "title": "ハンデ戦・16頭以上の多頭数レースの見送り厳選（87点基準へ強化）",
-            "evidence": f"ハンデ戦不的中 {cause_freq.get('HANDICAP_VOLATILITY', 0)}件 / 多頭数不的中 {cause_freq.get('LARGE_FIELD_VOLATILITY', 0)}件。",
-            "suggestion": "ハンデ戦および16頭以上のレースは購入基準を87.0点以上へ厳格化済みです。紛れの大きい条件は無理に買わず見送る運用を継続します。",
-            "auto_applied": True,
+            "title": "レース映像チェック推奨（伏兵の不利・余力確認）",
+            "evidence": f"試走確率10位以下の伏兵が馬券内に入ったケースが {cause_freq['BIG_UPSET']}件ありました。",
+            "suggestion": "数字に表れにくい前走不利や外回しロスがあった馬を data/horse_features.json へ登録すると、次回から映像補正として1回だけ正確に反映されます。",
+            "auto_applied": False,
         })
 
     if not proposals:
         proposals.append({
             "priority": "低",
-            "title": "現行ロジックの継続運用を推奨",
-            "evidence": f"購入対象 {today_stats['buy_races']}戦中 {today_stats['hits']}的中（回収率 {today_stats['roi']:.1f}%）。特定脚質や枠順への極端な偏りは検出されませんでした。",
-            "suggestion": "大きなロジック変更は不要です。引き続き確定データを蓄積し、通算サンプル数を増やしながら微調整を継続します。",
+            "title": "現行の重複ゼロ＋1,000回試走ロジックを継続",
+            "evidence": f"購入対象 {today_stats['buy_races']}戦中 {today_stats['hits']}的中（回収率 {today_stats['roi']:.1f}%）。大きな偏りは検出されていません。",
+            "suggestion": "過学習を防ぐため、無理な補正を行わず正則化でバランスを維持しながらサンプル数を蓄積します。",
             "auto_applied": True,
         })
 
-    # 総評の件数表記を整理（購入対象の勝敗数と、見送り分を含めた全分析数を明確に分離）
-    t_buy = today_stats["buy_races"]
-    t_hits = today_stats["hits"]
+    t_buy, t_hits, t_skip, t_all = today_stats["buy_races"], today_stats["hits"], today_stats["skip_races"], today_stats["confirmed_races"]
     t_buy_miss = t_buy - t_hits
-    t_skip = today_stats["skip_races"]
-    t_all = today_stats["confirmed_races"]
     roi = today_stats["roi"]
     scope_txt = f"見送り {t_skip}戦を含め全 {t_all}戦を分析" if t_skip > 0 else f"全 {t_all}戦を分析"
 
     if t_buy == 0:
-        summary = f"本日の購入対象レースはまだありません（{scope_txt}）。確定データの蓄積とパラメータ学習を継続しています。"
+        summary = f"本日の購入対象レースはまだありません（{scope_txt}）。1,000回試走と過学習防止ガード付きでデータを蓄積しています。"
     elif roi >= 100.0:
         summary = (
-            f"本日は購入対象 {t_buy}戦（{t_hits}的中・{t_buy_miss}不的中 / 回収率 {roi:.1f}% / 収支 {today_stats['profit']:+,}円）とプラス収支を達成。"
-            f"{scope_txt}し、取りこぼした {len(miss_reviews)}戦の抜け馬傾向を次回向けに自動学習しました。"
+            f"本日は購入対象 {t_buy}戦（{t_hits}的中・{t_buy_miss}不的中 / 回収率 {roi:.1f}% / 収支 {today_stats['profit']:+,}円）とプラス収支。"
+            f"{scope_txt}し、過学習防止ガード付きで次回パラメータを安定更新しました。"
         )
     else:
-        top_cause = proposals[0]["title"]
         summary = (
             f"本日は購入対象 {t_buy}戦（{t_hits}的中・{t_buy_miss}不的中 / 回収率 {roi:.1f}% / 収支 {today_stats['profit']:+,}円）。"
-            f"{scope_txt}した結果、最大の改善ポイントは「{top_cause}」と特定しました。重みパラメータは次回向けに自動調整済みです。"
+            f"{scope_txt}した結果、最優先の改善点は「{proposals[0]['title']}」と特定しました。安全上限内で次回へ反映済みです。"
         )
 
     return summary, proposals
@@ -434,8 +396,6 @@ def main() -> None:
         "history": [],
         "updated_at": "",
     })
-
-    # 旧スキーマ（先行・差し両方プラス方式）からの移行時は新方式へクリーン初期化して再学習
     if int(learning_state.get("schema_version") or 1) < SCHEMA_VERSION:
         learning_state = {
             "schema_version": SCHEMA_VERSION,
@@ -445,10 +405,7 @@ def main() -> None:
             "updated_at": "",
         }
 
-    cum_state = load_json(cum_path, {
-        "records": {},
-        "updated_at": "",
-    })
+    cum_state = load_json(cum_path, {"records": {}, "updated_at": ""})
     records_map: Dict[str, Dict[str, Any]] = cum_state.get("records") or {}
 
     today_reviews: List[Dict[str, Any]] = []
@@ -476,7 +433,6 @@ def main() -> None:
     apply_learning_step(learning_state, today_reviews, now_str)
     save_json(learning_path, learning_state)
 
-    # 通算成績の再集計
     cum_records = list(records_map.values())
     cum_buy = len(cum_records)
     cum_hits = sum(1 for r in cum_records if r.get("is_hit"))
@@ -490,7 +446,6 @@ def main() -> None:
     cum_state["updated_at"] = now_str
     save_json(cum_path, cum_state)
 
-    # 本日成績の集計
     today_buy_revs = [r for r in today_reviews if r["action"] == "BUY"]
     t_buy = len(today_buy_revs)
     t_skip = len(today_reviews) - t_buy
@@ -531,6 +486,7 @@ def main() -> None:
         "proposals": proposals,
         "learning_state": {
             "learned_races_count": len(learning_state.get("learned_race_ids") or []),
+            "guard_info": "過学習防止ガード稼働中（ウェイト 0.90〜1.10倍 / 毎回5%正則化）",
             "params": learning_state.get("params") or dict(DEFAULT_PARAMS),
             "history": (learning_state.get("history") or [])[:5],
         },
@@ -538,7 +494,7 @@ def main() -> None:
     }
 
     save_json(base / "docs" / "review.json", review_payload)
-    print(f"[LEARN & REVIEW OK] 通算:{cum_buy}戦{cum_hits}的中(回収率{cum_roi}%) / 本日確定:{len(today_reviews)}戦(購入{t_buy}・見送り{t_skip})")
+    print(f"[LEARN & REVIEW OK] Ver.3.0 通算:{cum_buy}戦{cum_hits}的中(回収率{cum_roi}%)")
 
 
 if __name__ == "__main__":
