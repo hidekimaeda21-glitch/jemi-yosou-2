@@ -1,18 +1,18 @@
 {
-  "version": "WIN5専用システム Ver.2.1",
-  "updated_at": "2026-12-14 09:29:37 JST",
+  "version": "WIN5専用 Ver.3.0 Sim1000 + Video",
+  "updated_at": "2026-12-14 09:30:31 JST",
   "target_date": "20261214",
   "is_official_win5": true,
   "source_label": "netkeiba公式WIN5対象5レース",
-  "ai_total_combos": 24,
-  "ai_budget_yen": 2400,
+  "ai_total_combos": 32,
+  "ai_budget_yen": 3200,
   "presets": {
     "ai_auto": [
+      4,
+      1,
       2,
       1,
-      3,
-      2,
-      2
+      4
     ],
     "even_32": [
       2,
@@ -31,16 +31,16 @@
     "balance_24": [
       2,
       1,
-      3,
       2,
-      2
+      2,
+      3
     ],
     "wide_48": [
       2,
       2,
-      3,
       2,
-      2
+      2,
+      3
     ]
   },
   "legs": [
@@ -52,16 +52,15 @@
       "start_time": "14:45",
       "condition": "ダート1800m / 稍重 / 16頭",
       "pace_label": "平均ペース想定",
-      "confidence": 87.3,
-      "rank": "A+",
-      "gap_1_2": 0.4,
-      "base_picks": 2,
-      "strategy_hint": "2頭絞り推奨（上位有力）",
+      "confidence": 96.0,
+      "rank": "S",
+      "gap_1_2": 6.6,
+      "base_picks": 1,
+      "strategy_hint": "1点突破候補（1着確率突出）",
       "filter_notes": [
         "ハンデ戦(-4.5)",
         "国際戦(-2.0)",
-        "多頭数16頭以上(-2.5)",
-        "上位僅差(-3.0)"
+        "多頭数16頭以上(-2.5)"
       ],
       "horses": [
         {
@@ -70,14 +69,21 @@
           "name": "サムシャイン",
           "jockey": "横山和",
           "style": "差",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 77.8,
           "scores": {
-            "ability": 39.3,
-            "win_repro": 24.2,
-            "physics": 18.3,
-            "scenario": 13.5,
-            "total": 95.3
+            "ability": 37.0,
+            "win_repro": 22.3,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 77.8,
+            "sim_win_rate": 51.9,
+            "sim_place_rate": 98.8
           },
           "tags": [],
+          "sim_win_rate": 51.9,
+          "sim_place_rate": 98.8,
           "mark": "◎"
         },
         {
@@ -86,14 +92,21 @@
           "name": "ヘニーガイスト",
           "jockey": "マーカンド",
           "style": "先",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 77.8,
           "scores": {
-            "ability": 39.3,
-            "win_repro": 24.2,
-            "physics": 17.9,
-            "scenario": 13.5,
-            "total": 94.9
+            "ability": 37.0,
+            "win_repro": 22.3,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 77.8,
+            "sim_win_rate": 45.3,
+            "sim_place_rate": 98.1
           },
           "tags": [],
+          "sim_win_rate": 45.3,
+          "sim_place_rate": 98.1,
           "mark": "○"
         },
         {
@@ -102,14 +115,21 @@
           "name": "レディーフランシス",
           "jockey": "大野",
           "style": "追",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 70.3,
           "scores": {
-            "ability": 36.2,
-            "win_repro": 18.7,
-            "physics": 18.8,
-            "scenario": 12.5,
-            "total": 86.2
+            "ability": 34.1,
+            "win_repro": 17.2,
+            "physics": 19.0,
+            "video": 0.0,
+            "total": 70.3,
+            "sim_win_rate": 1.7,
+            "sim_place_rate": 59.6
           },
           "tags": [],
+          "sim_win_rate": 1.7,
+          "sim_place_rate": 59.6,
           "mark": "▲"
         },
         {
@@ -118,14 +138,21 @@
           "name": "メリークリスマス",
           "jockey": "三浦",
           "style": "差",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 68.9,
           "scores": {
-            "ability": 32.1,
-            "win_repro": 22.0,
-            "physics": 17.3,
-            "scenario": 13.5,
-            "total": 84.9
+            "ability": 30.2,
+            "win_repro": 20.2,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 68.9,
+            "sim_win_rate": 1.0,
+            "sim_place_rate": 32.2
           },
           "tags": [],
+          "sim_win_rate": 1.0,
+          "sim_place_rate": 32.2,
           "mark": "☆"
         },
         {
@@ -134,14 +161,21 @@
           "name": "ヒルノハンブルク",
           "jockey": "プーシャン",
           "style": "差",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 62.9,
           "scores": {
-            "ability": 29.8,
-            "win_repro": 17.8,
-            "physics": 18.3,
-            "scenario": 13.5,
-            "total": 79.4
+            "ability": 28.0,
+            "win_repro": 16.4,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 62.9,
+            "sim_win_rate": 0.1,
+            "sim_place_rate": 2.6
           },
           "tags": [],
+          "sim_win_rate": 0.1,
+          "sim_place_rate": 2.6,
           "mark": "△"
         },
         {
@@ -150,32 +184,23 @@
           "name": "ワイドブリザード",
           "jockey": "戸崎圭",
           "style": "先",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 63.3,
           "scores": {
-            "ability": 31.0,
-            "win_repro": 17.2,
-            "physics": 17.3,
-            "scenario": 13.5,
-            "total": 79.0
+            "ability": 29.1,
+            "win_repro": 15.7,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 63.3,
+            "sim_win_rate": 0.0,
+            "sim_place_rate": 2.9
           },
           "tags": [
             "単騎主導権"
           ],
-          "mark": ""
-        },
-        {
-          "number": 3,
-          "gate": 2,
-          "name": "シャルクハフト",
-          "jockey": "原",
-          "style": "差",
-          "scores": {
-            "ability": 30.9,
-            "win_repro": 15.2,
-            "physics": 17.8,
-            "scenario": 13.5,
-            "total": 77.4
-          },
-          "tags": [],
+          "sim_win_rate": 0.0,
+          "sim_place_rate": 2.9,
           "mark": ""
         },
         {
@@ -184,48 +209,46 @@
           "name": "ロードプレジール",
           "jockey": "高杉",
           "style": "追",
+          "video_bonus": 2.0,
+          "video_memo": "10/18 東京11R(ブラジルC): ドスロー(PCI:101.3)後方届かず",
+          "win_base_power": 63.0,
           "scores": {
-            "ability": 30.6,
-            "win_repro": 14.9,
-            "physics": 17.9,
-            "scenario": 12.5,
-            "total": 75.9
-          },
-          "tags": [],
-          "mark": ""
-        },
-        {
-          "number": 6,
-          "gate": 3,
-          "name": "スナークラファエロ",
-          "jockey": "木幡巧",
-          "style": "先",
-          "scores": {
-            "ability": 28.3,
-            "win_repro": 15.7,
-            "physics": 17.3,
-            "scenario": 13.5,
-            "total": 74.8
-          },
-          "tags": [],
-          "mark": ""
-        },
-        {
-          "number": 15,
-          "gate": 8,
-          "name": "オーケーバーディー",
-          "jockey": "横山琉",
-          "style": "逃",
-          "scores": {
-            "ability": 28.2,
-            "win_repro": 14.5,
-            "physics": 18.8,
-            "scenario": 12.5,
-            "total": 74.0
+            "ability": 28.8,
+            "win_repro": 13.7,
+            "physics": 18.5,
+            "video": 2.0,
+            "total": 63.0,
+            "sim_win_rate": 0.0,
+            "sim_place_rate": 2.4
           },
           "tags": [
-            "単騎主導権"
+            "映像:10/18 東京11R(ブラジルC): ドスロー(PCI:101.3)後方届かず"
           ],
+          "sim_win_rate": 0.0,
+          "sim_place_rate": 2.4,
+          "mark": ""
+        },
+        {
+          "number": 3,
+          "gate": 2,
+          "name": "シャルクハフト",
+          "jockey": "原",
+          "style": "差",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 62.0,
+          "scores": {
+            "ability": 29.0,
+            "win_repro": 14.0,
+            "physics": 19.0,
+            "video": 0.0,
+            "total": 62.0,
+            "sim_win_rate": 0.0,
+            "sim_place_rate": 1.1
+          },
+          "tags": [],
+          "sim_win_rate": 0.0,
+          "sim_place_rate": 1.1,
           "mark": ""
         },
         {
@@ -234,14 +257,71 @@
           "name": "トリリオンボーイ",
           "jockey": "吉田隼",
           "style": "追",
+          "video_bonus": 3.0,
+          "video_memo": "11/14 東京11R(武蔵野S): 上がり最速(34.8秒)も11着・脚余し・ドスロー(PCI:105.3)後方届かず",
+          "win_base_power": 61.6,
           "scores": {
-            "ability": 28.4,
-            "win_repro": 14.1,
-            "physics": 18.8,
-            "scenario": 12.5,
-            "total": 73.8
+            "ability": 26.7,
+            "win_repro": 12.9,
+            "physics": 19.0,
+            "video": 3.0,
+            "total": 61.6,
+            "sim_win_rate": 0.0,
+            "sim_place_rate": 1.0
+          },
+          "tags": [
+            "映像:11/14 東京11R(武蔵野S): 上がり最速(34.8秒)も11着・脚余し・ドスロー(PCI:105.3)後方届かず"
+          ],
+          "sim_win_rate": 0.0,
+          "sim_place_rate": 1.0,
+          "mark": ""
+        },
+        {
+          "number": 6,
+          "gate": 3,
+          "name": "スナークラファエロ",
+          "jockey": "木幡巧",
+          "style": "先",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 59.5,
+          "scores": {
+            "ability": 26.6,
+            "win_repro": 14.4,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 59.5,
+            "sim_win_rate": 0.0,
+            "sim_place_rate": 0.5
           },
           "tags": [],
+          "sim_win_rate": 0.0,
+          "sim_place_rate": 0.5,
+          "mark": ""
+        },
+        {
+          "number": 15,
+          "gate": 8,
+          "name": "オーケーバーディー",
+          "jockey": "横山琉",
+          "style": "逃",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 58.7,
+          "scores": {
+            "ability": 26.5,
+            "win_repro": 13.2,
+            "physics": 19.0,
+            "video": 0.0,
+            "total": 58.7,
+            "sim_win_rate": 0.0,
+            "sim_place_rate": 0.4
+          },
+          "tags": [
+            "単騎主導権"
+          ],
+          "sim_win_rate": 0.0,
+          "sim_place_rate": 0.4,
           "mark": ""
         },
         {
@@ -250,16 +330,21 @@
           "name": "チュウワクリスエス",
           "jockey": "原田和",
           "style": "差",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 58.6,
           "scores": {
-            "ability": 28.2,
-            "win_repro": 14.8,
-            "physics": 17.3,
-            "scenario": 13.5,
-            "total": 73.8
+            "ability": 26.5,
+            "win_repro": 13.6,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 58.6,
+            "sim_win_rate": 0.0,
+            "sim_place_rate": 0.3
           },
-          "tags": [
-            "休み明け保護"
-          ],
+          "tags": [],
+          "sim_win_rate": 0.0,
+          "sim_place_rate": 0.3,
           "mark": ""
         },
         {
@@ -268,16 +353,23 @@
           "name": "ピカピカサンダー",
           "jockey": "荻野極",
           "style": "先",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 57.1,
           "scores": {
-            "ability": 27.4,
-            "win_repro": 14.1,
-            "physics": 17.3,
-            "scenario": 13.5,
-            "total": 72.3
+            "ability": 25.8,
+            "win_repro": 12.8,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 57.1,
+            "sim_win_rate": 0.0,
+            "sim_place_rate": 0.1
           },
           "tags": [
             "単騎主導権"
           ],
+          "sim_win_rate": 0.0,
+          "sim_place_rate": 0.1,
           "mark": ""
         },
         {
@@ -286,30 +378,21 @@
           "name": "リビアングラス",
           "jockey": "Ｍデムーロ",
           "style": "差",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 53.7,
           "scores": {
-            "ability": 26.5,
-            "win_repro": 11.2,
-            "physics": 17.3,
-            "scenario": 13.5,
-            "total": 68.5
+            "ability": 24.9,
+            "win_repro": 10.3,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 53.7,
+            "sim_win_rate": 0.0,
+            "sim_place_rate": 0.0
           },
           "tags": [],
-          "mark": ""
-        },
-        {
-          "number": 16,
-          "gate": 8,
-          "name": "ダイシンピスケス",
-          "jockey": "江田照",
-          "style": "差",
-          "scores": {
-            "ability": 26.5,
-            "win_repro": 10.0,
-            "physics": 18.3,
-            "scenario": 13.5,
-            "total": 68.3
-          },
-          "tags": [],
+          "sim_win_rate": 0.0,
+          "sim_place_rate": 0.0,
           "mark": ""
         },
         {
@@ -318,19 +401,49 @@
           "name": "ピュアキアン",
           "jockey": "吉田豊",
           "style": "先",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 53.4,
           "scores": {
-            "ability": 26.5,
+            "ability": 24.9,
             "win_repro": 10.0,
-            "physics": 17.3,
-            "scenario": 13.5,
-            "total": 67.3
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 53.4,
+            "sim_win_rate": 0.0,
+            "sim_place_rate": 0.0
           },
           "tags": [],
+          "sim_win_rate": 0.0,
+          "sim_place_rate": 0.0,
+          "mark": ""
+        },
+        {
+          "number": 16,
+          "gate": 8,
+          "name": "ダイシンピスケス",
+          "jockey": "江田照",
+          "style": "差",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 53.4,
+          "scores": {
+            "ability": 24.9,
+            "win_repro": 10.0,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 53.4,
+            "sim_win_rate": 0.0,
+            "sim_place_rate": 0.0
+          },
+          "tags": [],
+          "sim_win_rate": 0.0,
+          "sim_place_rate": 0.0,
           "mark": ""
         }
       ],
       "leg_no": 1,
-      "ai_picks_count": 2
+      "ai_picks_count": 4
     },
     {
       "race_id": "202609050410",
@@ -339,12 +452,12 @@
       "race_name": "灘S",
       "start_time": "15:01",
       "condition": "ダート2000m / 良 / 12頭",
-      "pace_label": "スローペース想定",
+      "pace_label": "平均ペース想定",
       "confidence": 96.0,
       "rank": "S",
-      "gap_1_2": 2.4,
+      "gap_1_2": 25.4,
       "base_picks": 1,
-      "strategy_hint": "1点突破候補（実力断層あり）",
+      "strategy_hint": "1点突破候補（1着確率突出）",
       "filter_notes": [],
       "horses": [
         {
@@ -353,14 +466,21 @@
           "name": "システマソラー",
           "jockey": "川田",
           "style": "差",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 77.8,
           "scores": {
-            "ability": 39.3,
-            "win_repro": 24.2,
-            "physics": 17.9,
-            "scenario": 12.0,
-            "total": 93.4
+            "ability": 37.0,
+            "win_repro": 22.3,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 77.8,
+            "sim_win_rate": 56.1,
+            "sim_place_rate": 94.0
           },
           "tags": [],
+          "sim_win_rate": 56.1,
+          "sim_place_rate": 94.0,
           "mark": "◎"
         },
         {
@@ -369,31 +489,22 @@
           "name": "ボクマダネムイヨ",
           "jockey": "西村淳",
           "style": "差",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 75.2,
           "scores": {
-            "ability": 37.2,
-            "win_repro": 23.5,
-            "physics": 18.3,
-            "scenario": 12.0,
-            "total": 91.0
+            "ability": 35.0,
+            "win_repro": 21.7,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 75.2,
+            "sim_win_rate": 30.7,
+            "sim_place_rate": 83.8
           },
           "tags": [],
+          "sim_win_rate": 30.7,
+          "sim_place_rate": 83.8,
           "mark": "○"
-        },
-        {
-          "number": 4,
-          "gate": 4,
-          "name": "ダンツシタン",
-          "jockey": "松山",
-          "style": "先",
-          "scores": {
-            "ability": 34.3,
-            "win_repro": 21.4,
-            "physics": 17.3,
-            "scenario": 15.0,
-            "total": 88.0
-          },
-          "tags": [],
-          "mark": "▲"
         },
         {
           "number": 7,
@@ -401,14 +512,46 @@
           "name": "サンライズオスカー",
           "jockey": "藤懸",
           "style": "差",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 71.4,
           "scores": {
-            "ability": 36.2,
-            "win_repro": 20.4,
-            "physics": 18.3,
-            "scenario": 12.0,
-            "total": 86.9
+            "ability": 34.1,
+            "win_repro": 18.8,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 71.4,
+            "sim_win_rate": 6.3,
+            "sim_place_rate": 46.3
           },
           "tags": [],
+          "sim_win_rate": 6.3,
+          "sim_place_rate": 46.3,
+          "mark": "▲"
+        },
+        {
+          "number": 4,
+          "gate": 4,
+          "name": "ダンツシタン",
+          "jockey": "松山",
+          "style": "先",
+          "video_bonus": 0.9,
+          "video_memo": "10/10 京都11R(御陵S): 上がり3位(35.8秒)も4着・不発",
+          "win_base_power": 71.3,
+          "scores": {
+            "ability": 32.2,
+            "win_repro": 19.7,
+            "physics": 18.5,
+            "video": 0.9,
+            "total": 71.3,
+            "sim_win_rate": 5.0,
+            "sim_place_rate": 41.7
+          },
+          "tags": [
+            "映像:10/10 京都11R(御陵S): 上がり3位(35.8秒)も4着・不発"
+          ],
+          "sim_win_rate": 5.0,
+          "sim_place_rate": 41.7,
           "mark": "☆"
         },
         {
@@ -417,14 +560,21 @@
           "name": "ペンナヴェローチェ",
           "jockey": "ルメール",
           "style": "差",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 69.2,
           "scores": {
-            "ability": 33.3,
-            "win_repro": 21.0,
-            "physics": 18.3,
-            "scenario": 12.0,
-            "total": 84.6
+            "ability": 31.3,
+            "win_repro": 19.4,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 69.2,
+            "sim_win_rate": 1.6,
+            "sim_place_rate": 21.6
           },
           "tags": [],
+          "sim_win_rate": 1.6,
+          "sim_place_rate": 21.6,
           "mark": "△"
         },
         {
@@ -433,32 +583,21 @@
           "name": "レヴァンテシチー",
           "jockey": "吉村",
           "style": "追",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 66.8,
           "scores": {
-            "ability": 31.4,
-            "win_repro": 20.4,
-            "physics": 17.9,
-            "scenario": 12.0,
-            "total": 81.7
-          },
-          "tags": [
-            "休み明け保護"
-          ],
-          "mark": ""
-        },
-        {
-          "number": 8,
-          "gate": 6,
-          "name": "ニヒトツーゼーア",
-          "jockey": "キング",
-          "style": "差",
-          "scores": {
-            "ability": 30.9,
-            "win_repro": 17.7,
-            "physics": 18.3,
-            "scenario": 12.0,
-            "total": 78.9
+            "ability": 29.5,
+            "win_repro": 18.8,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 66.8,
+            "sim_win_rate": 0.2,
+            "sim_place_rate": 6.8
           },
           "tags": [],
+          "sim_win_rate": 0.2,
+          "sim_place_rate": 6.8,
           "mark": ""
         },
         {
@@ -467,14 +606,46 @@
           "name": "ハギノコラソン",
           "jockey": "坂井",
           "style": "差",
+          "video_bonus": 1.8,
+          "video_memo": "11/29 京都10R(花園S): ドスロー(PCI:100.5)後方届かず",
+          "win_base_power": 66.1,
           "scores": {
-            "ability": 31.3,
-            "win_repro": 17.9,
-            "physics": 17.3,
-            "scenario": 12.0,
-            "total": 78.5
+            "ability": 29.4,
+            "win_repro": 16.4,
+            "physics": 18.5,
+            "video": 1.8,
+            "total": 66.1,
+            "sim_win_rate": 0.1,
+            "sim_place_rate": 3.2
+          },
+          "tags": [
+            "映像:11/29 京都10R(花園S): ドスロー(PCI:100.5)後方届かず"
+          ],
+          "sim_win_rate": 0.1,
+          "sim_place_rate": 3.2,
+          "mark": ""
+        },
+        {
+          "number": 8,
+          "gate": 6,
+          "name": "ニヒトツーゼーア",
+          "jockey": "キング",
+          "style": "差",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 63.8,
+          "scores": {
+            "ability": 29.0,
+            "win_repro": 16.3,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 63.8,
+            "sim_win_rate": 0.0,
+            "sim_place_rate": 1.8
           },
           "tags": [],
+          "sim_win_rate": 0.0,
+          "sim_place_rate": 1.8,
           "mark": ""
         },
         {
@@ -483,14 +654,23 @@
           "name": "スピードリッチ",
           "jockey": "佐々木",
           "style": "差",
+          "video_bonus": 2.0,
+          "video_memo": "11/21 京都10R(比叡S): ドスロー(PCI:104.0)後方届かず",
+          "win_base_power": 63.8,
           "scores": {
-            "ability": 30.8,
-            "win_repro": 18.1,
-            "physics": 14.8,
-            "scenario": 12.0,
-            "total": 75.7
+            "ability": 29.0,
+            "win_repro": 16.7,
+            "physics": 16.1,
+            "video": 2.0,
+            "total": 63.8,
+            "sim_win_rate": 0.0,
+            "sim_place_rate": 0.8
           },
-          "tags": [],
+          "tags": [
+            "映像:11/21 京都10R(比叡S): ドスロー(PCI:104.0)後方届かず"
+          ],
+          "sim_win_rate": 0.0,
+          "sim_place_rate": 0.8,
           "mark": ""
         },
         {
@@ -499,16 +679,23 @@
           "name": "インジケーター",
           "jockey": "松若",
           "style": "逃",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 56.7,
           "scores": {
-            "ability": 27.1,
-            "win_repro": 14.0,
-            "physics": 17.3,
-            "scenario": 15.0,
-            "total": 73.4
+            "ability": 25.5,
+            "win_repro": 12.7,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 56.7,
+            "sim_win_rate": 0.0,
+            "sim_place_rate": 0.0
           },
           "tags": [
             "単騎主導権"
           ],
+          "sim_win_rate": 0.0,
+          "sim_place_rate": 0.0,
           "mark": ""
         },
         {
@@ -517,14 +704,21 @@
           "name": "アークドール",
           "jockey": "浜中",
           "style": "追",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 55.4,
           "scores": {
-            "ability": 27.9,
-            "win_repro": 11.7,
-            "physics": 18.3,
-            "scenario": 12.0,
-            "total": 69.9
+            "ability": 26.2,
+            "win_repro": 10.7,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 55.4,
+            "sim_win_rate": 0.0,
+            "sim_place_rate": 0.0
           },
           "tags": [],
+          "sim_win_rate": 0.0,
+          "sim_place_rate": 0.0,
           "mark": ""
         },
         {
@@ -533,14 +727,21 @@
           "name": "ポルポラジール",
           "jockey": "田山",
           "style": "差",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 54.9,
           "scores": {
-            "ability": 26.5,
-            "win_repro": 12.6,
-            "physics": 18.3,
-            "scenario": 12.0,
-            "total": 69.4
+            "ability": 24.9,
+            "win_repro": 11.5,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 54.9,
+            "sim_win_rate": 0.0,
+            "sim_place_rate": 0.0
           },
           "tags": [],
+          "sim_win_rate": 0.0,
+          "sim_place_rate": 0.0,
           "mark": ""
         }
       ],
@@ -554,15 +755,13 @@
       "race_name": "知立S",
       "start_time": "15:11",
       "condition": "芝1200m / 良 / 11頭",
-      "pace_label": "スローペース想定",
-      "confidence": 83.4,
-      "rank": "A+",
-      "gap_1_2": 0.7,
-      "base_picks": 2,
-      "strategy_hint": "2頭絞り推奨（上位有力）",
-      "filter_notes": [
-        "上位僅差(-3.0)"
-      ],
+      "pace_label": "平均ペース想定",
+      "confidence": 96.0,
+      "rank": "S",
+      "gap_1_2": 20.5,
+      "base_picks": 1,
+      "strategy_hint": "1点突破候補（1着確率突出）",
+      "filter_notes": [],
       "horses": [
         {
           "number": 7,
@@ -570,16 +769,23 @@
           "name": "クロナ",
           "jockey": "長岡",
           "style": "差",
+          "video_bonus": 3.0,
+          "video_memo": "11/14 福島11R(フルーツラインC): 上がり最速(35.5秒)も8着・脚余し・ドスロー(PCI:99.3)後方届かず",
+          "win_base_power": 71.9,
           "scores": {
-            "ability": 37.0,
-            "win_repro": 19.6,
-            "physics": 14.8,
-            "scenario": 12.9,
-            "total": 84.3
+            "ability": 34.8,
+            "win_repro": 18.0,
+            "physics": 16.1,
+            "video": 3.0,
+            "total": 71.9,
+            "sim_win_rate": 51.5,
+            "sim_place_rate": 92.0
           },
           "tags": [
-            "大箱瞬発補正"
+            "映像:11/14 福島11R(フルーツラインC): 上がり最速(35.5秒)も8着・脚余し・ドスロー(PCI:99.3)後方届かず"
           ],
+          "sim_win_rate": 51.5,
+          "sim_place_rate": 92.0,
           "mark": "◎"
         },
         {
@@ -588,14 +794,23 @@
           "name": "メルトユアハート",
           "jockey": "松本",
           "style": "先",
+          "video_bonus": 3.0,
+          "video_memo": "11/07 福島11R(キビタキS): ドスロー(PCI:95.8)後方届かず・8枠外回りロスも0.4秒差",
+          "win_base_power": 69.9,
           "scores": {
-            "ability": 33.3,
-            "win_repro": 18.6,
-            "physics": 17.3,
-            "scenario": 14.4,
-            "total": 83.6
+            "ability": 31.3,
+            "win_repro": 17.1,
+            "physics": 18.5,
+            "video": 3.0,
+            "total": 69.9,
+            "sim_win_rate": 31.0,
+            "sim_place_rate": 84.9
           },
-          "tags": [],
+          "tags": [
+            "映像:11/07 福島11R(キビタキS): ドスロー(PCI:95.8)後方届かず・8枠外回りロスも0.4秒差"
+          ],
+          "sim_win_rate": 31.0,
+          "sim_place_rate": 84.9,
           "mark": "○"
         },
         {
@@ -604,17 +819,47 @@
           "name": "ノクナレア",
           "jockey": "荻野琢",
           "style": "差",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 68.1,
           "scores": {
-            "ability": 34.3,
-            "win_repro": 18.9,
-            "physics": 17.3,
-            "scenario": 12.9,
-            "total": 83.4
+            "ability": 32.2,
+            "win_repro": 17.4,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 68.1,
+            "sim_win_rate": 13.6,
+            "sim_place_rate": 65.6
+          },
+          "tags": [],
+          "sim_win_rate": 13.6,
+          "sim_place_rate": 65.6,
+          "mark": "▲"
+        },
+        {
+          "number": 11,
+          "gate": 8,
+          "name": "ヴェサリウス",
+          "jockey": "菊沢",
+          "style": "差",
+          "video_bonus": 3.0,
+          "video_memo": "10/17 新潟11R(北陸S): 上がり2位(33.3秒)も6着・不発・ドスロー(PCI:105.7)後方届かず",
+          "win_base_power": 64.7,
+          "scores": {
+            "ability": 29.3,
+            "win_repro": 13.9,
+            "physics": 18.5,
+            "video": 3.0,
+            "total": 64.7,
+            "sim_win_rate": 2.2,
+            "sim_place_rate": 26.0
           },
           "tags": [
-            "大箱瞬発補正"
+            "映像:10/17 新潟11R(北陸S): 上がり2位(33.3秒)も6着・不発・ドスロー(PCI:105.7)後方届かず"
           ],
-          "mark": "▲"
+          "sim_win_rate": 2.2,
+          "sim_place_rate": 26.0,
+          "mark": "☆"
         },
         {
           "number": 5,
@@ -622,32 +867,21 @@
           "name": "カウンターセブン",
           "jockey": "河原田",
           "style": "差",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 62.6,
           "scores": {
-            "ability": 31.7,
-            "win_repro": 15.5,
-            "physics": 17.3,
-            "scenario": 12.9,
-            "total": 77.4
-          },
-          "tags": [
-            "大箱瞬発補正"
-          ],
-          "mark": "☆"
-        },
-        {
-          "number": 10,
-          "gate": 8,
-          "name": "エイプリルインパリ",
-          "jockey": "小崎",
-          "style": "先",
-          "scores": {
-            "ability": 30.9,
-            "win_repro": 17.1,
-            "physics": 14.8,
-            "scenario": 14.4,
-            "total": 77.2
+            "ability": 29.8,
+            "win_repro": 14.3,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 62.6,
+            "sim_win_rate": 0.9,
+            "sim_place_rate": 11.5
           },
           "tags": [],
+          "sim_win_rate": 0.9,
+          "sim_place_rate": 11.5,
           "mark": "△"
         },
         {
@@ -656,34 +890,21 @@
           "name": "メイショウピース",
           "jockey": "丸山",
           "style": "差",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 61.3,
           "scores": {
-            "ability": 30.7,
-            "win_repro": 15.2,
-            "physics": 17.9,
-            "scenario": 12.9,
-            "total": 76.7
+            "ability": 28.9,
+            "win_repro": 13.9,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 61.3,
+            "sim_win_rate": 0.4,
+            "sim_place_rate": 7.5
           },
-          "tags": [
-            "大箱瞬発補正"
-          ],
-          "mark": ""
-        },
-        {
-          "number": 11,
-          "gate": 8,
-          "name": "ヴェサリウス",
-          "jockey": "菊沢",
-          "style": "差",
-          "scores": {
-            "ability": 31.2,
-            "win_repro": 15.1,
-            "physics": 17.3,
-            "scenario": 12.9,
-            "total": 76.5
-          },
-          "tags": [
-            "大箱瞬発補正"
-          ],
+          "tags": [],
+          "sim_win_rate": 0.4,
+          "sim_place_rate": 7.5,
           "mark": ""
         },
         {
@@ -692,34 +913,46 @@
           "name": "トールキン",
           "jockey": "亀田",
           "style": "追",
+          "video_bonus": 2.0,
+          "video_memo": "10/25 新潟11R(ルミエールAD): ドスロー(PCI:103.2)後方届かず",
+          "win_base_power": 60.6,
           "scores": {
-            "ability": 29.6,
-            "win_repro": 13.4,
-            "physics": 17.9,
-            "scenario": 12.9,
-            "total": 73.8
+            "ability": 27.8,
+            "win_repro": 12.3,
+            "physics": 18.5,
+            "video": 2.0,
+            "total": 60.6,
+            "sim_win_rate": 0.3,
+            "sim_place_rate": 6.6
           },
           "tags": [
-            "大箱瞬発補正"
+            "映像:10/25 新潟11R(ルミエールAD): ドスロー(PCI:103.2)後方届かず"
           ],
+          "sim_win_rate": 0.3,
+          "sim_place_rate": 6.6,
           "mark": ""
         },
         {
-          "number": 4,
-          "gate": 4,
-          "name": "コスモアディラート",
-          "jockey": "国分優",
-          "style": "逃",
+          "number": 10,
+          "gate": 8,
+          "name": "エイプリルインパリ",
+          "jockey": "小崎",
+          "style": "先",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 60.8,
           "scores": {
-            "ability": 28.0,
-            "win_repro": 11.8,
-            "physics": 17.9,
-            "scenario": 14.4,
-            "total": 72.1
+            "ability": 29.0,
+            "win_repro": 15.7,
+            "physics": 16.1,
+            "video": 0.0,
+            "total": 60.8,
+            "sim_win_rate": 0.1,
+            "sim_place_rate": 5.8
           },
-          "tags": [
-            "単騎主導権"
-          ],
+          "tags": [],
+          "sim_win_rate": 0.1,
+          "sim_place_rate": 5.8,
           "mark": ""
         },
         {
@@ -728,16 +961,46 @@
           "name": "エイムフォーエース",
           "jockey": "酒井",
           "style": "追",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 55.8,
           "scores": {
-            "ability": 29.0,
-            "win_repro": 10.7,
-            "physics": 17.3,
-            "scenario": 12.9,
-            "total": 69.9
+            "ability": 27.3,
+            "win_repro": 10.0,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 55.8,
+            "sim_win_rate": 0.0,
+            "sim_place_rate": 0.1
+          },
+          "tags": [],
+          "sim_win_rate": 0.0,
+          "sim_place_rate": 0.1,
+          "mark": ""
+        },
+        {
+          "number": 4,
+          "gate": 4,
+          "name": "コスモアディラート",
+          "jockey": "国分優",
+          "style": "逃",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 55.6,
+          "scores": {
+            "ability": 26.3,
+            "win_repro": 10.8,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 55.6,
+            "sim_win_rate": 0.0,
+            "sim_place_rate": 0.0
           },
           "tags": [
-            "大箱瞬発補正"
+            "単騎主導権"
           ],
+          "sim_win_rate": 0.0,
+          "sim_place_rate": 0.0,
           "mark": ""
         },
         {
@@ -746,21 +1009,26 @@
           "name": "ルミノメテオール",
           "jockey": "石神道",
           "style": "差",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 53.4,
           "scores": {
-            "ability": 26.5,
+            "ability": 24.9,
             "win_repro": 10.0,
-            "physics": 17.9,
-            "scenario": 12.9,
-            "total": 67.3
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 53.4,
+            "sim_win_rate": 0.0,
+            "sim_place_rate": 0.0
           },
-          "tags": [
-            "大箱瞬発補正"
-          ],
+          "tags": [],
+          "sim_win_rate": 0.0,
+          "sim_place_rate": 0.0,
           "mark": ""
         }
       ],
       "leg_no": 3,
-      "ai_picks_count": 3
+      "ai_picks_count": 2
     },
     {
       "race_id": "202606050411",
@@ -770,11 +1038,11 @@
       "start_time": "15:20",
       "condition": "ダート1200m / 稍重 / 16頭",
       "pace_label": "ハイペース想定",
-      "confidence": 90.5,
-      "rank": "A+",
-      "gap_1_2": 1.6,
-      "base_picks": 2,
-      "strategy_hint": "2頭絞り推奨（上位有力）",
+      "confidence": 96.0,
+      "rank": "S",
+      "gap_1_2": 22.7,
+      "base_picks": 1,
+      "strategy_hint": "1点突破候補（1着確率突出）",
       "filter_notes": [
         "国際戦(-2.0)",
         "多頭数16頭以上(-2.5)"
@@ -786,16 +1054,21 @@
           "name": "ドラゴンウェルズ",
           "jockey": "戸崎圭",
           "style": "先",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 78.2,
           "scores": {
-            "ability": 39.3,
-            "win_repro": 24.6,
-            "physics": 17.3,
-            "scenario": 12.0,
-            "total": 93.2
+            "ability": 37.0,
+            "win_repro": 22.7,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 78.2,
+            "sim_win_rate": 50.7,
+            "sim_place_rate": 92.2
           },
-          "tags": [
-            "休み明け保護"
-          ],
+          "tags": [],
+          "sim_win_rate": 50.7,
+          "sim_place_rate": 92.2,
           "mark": "◎"
         },
         {
@@ -804,14 +1077,21 @@
           "name": "ベストグリーン",
           "jockey": "横山和",
           "style": "逃",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 76.6,
           "scores": {
-            "ability": 39.3,
-            "win_repro": 22.0,
-            "physics": 18.3,
-            "scenario": 12.0,
-            "total": 91.6
+            "ability": 37.0,
+            "win_repro": 21.1,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 76.6,
+            "sim_win_rate": 28.0,
+            "sim_place_rate": 82.7
           },
           "tags": [],
+          "sim_win_rate": 28.0,
+          "sim_place_rate": 82.7,
           "mark": "○"
         },
         {
@@ -820,14 +1100,21 @@
           "name": "エコロレーヴ",
           "jockey": "マーカンド",
           "style": "逃",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 75.3,
           "scores": {
-            "ability": 37.3,
-            "win_repro": 22.6,
-            "physics": 17.9,
-            "scenario": 12.0,
-            "total": 89.8
+            "ability": 35.1,
+            "win_repro": 21.7,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 75.3,
+            "sim_win_rate": 14.8,
+            "sim_place_rate": 70.0
           },
           "tags": [],
+          "sim_win_rate": 14.8,
+          "sim_place_rate": 70.0,
           "mark": "▲"
         },
         {
@@ -836,14 +1123,21 @@
           "name": "マーゴットゲイン",
           "jockey": "木幡巧",
           "style": "差",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 71.3,
           "scores": {
-            "ability": 37.0,
-            "win_repro": 19.6,
-            "physics": 17.9,
-            "scenario": 14.6,
-            "total": 89.1
+            "ability": 34.8,
+            "win_repro": 18.0,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 71.3,
+            "sim_win_rate": 5.6,
+            "sim_place_rate": 38.8
           },
           "tags": [],
+          "sim_win_rate": 5.6,
+          "sim_place_rate": 38.8,
           "mark": "☆"
         },
         {
@@ -852,33 +1146,22 @@
           "name": "ブレーザー",
           "jockey": "田辺",
           "style": "差",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 67.0,
           "scores": {
-            "ability": 34.4,
-            "win_repro": 17.6,
-            "physics": 17.3,
-            "scenario": 14.6,
-            "total": 83.9
+            "ability": 32.3,
+            "win_repro": 16.2,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 67.0,
+            "sim_win_rate": 0.3,
+            "sim_place_rate": 7.0
           },
           "tags": [],
+          "sim_win_rate": 0.3,
+          "sim_place_rate": 7.0,
           "mark": "△"
-        },
-        {
-          "number": 12,
-          "gate": 6,
-          "name": "クロジシジョー",
-          "jockey": "菱田",
-          "style": "差",
-          "scores": {
-            "ability": 31.1,
-            "win_repro": 18.7,
-            "physics": 18.3,
-            "scenario": 14.6,
-            "total": 82.7
-          },
-          "tags": [
-            "休み明け保護"
-          ],
-          "mark": ""
         },
         {
           "number": 6,
@@ -886,46 +1169,44 @@
           "name": "ジョーローリット",
           "jockey": "菅原明",
           "style": "逃",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 68.6,
           "scores": {
-            "ability": 33.6,
-            "win_repro": 19.1,
-            "physics": 17.3,
-            "scenario": 12.0,
-            "total": 82.0
+            "ability": 31.6,
+            "win_repro": 18.5,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 68.6,
+            "sim_win_rate": 0.3,
+            "sim_place_rate": 5.3
           },
           "tags": [],
+          "sim_win_rate": 0.3,
+          "sim_place_rate": 5.3,
           "mark": ""
         },
         {
-          "number": 5,
-          "gate": 3,
-          "name": "ガビーズシスター",
-          "jockey": "吉田隼",
+          "number": 12,
+          "gate": 6,
+          "name": "クロジシジョー",
+          "jockey": "菱田",
           "style": "差",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 64.9,
           "scores": {
-            "ability": 30.5,
-            "win_repro": 17.6,
-            "physics": 17.3,
-            "scenario": 14.6,
-            "total": 80.0
+            "ability": 29.2,
+            "win_repro": 17.2,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 64.9,
+            "sim_win_rate": 0.2,
+            "sim_place_rate": 2.5
           },
           "tags": [],
-          "mark": ""
-        },
-        {
-          "number": 15,
-          "gate": 8,
-          "name": "モズナナスター",
-          "jockey": "柴田大",
-          "style": "差",
-          "scores": {
-            "ability": 33.2,
-            "win_repro": 14.9,
-            "physics": 15.8,
-            "scenario": 14.6,
-            "total": 78.5
-          },
-          "tags": [],
+          "sim_win_rate": 0.2,
+          "sim_place_rate": 2.5,
           "mark": ""
         },
         {
@@ -934,16 +1215,44 @@
           "name": "ドンアミティエ",
           "jockey": "荻野極",
           "style": "先",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 63.3,
           "scores": {
-            "ability": 30.6,
-            "win_repro": 17.4,
-            "physics": 18.3,
-            "scenario": 12.0,
-            "total": 78.3
+            "ability": 28.8,
+            "win_repro": 16.0,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 63.3,
+            "sim_win_rate": 0.1,
+            "sim_place_rate": 0.3
           },
-          "tags": [
-            "休み明け保護"
-          ],
+          "tags": [],
+          "sim_win_rate": 0.1,
+          "sim_place_rate": 0.3,
+          "mark": ""
+        },
+        {
+          "number": 5,
+          "gate": 3,
+          "name": "ガビーズシスター",
+          "jockey": "吉田隼",
+          "style": "差",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 63.4,
+          "scores": {
+            "ability": 28.7,
+            "win_repro": 16.2,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 63.4,
+            "sim_win_rate": 0.0,
+            "sim_place_rate": 0.5
+          },
+          "tags": [],
+          "sim_win_rate": 0.0,
+          "sim_place_rate": 0.5,
           "mark": ""
         },
         {
@@ -952,30 +1261,44 @@
           "name": "サンライズアムール",
           "jockey": "古川吉",
           "style": "先",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 63.6,
           "scores": {
-            "ability": 31.7,
-            "win_repro": 16.6,
-            "physics": 17.3,
-            "scenario": 12.0,
-            "total": 77.6
+            "ability": 29.8,
+            "win_repro": 15.3,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 63.6,
+            "sim_win_rate": 0.0,
+            "sim_place_rate": 0.3
           },
           "tags": [],
+          "sim_win_rate": 0.0,
+          "sim_place_rate": 0.3,
           "mark": ""
         },
         {
-          "number": 8,
-          "gate": 4,
-          "name": "ヤマニンチェルキ",
-          "jockey": "横山武",
-          "style": "先",
+          "number": 15,
+          "gate": 8,
+          "name": "モズナナスター",
+          "jockey": "柴田大",
+          "style": "差",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 61.1,
           "scores": {
-            "ability": 29.9,
-            "win_repro": 16.3,
-            "physics": 17.3,
-            "scenario": 12.0,
-            "total": 75.5
+            "ability": 31.2,
+            "win_repro": 13.8,
+            "physics": 16.1,
+            "video": 0.0,
+            "total": 61.1,
+            "sim_win_rate": 0.0,
+            "sim_place_rate": 0.2
           },
           "tags": [],
+          "sim_win_rate": 0.0,
+          "sim_place_rate": 0.2,
           "mark": ""
         },
         {
@@ -984,14 +1307,46 @@
           "name": "クラスペディア",
           "jockey": "川又",
           "style": "先",
+          "video_bonus": 1.3,
+          "video_memo": "11/29 京都12R(京阪杯): 7枠外回りロスも0.3秒差",
+          "win_base_power": 62.6,
           "scores": {
-            "ability": 31.8,
-            "win_repro": 16.7,
-            "physics": 14.8,
-            "scenario": 12.0,
-            "total": 75.3
+            "ability": 29.9,
+            "win_repro": 15.3,
+            "physics": 16.1,
+            "video": 1.3,
+            "total": 62.6,
+            "sim_win_rate": 0.0,
+            "sim_place_rate": 0.1
+          },
+          "tags": [
+            "映像:11/29 京都12R(京阪杯): 7枠外回りロスも0.3秒差"
+          ],
+          "sim_win_rate": 0.0,
+          "sim_place_rate": 0.1,
+          "mark": ""
+        },
+        {
+          "number": 8,
+          "gate": 4,
+          "name": "ヤマニンチェルキ",
+          "jockey": "横山武",
+          "style": "先",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 61.6,
+          "scores": {
+            "ability": 28.1,
+            "win_repro": 15.0,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 61.6,
+            "sim_win_rate": 0.0,
+            "sim_place_rate": 0.1
           },
           "tags": [],
+          "sim_win_rate": 0.0,
+          "sim_place_rate": 0.1,
           "mark": ""
         },
         {
@@ -1000,14 +1355,23 @@
           "name": "モンドプリューム",
           "jockey": "武藤",
           "style": "差",
+          "video_bonus": 1.8,
+          "video_memo": "11/07 京都11R(室町S): 上がり1位(35.5秒)も5着・不発",
+          "win_base_power": 58.1,
           "scores": {
-            "ability": 27.8,
-            "win_repro": 12.8,
-            "physics": 18.3,
-            "scenario": 14.6,
-            "total": 73.5
+            "ability": 26.1,
+            "win_repro": 11.7,
+            "physics": 18.5,
+            "video": 1.8,
+            "total": 58.1,
+            "sim_win_rate": 0.0,
+            "sim_place_rate": 0.0
           },
-          "tags": [],
+          "tags": [
+            "映像:11/07 京都11R(室町S): 上がり1位(35.5秒)も5着・不発"
+          ],
+          "sim_win_rate": 0.0,
+          "sim_place_rate": 0.0,
           "mark": ""
         },
         {
@@ -1016,14 +1380,21 @@
           "name": "ナムラフランク",
           "jockey": "原",
           "style": "先",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 57.0,
           "scores": {
-            "ability": 28.8,
-            "win_repro": 12.4,
-            "physics": 17.3,
-            "scenario": 12.0,
-            "total": 70.5
+            "ability": 27.1,
+            "win_repro": 11.4,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 57.0,
+            "sim_win_rate": 0.0,
+            "sim_place_rate": 0.0
           },
           "tags": [],
+          "sim_win_rate": 0.0,
+          "sim_place_rate": 0.0,
           "mark": ""
         },
         {
@@ -1032,19 +1403,26 @@
           "name": "インビンシブルパパ",
           "jockey": "小沢",
           "style": "逃",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 54.8,
           "scores": {
-            "ability": 29.0,
-            "win_repro": 11.6,
-            "physics": 15.8,
-            "scenario": 12.0,
-            "total": 68.4
+            "ability": 27.3,
+            "win_repro": 11.4,
+            "physics": 16.1,
+            "video": 0.0,
+            "total": 54.8,
+            "sim_win_rate": 0.0,
+            "sim_place_rate": 0.0
           },
           "tags": [],
+          "sim_win_rate": 0.0,
+          "sim_place_rate": 0.0,
           "mark": ""
         }
       ],
       "leg_no": 4,
-      "ai_picks_count": 2
+      "ai_picks_count": 1
     },
     {
       "race_id": "202609050411",
@@ -1054,46 +1432,61 @@
       "start_time": "15:40",
       "condition": "芝1600m / 良 / 18頭",
       "pace_label": "ハイペース想定",
-      "confidence": 91.5,
-      "rank": "A+",
-      "gap_1_2": 1.0,
-      "base_picks": 2,
-      "strategy_hint": "2頭絞り推奨（上位有力）",
+      "confidence": 68.0,
+      "rank": "B",
+      "gap_1_2": 1.5,
+      "base_picks": 4,
+      "strategy_hint": "広め3〜4頭警戒（波乱含み）",
       "filter_notes": [
         "国際戦(-2.0)",
-        "多頭数16頭以上(-2.5)"
+        "多頭数16頭以上(-2.5)",
+        "1着率僅差(1.5%)"
       ],
       "horses": [
-        {
-          "number": 3,
-          "gate": 2,
-          "name": "ローズサルーテ",
-          "jockey": "小林美",
-          "style": "差",
-          "scores": {
-            "ability": 39.3,
-            "win_repro": 24.2,
-            "physics": 18.3,
-            "scenario": 14.6,
-            "total": 96.4
-          },
-          "tags": [],
-          "mark": "◎"
-        },
         {
           "number": 18,
           "gate": 8,
           "name": "ワンダフルワールド",
           "jockey": "斎藤",
           "style": "差",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 77.8,
           "scores": {
-            "ability": 39.3,
-            "win_repro": 24.2,
-            "physics": 17.3,
-            "scenario": 14.6,
-            "total": 95.4
+            "ability": 37.0,
+            "win_repro": 22.3,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 77.8,
+            "sim_win_rate": 13.1,
+            "sim_place_rate": 32.5
           },
           "tags": [],
+          "sim_win_rate": 13.1,
+          "sim_place_rate": 32.5,
+          "mark": "◎"
+        },
+        {
+          "number": 3,
+          "gate": 2,
+          "name": "ローズサルーテ",
+          "jockey": "小林美",
+          "style": "差",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 77.8,
+          "scores": {
+            "ability": 37.0,
+            "win_repro": 22.3,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 77.8,
+            "sim_win_rate": 11.6,
+            "sim_place_rate": 33.8
+          },
+          "tags": [],
+          "sim_win_rate": 11.6,
+          "sim_place_rate": 33.8,
           "mark": "○"
         },
         {
@@ -1102,33 +1495,22 @@
           "name": "ジーティーマイカ",
           "jockey": "松山",
           "style": "先",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 78.2,
           "scores": {
-            "ability": 39.3,
-            "win_repro": 24.6,
-            "physics": 18.3,
-            "scenario": 12.0,
-            "total": 94.2
-          },
-          "tags": [
-            "休み明け保護"
-          ],
-          "mark": "▲"
-        },
-        {
-          "number": 2,
-          "gate": 1,
-          "name": "ラプチュラス",
-          "jockey": "国分恭",
-          "style": "先",
-          "scores": {
-            "ability": 39.3,
-            "win_repro": 24.2,
-            "physics": 18.3,
-            "scenario": 12.0,
-            "total": 93.8
+            "ability": 37.0,
+            "win_repro": 22.7,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 78.2,
+            "sim_win_rate": 10.6,
+            "sim_place_rate": 27.3
           },
           "tags": [],
-          "mark": "☆"
+          "sim_win_rate": 10.6,
+          "sim_place_rate": 27.3,
+          "mark": "▲"
         },
         {
           "number": 4,
@@ -1136,48 +1518,67 @@
           "name": "タンタフェリチア",
           "jockey": "吉村",
           "style": "先",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 77.8,
           "scores": {
-            "ability": 39.3,
-            "win_repro": 24.2,
-            "physics": 18.3,
-            "scenario": 12.0,
-            "total": 93.8
+            "ability": 37.0,
+            "win_repro": 22.3,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 77.8,
+            "sim_win_rate": 9.4,
+            "sim_place_rate": 21.8
           },
           "tags": [],
+          "sim_win_rate": 9.4,
+          "sim_place_rate": 21.8,
+          "mark": "☆"
+        },
+        {
+          "number": 2,
+          "gate": 1,
+          "name": "ラプチュラス",
+          "jockey": "国分恭",
+          "style": "先",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 77.8,
+          "scores": {
+            "ability": 37.0,
+            "win_repro": 22.3,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 77.8,
+            "sim_win_rate": 8.0,
+            "sim_place_rate": 22.2
+          },
+          "tags": [],
+          "sim_win_rate": 8.0,
+          "sim_place_rate": 22.2,
           "mark": "△"
         },
         {
-          "number": 5,
-          "gate": 3,
-          "name": "シルバーウィル",
-          "jockey": "浜中",
-          "style": "逃",
+          "number": 12,
+          "gate": 6,
+          "name": "リサナウト",
+          "jockey": "坂井",
+          "style": "先",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 77.8,
           "scores": {
-            "ability": 39.3,
-            "win_repro": 23.3,
-            "physics": 18.3,
-            "scenario": 12.0,
-            "total": 92.9
+            "ability": 37.0,
+            "win_repro": 22.3,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 77.8,
+            "sim_win_rate": 5.9,
+            "sim_place_rate": 19.3
           },
           "tags": [],
-          "mark": ""
-        },
-        {
-          "number": 7,
-          "gate": 4,
-          "name": "ルークウォーム",
-          "jockey": "津村",
-          "style": "逃",
-          "scores": {
-            "ability": 39.3,
-            "win_repro": 23.7,
-            "physics": 17.9,
-            "scenario": 12.0,
-            "total": 92.9
-          },
-          "tags": [
-            "休み明け保護"
-          ],
+          "sim_win_rate": 5.9,
+          "sim_place_rate": 19.3,
           "mark": ""
         },
         {
@@ -1186,30 +1587,21 @@
           "name": "プルヴィナル",
           "jockey": "ルメール",
           "style": "先",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 77.8,
           "scores": {
-            "ability": 39.3,
-            "win_repro": 24.2,
-            "physics": 17.3,
-            "scenario": 12.0,
-            "total": 92.8
+            "ability": 37.0,
+            "win_repro": 22.3,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 77.8,
+            "sim_win_rate": 5.9,
+            "sim_place_rate": 18.5
           },
           "tags": [],
-          "mark": ""
-        },
-        {
-          "number": 12,
-          "gate": 6,
-          "name": "リサナウト",
-          "jockey": "坂井",
-          "style": "先",
-          "scores": {
-            "ability": 39.3,
-            "win_repro": 24.2,
-            "physics": 17.3,
-            "scenario": 12.0,
-            "total": 92.8
-          },
-          "tags": [],
+          "sim_win_rate": 5.9,
+          "sim_place_rate": 18.5,
           "mark": ""
         },
         {
@@ -1218,30 +1610,21 @@
           "name": "フェリチタ",
           "jockey": "キング",
           "style": "先",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 77.8,
           "scores": {
-            "ability": 39.3,
-            "win_repro": 24.2,
-            "physics": 17.3,
-            "scenario": 12.0,
-            "total": 92.8
+            "ability": 37.0,
+            "win_repro": 22.3,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 77.8,
+            "sim_win_rate": 5.3,
+            "sim_place_rate": 17.6
           },
           "tags": [],
-          "mark": ""
-        },
-        {
-          "number": 15,
-          "gate": 7,
-          "name": "ラムラベイ",
-          "jockey": "松若",
-          "style": "先",
-          "scores": {
-            "ability": 39.3,
-            "win_repro": 24.2,
-            "physics": 17.3,
-            "scenario": 12.0,
-            "total": 92.8
-          },
-          "tags": [],
+          "sim_win_rate": 5.3,
+          "sim_place_rate": 17.6,
           "mark": ""
         },
         {
@@ -1250,14 +1633,90 @@
           "name": "ビップヴィーナス",
           "jockey": "西村淳",
           "style": "先",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 77.8,
           "scores": {
-            "ability": 39.3,
-            "win_repro": 24.2,
-            "physics": 17.3,
-            "scenario": 12.0,
-            "total": 92.8
+            "ability": 37.0,
+            "win_repro": 22.3,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 77.8,
+            "sim_win_rate": 5.0,
+            "sim_place_rate": 18.2
           },
           "tags": [],
+          "sim_win_rate": 5.0,
+          "sim_place_rate": 18.2,
+          "mark": ""
+        },
+        {
+          "number": 7,
+          "gate": 4,
+          "name": "ルークウォーム",
+          "jockey": "津村",
+          "style": "逃",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 78.2,
+          "scores": {
+            "ability": 37.0,
+            "win_repro": 22.7,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 78.2,
+            "sim_win_rate": 5.0,
+            "sim_place_rate": 15.2
+          },
+          "tags": [],
+          "sim_win_rate": 5.0,
+          "sim_place_rate": 15.2,
+          "mark": ""
+        },
+        {
+          "number": 15,
+          "gate": 7,
+          "name": "ラムラベイ",
+          "jockey": "松若",
+          "style": "先",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 77.8,
+          "scores": {
+            "ability": 37.0,
+            "win_repro": 22.3,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 77.8,
+            "sim_win_rate": 4.9,
+            "sim_place_rate": 17.4
+          },
+          "tags": [],
+          "sim_win_rate": 4.9,
+          "sim_place_rate": 17.4,
+          "mark": ""
+        },
+        {
+          "number": 5,
+          "gate": 3,
+          "name": "シルバーウィル",
+          "jockey": "浜中",
+          "style": "逃",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 77.8,
+          "scores": {
+            "ability": 37.0,
+            "win_repro": 22.3,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 77.8,
+            "sim_win_rate": 4.2,
+            "sim_place_rate": 14.0
+          },
+          "tags": [],
+          "sim_win_rate": 4.2,
+          "sim_place_rate": 14.0,
           "mark": ""
         },
         {
@@ -1266,14 +1725,21 @@
           "name": "シティオブドリーム",
           "jockey": "横山典",
           "style": "逃",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 77.6,
           "scores": {
-            "ability": 39.1,
-            "win_repro": 24.2,
-            "physics": 17.3,
-            "scenario": 12.0,
-            "total": 92.6
+            "ability": 36.8,
+            "win_repro": 22.3,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 77.6,
+            "sim_win_rate": 3.5,
+            "sim_place_rate": 11.9
           },
           "tags": [],
+          "sim_win_rate": 3.5,
+          "sim_place_rate": 11.9,
           "mark": ""
         },
         {
@@ -1282,14 +1748,21 @@
           "name": "レイクイーン",
           "jockey": "藤懸",
           "style": "先",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 76.5,
           "scores": {
-            "ability": 38.3,
-            "win_repro": 23.9,
-            "physics": 18.3,
-            "scenario": 12.0,
-            "total": 92.5
+            "ability": 36.0,
+            "win_repro": 22.0,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 76.5,
+            "sim_win_rate": 2.9,
+            "sim_place_rate": 11.4
           },
           "tags": [],
+          "sim_win_rate": 2.9,
+          "sim_place_rate": 11.4,
           "mark": ""
         },
         {
@@ -1298,14 +1771,21 @@
           "name": "イモージェン",
           "jockey": "北村友",
           "style": "先",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 76.0,
           "scores": {
-            "ability": 37.8,
-            "win_repro": 23.7,
-            "physics": 17.9,
-            "scenario": 12.0,
-            "total": 91.4
+            "ability": 35.6,
+            "win_repro": 21.9,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 76.0,
+            "sim_win_rate": 2.6,
+            "sim_place_rate": 8.3
           },
           "tags": [],
+          "sim_win_rate": 2.6,
+          "sim_place_rate": 8.3,
           "mark": ""
         },
         {
@@ -1314,14 +1794,21 @@
           "name": "サルーミアモール",
           "jockey": "幸",
           "style": "先",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 75.7,
           "scores": {
-            "ability": 37.6,
-            "win_repro": 23.6,
-            "physics": 17.3,
-            "scenario": 12.0,
-            "total": 90.5
+            "ability": 35.4,
+            "win_repro": 21.8,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 75.7,
+            "sim_win_rate": 1.5,
+            "sim_place_rate": 6.4
           },
           "tags": [],
+          "sim_win_rate": 1.5,
+          "sim_place_rate": 6.4,
           "mark": ""
         },
         {
@@ -1330,16 +1817,21 @@
           "name": "コスモハナミズキ",
           "jockey": "佐々木",
           "style": "先",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 74.5,
           "scores": {
-            "ability": 36.3,
-            "win_repro": 22.7,
-            "physics": 17.3,
-            "scenario": 12.0,
-            "total": 88.3
+            "ability": 34.2,
+            "win_repro": 21.8,
+            "physics": 18.5,
+            "video": 0.0,
+            "total": 74.5,
+            "sim_win_rate": 0.4,
+            "sim_place_rate": 2.8
           },
-          "tags": [
-            "休み明け保護"
-          ],
+          "tags": [],
+          "sim_win_rate": 0.4,
+          "sim_place_rate": 2.8,
           "mark": ""
         },
         {
@@ -1348,19 +1840,28 @@
           "name": "タプティ",
           "jockey": "池添",
           "style": "差",
+          "video_bonus": 3.0,
+          "video_memo": "10/24 東京11R(アルテミスS): 上がり2位(34.3秒)も5着・不発・ドスロー(PCI:109.0)後方届かず",
+          "win_base_power": 71.4,
           "scores": {
-            "ability": 33.0,
-            "win_repro": 20.6,
-            "physics": 17.3,
-            "scenario": 14.6,
-            "total": 85.5
+            "ability": 31.0,
+            "win_repro": 18.9,
+            "physics": 18.5,
+            "video": 3.0,
+            "total": 71.4,
+            "sim_win_rate": 0.2,
+            "sim_place_rate": 1.4
           },
-          "tags": [],
+          "tags": [
+            "映像:10/24 東京11R(アルテミスS): 上がり2位(34.3秒)も5着・不発・ドスロー(PCI:109.0)後方届かず"
+          ],
+          "sim_win_rate": 0.2,
+          "sim_place_rate": 1.4,
           "mark": ""
         }
       ],
       "leg_no": 5,
-      "ai_picks_count": 2
+      "ai_picks_count": 4
     }
   ]
 }
