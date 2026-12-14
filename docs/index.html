@@ -82,7 +82,7 @@
 
     .container { max-width: 1260px; width: 100%; margin: 18px auto 0; padding: 0 16px; }
 
-    .mode-tabs { display: flex; gap: 8px; margin-bottom: 14px; border-bottom: 1px solid var(--border-glass); padding-bottom: 10px; flex-wrap: wrap; }
+    .mode-tabs { display: flex; gap: 8px; margin-bottom: 12px; border-bottom: 1px solid var(--border-glass); padding-bottom: 10px; flex-wrap: wrap; }
     .mode-tab { padding: 10px 16px; border-radius: 12px; font-size: 13px; font-weight: 800; border: 1px solid var(--border-glass); background: var(--bg-card); color: var(--text-sub); cursor: pointer; }
     .mode-tab.active { color: #fff; background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(168, 85, 247, 0.28)); border-color: var(--cyan); }
     .mode-tab.win5-tab.active { background: linear-gradient(135deg, rgba(168, 85, 247, 0.34), rgba(245, 158, 11, 0.28)); border-color: var(--amber); }
@@ -90,6 +90,33 @@
 
     .view-section { display: none; min-width: 0; }
     .view-section.active { display: block; }
+
+    /* 日付タブ（土曜・日曜の切替） */
+    .date-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .date-tab {
+      padding: 8px 15px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      background: rgba(15, 23, 42, 0.85);
+      color: #cbd5e1;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .date-tab.active {
+      background: linear-gradient(135deg, var(--emerald), #0d9488);
+      color: #060913;
+      border-color: transparent;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.30);
+    }
 
     .venue-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
     .venue-tab { padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; border: 1px solid rgba(56, 189, 248, 0.28); background: rgba(15, 23, 42, 0.8); color: #cbd5e1; cursor: pointer; white-space: nowrap; }
@@ -117,6 +144,18 @@
     .race-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; min-width: 0; }
     .race-header > div { min-width: 0; }
     .race-title { font-size: 16px; font-weight: 800; margin: 0; word-break: break-word; }
+    .race-date-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      margin-right: 6px;
+      vertical-align: middle;
+    }
     .race-meta { font-size: 12px; color: var(--text-sub); margin-top: 3px; }
     .skip-note { font-size: 11px; color: #fda4af; margin-top: 4px; }
     .video-note-box { font-size: 11px; color: #fde68a; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 9px; padding: 7px 10px; line-height: 1.5; }
@@ -238,10 +277,10 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <span class="brand-badge" id="brand-badge">SIM1000 V3.0</span>
+        <span class="brand-badge" id="brand-badge">SIM1000 V3.1</span>
         <div>
           <h1>ジェミ予想2</h1>
-          <div class="brand-sub" id="brand-sub">重複ゼロ設計 × 1,000回試走 × 映像学習＆過学習防止</div>
+          <div class="brand-sub" id="brand-sub">重複ゼロ設計 × 1,000回試走 × 映像学習＆土日切替</div>
         </div>
       </div>
 
@@ -249,7 +288,7 @@
         <div class="kpi-box">
           <div class="kpi-label">通算投資 / 回収</div>
           <div class="kpi-val" id="kpi-stake-ret">¥0 / ¥0</div>
-          <div class="kpi-sub" id="kpi-today-mini">本日: —</div>
+          <div class="kpi-sub" id="kpi-today-mini">選択日: —</div>
         </div>
         <div class="kpi-box">
           <div class="kpi-label">通算純損益</div>
@@ -297,6 +336,9 @@
     </nav>
 
     <section class="view-section active" id="view-normal">
+      <!-- 日付タブ（土曜・日曜切替） -->
+      <div class="date-tabs" id="date-tabs"></div>
+      <!-- 開催場所タブ -->
       <div class="venue-tabs" id="venue-tabs"></div>
 
       <div class="toolbar">
@@ -312,7 +354,7 @@
           <button class="btn-reset" id="btn-clear-results">表示リセット</button>
         </div>
       </div>
-      <div class="status-line" id="status-line">評価重複ゼロ設計：基礎地力＋映像学習を1,000回シミュレーションし、3着内確率上位5頭でBOX構築しています。</div>
+      <div class="status-line" id="status-line">上の日付タブで土曜・日曜の出馬表を切り替えられます。枠順確定次第、自動で翌開催日のタブが追加されます。</div>
       <section class="race-grid-wide" id="race-grid"></section>
     </section>
 
@@ -365,7 +407,7 @@
       </div>
 
       <div class="review-panel">
-        <h2>本日の確定レース別 原因追究一覧</h2>
+        <h2>確定レース別 原因追究一覧</h2>
         <div class="race-grid" id="rev-race-list"></div>
       </div>
     </section>
@@ -379,6 +421,7 @@
     let racesData = [];
     let win5Data = null;
     let reviewData = null;
+    let currentDate = "ALL";
     let currentVenue = "ALL";
     let currentFilter = "ALL";
     let currentSort = "NUMBER";
@@ -391,25 +434,102 @@
       document.getElementById("w5-status-line").textContent = msg;
     }
 
+    function getRaceDateKey(race) {
+      return (race && /^\d{8}$/.test(race.race_date || "")) ? race.race_date : "LEGACY";
+    }
+
+    function formatDateLabel(dateKey) {
+      if (!/^\d{8}$/.test(dateKey || "")) return "最新開催";
+      const y = Number(dateKey.slice(0, 4));
+      const m = Number(dateKey.slice(4, 6));
+      const d = Number(dateKey.slice(6, 8));
+      const w = ["日", "月", "火", "水", "木", "金", "土"][new Date(y, m - 1, d).getDay()];
+      return `${m}/${d}(${w})`;
+    }
+
+    function getTodayJstKey() {
+      const now = new Date();
+      const jst = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
+      const y = jst.getFullYear();
+      const m = String(jst.getMonth() + 1).padStart(2, "0");
+      const d = String(jst.getDate()).padStart(2, "0");
+      return `${y}${m}${d}`;
+    }
+
+    function getDateFilteredRaces() {
+      if (currentDate === "ALL") return racesData;
+      return racesData.filter((r) => getRaceDateKey(r) === currentDate);
+    }
+
+    function pickInitialDate() {
+      const keys = Array.from(new Set(racesData.map(getRaceDateKey))).sort();
+      if (keys.length === 0) return "ALL";
+      if (keys.length === 1) return keys[0];
+
+      const todayKey = getTodayJstKey();
+      if (keys.includes(todayKey)) return todayKey;
+
+      const upcoming = keys.filter((k) => /^\d{8}$/.test(k) && k >= todayKey);
+      if (upcoming.length > 0) return upcoming[0];
+
+      return keys[keys.length - 1];
+    }
+
+    function renderDateTabs() {
+      const wrap = document.getElementById("date-tabs");
+      const counts = {};
+      racesData.forEach((r) => {
+        const k = getRaceDateKey(r);
+        counts[k] = (counts[k] || 0) + 1;
+      });
+      const keys = Object.keys(counts).sort();
+      if (keys.length === 0) {
+        wrap.innerHTML = "";
+        return;
+      }
+      if (currentDate !== "ALL" && !counts[currentDate]) {
+        currentDate = keys[0];
+      }
+
+      let html = keys.map((k) =>
+        `<button class="date-tab ${currentDate === k ? "active" : ""}" data-date="${k}">${formatDateLabel(k)} (${counts[k]}R)</button>`
+      ).join("");
+
+      if (keys.length >= 2) {
+        html += `<button class="date-tab ${currentDate === "ALL" ? "active" : ""}" data-date="ALL">全日程 (${racesData.length}R)</button>`;
+      }
+
+      wrap.innerHTML = html;
+      wrap.querySelectorAll("[data-date]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentDate = btn.dataset.date;
+          renderDateTabs();
+          renderVenueTabs();
+          updateKPIs();
+          renderRaces();
+        });
+      });
+    }
+
     function updateKPIs() {
-      let todayStake = 0, todayRet = 0, todayBuy = 0, todayHits = 0;
-      racesData.forEach((race) => {
+      let scopeStake = 0, scopeRet = 0, scopeBuy = 0, scopeHits = 0;
+      getDateFilteredRaces().forEach((race) => {
         const res = loadedResults[race.race_id];
         const ev = evaluateRace(race, res);
         if (race.action === "BUY") {
-          todayStake += race.stake_amount;
-          todayBuy += 1;
-          if (ev.hit) { todayRet += ev.returnYen; todayHits += 1; }
+          scopeStake += race.stake_amount;
+          scopeBuy += 1;
+          if (ev.hit) { scopeRet += ev.returnYen; scopeHits += 1; }
         }
       });
 
       const cum = reviewData && reviewData.cumulative && reviewData.cumulative.buy_races > 0
         ? reviewData.cumulative
         : {
-            buy_races: todayBuy, hits: todayHits,
-            hit_rate: todayBuy > 0 ? Number(((todayHits / todayBuy) * 100).toFixed(1)) : 0,
-            stake: todayStake, return_yen: todayRet, profit: todayRet - todayStake,
-            roi: todayStake > 0 ? Number(((todayRet / todayStake) * 100).toFixed(1)) : 0,
+            buy_races: scopeBuy, hits: scopeHits,
+            hit_rate: scopeBuy > 0 ? Number(((scopeHits / scopeBuy) * 100).toFixed(1)) : 0,
+            stake: scopeStake, return_yen: scopeRet, profit: scopeRet - scopeStake,
+            roi: scopeStake > 0 ? Number(((scopeRet / scopeStake) * 100).toFixed(1)) : 0,
           };
 
       document.getElementById("kpi-stake-ret").textContent = `¥${cum.stake.toLocaleString()} / ¥${cum.return_yen.toLocaleString()}`;
@@ -420,16 +540,23 @@
       document.getElementById("kpi-hit-cnt").textContent = `${cum.hits} / ${cum.buy_races}戦（通算）`;
       document.getElementById("kpi-roi").textContent = `${Number(cum.roi).toFixed(1)}%`;
 
-      const todayRoi = todayStake > 0 ? ((todayRet / todayStake) * 100).toFixed(1) : "0.0";
-      document.getElementById("kpi-today-mini").textContent = `本日: ${todayHits}/${todayBuy}的中 (${todayRoi}%)`;
+      const scopeRoi = scopeStake > 0 ? ((scopeRet / scopeStake) * 100).toFixed(1) : "0.0";
+      const scopeLabel = currentDate === "ALL" ? "表示中" : formatDateLabel(currentDate);
+      document.getElementById("kpi-today-mini").textContent = `${scopeLabel}: ${scopeHits}/${scopeBuy}的中 (${scopeRoi}%)`;
       document.getElementById("kpi-learn-cnt").textContent = `学習済: ${reviewData?.learning_state?.learned_races_count || 0}戦`;
     }
 
     function renderVenueTabs() {
       const wrap = document.getElementById("venue-tabs");
+      const scopedRaces = getDateFilteredRaces();
       const counts = {};
-      racesData.forEach((r) => { counts[r.venue] = (counts[r.venue] || 0) + 1; });
-      let html = `<button class="venue-tab ${currentVenue === "ALL" ? "active" : ""}" data-venue="ALL">全会場 (${racesData.length}R)</button>`;
+      scopedRaces.forEach((r) => { counts[r.venue] = (counts[r.venue] || 0) + 1; });
+
+      if (currentVenue !== "ALL" && !counts[currentVenue]) {
+        currentVenue = "ALL";
+      }
+
+      let html = `<button class="venue-tab ${currentVenue === "ALL" ? "active" : ""}" data-venue="ALL">全会場 (${scopedRaces.length}R)</button>`;
       Object.keys(counts).forEach((v) => {
         html += `<button class="venue-tab ${currentVenue === v ? "active" : ""}" data-venue="${v}">${v} (${counts[v]}R)</button>`;
       });
@@ -456,7 +583,7 @@
       const grid = document.getElementById("race-grid");
       grid.innerHTML = "";
 
-      racesData.forEach((race) => {
+      getDateFilteredRaces().forEach((race) => {
         if (currentVenue !== "ALL" && race.venue !== currentVenue) return;
         const res = loadedResults[race.race_id];
         const ev = evaluateRace(race, res);
@@ -532,13 +659,16 @@
           ? `<div class="video-note-box">🎬 映像学習ピックアップ：${race.video_notes.join(" ／ ")}</div>`
           : "";
         const gapTxt = race.gap_5_6 !== undefined ? ` ／ 5-6位確率差 ${race.gap_5_6}%` : "";
+        const dateBadge = /^\d{8}$/.test(race.race_date || "")
+          ? `<span class="race-date-pill">${formatDateLabel(race.race_date)}</span>`
+          : "";
 
         const card = document.createElement("article");
         card.className = `race-card ${ev.hit ? "is-hit" : ""}`;
         card.innerHTML = `
           <div class="race-header">
             <div>
-              <h2 class="race-title">${race.start_time} ${race.venue}${race.race_no}R ${race.race_name}</h2>
+              <h2 class="race-title">${dateBadge}${race.start_time} ${race.venue}${race.race_no}R ${race.race_name}</h2>
               <div class="race-meta">${race.condition} ／ 信頼度 <strong>${race.confidence}点</strong>${gapTxt}</div>
               ${skipHtml}
             </div>
@@ -654,7 +784,7 @@
         }).join(" / ");
         return `WIN${leg.leg_no} [${leg.venue}${leg.race_no}R ${leg.race_name}](${leg.rank}): ${selStr}`;
       });
-      return `【ジェミ予想2 WIN5専用 Ver.3.0 1,000回試走】計${combos}点（予算 ¥${(combos * 100).toLocaleString()}）\n` + lines.join("\n");
+      return `【ジェミ予想2 WIN5専用 Ver.3.1 1,000回試走】計${combos}点（予算 ¥${(combos * 100).toLocaleString()}）\n` + lines.join("\n");
     }
 
     function buildChatPromptText() {
@@ -665,7 +795,7 @@
         ).join("\n");
         return `■ WIN${leg.leg_no}: ${leg.start_time} ${leg.venue}${leg.race_no}R ${leg.race_name}（${leg.condition} / ${leg.pace_label} / 信頼度${leg.confidence}点 ${leg.rank}）\n${top5}`;
       });
-      return `【ジェミ予想2 WIN5専用 Ver.3.0 最終検証依頼】\n以下の1,000回シミュレーション（重複ゼロ設計＋映像学習反映）の結果を基準に、最終買い目を検証してください。\n\n` + blocks.join("\n\n");
+      return `【ジェミ予想2 WIN5専用 Ver.3.1 最終検証依頼】\n以下の1,000回シミュレーション（重複ゼロ設計＋映像学習反映）の結果を基準に、最終買い目を検証してください。\n\n` + blocks.join("\n\n");
     }
 
     function renderWin5() {
@@ -698,7 +828,8 @@
       else if (hitCnt === legs.length && loadedCnt === legs.length) { hitsEl.textContent = `WIN5的中! (${hitCnt}/${legs.length})`; hitsEl.className = "kpi-val pos"; }
       else { hitsEl.textContent = `${hitCnt}/${loadedCnt} 突破`; hitsEl.className = `kpi-val ${hitCnt === loadedCnt ? "pos" : "neg"}`; }
 
-      document.getElementById("w5-source-badge").textContent = `${win5Data.source_label}（更新: ${win5Data.updated_at}）`;
+      const w5DateTxt = /^\d{8}$/.test(win5Data.target_date || "") ? `${formatDateLabel(win5Data.target_date)} ` : "";
+      document.getElementById("w5-source-badge").textContent = `${w5DateTxt}${win5Data.source_label}（更新: ${win5Data.updated_at}）`;
       document.getElementById("w5-ticket-line").textContent = buildW5SummaryText();
 
       grid.innerHTML = "";
@@ -894,7 +1025,7 @@
         document.getElementById("view-review").classList.toggle("active", activeTab === "review");
         document.getElementById("kpi-normal").style.display = activeTab === "win5" ? "none" : "flex";
         document.getElementById("kpi-win5").style.display = activeTab === "win5" ? "flex" : "none";
-        document.getElementById("brand-badge").textContent = activeTab === "win5" ? "WIN5 SIM1000" : (activeTab === "review" ? "AI LEARNING" : "SIM1000 V3.0");
+        document.getElementById("brand-badge").textContent = activeTab === "win5" ? "WIN5 SIM1000" : (activeTab === "review" ? "AI LEARNING" : "SIM1000 V3.1");
       });
     });
 
@@ -958,7 +1089,13 @@
       }
       if (revResp.status === "fulfilled" && revResp.value.ok) reviewData = await revResp.value.json();
 
-      renderVenueTabs(); updateKPIs(); renderRaces(); renderWin5(); renderReview();
+      currentDate = pickInitialDate();
+      renderDateTabs();
+      renderVenueTabs();
+      updateKPIs();
+      renderRaces();
+      renderWin5();
+      renderReview();
     }
 
     init();
