@@ -117,10 +117,8 @@ def evaluate_win5_race(
     now_jst: datetime.datetime,
 ) -> Dict[str, Any]:
     """
-    WIN5専用 重複ゼロ設計：
-    ① 1着勝ち切り基礎地力（能力・勝切再現性・物理・映像学習1回）
-    ② 1,000回モンテカルロ試走（展開・枠順・紛れを一元計算）
-    ③ 「1着確率（sim_win_rate）」の降順で選出・頭数傾斜配分を決定
+    WIN5専用 Ver.3.1（重複ゼロ＋キャリブレーション済み1,000回試走）
+    ・標準偏差 5.8（16頭以上・ハンデ戦は 6.2）で現実的な1着確率を算出
     """
     first = rows[0]
     venue = (first.get("venue") or "").strip()
@@ -158,11 +156,9 @@ def evaluate_win5_race(
         early_1111 = safe_int(r.get("early_1111_count"), 0)
         dist_untested = safe_bool(r.get("distance_untested"))
 
-        # 1着ピーク能力
         ability_win = ability_raw * params["w_ability"] + (0.8 if ability_raw >= 35.0 else 0.0)
         ability_win = round(max(20.0, min(40.0, ability_win)), 1)
 
-        # 勝ち切り再現性
         win_repro = (stability_raw * 0.90 + (ability_raw - 31.0) * 0.35) * params["w_stability"]
         if early_1111 >= 1 and escapers <= 2:
             win_repro += 1.0
@@ -172,7 +168,6 @@ def evaluate_win5_race(
             win_repro += 0.5
         win_repro = round(max(10.0, min(25.0, win_repro)), 1)
 
-        # 馬単体の物理条件（枠は試走に分離）
         phys_base = 15.5 + (0.0 if dist_untested else 1.8) - (params["untested_penalty"] if dist_untested else 0.0)
         if weight <= 54.0:
             phys_base += 0.5
@@ -180,7 +175,6 @@ def evaluate_win5_race(
             phys_base -= 0.4
         physics_win = round(max(10.0, min(20.0, phys_base * params["w_physics"])), 1)
 
-        # 映像学習ボーナス（1回のみ加算）
         feat = horse_features.get(norm_horse_name(name), {})
         video_bonus, video_memo = calc_video_qualitative_bonus(feat, now_jst)
 
@@ -211,11 +205,12 @@ def evaluate_win5_race(
             "tags": tags,
         })
 
-    # 1,000回モンテカルロ試走（1着確率算出）
+    # 1,000回モンテカルロ試走（現実水準の標準偏差 5.8 / 6.2）
     n_trials = 1000
     rng = random.Random(safe_int(race_id[-6:], 42) + 5555)
     closer_bias, straight_type, frame_bias = get_course_sim_profile(venue, surface, distance)
     style_axis = params["turf_style_bias"] if surface == "turf" else params["dirt_style_bias"]
+    noise_sigma = 6.2 if (field_size >= 16 or is_handicap) else 5.8
     pace_mean = max(-1.4, min(1.4, (escapers - 1) * 0.55 + (fronts / max(1, len(evaluated_horses)) - 0.28) * 1.8))
 
     win_counts = {h["number"]: 0 for h in evaluated_horses}
@@ -236,27 +231,27 @@ def evaluate_win5_race(
             style = h["style"]
             gate = h["gate"]
             if style in ("逃", "逃げ"):
-                s_eff = -pace_idx * 0.85 - closer_bias * 0.35 + style_axis
+                s_eff = -pace_idx * 0.95 - closer_bias * 0.40 + style_axis
             elif style in ("先", "先行"):
-                s_eff = -pace_idx * 0.30 - closer_bias * 0.15 + style_axis * 0.7
+                s_eff = -pace_idx * 0.35 - closer_bias * 0.20 + style_axis * 0.7
             elif style in ("差", "差し"):
-                s_eff = pace_idx * 0.60 + closer_bias * 0.45 - style_axis * 0.7
+                s_eff = pace_idx * 0.65 + closer_bias * 0.50 - style_axis * 0.7
             else:
-                s_eff = pace_idx * 0.80 + closer_bias * 0.60 - style_axis
+                s_eff = pace_idx * 0.85 + closer_bias * 0.65 - style_axis
 
             g_eff = 0.0
             if surface == "turf":
                 if gate <= 3:
-                    g_eff += frame_bias * 0.55 + params["turf_inner_bias"]
+                    g_eff += frame_bias * 0.65 + params["turf_inner_bias"]
                 elif gate >= 7 and field_size >= 15:
-                    g_eff -= frame_bias * 0.60
+                    g_eff -= frame_bias * 0.70
             else:
                 if gate >= 6:
-                    g_eff += abs(frame_bias) * 0.55 + params["dirt_outer_bias"]
+                    g_eff += abs(frame_bias) * 0.65 + params["dirt_outer_bias"]
                 elif gate <= 2 and style not in ("逃", "逃げ"):
-                    g_eff -= abs(frame_bias) * 0.50
+                    g_eff -= abs(frame_bias) * 0.60
 
-            perf = h["win_base_power"] + s_eff + g_eff + rng.gauss(0.0, 3.6)
+            perf = h["win_base_power"] + s_eff + g_eff + rng.gauss(0.0, noise_sigma)
             trial_scores.append((perf, h["number"]))
 
         trial_scores.sort(key=lambda x: x[0], reverse=True)
@@ -272,7 +267,6 @@ def evaluate_win5_race(
         h["scores"]["sim_win_rate"] = w_rate
         h["scores"]["sim_place_rate"] = p_rate
 
-    # 1着確率の降順でソート（重複加算なし）
     evaluated_horses.sort(
         key=lambda h: (h["sim_win_rate"], h["sim_place_rate"], h["win_base_power"], -h["number"]),
         reverse=True,
@@ -283,13 +277,18 @@ def evaluate_win5_race(
     dom_pace = max(pace_counts, key=pace_counts.get)
     pace_label = {"high": "ハイペース想定", "average": "平均ペース想定", "slow": "スローペース想定"}[dom_pace]
 
-    # 1着確率の集中度・1-2位差からWIN5信頼度を算出
+    # キャリブレーション済みWIN5信頼度算出
     top1_w = evaluated_horses[0]["sim_win_rate"]
     top2_w = evaluated_horses[1]["sim_win_rate"] if len(evaluated_horses) > 1 else 0.0
     top3_w_sum = sum(h["sim_win_rate"] for h in evaluated_horses[:3])
     gap_1_2 = round(max(0.0, top1_w - top2_w), 1)
 
-    confidence = 68.0 + top1_w * 0.55 + gap_1_2 * 0.70 + (top3_w_sum - 40.0) * 0.15
+    confidence = (
+        65.0
+        + top1_w * 0.58
+        + min(9.0, gap_1_2 * 0.75)
+        + max(-5.0, min(7.0, (top3_w_sum - 48.0) * 0.22))
+    )
     filter_notes: List[str] = []
     if is_handicap:
         confidence -= 4.5
@@ -303,11 +302,11 @@ def evaluate_win5_race(
     if going in ("重", "不良"):
         confidence -= 2.5
         filter_notes.append(f"道悪{going}(-2.5)")
-    if gap_1_2 < 3.0:
+    if gap_1_2 < 2.5:
         confidence -= 3.0
         filter_notes.append(f"1着率僅差({gap_1_2}%)")
 
-    confidence = round(max(55.0, min(96.0, confidence)), 1)
+    confidence = round(max(55.0, min(95.0, confidence)), 1)
 
     if confidence >= 88.0 and top1_w >= 26.0 and gap_1_2 >= 6.0:
         rank = "S"
@@ -468,7 +467,7 @@ def main() -> None:
         total_combos *= max(1, c)
 
     payload = {
-        "version": "WIN5専用 Ver.3.0 Sim1000 + Video",
+        "version": "WIN5専用 Ver.3.1 Calibrated Sim1000",
         "updated_at": now_jst.strftime("%Y-%m-%d %H:%M:%S JST"),
         "target_date": date_str,
         "is_official_win5": is_official,
@@ -482,7 +481,7 @@ def main() -> None:
     out_path = base / "docs" / "win5.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"[WIN5 OK] {source_label} / 1,000回試走 / AI推奨 {payload['ai_total_combos']}点")
+    print(f"[WIN5 OK] Ver.3.1 {source_label} / 標準偏差5.8-6.2 / AI推奨 {payload['ai_total_combos']}点")
 
 
 if __name__ == "__main__":
