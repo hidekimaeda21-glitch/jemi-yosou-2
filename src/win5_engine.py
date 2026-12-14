@@ -110,10 +110,11 @@ def load_races_from_csv(csv_path: Path) -> Dict[str, List[Dict[str, Any]]]:
 
 
 def resolve_target_date(base: Path, now_jst: datetime.datetime) -> str:
-    """手動指定 > fetch_shutuba.py が確定させた開催日(active_date.txt) > 当日"""
-    env_date = os.environ.get("TARGET_DATE", "").strip()
-    if re.fullmatch(r"\d{8}", env_date):
-        return env_date
+    env_raw = os.environ.get("TARGET_DATE", "").strip()
+    if env_raw:
+        dates = [d.strip() for d in env_raw.split(",") if re.fullmatch(r"\d{8}", d.strip())]
+        if dates:
+            return sorted(dates)[-1]
     active_file = base / "data" / "active_date.txt"
     if active_file.exists():
         txt = active_file.read_text(encoding="utf-8").strip()
@@ -130,6 +131,8 @@ def evaluate_win5_race(
     now_jst: datetime.datetime,
 ) -> Dict[str, Any]:
     first = rows[0]
+    raw_date = (first.get("race_date") or "").strip()
+    race_date = raw_date if re.fullmatch(r"\d{8}", raw_date) else ""
     venue = (first.get("venue") or "").strip()
     race_no = safe_int(first.get("race_no"), 10)
     race_name = (first.get("race_name") or f"{race_no}R").strip()
@@ -333,6 +336,7 @@ def evaluate_win5_race(
         strategy_hint = "広め3〜4頭警戒（波乱含み）"
 
     return {
+        "race_date": race_date,
         "race_id": race_id,
         "venue": venue,
         "race_no": race_no,
@@ -408,37 +412,49 @@ def build_presets(legs: List[Dict[str, Any]], ai_counts: List[int]) -> Dict[str,
 def select_win5_races(
     evaluated_map: Dict[str, Dict[str, Any]],
     target_date_str: str,
-) -> Tuple[List[Dict[str, Any]], bool, str]:
+) -> Tuple[List[Dict[str, Any]], bool, str, str]:
+    """土日複数日が同時格納されていても、WIN5対象日の5レースだけを正確に抽出"""
     all_races = list(evaluated_map.values())
     if not all_races:
-        return [], False, "対象レースなし"
+        return [], False, "対象レースなし", target_date_str
 
+    # 1. netkeiba公式WIN5対象race_id照合（race_id完全一致のため土日混在でも確実）
     for w5_ids in fetch_netkeiba_win5_sets():
         matched = [evaluated_map[rid] for rid in w5_ids if rid in evaluated_map]
         if len(matched) == 5:
             matched.sort(key=lambda r: (r["start_time"], r["race_no"]))
-            return matched, True, "netkeiba公式WIN5対象5レース"
+            resolved_d = matched[0].get("race_date") or target_date_str
+            return matched, True, "netkeiba公式WIN5対象5レース", resolved_d
 
-    vr_map = {(r["venue"], r["race_no"]): r for r in all_races}
+    # 2. JRA公式スケジュール照合（格納済み日付のうち最新側からチェックし土日衝突を回避）
     jra_sched = fetch_jra_win5_schedule()
-    if re.fullmatch(r"\d{8}", target_date_str):
-        md = (int(target_date_str[4:6]), int(target_date_str[6:8]))
-        if md in jra_sched:
-            matched = [vr_map[k] for k in jra_sched[md] if k in vr_map]
-            if len(matched) == 5:
-                matched.sort(key=lambda r: (r["start_time"], r["race_no"]))
-                return matched, True, "JRA公式WIN5対象5レース"
+    unique_dates = sorted({r["race_date"] for r in all_races if r.get("race_date")}, reverse=True)
+    check_dates = unique_dates if unique_dates else ([target_date_str] if re.fullmatch(r"\d{8}", target_date_str) else [])
 
-    priority = [r for r in all_races if r["race_no"] in (9, 10, 11)]
+    for d_str in check_dates:
+        md = (int(d_str[4:6]), int(d_str[6:8]))
+        if md not in jra_sched:
+            continue
+        day_races = [r for r in all_races if (not r.get("race_date")) or r["race_date"] == d_str]
+        vr_map = {(r["venue"], r["race_no"]): r for r in day_races}
+        matched = [vr_map[k] for k in jra_sched[md] if k in vr_map]
+        if len(matched) == 5:
+            matched.sort(key=lambda r: (r["start_time"], r["race_no"]))
+            return matched, True, "JRA公式WIN5対象5レース", d_str
+
+    # 3. 代替抽出：最新開催日のレースのみに絞って5戦抽出（土日混在を防止）
+    fallback_date = unique_dates[0] if unique_dates else target_date_str
+    day_races = [r for r in all_races if (not unique_dates) or r.get("race_date") == fallback_date]
+    priority = [r for r in day_races if r["race_no"] in (9, 10, 11)]
     priority.sort(key=lambda r: (r["start_time"], r["race_no"]))
     if len(priority) >= 5:
         selected = priority[-5:]
     else:
-        others = [r for r in all_races if r not in priority]
+        others = [r for r in day_races if r not in priority]
         others.sort(key=lambda r: (r["start_time"], r["race_no"]))
         selected = (priority + others)[:5]
         selected.sort(key=lambda r: (r["start_time"], r["race_no"]))
-    return selected, False, "主要5レース自動抽出（公式一覧未取得時の代替）"
+    return selected, False, "主要5レース自動抽出（公式一覧未取得時の代替）", fallback_date
 
 
 def main() -> None:
@@ -456,7 +472,7 @@ def main() -> None:
         if rows
     }
 
-    selected_legs, is_official, source_label = select_win5_races(evaluated_map, date_str)
+    selected_legs, is_official, source_label, resolved_date = select_win5_races(evaluated_map, date_str)
     ai_counts = optimize_pick_counts(selected_legs, min_combos=24, max_combos=64) if selected_legs else []
     presets = build_presets(selected_legs, ai_counts) if selected_legs else {}
 
@@ -474,7 +490,7 @@ def main() -> None:
     payload = {
         "version": "WIN5専用 Ver.3.1 Calibrated Sim1000",
         "updated_at": now_jst.strftime("%Y-%m-%d %H:%M:%S JST"),
-        "target_date": date_str,
+        "target_date": resolved_date,
         "is_official_win5": is_official,
         "source_label": source_label,
         "ai_total_combos": total_combos if legs_out else 0,
@@ -486,7 +502,7 @@ def main() -> None:
     out_path = base / "docs" / "win5.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"[WIN5 OK] 対象日:{date_str} / {source_label} / AI推奨 {payload['ai_total_combos']}点")
+    print(f"[WIN5 OK] 対象日:{resolved_date} / {source_label} / AI推奨 {payload['ai_total_combos']}点")
 
 
 if __name__ == "__main__":
