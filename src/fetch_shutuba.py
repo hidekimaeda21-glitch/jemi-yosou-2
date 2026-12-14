@@ -4,7 +4,7 @@ import os
 import re
 import time
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple
 
 import requests
 from bs4 import BeautifulSoup
@@ -70,20 +70,45 @@ def fetch_html(url: str, default_enc: str = "euc_jp", retries: int = 3) -> str:
     return ""
 
 
-def get_target_race_ids(target_file: Path, date_str: str) -> List[str]:
-    if target_file.exists():
-        manual_ids = []
-        for line in target_file.read_text(encoding="utf-8-sig").splitlines():
-            clean = line.split("#")[0].strip()
-            if re.fullmatch(r"\d{12}", clean):
-                manual_ids.append(clean)
-        if manual_ids:
-            return manual_ids
+def fetch_official_kaisai_dates(cand_dates: List[str]) -> Set[str]:
+    """netkeiba公式カレンダーからJRA開催日一覧を取得し、非開催日の誤取得を防止"""
+    official_dates: Set[str] = set()
+    ym_pairs = sorted({(int(d[:4]), int(d[4:6])) for d in cand_dates if re.fullmatch(r"\d{8}", d)})
 
+    for y, m in ym_pairs:
+        cal_url = f"https://race.netkeiba.com/top/calendar.html?year={y}&month={m}"
+        html = fetch_html(cal_url, default_enc="euc_jp", retries=2)
+        if html:
+            for fd in re.findall(r"kaisai_date=(\d{8})", html):
+                official_dates.add(fd)
+
+    if not official_dates:
+        for d in cand_dates:
+            if not re.fullmatch(r"\d{8}", d):
+                continue
+            y, mm, dd = d[:4], d[4:6], d[6:8]
+            jra_day_url = f"https://www.jra.go.jp/keiba/calendar{y}/{y}/{mm}/{mm}{dd}.html"
+            html = fetch_html(jra_day_url, default_enc="cp932", retries=1)
+            if html and ("競馬番組" in html or "レース" in html):
+                official_dates.add(d)
+
+    return official_dates
+
+
+def build_candidate_dates(now_jst: datetime.datetime) -> List[str]:
+    """
+    17:30未満：当日開催を最優先し、非開催日なら翌日・翌々日の枠順確定分を探索
+    17:30以降：当日レース終了後とみなし、翌日・翌々日の枠順確定分へ自動切替
+    """
+    is_after_races = (now_jst.hour > 17) or (now_jst.hour == 17 and now_jst.minute >= 30)
+    offsets = [1, 2] if is_after_races else [0, 1, 2]
+    return [(now_jst + datetime.timedelta(days=off)).strftime("%Y%m%d") for off in offsets]
+
+
+def fetch_race_ids_for_date(date_str: str) -> List[str]:
     list_url = f"https://race.netkeiba.com/top/race_list_sub.html?kaisai_date={date_str}"
     html = fetch_html(list_url, default_enc="utf-8")
     if not html:
-        print(f"[WARN] {date_str}: レース一覧を取得できませんでした。")
         return []
 
     r_ids = re.findall(r"race_id=(\d{12})", html)
@@ -95,8 +120,18 @@ def get_target_race_ids(target_file: Path, date_str: str) -> List[str]:
         if venue_code in VENUE_MAP and race_no in TARGET_RACE_NUMBERS and rid not in seen:
             seen.add(rid)
             found_ids.append(rid)
-
     return found_ids
+
+
+def load_manual_race_ids(target_file: Path) -> List[str]:
+    if not target_file.exists():
+        return []
+    manual_ids: List[str] = []
+    for line in target_file.read_text(encoding="utf-8-sig").splitlines():
+        clean = line.split("#")[0].strip()
+        if re.fullmatch(r"\d{12}", clean):
+            manual_ids.append(clean)
+    return manual_ids
 
 
 def _extract_sex_age(tr_el: Any) -> str:
@@ -570,21 +605,12 @@ def sync_results_input_csv(results_csv: Path, race_ids: List[str]) -> None:
         writer.writerows(updated_rows)
 
 
-def main() -> None:
-    base = Path(__file__).resolve().parent.parent
-    now_jst = datetime.datetime.now(JST)
-
-    date_str = os.environ.get("TARGET_DATE", "").strip()
-    if not re.fullmatch(r"\d{8}", date_str):
-        date_str = now_jst.strftime("%Y%m%d")
-
+def scrape_date_batch(
+    date_str: str,
+    race_ids: List[str],
+    require_majority: bool = True,
+) -> Tuple[List[Dict[str, Any]], List[str]]:
     race_date = datetime.datetime.strptime(date_str, "%Y%m%d")
-    race_ids = get_target_race_ids(base / "data" / "target_races.txt", date_str)
-
-    if not race_ids:
-        print(f"[INFO] {date_str}: 対象レースが見つからないため既存CSVを保持します。")
-        return
-
     all_records: List[Dict[str, Any]] = []
     fetched_race_ids: List[str] = []
 
@@ -593,15 +619,22 @@ def main() -> None:
         if recs:
             all_records.extend(recs)
             fetched_race_ids.append(rid)
-            print(f"[OK] {rid}: {len(recs)}頭を取得 ({detail})")
+            print(f"[OK] {date_str} {rid}: {len(recs)}頭を取得 ({detail})")
         else:
-            print(f"[SKIP] {rid}: 取得スキップ ({detail})")
-        time.sleep(0.5)
+            print(f"[SKIP] {date_str} {rid}: 取得スキップ ({detail})")
+        time.sleep(0.45)
 
-    if not all_records:
-        print("[INFO] 有効な出馬表が0件のため既存CSVを保持します。")
-        return
+    # G1単体の先行枠順発表で中途半端に切り替わるのを防止（半数以上かつ最低4レース確定で採用）
+    if require_majority and race_ids:
+        min_required = min(len(race_ids), max(4, (len(race_ids) + 1) // 2))
+        if len(fetched_race_ids) < min_required:
+            print(f"[WAIT] {date_str}: 確定レース {len(fetched_race_ids)}/{len(race_ids)}件（基準{min_required}件未満のため枠順確定待ち）")
+            return [], []
 
+    return all_records, fetched_race_ids
+
+
+def write_outputs(base: Path, active_date: str, all_records: List[Dict[str, Any]], fetched_race_ids: List[str]) -> None:
     races_csv = base / "data" / "races_input.csv"
     fieldnames = list(all_records[0].keys())
     with races_csv.open("w", encoding="utf-8-sig", newline="") as f:
@@ -610,7 +643,63 @@ def main() -> None:
         writer.writerows(all_records)
 
     sync_results_input_csv(base / "data" / "results_input.csv", fetched_race_ids)
-    print(f"[DONE] 合計 {len(fetched_race_ids)}レース / {len(all_records)}頭を出力しました。")
+
+    active_date_file = base / "data" / "active_date.txt"
+    active_date_file.write_text(f"{active_date}\n", encoding="utf-8")
+    print(f"[DONE] 開催日 {active_date}: 合計 {len(fetched_race_ids)}レース / {len(all_records)}頭を出力しました。")
+
+
+def main() -> None:
+    base = Path(__file__).resolve().parent.parent
+    now_jst = datetime.datetime.now(JST)
+
+    # 1. target_races.txt に手動レースID指定がある場合は最優先
+    manual_ids = load_manual_race_ids(base / "data" / "target_races.txt")
+    if manual_ids:
+        env_date = os.environ.get("TARGET_DATE", "").strip()
+        date_str = env_date if re.fullmatch(r"\d{8}", env_date) else now_jst.strftime("%Y%m%d")
+        recs, fids = scrape_date_batch(date_str, manual_ids, require_majority=False)
+        if recs:
+            write_outputs(base, date_str, recs, fids)
+        else:
+            print("[INFO] 手動指定レースの有効な出馬表が0件のため既存CSVを保持します。")
+        return
+
+    # 2. ワークフロー入力で TARGET_DATE が手動指定された場合はその日のみ取得
+    env_date = os.environ.get("TARGET_DATE", "").strip()
+    if re.fullmatch(r"\d{8}", env_date):
+        rids = fetch_race_ids_for_date(env_date)
+        if not rids:
+            print(f"[INFO] 指定日 {env_date}: 対象レースなしのため既存CSVを保持します。")
+            return
+        recs, fids = scrape_date_batch(env_date, rids, require_majority=False)
+        if recs:
+            write_outputs(base, env_date, recs, fids)
+        else:
+            print(f"[INFO] 指定日 {env_date}: 枠順未確定のため既存CSVを保持します。")
+        return
+
+    # 3. 自動実行：公式開催日の中から「枠順が確定している直近の開催日」を自動選択
+    cand_dates = build_candidate_dates(now_jst)
+    official_dates = fetch_official_kaisai_dates(cand_dates)
+    print(f"[CHECK] 候補日 {cand_dates} / 公式開催日 {sorted(official_dates)}")
+
+    for d_str in cand_dates:
+        if official_dates and d_str not in official_dates:
+            print(f"[SKIP] {d_str}: 非開催日のためスキップ")
+            continue
+
+        rids = fetch_race_ids_for_date(d_str)
+        if not rids:
+            print(f"[SKIP] {d_str}: 9R〜12Rの対象レース一覧なし")
+            continue
+
+        recs, fids = scrape_date_batch(d_str, rids, require_majority=True)
+        if recs:
+            write_outputs(base, d_str, recs, fids)
+            return
+
+    print("[INFO] 枠順確定済みの次開催レースがまだないため、既存CSVを保持します。")
 
 
 if __name__ == "__main__":
