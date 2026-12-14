@@ -1,9 +1,9 @@
 {
   "version": "WIN5専用 Ver.3.1 Calibrated Sim1000",
-  "updated_at": "2026-12-14 10:15:54 JST",
+  "updated_at": "2026-12-14 19:30:17 JST",
   "target_date": "20261214",
-  "is_official_win5": true,
-  "source_label": "netkeiba公式WIN5対象5レース",
+  "is_official_win5": false,
+  "source_label": "主要5レース自動抽出（公式一覧未取得時の代替）",
   "ai_total_combos": 32,
   "ai_budget_yen": 3200,
   "presets": {
