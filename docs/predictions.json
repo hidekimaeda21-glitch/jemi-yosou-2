@@ -1,6 +1,6 @@
 {
   "version": "Ver.3.1 Calibrated Sim1000 + Video",
-  "updated_at": "2026-12-16 22:34:02 JST",
+  "updated_at": "2026-12-17 16:45:12 JST",
   "available_dates": [],
   "learning_races_count": 12,
   "video_features_count": 904,
@@ -2637,14 +2637,14 @@
       "condition": "芝1200m / 良 / 11頭",
       "confidence": 95.0,
       "buy_threshold": 84.5,
-      "gap_5_6": 2.5,
+      "gap_5_6": 3.0,
       "sim_trials": 1000,
       "caution_notes": [],
       "skip_reason": "",
       "video_notes": [
         "9番メルトユアハート(◎ / 映像+3.0点): 11/07 福島11R(キビタキS): ドスロー(PCI:95.8)後方届かず・8枠外回りロスも0.4秒差",
         "7番クロナ(○ / 映像+3.0点): 11/14 福島11R(フルーツラインC): 上がり最速(35.5秒)も8着・脚余し・ドスロー(PCI:99.3)後方届かず",
-        "11番ヴェサリウス(☆ / 映像+3.0点): 10/17 新潟11R(北陸S): 上がり2位(33.3秒)も6着・不発・ドスロー(PCI:105.7)後方届かず",
+        "11番ヴェサリウス(☆ / 映像+1.9点): 10/17 新潟11R(北陸S): 上がり2位(33.3秒)も6着・不発・ドスロー(PCI:105.7)後方届かず",
         "2番トールキン(無 / 映像+2.0点): 10/25 新潟11R(ルミエールAD): ドスロー(PCI:103.2)後方届かず"
       ],
       "rank": "S",
@@ -2685,11 +2685,11 @@
             "physics": 17.5,
             "video": 3.0,
             "total": 72.8,
-            "sim_win_rate": 32.4,
-            "sim_place_rate": 70.7
+            "sim_win_rate": 33.5,
+            "sim_place_rate": 72.3
           },
-          "sim_win_rate": 32.4,
-          "sim_place_rate": 70.7,
+          "sim_win_rate": 33.5,
+          "sim_place_rate": 72.3,
           "mark": "◎"
         },
         {
@@ -2713,11 +2713,11 @@
             "physics": 15.2,
             "video": 3.0,
             "total": 73.4,
-            "sim_win_rate": 31.1,
-            "sim_place_rate": 70.5
+            "sim_win_rate": 31.7,
+            "sim_place_rate": 71.3
           },
-          "sim_win_rate": 31.1,
-          "sim_place_rate": 70.5,
+          "sim_win_rate": 31.7,
+          "sim_place_rate": 71.3,
           "mark": "○"
         },
         {
@@ -2741,11 +2741,11 @@
             "physics": 17.5,
             "video": 0.0,
             "total": 70.8,
-            "sim_win_rate": 17.6,
-            "sim_place_rate": 54.1
+            "sim_win_rate": 18.1,
+            "sim_place_rate": 54.9
           },
-          "sim_win_rate": 17.6,
-          "sim_place_rate": 54.1,
+          "sim_win_rate": 18.1,
+          "sim_place_rate": 54.9,
           "mark": "▲"
         },
         {
@@ -2760,20 +2760,20 @@
           "running_style": "差",
           "recent_runs": "6着芝1200 / 13着芝1400 / 8着芝1200",
           "distance_untested": false,
-          "video_bonus": 3.0,
+          "video_bonus": 1.9,
           "video_memo": "10/17 新潟11R(北陸S): 上がり2位(33.3秒)も6着・不発・ドスロー(PCI:105.7)後方届かず",
-          "base_power": 67.7,
+          "base_power": 66.6,
           "scores": {
             "ability": 31.0,
             "stability": 16.2,
             "physics": 17.5,
-            "video": 3.0,
-            "total": 67.7,
-            "sim_win_rate": 7.5,
-            "sim_place_rate": 32.6
+            "video": 1.9,
+            "total": 66.6,
+            "sim_win_rate": 4.6,
+            "sim_place_rate": 26.8
           },
-          "sim_win_rate": 7.5,
-          "sim_place_rate": 32.6,
+          "sim_win_rate": 4.6,
+          "sim_place_rate": 26.8,
           "mark": "☆"
         },
         {
@@ -2797,11 +2797,11 @@
             "physics": 17.5,
             "video": 0.0,
             "total": 65.5,
-            "sim_win_rate": 3.1,
-            "sim_place_rate": 18.8
+            "sim_win_rate": 3.4,
+            "sim_place_rate": 19.6
           },
-          "sim_win_rate": 3.1,
-          "sim_place_rate": 18.8,
+          "sim_win_rate": 3.4,
+          "sim_place_rate": 19.6,
           "mark": "△1"
         },
         {
@@ -2825,11 +2825,11 @@
             "physics": 15.2,
             "video": 0.0,
             "total": 64.4,
-            "sim_win_rate": 2.9,
-            "sim_place_rate": 16.3
+            "sim_win_rate": 3.2,
+            "sim_place_rate": 16.6
           },
-          "sim_win_rate": 2.9,
-          "sim_place_rate": 16.3,
+          "sim_win_rate": 3.2,
+          "sim_place_rate": 16.6,
           "mark": "△2"
         },
         {
@@ -2854,10 +2854,10 @@
             "video": 2.0,
             "total": 64.0,
             "sim_win_rate": 2.5,
-            "sim_place_rate": 15.5
+            "sim_place_rate": 16.2
           },
           "sim_win_rate": 2.5,
-          "sim_place_rate": 15.5,
+          "sim_place_rate": 16.2,
           "mark": ""
         },
         {
@@ -2881,11 +2881,11 @@
             "physics": 17.5,
             "video": 0.0,
             "total": 64.5,
-            "sim_win_rate": 2.6,
-            "sim_place_rate": 15.0
+            "sim_win_rate": 2.7,
+            "sim_place_rate": 15.5
           },
-          "sim_win_rate": 2.6,
-          "sim_place_rate": 15.0,
+          "sim_win_rate": 2.7,
+          "sim_place_rate": 15.5,
           "mark": ""
         },
         {
@@ -2910,10 +2910,10 @@
             "video": 0.0,
             "total": 58.0,
             "sim_win_rate": 0.2,
-            "sim_place_rate": 3.5
+            "sim_place_rate": 3.7
           },
           "sim_win_rate": 0.2,
-          "sim_place_rate": 3.5,
+          "sim_place_rate": 3.7,
           "mark": ""
         },
         {
@@ -2966,10 +2966,10 @@
             "video": 0.0,
             "total": 56.2,
             "sim_win_rate": 0.0,
-            "sim_place_rate": 1.3
+            "sim_place_rate": 1.4
           },
           "sim_win_rate": 0.0,
-          "sim_place_rate": 1.3,
+          "sim_place_rate": 1.4,
           "mark": ""
         }
       ]

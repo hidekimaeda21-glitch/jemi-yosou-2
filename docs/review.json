@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16 22:34:04 JST",
+  "updated_at": "2026-12-17 16:45:15 JST",
   "cumulative": {
     "buy_races": 12,
     "hits": 2,
@@ -420,7 +420,7 @@
           "number": 4,
           "name": "コスモアディラート",
           "pred_rank": 9,
-          "sim_place_rate": 3.5,
+          "sim_place_rate": 3.7,
           "style": "逃",
           "gate": 4
         }

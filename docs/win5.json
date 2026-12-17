@@ -1,7 +1,7 @@
 {
   "version": "WIN5専用 Ver.3.1 Calibrated Sim1000",
-  "updated_at": "2026-12-16 22:34:02 JST",
-  "target_date": "20261216",
+  "updated_at": "2026-12-17 16:45:13 JST",
+  "target_date": "20261217",
   "is_official_win5": false,
   "source_label": "主要5レース自動抽出（公式一覧未取得時の代替）",
   "ai_total_combos": 32,
@@ -761,7 +761,7 @@
       "pace_label": "平均ペース想定",
       "confidence": 95.0,
       "rank": "S",
-      "gap_1_2": 12.4,
+      "gap_1_2": 12.7,
       "base_picks": 1,
       "strategy_hint": "1点突破候補（1着確率突出）",
       "filter_notes": [],
@@ -781,14 +781,14 @@
             "physics": 15.2,
             "video": 3.0,
             "total": 74.1,
-            "sim_win_rate": 41.1,
-            "sim_place_rate": 80.9
+            "sim_win_rate": 41.7,
+            "sim_place_rate": 81.6
           },
           "tags": [
             "映像:11/14 福島11R(フルーツラインC): 上がり最速(35.5秒)も8着・脚余し・ドスロー(PCI:99.3)後方届かず"
           ],
-          "sim_win_rate": 41.1,
-          "sim_place_rate": 80.9,
+          "sim_win_rate": 41.7,
+          "sim_place_rate": 81.6,
           "mark": "◎"
         },
         {
@@ -806,14 +806,14 @@
             "physics": 17.5,
             "video": 3.0,
             "total": 71.7,
-            "sim_win_rate": 28.7,
-            "sim_place_rate": 72.4
+            "sim_win_rate": 29.0,
+            "sim_place_rate": 73.1
           },
           "tags": [
             "映像:11/07 福島11R(キビタキS): ドスロー(PCI:95.8)後方届かず・8枠外回りロスも0.4秒差"
           ],
-          "sim_win_rate": 28.7,
-          "sim_place_rate": 72.4,
+          "sim_win_rate": 29.0,
+          "sim_place_rate": 73.1,
           "mark": "○"
         },
         {
@@ -831,12 +831,12 @@
             "physics": 17.5,
             "video": 0.0,
             "total": 70.0,
-            "sim_win_rate": 16.7,
-            "sim_place_rate": 55.6
+            "sim_win_rate": 17.1,
+            "sim_place_rate": 56.5
           },
           "tags": [],
-          "sim_win_rate": 16.7,
-          "sim_place_rate": 55.6,
+          "sim_win_rate": 17.1,
+          "sim_place_rate": 56.5,
           "mark": "▲"
         },
         {
@@ -845,23 +845,23 @@
           "name": "ヴェサリウス",
           "jockey": "菊沢",
           "style": "差",
-          "video_bonus": 3.0,
+          "video_bonus": 1.9,
           "video_memo": "10/17 新潟11R(北陸S): 上がり2位(33.3秒)も6着・不発・ドスロー(PCI:105.7)後方届かず",
-          "win_base_power": 66.2,
+          "win_base_power": 65.1,
           "scores": {
             "ability": 31.0,
             "win_repro": 14.7,
             "physics": 17.5,
-            "video": 3.0,
-            "total": 66.2,
-            "sim_win_rate": 5.5,
-            "sim_place_rate": 29.6
+            "video": 1.9,
+            "total": 65.1,
+            "sim_win_rate": 4.1,
+            "sim_place_rate": 25.0
           },
           "tags": [
             "映像:10/17 新潟11R(北陸S): 上がり2位(33.3秒)も6着・不発・ドスロー(PCI:105.7)後方届かず"
           ],
-          "sim_win_rate": 5.5,
-          "sim_place_rate": 29.6,
+          "sim_win_rate": 4.1,
+          "sim_place_rate": 25.0,
           "mark": "☆"
         },
         {
@@ -880,11 +880,11 @@
             "video": 0.0,
             "total": 64.1,
             "sim_win_rate": 2.6,
-            "sim_place_rate": 17.5
+            "sim_place_rate": 17.8
           },
           "tags": [],
           "sim_win_rate": 2.6,
-          "sim_place_rate": 17.5,
+          "sim_place_rate": 17.8,
           "mark": "△"
         },
         {
@@ -902,12 +902,12 @@
             "physics": 17.5,
             "video": 0.0,
             "total": 62.8,
-            "sim_win_rate": 2.1,
-            "sim_place_rate": 14.2
+            "sim_win_rate": 2.2,
+            "sim_place_rate": 15.2
           },
           "tags": [],
-          "sim_win_rate": 2.1,
-          "sim_place_rate": 14.2,
+          "sim_win_rate": 2.2,
+          "sim_place_rate": 15.2,
           "mark": ""
         },
         {
@@ -926,13 +926,13 @@
             "video": 2.0,
             "total": 62.0,
             "sim_win_rate": 1.6,
-            "sim_place_rate": 12.5
+            "sim_place_rate": 12.9
           },
           "tags": [
             "映像:10/25 新潟11R(ルミエールAD): ドスロー(PCI:103.2)後方届かず"
           ],
           "sim_win_rate": 1.6,
-          "sim_place_rate": 12.5,
+          "sim_place_rate": 12.9,
           "mark": ""
         },
         {
@@ -951,11 +951,11 @@
             "video": 0.0,
             "total": 62.5,
             "sim_win_rate": 1.4,
-            "sim_place_rate": 13.7
+            "sim_place_rate": 14.1
           },
           "tags": [],
           "sim_win_rate": 1.4,
-          "sim_place_rate": 13.7,
+          "sim_place_rate": 14.1,
           "mark": ""
         },
         {
@@ -999,11 +999,11 @@
             "video": 0.0,
             "total": 56.8,
             "sim_win_rate": 0.1,
-            "sim_place_rate": 1.7
+            "sim_place_rate": 1.9
           },
           "tags": [],
           "sim_win_rate": 0.1,
-          "sim_place_rate": 1.7,
+          "sim_place_rate": 1.9,
           "mark": ""
         },
         {
