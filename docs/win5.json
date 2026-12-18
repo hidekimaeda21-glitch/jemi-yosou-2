@@ -1,6 +1,6 @@
 {
   "version": "WIN5専用 Ver.3.1 Calibrated Sim1000",
-  "updated_at": "2026-12-18 16:11:06 JST",
+  "updated_at": "2026-12-18 17:27:17 JST",
   "target_date": "20261219",
   "is_official_win5": true,
   "source_label": "netkeiba公式WIN5対象5レース",
@@ -284,14 +284,16 @@
       "race_no": 10,
       "race_name": "香取特別",
       "start_time": "15:05",
-      "condition": "ダート2400m / 良 / 9頭",
+      "condition": "ダート2400m / 重 / 9頭",
       "pace_label": "スローペース想定",
       "confidence": 95.0,
       "rank": "S",
       "gap_1_2": 26.2,
       "base_picks": 1,
       "strategy_hint": "1点突破候補（1着確率突出）",
-      "filter_notes": [],
+      "filter_notes": [
+        "道悪重(-2.5)"
+      ],
       "horses": [
         {
           "number": 1,
@@ -511,7 +513,7 @@
       "race_no": 11,
       "race_name": "尾頭橋S",
       "start_time": "15:20",
-      "condition": "ダート1800m / 良 / 12頭",
+      "condition": "ダート1800m / 稍重 / 12頭",
       "pace_label": "平均ペース想定",
       "confidence": 77.7,
       "rank": "A",
@@ -1221,7 +1223,7 @@
       "race_no": 11,
       "race_name": "ターコイズS",
       "start_time": "15:45",
-      "condition": "芝1600m / 良 / 16頭",
+      "condition": "芝1600m / 稍重 / 16頭",
       "pace_label": "平均ペース想定",
       "confidence": 95.0,
       "rank": "S",
