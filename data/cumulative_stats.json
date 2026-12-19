@@ -189,7 +189,27 @@
       "stake": 1000,
       "return_yen": 16220,
       "is_hit": true
+    },
+    "202609050512": {
+      "race_id": "202609050512",
+      "date": "20260905",
+      "venue": "阪神",
+      "race_no": 12,
+      "race_name": "3歳以上2勝クラス",
+      "stake": 1000,
+      "return_yen": 0,
+      "is_hit": false
+    },
+    "202606050512": {
+      "race_id": "202606050512",
+      "date": "20260605",
+      "venue": "中山",
+      "race_no": 12,
+      "race_name": "3歳以上2勝クラス",
+      "stake": 1000,
+      "return_yen": 0,
+      "is_hit": false
     }
   },
-  "updated_at": "2026-12-19 15:57:17 JST"
+  "updated_at": "2026-12-19 17:03:56 JST"
 }
