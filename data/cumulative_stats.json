@@ -119,7 +119,77 @@
       "stake": 1000,
       "return_yen": 0,
       "is_hit": false
+    },
+    "202607040509": {
+      "race_id": "202607040509",
+      "date": "20260704",
+      "venue": "中京",
+      "race_no": 9,
+      "race_name": "クリスマスローズS",
+      "stake": 1000,
+      "return_yen": 2520,
+      "is_hit": true
+    },
+    "202609050509": {
+      "race_id": "202609050509",
+      "date": "20260905",
+      "venue": "阪神",
+      "race_no": 9,
+      "race_name": "ポインセチアS",
+      "stake": 1000,
+      "return_yen": 0,
+      "is_hit": false
+    },
+    "202606050509": {
+      "race_id": "202606050509",
+      "date": "20260605",
+      "venue": "中山",
+      "race_no": 9,
+      "race_name": "ひいらぎ賞",
+      "stake": 1000,
+      "return_yen": 0,
+      "is_hit": false
+    },
+    "202607040510": {
+      "race_id": "202607040510",
+      "date": "20260704",
+      "venue": "中京",
+      "race_no": 10,
+      "race_name": "ヤングJSFR中京第2戦",
+      "stake": 1000,
+      "return_yen": 0,
+      "is_hit": false
+    },
+    "202609050510": {
+      "race_id": "202609050510",
+      "date": "20260905",
+      "venue": "阪神",
+      "race_no": 10,
+      "race_name": "境港特別",
+      "stake": 1000,
+      "return_yen": 0,
+      "is_hit": false
+    },
+    "202606050510": {
+      "race_id": "202606050510",
+      "date": "20260605",
+      "venue": "中山",
+      "race_no": 10,
+      "race_name": "香取特別",
+      "stake": 1000,
+      "return_yen": 500,
+      "is_hit": true
+    },
+    "202609050511": {
+      "race_id": "202609050511",
+      "date": "20260905",
+      "venue": "阪神",
+      "race_no": 11,
+      "race_name": "タンザナイトS",
+      "stake": 1000,
+      "return_yen": 16220,
+      "is_hit": true
     }
   },
-  "updated_at": "2026-12-19 10:55:37 JST"
+  "updated_at": "2026-12-19 15:57:17 JST"
 }

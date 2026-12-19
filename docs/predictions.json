@@ -1,6 +1,6 @@
 {
   "version": "Ver.3.1 Calibrated Sim1000 + Video",
-  "updated_at": "2026-12-19 10:55:07 JST",
+  "updated_at": "2026-12-19 15:56:49 JST",
   "available_dates": [
     "20261219",
     "20261220"
@@ -7631,7 +7631,7 @@
           "name": "ベルウェザー",
           "sex_age": "牡5",
           "weight": 57.0,
-          "jockey": "斎藤",
+          "jockey": "幸英明",
           "trainer": "栗東茶木",
           "horse_weight": "—",
           "running_style": "差",
@@ -9112,7 +9112,7 @@
           "name": "ロンドンガーズ",
           "sex_age": "牡2",
           "weight": 56.0,
-          "jockey": "斎藤",
+          "jockey": "川田将雅",
           "trainer": "栗東前川",
           "horse_weight": "—",
           "running_style": "先",
@@ -9752,17 +9752,15 @@
       "surface": "turf",
       "distance": 1600,
       "going": "良",
-      "field_size": 16,
+      "field_size": 15,
       "is_handicap": false,
       "is_international": false,
-      "condition": "芝1600m / 良 / 16頭",
+      "condition": "芝1600m / 良 / 15頭",
       "confidence": 95.0,
-      "buy_threshold": 87.0,
-      "gap_5_6": 11.5,
+      "buy_threshold": 84.5,
+      "gap_5_6": 2.2,
       "sim_trials": 1000,
-      "caution_notes": [
-        "多頭数16頭以上"
-      ],
+      "caution_notes": [],
       "skip_reason": "",
       "video_notes": [
         "3番イヌボウノウタゴエ(○ / 映像+3.0点): 11/22 東京12R(3歳以上2勝クラス): 上がり3位(33.3秒)も5着・不発・ドスロー(PCI:107.7)後方届かず"
@@ -9773,15 +9771,15 @@
       "stake_amount": 1000,
       "box_numbers": [
         1,
-        2,
         3,
+        11,
         12,
         14
       ],
       "scenarios": {
-        "high": 24,
-        "average": 51,
-        "slow": 25
+        "high": 25,
+        "average": 55,
+        "slow": 20
       },
       "horses": [
         {
@@ -9805,11 +9803,11 @@
             "physics": 17.5,
             "video": 0.0,
             "total": 79.6,
-            "sim_win_rate": 35.2,
-            "sim_place_rate": 70.5
+            "sim_win_rate": 41.6,
+            "sim_place_rate": 77.3
           },
-          "sim_win_rate": 35.2,
-          "sim_place_rate": 70.5,
+          "sim_win_rate": 41.6,
+          "sim_place_rate": 77.3,
           "mark": "◎"
         },
         {
@@ -9833,11 +9831,11 @@
             "physics": 17.5,
             "video": 3.0,
             "total": 76.2,
-            "sim_win_rate": 19.1,
-            "sim_place_rate": 54.5
+            "sim_win_rate": 23.2,
+            "sim_place_rate": 60.2
           },
-          "sim_win_rate": 19.1,
-          "sim_place_rate": 54.5,
+          "sim_win_rate": 23.2,
+          "sim_place_rate": 60.2,
           "mark": "○"
         },
         {
@@ -9861,40 +9859,12 @@
             "physics": 17.5,
             "video": 0.0,
             "total": 73.5,
-            "sim_win_rate": 12.4,
-            "sim_place_rate": 39.9
+            "sim_win_rate": 13.1,
+            "sim_place_rate": 45.7
           },
-          "sim_win_rate": 12.4,
-          "sim_place_rate": 39.9,
+          "sim_win_rate": 13.1,
+          "sim_place_rate": 45.7,
           "mark": "▲"
-        },
-        {
-          "gate": 1,
-          "number": 2,
-          "name": "アルバンヌ",
-          "sex_age": "牝3",
-          "weight": 55.0,
-          "jockey": "江田照",
-          "trainer": "美浦田中博",
-          "horse_weight": "—",
-          "running_style": "差",
-          "recent_runs": "7着芝1800 / 6着芝1600 / 1着芝1600",
-          "distance_untested": false,
-          "video_bonus": 0.0,
-          "video_memo": "",
-          "base_power": 73.0,
-          "scores": {
-            "ability": 35.4,
-            "stability": 20.1,
-            "physics": 17.5,
-            "video": 0.0,
-            "total": 73.0,
-            "sim_win_rate": 10.0,
-            "sim_place_rate": 33.6
-          },
-          "sim_win_rate": 10.0,
-          "sim_place_rate": 33.6,
-          "mark": "☆"
         },
         {
           "gate": 6,
@@ -9917,12 +9887,12 @@
             "physics": 17.5,
             "video": 0.0,
             "total": 73.3,
-            "sim_win_rate": 7.8,
-            "sim_place_rate": 30.1
+            "sim_win_rate": 8.6,
+            "sim_place_rate": 38.3
           },
-          "sim_win_rate": 7.8,
-          "sim_place_rate": 30.1,
-          "mark": "△1"
+          "sim_win_rate": 8.6,
+          "sim_place_rate": 38.3,
+          "mark": "☆"
         },
         {
           "gate": 6,
@@ -9945,12 +9915,12 @@
             "physics": 17.5,
             "video": 0.0,
             "total": 71.0,
-            "sim_win_rate": 5.6,
-            "sim_place_rate": 18.6
+            "sim_win_rate": 3.7,
+            "sim_place_rate": 22.0
           },
-          "sim_win_rate": 5.6,
-          "sim_place_rate": 18.6,
-          "mark": "△2"
+          "sim_win_rate": 3.7,
+          "sim_place_rate": 22.0,
+          "mark": "△1"
         },
         {
           "gate": 3,
@@ -9973,39 +9943,39 @@
             "physics": 17.5,
             "video": 0.0,
             "total": 69.4,
-            "sim_win_rate": 4.0,
-            "sim_place_rate": 18.6
+            "sim_win_rate": 4.1,
+            "sim_place_rate": 19.8
           },
-          "sim_win_rate": 4.0,
-          "sim_place_rate": 18.6,
-          "mark": ""
+          "sim_win_rate": 4.1,
+          "sim_place_rate": 19.8,
+          "mark": "△2"
         },
         {
-          "gate": 8,
-          "number": 15,
-          "name": "パワースナッチ",
-          "sex_age": "牡4",
-          "weight": 58.0,
-          "jockey": "プーシャン",
-          "trainer": "美浦武市",
+          "gate": 3,
+          "number": 5,
+          "name": "スマイルカーブ",
+          "sex_age": "牝3",
+          "weight": 55.0,
+          "jockey": "菊沢",
+          "trainer": "美浦小手川",
           "horse_weight": "—",
-          "running_style": "先",
-          "recent_runs": "8着芝1600 / 6着芝1400 / 10着芝1400",
+          "running_style": "差",
+          "recent_runs": "1着芝1600 / 11着芝1600 / 7着芝1600",
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 67.4,
+          "base_power": 67.3,
           "scores": {
-            "ability": 32.2,
-            "stability": 17.7,
+            "ability": 32.8,
+            "stability": 17.0,
             "physics": 17.5,
             "video": 0.0,
-            "total": 67.4,
-            "sim_win_rate": 1.4,
-            "sim_place_rate": 8.8
+            "total": 67.3,
+            "sim_win_rate": 2.2,
+            "sim_place_rate": 11.0
           },
-          "sim_win_rate": 1.4,
-          "sim_place_rate": 8.8,
+          "sim_win_rate": 2.2,
+          "sim_place_rate": 11.0,
           "mark": ""
         },
         {
@@ -10029,39 +9999,39 @@
             "physics": 18.0,
             "video": 0.0,
             "total": 67.7,
-            "sim_win_rate": 1.3,
-            "sim_place_rate": 8.7
+            "sim_win_rate": 1.5,
+            "sim_place_rate": 8.3
           },
-          "sim_win_rate": 1.3,
-          "sim_place_rate": 8.7,
+          "sim_win_rate": 1.5,
+          "sim_place_rate": 8.3,
           "mark": ""
         },
         {
-          "gate": 3,
-          "number": 5,
-          "name": "スマイルカーブ",
-          "sex_age": "牝3",
-          "weight": 55.0,
-          "jockey": "菊沢",
-          "trainer": "美浦小手川",
+          "gate": 8,
+          "number": 15,
+          "name": "パワースナッチ",
+          "sex_age": "牡4",
+          "weight": 58.0,
+          "jockey": "プーシャン",
+          "trainer": "美浦武市",
           "horse_weight": "—",
-          "running_style": "差",
-          "recent_runs": "1着芝1600 / 11着芝1600 / 7着芝1600",
+          "running_style": "先",
+          "recent_runs": "8着芝1600 / 6着芝1400 / 10着芝1400",
           "distance_untested": false,
           "video_bonus": 0.0,
           "video_memo": "",
-          "base_power": 67.3,
+          "base_power": 67.4,
           "scores": {
-            "ability": 32.8,
-            "stability": 17.0,
+            "ability": 32.2,
+            "stability": 17.7,
             "physics": 17.5,
             "video": 0.0,
-            "total": 67.3,
-            "sim_win_rate": 1.4,
-            "sim_place_rate": 7.8
+            "total": 67.4,
+            "sim_win_rate": 1.1,
+            "sim_place_rate": 7.7
           },
-          "sim_win_rate": 1.4,
-          "sim_place_rate": 7.8,
+          "sim_win_rate": 1.1,
+          "sim_place_rate": 7.7,
           "mark": ""
         },
         {
@@ -10085,11 +10055,11 @@
             "physics": 17.5,
             "video": 0.0,
             "total": 65.1,
-            "sim_win_rate": 0.9,
-            "sim_place_rate": 4.4
+            "sim_win_rate": 0.4,
+            "sim_place_rate": 4.6
           },
-          "sim_win_rate": 0.9,
-          "sim_place_rate": 4.4,
+          "sim_win_rate": 0.4,
+          "sim_place_rate": 4.6,
           "mark": ""
         },
         {
@@ -10113,11 +10083,11 @@
             "physics": 17.5,
             "video": 0.0,
             "total": 63.9,
-            "sim_win_rate": 0.6,
-            "sim_place_rate": 2.7
+            "sim_win_rate": 0.2,
+            "sim_place_rate": 2.2
           },
-          "sim_win_rate": 0.6,
-          "sim_place_rate": 2.7,
+          "sim_win_rate": 0.2,
+          "sim_place_rate": 2.2,
           "mark": ""
         },
         {
@@ -10141,11 +10111,11 @@
             "physics": 17.5,
             "video": 1.8,
             "total": 62.1,
-            "sim_win_rate": 0.3,
-            "sim_place_rate": 1.2
+            "sim_win_rate": 0.2,
+            "sim_place_rate": 2.1
           },
-          "sim_win_rate": 0.3,
-          "sim_place_rate": 1.2,
+          "sim_win_rate": 0.2,
+          "sim_place_rate": 2.1,
           "mark": ""
         },
         {
@@ -10170,10 +10140,10 @@
             "video": 0.0,
             "total": 60.6,
             "sim_win_rate": 0.0,
-            "sim_place_rate": 0.3
+            "sim_place_rate": 0.5
           },
           "sim_win_rate": 0.0,
-          "sim_place_rate": 0.3,
+          "sim_place_rate": 0.5,
           "mark": ""
         },
         {
@@ -10197,10 +10167,10 @@
             "physics": 17.5,
             "video": 0.0,
             "total": 58.9,
-            "sim_win_rate": 0.0,
+            "sim_win_rate": 0.1,
             "sim_place_rate": 0.2
           },
-          "sim_win_rate": 0.0,
+          "sim_win_rate": 0.1,
           "sim_place_rate": 0.2,
           "mark": ""
         },
@@ -10476,7 +10446,7 @@
           "name": "エマヌエーレ",
           "sex_age": "牡6",
           "weight": 58.0,
-          "jockey": "斎藤",
+          "jockey": "吉村誠之助",
           "trainer": "栗東平田",
           "horse_weight": "—",
           "running_style": "先",
