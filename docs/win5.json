@@ -1,6 +1,6 @@
 {
   "version": "WIN5専用 Ver.3.1 Calibrated Sim1000",
-  "updated_at": "2026-12-18 17:27:17 JST",
+  "updated_at": "2026-12-19 10:55:08 JST",
   "target_date": "20261219",
   "is_official_win5": true,
   "source_label": "netkeiba公式WIN5対象5レース",
@@ -1223,7 +1223,7 @@
       "race_no": 11,
       "race_name": "ターコイズS",
       "start_time": "15:45",
-      "condition": "芝1600m / 稍重 / 16頭",
+      "condition": "芝1600m / 良 / 16頭",
       "pace_label": "平均ペース想定",
       "confidence": 95.0,
       "rank": "S",
