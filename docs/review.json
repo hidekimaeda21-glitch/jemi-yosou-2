@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 17:03:56 JST",
+  "updated_at": "2026-12-19 20:03:46 JST",
   "cumulative": {
     "buy_races": 21,
     "hits": 5,
@@ -141,7 +141,7 @@
       "surface": "dirt",
       "condition": "ダート1800m / 稍重 / 12頭",
       "action": "BUY",
-      "confidence": 86.6,
+      "confidence": 87.2,
       "rank": "A+",
       "box_numbers": [
         1,
@@ -225,7 +225,7 @@
           "number": 1,
           "name": "アヴィアトーレ",
           "pred_rank": 8,
-          "sim_place_rate": 2.8,
+          "sim_place_rate": 2.9,
           "style": "逃",
           "gate": 1
         }
@@ -278,7 +278,7 @@
           "number": 1,
           "name": "サンコンクエスト",
           "pred_rank": 10,
-          "sim_place_rate": 4.1,
+          "sim_place_rate": 4.0,
           "style": "差",
           "gate": 1
         }
@@ -333,7 +333,7 @@
           "number": 2,
           "name": "シホノペルフェット",
           "pred_rank": 7,
-          "sim_place_rate": 5.7,
+          "sim_place_rate": 5.8,
           "style": "差",
           "gate": 2
         }
@@ -425,7 +425,7 @@
           "number": 2,
           "name": "ミスタージーティー",
           "pred_rank": 11,
-          "sim_place_rate": 10.2,
+          "sim_place_rate": 10.5,
           "style": "差",
           "gate": 2
         },
@@ -434,7 +434,7 @@
           "number": 5,
           "name": "タマモキャリコ",
           "pred_rank": 6,
-          "sim_place_rate": 24.8,
+          "sim_place_rate": 25.2,
           "style": "先",
           "gate": 5
         }
@@ -466,7 +466,7 @@
       "surface": "turf",
       "condition": "芝1200m / 良 / 16頭",
       "action": "BUY",
-      "confidence": 87.7,
+      "confidence": 87.9,
       "rank": "A+",
       "box_numbers": [
         2,
@@ -503,12 +503,12 @@
       "surface": "turf",
       "condition": "芝1600m / 良 / 16頭",
       "action": "SKIP",
-      "confidence": 80.1,
+      "confidence": 78.8,
       "rank": "A",
       "box_numbers": [
         1,
+        2,
         7,
-        8,
         12,
         14
       ],
@@ -522,7 +522,7 @@
         "payout": 9240
       },
       "is_hit": false,
-      "match_count": 1,
+      "match_count": 2,
       "stake": 0,
       "return_yen": 0,
       "profit": 0,
@@ -532,18 +532,9 @@
           "number": 15,
           "name": "ワタシマツワ",
           "pred_rank": 10,
-          "sim_place_rate": 8.9,
+          "sim_place_rate": 9.1,
           "style": "先",
           "gate": 8
-        },
-        {
-          "finish_pos": 3,
-          "number": 2,
-          "name": "エリカエクスプレス",
-          "pred_rank": 6,
-          "sim_place_rate": 22.3,
-          "style": "逃",
-          "gate": 1
         }
       ],
       "cause_codes": [
@@ -551,8 +542,6 @@
         "ABILITY_UNDERWEIGHTED",
         "PHYSICS_UNDERWEIGHTED",
         "BIG_UPSET",
-        "TURF_INNER_MISSED",
-        "BORDER_MISS",
         "HANDICAP_VOLATILITY",
         "LARGE_FIELD_VOLATILITY"
       ],
@@ -561,13 +550,10 @@
         "能力上位の取りこぼし(15番:能力5位)",
         "物理適性上位の取りこぼし(15番:物理5位)",
         "伏兵激走(確率10位・映像チェック推奨)",
-        "芝・前残り取りこぼし(2番:逃)",
-        "芝内枠有利の過小評価(1枠2番)",
-        "惜敗ボーダー(確率6位が馬券内)",
         "ハンデ戦の紛れ",
         "多頭数(16頭以上)の紛れ"
       ],
-      "ai_comment": "BOX漏れ：2着15番ワタシマツワ(確率10位)・3着2番エリカエクスプレス(確率6位)。主因は【芝・前残り取りこぼし(15番:先)、能力上位の取りこぼし(15番:能力5位)、物理適性上位の取りこぼし(15番:物理5位)】と分析。過学習防止ガード付きで次回へ微調整します。"
+      "ai_comment": "BOX漏れ：2着15番ワタシマツワ(確率10位)。主因は【芝・前残り取りこぼし(15番:先)、能力上位の取りこぼし(15番:能力5位)、物理適性上位の取りこぼし(15番:物理5位)】と分析。過学習防止ガード付きで次回へ微調整します。"
     },
     {
       "race_id": "202607040512",
@@ -578,7 +564,7 @@
       "surface": "turf",
       "condition": "芝1400m / 良 / 18頭",
       "action": "SKIP",
-      "confidence": 82.8,
+      "confidence": 81.9,
       "rank": "A",
       "box_numbers": [
         4,
@@ -607,7 +593,7 @@
           "number": 11,
           "name": "ベルサ",
           "pred_rank": 6,
-          "sim_place_rate": 22.8,
+          "sim_place_rate": 23.9,
           "style": "先",
           "gate": 6
         },
@@ -616,7 +602,7 @@
           "number": 7,
           "name": "ホーリーステップ",
           "pred_rank": 7,
-          "sim_place_rate": 20.6,
+          "sim_place_rate": 21.4,
           "style": "逃",
           "gate": 4
         }
@@ -648,7 +634,7 @@
       "surface": "turf",
       "condition": "芝1200m / 良 / 16頭",
       "action": "BUY",
-      "confidence": 89.7,
+      "confidence": 89.9,
       "rank": "A+",
       "box_numbers": [
         1,
@@ -677,7 +663,7 @@
           "number": 3,
           "name": "メランコリニスタ",
           "pred_rank": 7,
-          "sim_place_rate": 16.1,
+          "sim_place_rate": 16.8,
           "style": "先",
           "gate": 2
         }
@@ -707,7 +693,7 @@
       "surface": "dirt",
       "condition": "ダート1200m / 重 / 16頭",
       "action": "BUY",
-      "confidence": 94.5,
+      "confidence": 95.0,
       "rank": "S",
       "box_numbers": [
         3,
