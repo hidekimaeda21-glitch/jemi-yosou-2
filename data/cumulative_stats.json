@@ -587,9 +587,217 @@
           "place": 0
         }
       }
+    },
+    "202609050609": {
+      "race_id": "202609050609",
+      "date": "20260905",
+      "venue": "阪神",
+      "race_no": 9,
+      "race_name": "御影S",
+      "action": "BUY",
+      "rank": "S",
+      "stake": 1000,
+      "ref_stake": 1000,
+      "return_yen": 0,
+      "ref_return_yen": 0,
+      "is_hit": false,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 1
+        },
+        "○": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 1,
+          "place": 1
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        }
+      }
+    },
+    "202607040610": {
+      "race_id": "202607040610",
+      "date": "20260704",
+      "venue": "中京",
+      "race_no": 10,
+      "race_name": "名古屋日刊スポーツ杯",
+      "action": "BUY",
+      "rank": "S",
+      "stake": 1000,
+      "ref_stake": 1000,
+      "return_yen": 0,
+      "ref_return_yen": 0,
+      "is_hit": false,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "○": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 1,
+          "place": 1
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 1
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        }
+      }
+    },
+    "202606050610": {
+      "race_id": "202606050610",
+      "date": "20260605",
+      "venue": "中山",
+      "race_no": 10,
+      "race_name": "北総S",
+      "action": "BUY",
+      "rank": "S",
+      "stake": 1000,
+      "ref_stake": 1000,
+      "return_yen": 700,
+      "ref_return_yen": 700,
+      "is_hit": true,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 1,
+          "place": 1
+        },
+        "○": {
+          "runs": 1,
+          "win": 1,
+          "quinella": 1,
+          "place": 1
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 1
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        }
+      }
+    },
+    "202607040611": {
+      "race_id": "202607040611",
+      "date": "20260704",
+      "venue": "中京",
+      "race_no": 11,
+      "race_name": "コールドムーンS",
+      "action": "BUY",
+      "rank": "A+",
+      "stake": 1000,
+      "ref_stake": 1000,
+      "return_yen": 0,
+      "ref_return_yen": 0,
+      "is_hit": false,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "○": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 1,
+          "place": 1
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 1
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        }
+      }
     }
   },
-  "updated_at": "2026-12-20 13:07:30 JST",
+  "updated_at": "2026-12-20 16:04:25 JST",
   "all_records": {
     "202607040509": {
       "race_id": "202607040509",
@@ -1212,6 +1420,474 @@
           "win": 0,
           "quinella": 0,
           "place": 0
+        }
+      }
+    },
+    "202607040609": {
+      "race_id": "202607040609",
+      "date": "20260704",
+      "venue": "中京",
+      "race_no": 9,
+      "race_name": "寒椿賞",
+      "action": "SKIP",
+      "rank": "A",
+      "stake": 0,
+      "ref_stake": 1000,
+      "return_yen": 0,
+      "ref_return_yen": 0,
+      "is_hit": false,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "○": {
+          "runs": 1,
+          "win": 1,
+          "quinella": 1,
+          "place": 1
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 1
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        }
+      }
+    },
+    "202606050609": {
+      "race_id": "202606050609",
+      "date": "20260605",
+      "venue": "中山",
+      "race_no": 9,
+      "race_name": "チバテレ杯",
+      "action": "SKIP",
+      "rank": "A",
+      "stake": 0,
+      "ref_stake": 1000,
+      "return_yen": 0,
+      "ref_return_yen": 0,
+      "is_hit": false,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 1,
+          "quinella": 1,
+          "place": 1
+        },
+        "○": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 1
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 1,
+          "place": 1
+        }
+      }
+    },
+    "202609050609": {
+      "race_id": "202609050609",
+      "date": "20260905",
+      "venue": "阪神",
+      "race_no": 9,
+      "race_name": "御影S",
+      "action": "BUY",
+      "rank": "S",
+      "stake": 1000,
+      "ref_stake": 1000,
+      "return_yen": 0,
+      "ref_return_yen": 0,
+      "is_hit": false,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 1
+        },
+        "○": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 1,
+          "place": 1
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        }
+      }
+    },
+    "202607040610": {
+      "race_id": "202607040610",
+      "date": "20260704",
+      "venue": "中京",
+      "race_no": 10,
+      "race_name": "名古屋日刊スポーツ杯",
+      "action": "BUY",
+      "rank": "S",
+      "stake": 1000,
+      "ref_stake": 1000,
+      "return_yen": 0,
+      "ref_return_yen": 0,
+      "is_hit": false,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "○": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 1,
+          "place": 1
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 1
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        }
+      }
+    },
+    "202606050610": {
+      "race_id": "202606050610",
+      "date": "20260605",
+      "venue": "中山",
+      "race_no": 10,
+      "race_name": "北総S",
+      "action": "BUY",
+      "rank": "S",
+      "stake": 1000,
+      "ref_stake": 1000,
+      "return_yen": 700,
+      "ref_return_yen": 700,
+      "is_hit": true,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 1,
+          "place": 1
+        },
+        "○": {
+          "runs": 1,
+          "win": 1,
+          "quinella": 1,
+          "place": 1
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 1
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        }
+      }
+    },
+    "202609050610": {
+      "race_id": "202609050610",
+      "date": "20260905",
+      "venue": "阪神",
+      "race_no": 10,
+      "race_name": "ベテルギウスS",
+      "action": "SKIP",
+      "rank": "B",
+      "stake": 0,
+      "ref_stake": 1000,
+      "return_yen": 0,
+      "ref_return_yen": 0,
+      "is_hit": false,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "○": {
+          "runs": 1,
+          "win": 1,
+          "quinella": 1,
+          "place": 1
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 1,
+          "place": 1
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        }
+      }
+    },
+    "202607040611": {
+      "race_id": "202607040611",
+      "date": "20260704",
+      "venue": "中京",
+      "race_no": 11,
+      "race_name": "コールドムーンS",
+      "action": "BUY",
+      "rank": "A+",
+      "stake": 1000,
+      "ref_stake": 1000,
+      "return_yen": 0,
+      "ref_return_yen": 0,
+      "is_hit": false,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "○": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 1,
+          "place": 1
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 1
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        }
+      }
+    },
+    "202606050611": {
+      "race_id": "202606050611",
+      "date": "20260605",
+      "venue": "中山",
+      "race_no": 11,
+      "race_name": "ディセンバーS",
+      "action": "SKIP",
+      "rank": "A",
+      "stake": 0,
+      "ref_stake": 1000,
+      "return_yen": 0,
+      "ref_return_yen": 0,
+      "is_hit": false,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 1,
+          "place": 1
+        },
+        "○": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        }
+      }
+    },
+    "202609050611": {
+      "race_id": "202609050611",
+      "date": "20260905",
+      "venue": "阪神",
+      "race_no": 11,
+      "race_name": "朝日杯FS",
+      "action": "SKIP",
+      "rank": "B",
+      "stake": 0,
+      "ref_stake": 1000,
+      "return_yen": 0,
+      "ref_return_yen": 0,
+      "is_hit": false,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "○": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△1": {
+          "runs": 1,
+          "win": 1,
+          "quinella": 1,
+          "place": 1
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 1,
+          "place": 1
         }
       }
     }
