@@ -1,6 +1,6 @@
 {
   "version": "WIN5専用 Ver.3.1 Calibrated Sim1000",
-  "updated_at": "2026-12-20 10:41:55 JST",
+  "updated_at": "2026-12-20 12:47:03 JST",
   "target_date": "20261220",
   "is_official_win5": true,
   "source_label": "netkeiba公式WIN5対象5レース",
@@ -1114,7 +1114,7 @@
       "race_no": 11,
       "race_name": "ディセンバーS",
       "start_time": "15:20",
-      "condition": "芝1800m / 稍重 / 16頭",
+      "condition": "芝1800m / 重 / 16頭",
       "pace_label": "ハイペース想定",
       "confidence": 95.0,
       "rank": "S",
@@ -1123,7 +1123,8 @@
       "strategy_hint": "1点突破候補（1着確率突出）",
       "filter_notes": [
         "国際戦(-2.0)",
-        "多頭数16頭以上(-2.5)"
+        "多頭数16頭以上(-2.5)",
+        "道悪重(-2.5)"
       ],
       "horses": [
         {
