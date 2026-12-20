@@ -1,6 +1,6 @@
 {
   "version": "Ver.3.1 Calibrated Sim1000 + Video",
-  "updated_at": "2026-12-19 23:37:52 JST",
+  "updated_at": "2026-12-20 10:41:54 JST",
   "available_dates": [
     "20261219",
     "20261220"
@@ -5489,11 +5489,11 @@
       "start_time": "14:10",
       "surface": "turf",
       "distance": 2000,
-      "going": "良",
+      "going": "稍重",
       "field_size": 18,
       "is_handicap": false,
       "is_international": false,
-      "condition": "芝2000m / 良 / 18頭",
+      "condition": "芝2000m / 稍重 / 18頭",
       "confidence": 80.2,
       "buy_threshold": 87.0,
       "gap_5_6": 1.4,
@@ -6852,16 +6852,18 @@
       "start_time": "14:45",
       "surface": "dirt",
       "distance": 1800,
-      "going": "稍重",
+      "going": "重",
       "field_size": 10,
       "is_handicap": false,
       "is_international": false,
-      "condition": "ダート1800m / 稍重 / 10頭",
+      "condition": "ダート1800m / 重 / 10頭",
       "confidence": 95.0,
       "buy_threshold": 84.5,
       "gap_5_6": 3.7,
       "sim_trials": 1000,
-      "caution_notes": [],
+      "caution_notes": [
+        "道悪(重)"
+      ],
       "skip_reason": "",
       "video_notes": [],
       "rank": "S",
@@ -7169,7 +7171,7 @@
       "venue": "阪神",
       "race_no": 10,
       "race_name": "ベテルギウスS",
-      "start_time": "15:00",
+      "start_time": "15:01",
       "surface": "dirt",
       "distance": 1800,
       "going": "稍重",
@@ -7661,7 +7663,7 @@
       "venue": "中京",
       "race_no": 11,
       "race_name": "コールドムーンS",
-      "start_time": "15:10",
+      "start_time": "15:11",
       "surface": "dirt",
       "distance": 1400,
       "going": "稍重",
@@ -8158,11 +8160,11 @@
       "start_time": "15:20",
       "surface": "turf",
       "distance": 1800,
-      "going": "良",
+      "going": "稍重",
       "field_size": 16,
       "is_handicap": false,
       "is_international": true,
-      "condition": "芝1800m / 良 / 16頭",
+      "condition": "芝1800m / 稍重 / 16頭",
       "confidence": 85.3,
       "buy_threshold": 87.0,
       "gap_5_6": 0.3,
@@ -8653,11 +8655,11 @@
       "start_time": "15:40",
       "surface": "turf",
       "distance": 1600,
-      "going": "良",
+      "going": "稍重",
       "field_size": 18,
       "is_handicap": false,
       "is_international": true,
-      "condition": "芝1600m / 良 / 18頭",
+      "condition": "芝1600m / 稍重 / 18頭",
       "confidence": 58.5,
       "buy_threshold": 87.0,
       "gap_5_6": 0.8,
@@ -9198,7 +9200,7 @@
       "venue": "中京",
       "race_no": 12,
       "race_name": "尾張特別",
-      "start_time": "16:00",
+      "start_time": "16:01",
       "surface": "turf",
       "distance": 1400,
       "going": "良",
@@ -9751,11 +9753,11 @@
       "start_time": "16:15",
       "surface": "turf",
       "distance": 1600,
-      "going": "良",
+      "going": "稍重",
       "field_size": 15,
       "is_handicap": false,
       "is_international": false,
-      "condition": "芝1600m / 良 / 15頭",
+      "condition": "芝1600m / 稍重 / 15頭",
       "confidence": 94.0,
       "buy_threshold": 84.5,
       "gap_5_6": 0.5,
@@ -10215,14 +10217,14 @@
       "start_time": "16:25",
       "surface": "turf",
       "distance": 1400,
-      "going": "良",
+      "going": "稍重",
       "field_size": 18,
       "is_handicap": false,
       "is_international": false,
-      "condition": "芝1400m / 良 / 18頭",
-      "confidence": 84.7,
+      "condition": "芝1400m / 稍重 / 18頭",
+      "confidence": 84.8,
       "buy_threshold": 87.0,
-      "gap_5_6": 5.1,
+      "gap_5_6": 5.2,
       "sim_trials": 1000,
       "caution_notes": [
         "多頭数16頭以上"
@@ -10268,10 +10270,10 @@
             "video": 0.0,
             "total": 79.2,
             "sim_win_rate": 22.9,
-            "sim_place_rate": 54.9
+            "sim_place_rate": 55.0
           },
           "sim_win_rate": 22.9,
-          "sim_place_rate": 54.9,
+          "sim_place_rate": 55.0,
           "mark": "◎"
         },
         {
@@ -10296,10 +10298,10 @@
             "video": 0.0,
             "total": 79.0,
             "sim_win_rate": 22.2,
-            "sim_place_rate": 51.1
+            "sim_place_rate": 51.2
           },
           "sim_win_rate": 22.2,
-          "sim_place_rate": 51.1,
+          "sim_place_rate": 51.2,
           "mark": "○"
         },
         {
@@ -10324,10 +10326,10 @@
             "video": 0.0,
             "total": 76.7,
             "sim_win_rate": 18.1,
-            "sim_place_rate": 45.6
+            "sim_place_rate": 45.8
           },
           "sim_win_rate": 18.1,
-          "sim_place_rate": 45.6,
+          "sim_place_rate": 45.8,
           "mark": "▲"
         },
         {
@@ -10380,10 +10382,10 @@
             "video": 0.0,
             "total": 74.4,
             "sim_win_rate": 7.8,
-            "sim_place_rate": 25.1
+            "sim_place_rate": 25.2
           },
           "sim_win_rate": 7.8,
-          "sim_place_rate": 25.1,
+          "sim_place_rate": 25.2,
           "mark": "△1"
         },
         {
@@ -10436,10 +10438,10 @@
             "video": 0.0,
             "total": 73.3,
             "sim_win_rate": 4.0,
-            "sim_place_rate": 17.1
+            "sim_place_rate": 17.4
           },
           "sim_win_rate": 4.0,
-          "sim_place_rate": 17.1,
+          "sim_place_rate": 17.4,
           "mark": ""
         },
         {
@@ -10548,10 +10550,10 @@
             "video": 0.0,
             "total": 67.0,
             "sim_win_rate": 0.9,
-            "sim_place_rate": 4.6
+            "sim_place_rate": 4.7
           },
           "sim_win_rate": 0.9,
-          "sim_place_rate": 4.6,
+          "sim_place_rate": 4.7,
           "mark": ""
         },
         {
@@ -10575,10 +10577,10 @@
             "physics": 17.3,
             "video": 0.0,
             "total": 68.5,
-            "sim_win_rate": 0.7,
+            "sim_win_rate": 0.8,
             "sim_place_rate": 4.6
           },
-          "sim_win_rate": 0.7,
+          "sim_win_rate": 0.8,
           "sim_place_rate": 4.6,
           "mark": ""
         },
@@ -10667,34 +10669,6 @@
           "mark": ""
         },
         {
-          "gate": 2,
-          "number": 3,
-          "name": "チューラワンサ",
-          "sex_age": "牝4",
-          "weight": 56.0,
-          "jockey": "国分優",
-          "trainer": "栗東高野",
-          "horse_weight": "—",
-          "running_style": "差",
-          "recent_runs": "8着芝1200 / 6着芝1400 / 12着芝1400",
-          "distance_untested": false,
-          "video_bonus": 2.0,
-          "video_memo": "09/20 阪神11R(道頓堀S): 上がり最速(33.4秒)も8着・脚余し・ドスロー(PCI:105.1)後方届かず",
-          "base_power": 63.5,
-          "scores": {
-            "ability": 30.4,
-            "stability": 13.8,
-            "physics": 17.3,
-            "video": 2.0,
-            "total": 63.5,
-            "sim_win_rate": 0.3,
-            "sim_place_rate": 1.3
-          },
-          "sim_win_rate": 0.3,
-          "sim_place_rate": 1.3,
-          "mark": ""
-        },
-        {
           "gate": 1,
           "number": 1,
           "name": "フォルテム",
@@ -10716,10 +10690,38 @@
             "video": 0.0,
             "total": 62.2,
             "sim_win_rate": 0.0,
-            "sim_place_rate": 0.5
+            "sim_place_rate": 0.6
           },
           "sim_win_rate": 0.0,
-          "sim_place_rate": 0.5,
+          "sim_place_rate": 0.6,
+          "mark": ""
+        },
+        {
+          "gate": 2,
+          "number": 3,
+          "name": "チューラワンサ",
+          "sex_age": "牝4",
+          "weight": 56.0,
+          "jockey": "国分優",
+          "trainer": "栗東高野",
+          "horse_weight": "—",
+          "running_style": "差",
+          "recent_runs": "8着芝1200 / 6着芝1400 / 12着芝1400",
+          "distance_untested": false,
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "base_power": 61.5,
+          "scores": {
+            "ability": 30.4,
+            "stability": 13.8,
+            "physics": 17.3,
+            "video": 0.0,
+            "total": 61.5,
+            "sim_win_rate": 0.2,
+            "sim_place_rate": 0.3
+          },
+          "sim_win_rate": 0.2,
+          "sim_place_rate": 0.3,
           "mark": ""
         },
         {
