@@ -292,15 +292,15 @@
       "mark_outcomes": {
         "◎": {
           "runs": 1,
-          "win": 1,
-          "quinella": 1,
-          "place": 1
-        },
-        "○": {
-          "runs": 1,
           "win": 0,
           "quinella": 0,
           "place": 0
+        },
+        "○": {
+          "runs": 1,
+          "win": 1,
+          "quinella": 1,
+          "place": 1
         },
         "▲": {
           "runs": 1,
@@ -491,7 +491,7 @@
       "race_no": 12,
       "race_name": "3歳以上2勝クラス",
       "action": "BUY",
-      "rank": "A+",
+      "rank": "S",
       "stake": 1000,
       "ref_stake": 1000,
       "return_yen": 0,
@@ -708,13 +708,13 @@
       "mark_outcomes": {
         "◎": {
           "runs": 1,
-          "win": 0,
+          "win": 1,
           "quinella": 1,
           "place": 1
         },
         "○": {
           "runs": 1,
-          "win": 1,
+          "win": 0,
           "quinella": 1,
           "place": 1
         },
@@ -795,9 +795,61 @@
           "place": 0
         }
       }
+    },
+    "202606050612": {
+      "race_id": "202606050612",
+      "date": "20260605",
+      "venue": "中山",
+      "race_no": 12,
+      "race_name": "3歳以上2勝クラス",
+      "action": "BUY",
+      "rank": "S",
+      "stake": 1000,
+      "ref_stake": 1000,
+      "return_yen": 0,
+      "ref_return_yen": 0,
+      "is_hit": false,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 1,
+          "quinella": 1,
+          "place": 1
+        },
+        "○": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 1
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        }
+      }
     }
   },
-  "updated_at": "2026-12-20 16:04:25 JST",
+  "updated_at": "2026-12-20 17:20:35 JST",
   "all_records": {
     "202607040509": {
       "race_id": "202607040509",
@@ -971,15 +1023,15 @@
       "mark_outcomes": {
         "◎": {
           "runs": 1,
-          "win": 1,
-          "quinella": 1,
-          "place": 1
-        },
-        "○": {
-          "runs": 1,
           "win": 0,
           "quinella": 0,
           "place": 0
+        },
+        "○": {
+          "runs": 1,
+          "win": 1,
+          "quinella": 1,
+          "place": 1
         },
         "▲": {
           "runs": 1,
@@ -1257,13 +1309,13 @@
           "runs": 1,
           "win": 0,
           "quinella": 0,
-          "place": 1
+          "place": 0
         },
         "△2": {
           "runs": 1,
           "win": 0,
           "quinella": 0,
-          "place": 0
+          "place": 1
         }
       }
     },
@@ -1326,7 +1378,7 @@
       "race_no": 12,
       "race_name": "3歳以上2勝クラス",
       "action": "BUY",
-      "rank": "A+",
+      "rank": "S",
       "stake": 1000,
       "ref_stake": 1000,
       "return_yen": 0,
@@ -1647,13 +1699,13 @@
       "mark_outcomes": {
         "◎": {
           "runs": 1,
-          "win": 0,
+          "win": 1,
           "quinella": 1,
           "place": 1
         },
         "○": {
           "runs": 1,
-          "win": 1,
+          "win": 0,
           "quinella": 1,
           "place": 1
         },
@@ -1690,7 +1742,7 @@
       "race_no": 10,
       "race_name": "ベテルギウスS",
       "action": "SKIP",
-      "rank": "B",
+      "rank": "A",
       "stake": 0,
       "ref_stake": 1000,
       "return_yen": 0,
@@ -1888,6 +1940,162 @@
           "win": 0,
           "quinella": 1,
           "place": 1
+        }
+      }
+    },
+    "202607040612": {
+      "race_id": "202607040612",
+      "date": "20260704",
+      "venue": "中京",
+      "race_no": 12,
+      "race_name": "尾張特別",
+      "action": "SKIP",
+      "rank": "A",
+      "stake": 0,
+      "ref_stake": 1000,
+      "return_yen": 0,
+      "ref_return_yen": 0,
+      "is_hit": false,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "○": {
+          "runs": 1,
+          "win": 1,
+          "quinella": 1,
+          "place": 1
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 1
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        }
+      }
+    },
+    "202606050612": {
+      "race_id": "202606050612",
+      "date": "20260605",
+      "venue": "中山",
+      "race_no": 12,
+      "race_name": "3歳以上2勝クラス",
+      "action": "BUY",
+      "rank": "S",
+      "stake": 1000,
+      "ref_stake": 1000,
+      "return_yen": 0,
+      "ref_return_yen": 0,
+      "is_hit": false,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 1,
+          "quinella": 1,
+          "place": 1
+        },
+        "○": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 1
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        }
+      }
+    },
+    "202609050612": {
+      "race_id": "202609050612",
+      "date": "20260905",
+      "venue": "阪神",
+      "race_no": 12,
+      "race_name": "六甲アイランドS",
+      "action": "SKIP",
+      "rank": "A",
+      "stake": 0,
+      "ref_stake": 1000,
+      "return_yen": 0,
+      "ref_return_yen": 0,
+      "is_hit": false,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "○": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "▲": {
+          "runs": 1,
+          "win": 1,
+          "quinella": 1,
+          "place": 1
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
         }
       }
     }
