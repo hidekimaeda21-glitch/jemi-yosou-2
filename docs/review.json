@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20 17:20:35 JST",
+  "updated_at": "2026-12-20 20:13:37 JST",
   "cumulative": {
     "buy_races": 26,
     "hits": 6,
@@ -13,41 +13,41 @@
     "BUY": [
       {
         "rank": "S",
-        "races": 11,
+        "races": 10,
         "hits": 3,
-        "hit_rate": 27.3,
-        "stake": 11000,
+        "hit_rate": 30.0,
+        "stake": 10000,
         "return_yen": 3720,
-        "roi": 33.8
+        "roi": 37.2
       },
       {
         "rank": "A+",
-        "races": 3,
+        "races": 4,
         "hits": 1,
-        "hit_rate": 33.3,
-        "stake": 3000,
+        "hit_rate": 25.0,
+        "stake": 4000,
         "return_yen": 16220,
-        "roi": 540.7
+        "roi": 405.5
       }
     ],
     "ALL": [
       {
         "rank": "S",
-        "races": 11,
+        "races": 10,
         "hits": 3,
-        "hit_rate": 27.3,
-        "stake": 11000,
+        "hit_rate": 30.0,
+        "stake": 10000,
         "return_yen": 3720,
-        "roi": 33.8
+        "roi": 37.2
       },
       {
         "rank": "A+",
-        "races": 3,
+        "races": 4,
         "hits": 1,
-        "hit_rate": 33.3,
-        "stake": 3000,
+        "hit_rate": 25.0,
+        "stake": 4000,
         "return_yen": 16220,
-        "roi": 540.7
+        "roi": 405.5
       },
       {
         "rank": "A",
@@ -170,8 +170,8 @@
         "win_rate": 4.2,
         "quinella": 4,
         "quinella_rate": 16.7,
-        "place": 7,
-        "place_rate": 29.2
+        "place": 8,
+        "place_rate": 33.3
       },
       {
         "mark": "△1",
@@ -180,8 +180,8 @@
         "win_rate": 8.3,
         "quinella": 3,
         "quinella_rate": 12.5,
-        "place": 8,
-        "place_rate": 33.3
+        "place": 7,
+        "place_rate": 29.2
       },
       {
         "mark": "△2",
@@ -190,8 +190,8 @@
         "win_rate": 0.0,
         "quinella": 3,
         "quinella_rate": 12.5,
-        "place": 5,
-        "place_rate": 20.8
+        "place": 6,
+        "place_rate": 25.0
       }
     ]
   },
@@ -381,7 +381,7 @@
       "surface": "dirt",
       "condition": "ダート1800m / 稍重 / 12頭",
       "action": "BUY",
-      "confidence": 86.9,
+      "confidence": 86.8,
       "rank": "A+",
       "box_numbers": [
         1,
@@ -569,7 +569,7 @@
       "surface": "dirt",
       "condition": "ダート1400m / 稍重 / 16頭",
       "action": "BUY",
-      "confidence": 94.0,
+      "confidence": 94.2,
       "rank": "S",
       "box_numbers": [
         5,
@@ -733,7 +733,7 @@
           "number": 2,
           "name": "シホノペルフェット",
           "pred_rank": 7,
-          "sim_place_rate": 5.5,
+          "sim_place_rate": 5.6,
           "style": "差",
           "gate": 2
         }
@@ -836,7 +836,7 @@
       "surface": "dirt",
       "condition": "ダート1800m / 稍重 / 12頭",
       "action": "SKIP",
-      "confidence": 73.9,
+      "confidence": 73.8,
       "rank": "B",
       "box_numbers": [
         1,
@@ -905,7 +905,7 @@
           "number": 2,
           "name": "ミスタージーティー",
           "pred_rank": 11,
-          "sim_place_rate": 10.2,
+          "sim_place_rate": 10.1,
           "style": "差",
           "gate": 2
         },
@@ -914,7 +914,7 @@
           "number": 5,
           "name": "タマモキャリコ",
           "pred_rank": 6,
-          "sim_place_rate": 25.6,
+          "sim_place_rate": 25.7,
           "style": "先",
           "gate": 5
         }
@@ -946,7 +946,7 @@
       "surface": "turf",
       "condition": "芝1200m / 良 / 16頭",
       "action": "BUY",
-      "confidence": 87.7,
+      "confidence": 87.6,
       "rank": "A+",
       "box_numbers": [
         2,
@@ -1023,7 +1023,7 @@
       "surface": "turf",
       "condition": "芝1600m / 良 / 16頭",
       "action": "SKIP",
-      "confidence": 79.3,
+      "confidence": 79.9,
       "rank": "A",
       "box_numbers": [
         1,
@@ -1092,7 +1092,7 @@
           "number": 15,
           "name": "ワタシマツワ",
           "pred_rank": 10,
-          "sim_place_rate": 8.9,
+          "sim_place_rate": 8.7,
           "style": "先",
           "gate": 8
         },
@@ -1101,7 +1101,7 @@
           "number": 2,
           "name": "エリカエクスプレス",
           "pred_rank": 6,
-          "sim_place_rate": 22.9,
+          "sim_place_rate": 22.3,
           "style": "逃",
           "gate": 1
         }
@@ -1138,7 +1138,7 @@
       "surface": "turf",
       "condition": "芝1400m / 良 / 18頭",
       "action": "SKIP",
-      "confidence": 82.5,
+      "confidence": 82.4,
       "rank": "A",
       "box_numbers": [
         4,
@@ -1207,7 +1207,7 @@
           "number": 11,
           "name": "ベルサ",
           "pred_rank": 6,
-          "sim_place_rate": 22.9,
+          "sim_place_rate": 22.8,
           "style": "先",
           "gate": 6
         },
@@ -1248,8 +1248,8 @@
       "surface": "turf",
       "condition": "芝1200m / 良 / 16頭",
       "action": "BUY",
-      "confidence": 90.0,
-      "rank": "S",
+      "confidence": 89.9,
+      "rank": "A+",
       "box_numbers": [
         1,
         2,
@@ -1317,7 +1317,7 @@
           "number": 3,
           "name": "メランコリニスタ",
           "pred_rank": 7,
-          "sim_place_rate": 16.5,
+          "sim_place_rate": 16.2,
           "style": "先",
           "gate": 2
         }
@@ -1444,7 +1444,7 @@
       "surface": "dirt",
       "condition": "ダート1400m / 稍重 / 16頭",
       "action": "SKIP",
-      "confidence": 80.6,
+      "confidence": 80.7,
       "rank": "A",
       "box_numbers": [
         2,
@@ -1513,7 +1513,7 @@
           "number": 5,
           "name": "ペアスターロード",
           "pred_rank": 12,
-          "sim_place_rate": 7.4,
+          "sim_place_rate": 7.5,
           "style": "逃",
           "gate": 3
         }
@@ -1539,7 +1539,7 @@
       "surface": "turf",
       "condition": "芝2000m / 重 / 18頭",
       "action": "SKIP",
-      "confidence": 82.0,
+      "confidence": 78.6,
       "rank": "A",
       "box_numbers": [
         3,
@@ -1587,13 +1587,13 @@
           "runs": 1,
           "win": 0,
           "quinella": 0,
-          "place": 0
+          "place": 1
         },
         "△1": {
           "runs": 1,
           "win": 0,
           "quinella": 0,
-          "place": 1
+          "place": 0
         },
         "△2": {
           "runs": 1,
@@ -1608,7 +1608,7 @@
           "number": 5,
           "name": "オモイヲノセテ",
           "pred_rank": 6,
-          "sim_place_rate": 30.2,
+          "sim_place_rate": 30.8,
           "style": "差",
           "gate": 3
         }
@@ -1804,7 +1804,7 @@
           "number": 6,
           "name": "メイショウアイル",
           "pred_rank": 7,
-          "sim_place_rate": 16.2,
+          "sim_place_rate": 16.4,
           "style": "差",
           "gate": 4
         }
@@ -1905,7 +1905,7 @@
       "surface": "dirt",
       "condition": "ダート1800m / 稍重 / 16頭",
       "action": "SKIP",
-      "confidence": 78.2,
+      "confidence": 78.1,
       "rank": "A",
       "box_numbers": [
         3,
@@ -2097,7 +2097,7 @@
       "surface": "turf",
       "condition": "芝1800m / 重 / 16頭",
       "action": "SKIP",
-      "confidence": 84.4,
+      "confidence": 84.5,
       "rank": "A",
       "box_numbers": [
         1,
@@ -2157,7 +2157,7 @@
           "runs": 1,
           "win": 0,
           "quinella": 0,
-          "place": 0
+          "place": 1
         }
       },
       "missed_horses": [
@@ -2166,7 +2166,7 @@
           "number": 16,
           "name": "シルトホルン",
           "pred_rank": 10,
-          "sim_place_rate": 7.3,
+          "sim_place_rate": 6.9,
           "style": "先",
           "gate": 8
         },
@@ -2174,8 +2174,8 @@
           "finish_pos": 3,
           "number": 8,
           "name": "マイネルケレリウス",
-          "pred_rank": 7,
-          "sim_place_rate": 16.8,
+          "pred_rank": 6,
+          "sim_place_rate": 16.9,
           "style": "追",
           "gate": 4
         }
@@ -2195,10 +2195,10 @@
         "芝・差し追込台頭(8番:追)",
         "安定性上位の取りこぼし(8番:安定3位)",
         "距離初挑戦馬の過剰減点(8番)",
-        "惜敗ボーダー(確率7位が馬券内)",
+        "惜敗ボーダー(確率6位が馬券内)",
         "多頭数(16頭以上)の紛れ"
       ],
-      "ai_comment": "BOX漏れ：1着16番シルトホルン(確率10位)・3着8番マイネルケレリウス(確率7位)。主因は【芝・前残り取りこぼし(16番:先)、伏兵激走(確率10位・映像チェック推奨)、芝・差し追込台頭(8番:追)】と分析。過学習防止ガード付きで次回へ微調整します。"
+      "ai_comment": "BOX漏れ：1着16番シルトホルン(確率10位)・3着8番マイネルケレリウス(確率6位)。主因は【芝・前残り取りこぼし(16番:先)、伏兵激走(確率10位・映像チェック推奨)、芝・差し追込台頭(8番:追)】と分析。過学習防止ガード付きで次回へ微調整します。"
     },
     {
       "race_id": "202609050611",
@@ -2287,7 +2287,7 @@
           "number": 9,
           "name": "カレンハウ",
           "pred_rank": 7,
-          "sim_place_rate": 19.6,
+          "sim_place_rate": 19.4,
           "style": "先",
           "gate": 5
         }
@@ -2315,7 +2315,7 @@
       "surface": "turf",
       "condition": "芝1400m / 稍重 / 18頭",
       "action": "SKIP",
-      "confidence": 80.5,
+      "confidence": 80.3,
       "rank": "A",
       "box_numbers": [
         1,
@@ -2384,7 +2384,7 @@
           "number": 16,
           "name": "ワインクーラー",
           "pred_rank": 8,
-          "sim_place_rate": 12.4,
+          "sim_place_rate": 12.3,
           "style": "差",
           "gate": 8
         }
@@ -2414,7 +2414,7 @@
       "surface": "turf",
       "condition": "芝1600m / 重 / 15頭",
       "action": "BUY",
-      "confidence": 92.3,
+      "confidence": 92.4,
       "rank": "S",
       "box_numbers": [
         1,
@@ -2576,7 +2576,7 @@
           "number": 10,
           "name": "マテンロウサン",
           "pred_rank": 12,
-          "sim_place_rate": 4.8,
+          "sim_place_rate": 4.9,
           "style": "差",
           "gate": 5
         },
@@ -2585,7 +2585,7 @@
           "number": 2,
           "name": "ジョヴィアン",
           "pred_rank": 9,
-          "sim_place_rate": 15.5,
+          "sim_place_rate": 15.9,
           "style": "追",
           "gate": 1
         }

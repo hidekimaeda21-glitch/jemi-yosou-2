@@ -491,7 +491,7 @@
       "race_no": 12,
       "race_name": "3歳以上2勝クラス",
       "action": "BUY",
-      "rank": "S",
+      "rank": "A+",
       "stake": 1000,
       "ref_stake": 1000,
       "return_yen": 0,
@@ -849,7 +849,7 @@
       }
     }
   },
-  "updated_at": "2026-12-20 17:20:35 JST",
+  "updated_at": "2026-12-20 20:13:37 JST",
   "all_records": {
     "202607040509": {
       "race_id": "202607040509",
@@ -1378,7 +1378,7 @@
       "race_no": 12,
       "race_name": "3歳以上2勝クラス",
       "action": "BUY",
-      "rank": "S",
+      "rank": "A+",
       "stake": 1000,
       "ref_stake": 1000,
       "return_yen": 0,
@@ -1563,13 +1563,13 @@
           "runs": 1,
           "win": 0,
           "quinella": 0,
-          "place": 0
+          "place": 1
         },
         "△1": {
           "runs": 1,
           "win": 0,
           "quinella": 0,
-          "place": 1
+          "place": 0
         },
         "△2": {
           "runs": 1,
@@ -1887,7 +1887,7 @@
           "runs": 1,
           "win": 0,
           "quinella": 0,
-          "place": 0
+          "place": 1
         }
       }
     },

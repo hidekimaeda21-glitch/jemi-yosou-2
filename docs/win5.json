@@ -1,6 +1,6 @@
 {
   "version": "WIN5専用 Ver.3.1 Calibrated Sim1000",
-  "updated_at": "2026-12-20 17:20:30 JST",
+  "updated_at": "2026-12-20 20:13:35 JST",
   "target_date": "20261220",
   "is_official_win5": true,
   "source_label": "netkeiba公式WIN5対象5レース",
@@ -379,13 +379,13 @@
             "video": 0.0,
             "total": 75.8,
             "sim_win_rate": 14.6,
-            "sim_place_rate": 49.9
+            "sim_place_rate": 49.8
           },
           "tags": [
             "単騎主導権"
           ],
           "sim_win_rate": 14.6,
-          "sim_place_rate": 49.9,
+          "sim_place_rate": 49.8,
           "mark": "▲"
         },
         {
@@ -603,6 +603,32 @@
           "mark": ""
         },
         {
+          "number": 5,
+          "gate": 3,
+          "name": "キングスコール",
+          "jockey": "横山武",
+          "style": "差",
+          "video_bonus": 3.0,
+          "video_memo": "11/08 東京11R(アルゼンチン共和国杯): 上がり2位(33.5秒)も12着・不発・ドスロー(PCI:111.4)後方届かず",
+          "win_base_power": 64.6,
+          "scores": {
+            "ability": 31.6,
+            "win_repro": 14.9,
+            "physics": 15.1,
+            "video": 3.0,
+            "total": 64.6,
+            "sim_win_rate": 0.4,
+            "sim_place_rate": 3.2
+          },
+          "tags": [
+            "単騎主導権",
+            "映像:11/08 東京11R(アルゼンチン共和国杯): 上がり2位(33.5秒)も12着・不発・ドスロー(PCI:111.4)後方届かず"
+          ],
+          "sim_win_rate": 0.4,
+          "sim_place_rate": 3.2,
+          "mark": ""
+        },
+        {
           "number": 2,
           "gate": 1,
           "name": "ソーニーイシュー",
@@ -623,32 +649,6 @@
           "tags": [],
           "sim_win_rate": 0.4,
           "sim_place_rate": 3.2,
-          "mark": ""
-        },
-        {
-          "number": 5,
-          "gate": 3,
-          "name": "キングスコール",
-          "jockey": "横山武",
-          "style": "差",
-          "video_bonus": 3.0,
-          "video_memo": "11/08 東京11R(アルゼンチン共和国杯): 上がり2位(33.5秒)も12着・不発・ドスロー(PCI:111.4)後方届かず",
-          "win_base_power": 64.6,
-          "scores": {
-            "ability": 31.6,
-            "win_repro": 14.9,
-            "physics": 15.1,
-            "video": 3.0,
-            "total": 64.6,
-            "sim_win_rate": 0.4,
-            "sim_place_rate": 3.1
-          },
-          "tags": [
-            "単騎主導権",
-            "映像:11/08 東京11R(アルゼンチン共和国杯): 上がり2位(33.5秒)も12着・不発・ドスロー(PCI:111.4)後方届かず"
-          ],
-          "sim_win_rate": 0.4,
-          "sim_place_rate": 3.1,
           "mark": ""
         },
         {
@@ -1118,7 +1118,7 @@
       "pace_label": "ハイペース想定",
       "confidence": 95.0,
       "rank": "S",
-      "gap_1_2": 26.1,
+      "gap_1_2": 25.5,
       "base_picks": 1,
       "strategy_hint": "1点突破候補（1着確率突出）",
       "filter_notes": [
@@ -1142,12 +1142,12 @@
             "physics": 17.2,
             "video": 0.0,
             "total": 77.5,
-            "sim_win_rate": 47.8,
-            "sim_place_rate": 81.3
+            "sim_win_rate": 47.4,
+            "sim_place_rate": 80.7
           },
           "tags": [],
-          "sim_win_rate": 47.8,
-          "sim_place_rate": 81.3,
+          "sim_win_rate": 47.4,
+          "sim_place_rate": 80.7,
           "mark": "◎"
         },
         {
@@ -1165,14 +1165,14 @@
             "physics": 17.2,
             "video": 3.0,
             "total": 74.1,
-            "sim_win_rate": 21.7,
-            "sim_place_rate": 62.0
+            "sim_win_rate": 21.9,
+            "sim_place_rate": 62.2
           },
           "tags": [
             "映像:11/21 福島11R(福島記念): ドスロー(PCI:102.4)後方届かず・8枠外回りロスも0.5秒差"
           ],
-          "sim_win_rate": 21.7,
-          "sim_place_rate": 62.0,
+          "sim_win_rate": 21.9,
+          "sim_place_rate": 62.2,
           "mark": "○"
         },
         {
@@ -1190,12 +1190,12 @@
             "physics": 17.2,
             "video": 0.0,
             "total": 72.6,
-            "sim_win_rate": 14.5,
-            "sim_place_rate": 51.3
+            "sim_win_rate": 14.6,
+            "sim_place_rate": 51.2
           },
           "tags": [],
-          "sim_win_rate": 14.5,
-          "sim_place_rate": 51.3,
+          "sim_win_rate": 14.6,
+          "sim_place_rate": 51.2,
           "mark": "▲"
         },
         {
@@ -1214,13 +1214,13 @@
             "video": 1.0,
             "total": 67.5,
             "sim_win_rate": 5.0,
-            "sim_place_rate": 25.0
+            "sim_place_rate": 25.2
           },
           "tags": [
             "映像:10/11 東京11R(アイルランドT): ドスロー(PCI:104.1)後方届かず"
           ],
           "sim_win_rate": 5.0,
-          "sim_place_rate": 25.0,
+          "sim_place_rate": 25.2,
           "mark": "☆"
         },
         {
@@ -1238,12 +1238,12 @@
             "physics": 17.2,
             "video": 0.0,
             "total": 65.3,
-            "sim_win_rate": 2.2,
-            "sim_place_rate": 16.5
+            "sim_win_rate": 2.1,
+            "sim_place_rate": 15.7
           },
           "tags": [],
-          "sim_win_rate": 2.2,
-          "sim_place_rate": 16.5,
+          "sim_win_rate": 2.1,
+          "sim_place_rate": 15.7,
           "mark": "△"
         },
         {
@@ -1285,11 +1285,34 @@
             "video": 0.0,
             "total": 64.1,
             "sim_win_rate": 1.9,
-            "sim_place_rate": 12.6
+            "sim_place_rate": 13.0
           },
           "tags": [],
           "sim_win_rate": 1.9,
-          "sim_place_rate": 12.6,
+          "sim_place_rate": 13.0,
+          "mark": ""
+        },
+        {
+          "number": 2,
+          "gate": 1,
+          "name": "ダイシンヤマト",
+          "jockey": "岩田康",
+          "style": "追",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 63.3,
+          "scores": {
+            "ability": 31.2,
+            "win_repro": 14.9,
+            "physics": 17.2,
+            "video": 0.0,
+            "total": 63.3,
+            "sim_win_rate": 1.9,
+            "sim_place_rate": 11.5
+          },
+          "tags": [],
+          "sim_win_rate": 1.9,
+          "sim_place_rate": 11.5,
           "mark": ""
         },
         {
@@ -1308,57 +1331,11 @@
             "video": 0.0,
             "total": 64.4,
             "sim_win_rate": 1.7,
-            "sim_place_rate": 12.4
+            "sim_place_rate": 12.7
           },
           "tags": [],
           "sim_win_rate": 1.7,
-          "sim_place_rate": 12.4,
-          "mark": ""
-        },
-        {
-          "number": 2,
-          "gate": 1,
-          "name": "ダイシンヤマト",
-          "jockey": "岩田康",
-          "style": "追",
-          "video_bonus": 0.0,
-          "video_memo": "",
-          "win_base_power": 63.3,
-          "scores": {
-            "ability": 31.2,
-            "win_repro": 14.9,
-            "physics": 17.2,
-            "video": 0.0,
-            "total": 63.3,
-            "sim_win_rate": 1.7,
-            "sim_place_rate": 11.2
-          },
-          "tags": [],
-          "sim_win_rate": 1.7,
-          "sim_place_rate": 11.2,
-          "mark": ""
-        },
-        {
-          "number": 16,
-          "gate": 8,
-          "name": "シルトホルン",
-          "jockey": "大野",
-          "style": "先",
-          "video_bonus": 0.0,
-          "video_memo": "",
-          "win_base_power": 63.1,
-          "scores": {
-            "ability": 31.1,
-            "win_repro": 14.8,
-            "physics": 17.2,
-            "video": 0.0,
-            "total": 63.1,
-            "sim_win_rate": 0.5,
-            "sim_place_rate": 6.9
-          },
-          "tags": [],
-          "sim_win_rate": 0.5,
-          "sim_place_rate": 6.9,
+          "sim_place_rate": 12.7,
           "mark": ""
         },
         {
@@ -1376,12 +1353,35 @@
             "physics": 17.2,
             "video": 0.0,
             "total": 59.5,
-            "sim_win_rate": 0.5,
-            "sim_place_rate": 3.1
+            "sim_win_rate": 0.6,
+            "sim_place_rate": 3.2
           },
           "tags": [],
-          "sim_win_rate": 0.5,
-          "sim_place_rate": 3.1,
+          "sim_win_rate": 0.6,
+          "sim_place_rate": 3.2,
+          "mark": ""
+        },
+        {
+          "number": 16,
+          "gate": 8,
+          "name": "シルトホルン",
+          "jockey": "大野",
+          "style": "先",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "win_base_power": 63.1,
+          "scores": {
+            "ability": 31.1,
+            "win_repro": 14.8,
+            "physics": 17.2,
+            "video": 0.0,
+            "total": 63.1,
+            "sim_win_rate": 0.4,
+            "sim_place_rate": 6.8
+          },
+          "tags": [],
+          "sim_win_rate": 0.4,
+          "sim_place_rate": 6.8,
           "mark": ""
         },
         {
@@ -1400,11 +1400,11 @@
             "video": 0.0,
             "total": 61.8,
             "sim_win_rate": 0.4,
-            "sim_place_rate": 3.8
+            "sim_place_rate": 3.9
           },
           "tags": [],
           "sim_win_rate": 0.4,
-          "sim_place_rate": 3.8,
+          "sim_place_rate": 3.9,
           "mark": ""
         },
         {
@@ -1512,9 +1512,9 @@
       "start_time": "15:40",
       "condition": "芝1600m / 稍重 / 18頭",
       "pace_label": "ハイペース想定",
-      "confidence": 68.2,
+      "confidence": 68.7,
       "rank": "B",
-      "gap_1_2": 4.6,
+      "gap_1_2": 5.0,
       "base_picks": 4,
       "strategy_hint": "広め3〜4頭警戒（波乱含み）",
       "filter_notes": [
@@ -1537,12 +1537,12 @@
             "physics": 17.2,
             "video": 0.0,
             "total": 80.5,
-            "sim_win_rate": 13.6,
-            "sim_place_rate": 32.7
+            "sim_win_rate": 13.9,
+            "sim_place_rate": 34.2
           },
           "tags": [],
-          "sim_win_rate": 13.6,
-          "sim_place_rate": 32.7,
+          "sim_win_rate": 13.9,
+          "sim_place_rate": 34.2,
           "mark": "◎"
         },
         {
@@ -1560,12 +1560,12 @@
             "physics": 17.2,
             "video": 0.0,
             "total": 80.9,
-            "sim_win_rate": 9.0,
-            "sim_place_rate": 24.5
+            "sim_win_rate": 8.9,
+            "sim_place_rate": 24.4
           },
           "tags": [],
-          "sim_win_rate": 9.0,
-          "sim_place_rate": 24.5,
+          "sim_win_rate": 8.9,
+          "sim_place_rate": 24.4,
           "mark": "○"
         },
         {
@@ -1584,11 +1584,11 @@
             "video": 0.0,
             "total": 80.9,
             "sim_win_rate": 8.8,
-            "sim_place_rate": 26.1
+            "sim_place_rate": 26.2
           },
           "tags": [],
           "sim_win_rate": 8.8,
-          "sim_place_rate": 26.1,
+          "sim_place_rate": 26.2,
           "mark": "▲"
         },
         {
@@ -1606,12 +1606,12 @@
             "physics": 17.2,
             "video": 0.0,
             "total": 80.5,
-            "sim_win_rate": 8.5,
-            "sim_place_rate": 23.9
+            "sim_win_rate": 8.6,
+            "sim_place_rate": 23.8
           },
           "tags": [],
-          "sim_win_rate": 8.5,
-          "sim_place_rate": 23.9,
+          "sim_win_rate": 8.6,
+          "sim_place_rate": 23.8,
           "mark": "☆"
         },
         {
@@ -1629,12 +1629,12 @@
             "physics": 17.2,
             "video": 0.0,
             "total": 80.5,
-            "sim_win_rate": 7.7,
-            "sim_place_rate": 22.9
+            "sim_win_rate": 7.6,
+            "sim_place_rate": 22.8
           },
           "tags": [],
-          "sim_win_rate": 7.7,
-          "sim_place_rate": 22.9,
+          "sim_win_rate": 7.6,
+          "sim_place_rate": 22.8,
           "mark": "△"
         },
         {
@@ -1652,12 +1652,12 @@
             "physics": 17.2,
             "video": 0.0,
             "total": 80.5,
-            "sim_win_rate": 7.6,
-            "sim_place_rate": 21.9
+            "sim_win_rate": 7.5,
+            "sim_place_rate": 21.7
           },
           "tags": [],
-          "sim_win_rate": 7.6,
-          "sim_place_rate": 21.9,
+          "sim_win_rate": 7.5,
+          "sim_place_rate": 21.7,
           "mark": ""
         },
         {
@@ -1675,12 +1675,12 @@
             "physics": 17.2,
             "video": 0.0,
             "total": 80.5,
-            "sim_win_rate": 7.3,
-            "sim_place_rate": 23.1
+            "sim_win_rate": 7.2,
+            "sim_place_rate": 22.8
           },
           "tags": [],
-          "sim_win_rate": 7.3,
-          "sim_place_rate": 23.1,
+          "sim_win_rate": 7.2,
+          "sim_place_rate": 22.8,
           "mark": ""
         },
         {
@@ -1698,12 +1698,12 @@
             "physics": 17.2,
             "video": 0.0,
             "total": 80.5,
-            "sim_win_rate": 7.2,
-            "sim_place_rate": 19.9
+            "sim_win_rate": 7.1,
+            "sim_place_rate": 19.5
           },
           "tags": [],
-          "sim_win_rate": 7.2,
-          "sim_place_rate": 19.9,
+          "sim_win_rate": 7.1,
+          "sim_place_rate": 19.5,
           "mark": ""
         },
         {
@@ -1722,11 +1722,11 @@
             "video": 0.0,
             "total": 80.2,
             "sim_win_rate": 7.0,
-            "sim_place_rate": 21.0
+            "sim_place_rate": 20.9
           },
           "tags": [],
           "sim_win_rate": 7.0,
-          "sim_place_rate": 21.0,
+          "sim_place_rate": 20.9,
           "mark": ""
         },
         {
@@ -1745,11 +1745,11 @@
             "video": 0.0,
             "total": 80.5,
             "sim_win_rate": 6.4,
-            "sim_place_rate": 20.0
+            "sim_place_rate": 19.6
           },
           "tags": [],
           "sim_win_rate": 6.4,
-          "sim_place_rate": 20.0,
+          "sim_place_rate": 19.6,
           "mark": ""
         },
         {
@@ -1768,11 +1768,11 @@
             "video": 0.0,
             "total": 80.5,
             "sim_win_rate": 4.8,
-            "sim_place_rate": 18.0
+            "sim_place_rate": 17.8
           },
           "tags": [],
           "sim_win_rate": 4.8,
-          "sim_place_rate": 18.0,
+          "sim_place_rate": 17.8,
           "mark": ""
         },
         {
@@ -1791,11 +1791,11 @@
             "video": 0.0,
             "total": 78.6,
             "sim_win_rate": 4.1,
-            "sim_place_rate": 14.1
+            "sim_place_rate": 13.9
           },
           "tags": [],
           "sim_win_rate": 4.1,
-          "sim_place_rate": 14.1,
+          "sim_place_rate": 13.9,
           "mark": ""
         },
         {
@@ -1814,11 +1814,11 @@
             "video": 0.0,
             "total": 77.2,
             "sim_win_rate": 3.4,
-            "sim_place_rate": 12.4
+            "sim_place_rate": 12.5
           },
           "tags": [],
           "sim_win_rate": 3.4,
-          "sim_place_rate": 12.4,
+          "sim_place_rate": 12.5,
           "mark": ""
         },
         {
@@ -1836,12 +1836,12 @@
             "physics": 17.2,
             "video": 0.0,
             "total": 75.8,
-            "sim_win_rate": 2.9,
-            "sim_place_rate": 11.7
+            "sim_win_rate": 3.0,
+            "sim_place_rate": 12.1
           },
           "tags": [],
-          "sim_win_rate": 2.9,
-          "sim_place_rate": 11.7,
+          "sim_win_rate": 3.0,
+          "sim_place_rate": 12.1,
           "mark": ""
         },
         {
