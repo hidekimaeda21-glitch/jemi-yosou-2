@@ -91,14 +91,7 @@
     .view-section { display: none; min-width: 0; }
     .view-section.active { display: block; }
 
-    /* 日付タブ（土曜・日曜の切替） */
-    .date-tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-
+    .date-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
     .date-tab {
       padding: 8px 15px;
       border-radius: 12px;
@@ -110,7 +103,6 @@
       cursor: pointer;
       white-space: nowrap;
     }
-
     .date-tab.active {
       background: linear-gradient(135deg, var(--emerald), #0d9488);
       color: #060913;
@@ -180,6 +172,12 @@
     .shutuba-table tr.in-box-row { background: rgba(56, 189, 248, 0.09); }
     .shutuba-table tr.hit-horse-row { background: rgba(16, 185, 129, 0.18); }
 
+    .stats-table { width: 100%; border-collapse: collapse; font-size: 12px; white-space: nowrap; }
+    .stats-table th { background: rgba(30, 41, 59, 0.92); color: #94a3b8; font-size: 11px; font-weight: 700; padding: 8px 10px; text-align: right; border-bottom: 1px solid rgba(148, 163, 184, 0.2); }
+    .stats-table th:first-child { text-align: left; }
+    .stats-table td { padding: 8px 10px; text-align: right; border-bottom: 1px solid rgba(148, 163, 184, 0.10); }
+    .stats-table td:first-child { text-align: left; font-weight: 800; }
+
     .waku-badge { display: inline-block; width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 4px; font-weight: 800; font-size: 11px; }
     .waku-1 { background: #f8fafc; color: #0f172a; }
     .waku-2 { background: #1e293b; color: #f8fafc; border: 1px solid #64748b; }
@@ -240,6 +238,8 @@
 
     .review-panel { background: var(--bg-card); border: 1px solid var(--border-glass); border-radius: 16px; padding: 16px; margin-bottom: 16px; min-width: 0; }
     .review-panel h2 { margin: 0 0 10px; font-size: 16px; color: var(--cyan); }
+    .review-panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .review-panel-head h2 { margin: 0; }
     .ai-summary-box { background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(56, 189, 248, 0.14)); border: 1px solid rgba(16, 185, 129, 0.45); border-radius: 12px; padding: 14px 15px; font-size: 13px; line-height: 1.7; margin-bottom: 14px; }
     .proposal-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; }
     .proposal-card { background: var(--bg-panel); border: 1px solid rgba(125, 211, 252, 0.22); border-radius: 12px; padding: 13px 14px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
@@ -286,24 +286,24 @@
 
       <div class="kpi-strip" id="kpi-normal">
         <div class="kpi-box">
-          <div class="kpi-label">通算投資 / 回収</div>
+          <div class="kpi-label">購入確定 投資 / 回収</div>
           <div class="kpi-val" id="kpi-stake-ret">¥0 / ¥0</div>
           <div class="kpi-sub" id="kpi-today-mini">選択日: —</div>
         </div>
         <div class="kpi-box">
-          <div class="kpi-label">通算純損益</div>
+          <div class="kpi-label">購入確定 純損益</div>
           <div class="kpi-val" id="kpi-profit">¥0</div>
           <div class="kpi-sub" id="kpi-learn-cnt">学習済: 0戦</div>
         </div>
         <div class="kpi-box">
-          <div class="kpi-label">通算的中率</div>
+          <div class="kpi-label">購入確定 的中率</div>
           <div class="kpi-val" id="kpi-hit-rate">0.0%</div>
-          <div class="kpi-sub" id="kpi-hit-cnt">0 / 0戦</div>
+          <div class="kpi-sub" id="kpi-hit-cnt">0 / 0戦（確定BUY）</div>
         </div>
         <div class="kpi-box">
-          <div class="kpi-label">通算回収率</div>
+          <div class="kpi-label">購入確定 回収率</div>
           <div class="kpi-val gold" id="kpi-roi">0.0%</div>
-          <div class="kpi-sub">累計ベース</div>
+          <div class="kpi-sub" id="kpi-pending-cnt">未確定BUY: 0戦</div>
         </div>
       </div>
 
@@ -336,9 +336,7 @@
     </nav>
 
     <section class="view-section active" id="view-normal">
-      <!-- 日付タブ（土曜・日曜切替） -->
       <div class="date-tabs" id="date-tabs"></div>
-      <!-- 開催場所タブ -->
       <div class="venue-tabs" id="venue-tabs"></div>
 
       <div class="toolbar">
@@ -395,6 +393,53 @@
       </div>
 
       <div class="review-panel">
+        <div class="review-panel-head">
+          <h2>信頼度ランク別 的中率・回収率（結果確定済み）</h2>
+          <div class="filter-group">
+            <button class="active" data-stat-scope="BUY">購入対象のみ</button>
+            <button data-stat-scope="ALL">全確定レース</button>
+          </div>
+        </div>
+        <div class="shutuba-wrap">
+          <table class="stats-table">
+            <thead>
+              <tr>
+                <th>信頼度ランク</th>
+                <th>確定戦数</th>
+                <th>的中数</th>
+                <th>的中率</th>
+                <th>投資額</th>
+                <th>回収額</th>
+                <th>回収率</th>
+              </tr>
+            </thead>
+            <tbody id="rev-rank-stats"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="review-panel">
+        <div class="review-panel-head">
+          <h2>予想印別 的中率（結果確定済み）</h2>
+          <span style="font-size:11px;color:var(--text-sub);" id="rev-mark-scope-note">集計対象: 購入対象のみ</span>
+        </div>
+        <div class="shutuba-wrap">
+          <table class="stats-table">
+            <thead>
+              <tr>
+                <th>予想印</th>
+                <th>出走数</th>
+                <th>1着（単勝率）</th>
+                <th>2着内（連対率）</th>
+                <th>3着内（複勝率）</th>
+              </tr>
+            </thead>
+            <tbody id="rev-mark-stats"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="review-panel">
         <h2>ジェミ予想2 からの総評＆修正提案</h2>
         <div class="ai-summary-box" id="rev-ai-summary">読み込み中...</div>
         <div class="proposal-list" id="rev-proposals"></div>
@@ -416,6 +461,8 @@
   <script>
     const STORAGE_KEY = "jemi_yosou_2_loaded_results_v3";
     const W5_SELECTION_KEY = "jemi_yosou_2_win5_sel_v2";
+    const RANK_ORDER = ["S", "A+", "A", "B"];
+    const MARK_ORDER = ["◎", "○", "▲", "☆", "△1", "△2"];
 
     let activeTab = "normal";
     let racesData = [];
@@ -425,6 +472,7 @@
     let currentVenue = "ALL";
     let currentFilter = "ALL";
     let currentSort = "NUMBER";
+    let statScope = "BUY";
     let loadedResults = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
     let w5Selections = {};
 
@@ -507,43 +555,158 @@
           renderVenueTabs();
           updateKPIs();
           renderRaces();
+          renderAccuracyStats();
         });
       });
     }
 
-    function updateKPIs() {
-      let scopeStake = 0, scopeRet = 0, scopeBuy = 0, scopeHits = 0;
-      getDateFilteredRaces().forEach((race) => {
+    function evaluateRace(race, res) {
+      if (!res || !res.p1 || !res.p2 || !res.p3) {
+        return { status: "WAIT", hit: false, returnYen: 0, text: "「結果読み込み」をクリックして答え合わせ" };
+      }
+      const nums = [Number(res.p1), Number(res.p2), Number(res.p3)];
+      const payout = Number(res.payout) || 0;
+      const boxSet = new Set(race.box_numbers);
+      const hit = new Set(nums).size === 3 && nums.every((n) => boxSet.has(n));
+      if (hit) return { status: "HIT", hit: true, returnYen: payout, text: `3連複 BOX 的中！（払戻 ¥${payout.toLocaleString()}）` };
+      const matchCount = nums.filter((n) => boxSet.has(n)).length;
+      return { status: "MISS", hit: false, returnYen: 0, text: `不的中（BOX内 ${matchCount}/3頭一致）` };
+    }
+
+    function calcBuyStats(list) {
+      let stake = 0, ret = 0, settledBuy = 0, pendingBuy = 0, hits = 0;
+      list.forEach((race) => {
+        if (race.action !== "BUY") return;
         const res = loadedResults[race.race_id];
         const ev = evaluateRace(race, res);
-        if (race.action === "BUY") {
-          scopeStake += race.stake_amount;
-          scopeBuy += 1;
-          if (ev.hit) { scopeRet += ev.returnYen; scopeHits += 1; }
+        if (ev.status === "WAIT") {
+          pendingBuy += 1;
+          return;
+        }
+        settledBuy += 1;
+        stake += Number(race.stake_amount) || 0;
+        if (ev.hit) {
+          hits += 1;
+          ret += ev.returnYen;
         }
       });
+      const profit = ret - stake;
+      const hitRate = settledBuy > 0 ? (hits / settledBuy) * 100 : 0;
+      const roi = stake > 0 ? (ret / stake) * 100 : 0;
+      return { stake, ret, profit, settledBuy, pendingBuy, hits, hitRate, roi };
+    }
 
-      const cum = reviewData && reviewData.cumulative && reviewData.cumulative.buy_races > 0
-        ? reviewData.cumulative
-        : {
-            buy_races: scopeBuy, hits: scopeHits,
-            hit_rate: scopeBuy > 0 ? Number(((scopeHits / scopeBuy) * 100).toFixed(1)) : 0,
-            stake: scopeStake, return_yen: scopeRet, profit: scopeRet - scopeStake,
-            roi: scopeStake > 0 ? Number(((scopeRet / scopeStake) * 100).toFixed(1)) : 0,
-          };
+    function updateKPIs() {
+      const allStats = calcBuyStats(racesData);
+      const scopeStats = calcBuyStats(getDateFilteredRaces());
 
-      document.getElementById("kpi-stake-ret").textContent = `¥${cum.stake.toLocaleString()} / ¥${cum.return_yen.toLocaleString()}`;
+      document.getElementById("kpi-stake-ret").textContent = `¥${allStats.stake.toLocaleString()} / ¥${allStats.ret.toLocaleString()}`;
       const pEl = document.getElementById("kpi-profit");
-      pEl.textContent = `${cum.profit >= 0 ? "+" : ""}¥${cum.profit.toLocaleString()}`;
-      pEl.className = `kpi-val ${cum.profit > 0 ? "pos" : cum.profit < 0 ? "neg" : ""}`;
-      document.getElementById("kpi-hit-rate").textContent = `${Number(cum.hit_rate).toFixed(1)}%`;
-      document.getElementById("kpi-hit-cnt").textContent = `${cum.hits} / ${cum.buy_races}戦（通算）`;
-      document.getElementById("kpi-roi").textContent = `${Number(cum.roi).toFixed(1)}%`;
+      pEl.textContent = `${allStats.profit >= 0 ? "+" : ""}¥${allStats.profit.toLocaleString()}`;
+      pEl.className = `kpi-val ${allStats.profit > 0 ? "pos" : allStats.profit < 0 ? "neg" : ""}`;
+      document.getElementById("kpi-hit-rate").textContent = `${allStats.hitRate.toFixed(1)}%`;
+      document.getElementById("kpi-hit-cnt").textContent = `${allStats.hits} / ${allStats.settledBuy}戦（確定BUY）`;
+      document.getElementById("kpi-roi").textContent = `${allStats.roi.toFixed(1)}%`;
+      document.getElementById("kpi-pending-cnt").textContent = `未確定BUY: ${allStats.pendingBuy}戦`;
 
-      const scopeRoi = scopeStake > 0 ? ((scopeRet / scopeStake) * 100).toFixed(1) : "0.0";
-      const scopeLabel = currentDate === "ALL" ? "表示中" : formatDateLabel(currentDate);
-      document.getElementById("kpi-today-mini").textContent = `${scopeLabel}: ${scopeHits}/${scopeBuy}的中 (${scopeRoi}%)`;
+      const scopeLabel = currentDate === "ALL" ? "全日程" : formatDateLabel(currentDate);
+      const scopeText = scopeStats.settledBuy > 0
+        ? `${scopeLabel}: ${scopeStats.hits}/${scopeStats.settledBuy}的中 (${scopeStats.roi.toFixed(1)}%)`
+        : `${scopeLabel}: 確定なし (未確定${scopeStats.pendingBuy}戦)`;
+      document.getElementById("kpi-today-mini").textContent = scopeText;
       document.getElementById("kpi-learn-cnt").textContent = `学習済: ${reviewData?.learning_state?.learned_races_count || 0}戦`;
+    }
+
+    function renderAccuracyStats() {
+      const rankTbody = document.getElementById("rev-rank-stats");
+      const markTbody = document.getElementById("rev-mark-stats");
+      const scopeNote = document.getElementById("rev-mark-scope-note");
+      if (!rankTbody || !markTbody) return;
+
+      scopeNote.textContent = statScope === "BUY" ? "集計対象: 購入対象（BUY）かつ結果確定済み" : "集計対象: 全レース（結果確定済み）";
+
+      const targetRaces = racesData.filter((race) => {
+        const ev = evaluateRace(race, loadedResults[race.race_id]);
+        if (ev.status === "WAIT") return false;
+        if (statScope === "BUY" && race.action !== "BUY") return false;
+        return true;
+      });
+
+      const rankMap = {};
+      RANK_ORDER.forEach((rk) => { rankMap[rk] = { races: 0, hits: 0, stake: 0, ret: 0 }; });
+
+      const markMap = {};
+      MARK_ORDER.forEach((mk) => { markMap[mk] = { runs: 0, win: 0, quinella: 0, place: 0 }; });
+
+      targetRaces.forEach((race) => {
+        const res = loadedResults[race.race_id];
+        const ev = evaluateRace(race, res);
+        const rk = race.rank || "B";
+        if (!rankMap[rk]) rankMap[rk] = { races: 0, hits: 0, stake: 0, ret: 0 };
+        rankMap[rk].races += 1;
+        rankMap[rk].stake += Number(race.stake_amount) || 0;
+        if (ev.hit) {
+          rankMap[rk].hits += 1;
+          rankMap[rk].ret += ev.returnYen;
+        }
+
+        const p1 = Number(res.p1);
+        const p2 = Number(res.p2);
+        const p3 = Number(res.p3);
+        (race.horses || []).forEach((h) => {
+          const mk = h.mark;
+          if (!mk || !markMap[mk]) return;
+          markMap[mk].runs += 1;
+          const num = Number(h.number);
+          if (num === p1) markMap[mk].win += 1;
+          if (num === p1 || num === p2) markMap[mk].quinella += 1;
+          if (num === p1 || num === p2 || num === p3) markMap[mk].place += 1;
+        });
+      });
+
+      const rankRows = Object.keys(rankMap)
+        .filter((rk) => rankMap[rk].races > 0 || (statScope === "ALL" && RANK_ORDER.includes(rk)))
+        .map((rk) => {
+          const d = rankMap[rk];
+          const hr = d.races > 0 ? ((d.hits / d.races) * 100).toFixed(1) : "0.0";
+          const roi = d.stake > 0 ? ((d.ret / d.stake) * 100).toFixed(1) : "0.0";
+          const roiCls = Number(roi) >= 100 ? "pos" : (d.races > 0 ? "neg" : "");
+          return `
+            <tr>
+              <td><span class="rank-pill ${getW5RankClass(rk)}">${rk}</span></td>
+              <td>${d.races}戦</td>
+              <td>${d.hits}回</td>
+              <td><strong>${hr}%</strong></td>
+              <td>¥${d.stake.toLocaleString()}</td>
+              <td>¥${d.ret.toLocaleString()}</td>
+              <td class="${roiCls}"><strong>${roi}%</strong></td>
+            </tr>
+          `;
+        });
+
+      rankTbody.innerHTML = rankRows.length > 0
+        ? rankRows.join("")
+        : `<tr><td colspan="7" style="text-align:center;color:var(--text-sub);">確定済みのデータがありません。「結果読み込み」を実行してください。</td></tr>`;
+
+      const markRows = MARK_ORDER.map((mk) => {
+        const d = markMap[mk];
+        const wRate = d.runs > 0 ? ((d.win / d.runs) * 100).toFixed(1) : "0.0";
+        const qRate = d.runs > 0 ? ((d.quinella / d.runs) * 100).toFixed(1) : "0.0";
+        const pRate = d.runs > 0 ? ((d.place / d.runs) * 100).toFixed(1) : "0.0";
+        return `
+          <tr>
+            <td style="color:var(--amber);font-size:14px;">${mk}</td>
+            <td>${d.runs}頭</td>
+            <td>${d.win}回 (<strong>${wRate}%</strong>)</td>
+            <td>${d.quinella}回 (<strong>${qRate}%</strong>)</td>
+            <td class="pos">${d.place}回 (<strong>${pRate}%</strong>)</td>
+          </tr>
+        `;
+      });
+
+      markTbody.innerHTML = targetRaces.length > 0
+        ? markRows.join("")
+        : `<tr><td colspan="5" style="text-align:center;color:var(--text-sub);">確定済みのデータがありません。「結果読み込み」を実行してください。</td></tr>`;
     }
 
     function renderVenueTabs() {
@@ -564,19 +727,6 @@
       wrap.querySelectorAll("[data-venue]").forEach((btn) => {
         btn.addEventListener("click", () => { currentVenue = btn.dataset.venue; renderVenueTabs(); renderRaces(); });
       });
-    }
-
-    function evaluateRace(race, res) {
-      if (!res || !res.p1 || !res.p2 || !res.p3) {
-        return { status: "WAIT", hit: false, returnYen: 0, text: "「結果読み込み」をクリックして答え合わせ" };
-      }
-      const nums = [Number(res.p1), Number(res.p2), Number(res.p3)];
-      const payout = Number(res.payout) || 0;
-      const boxSet = new Set(race.box_numbers);
-      const hit = new Set(nums).size === 3 && nums.every((n) => boxSet.has(n));
-      if (hit) return { status: "HIT", hit: true, returnYen: payout, text: `3連複 BOX 的中！（払戻 ¥${payout.toLocaleString()}）` };
-      const matchCount = nums.filter((n) => boxSet.has(n)).length;
-      return { status: "MISS", hit: false, returnYen: 0, text: `不的中（BOX内 ${matchCount}/3頭一致）` };
     }
 
     function renderRaces() {
@@ -910,6 +1060,8 @@
     }
 
     function renderReview() {
+      renderAccuracyStats();
+
       const sumEl = document.getElementById("rev-ai-summary");
       const propEl = document.getElementById("rev-proposals");
       const paramMetaEl = document.getElementById("rev-learn-meta");
@@ -1008,7 +1160,7 @@
           } else {
             let cnt = 0;
             Object.keys(map).forEach((rid) => { loadedResults[rid] = map[rid]; cnt += 1; });
-            setStatus(cnt > 0 ? `${cnt}レースの確定結果と通算・学習分析を更新しました。` : "確定済みの結果がまだありません。");
+            setStatus(cnt > 0 ? `${cnt}レースの確定結果と集計表を更新しました。` : "確定済みの結果がまだありません。");
           }
           persistResults();
         }
@@ -1047,6 +1199,15 @@
       });
     });
 
+    document.querySelectorAll("[data-stat-scope]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-stat-scope]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        statScope = btn.dataset.statScope;
+        renderAccuracyStats();
+      });
+    });
+
     document.querySelectorAll("[data-w5-preset]").forEach((btn) => {
       btn.addEventListener("click", () => applyW5Preset(btn.dataset.w5Preset));
     });
@@ -1057,7 +1218,7 @@
 
     document.getElementById("btn-clear-results").addEventListener("click", () => {
       if (!confirm("画面の結果表示をリセットしますか？（保存済みの通算成績は消えません）")) return;
-      loadedResults = {}; persistResults(); updateKPIs(); renderRaces(); renderWin5();
+      loadedResults = {}; persistResults(); updateKPIs(); renderRaces(); renderWin5(); renderAccuracyStats();
       setStatus("画面の結果表示をリセットしました。");
     });
 
@@ -1072,10 +1233,11 @@
     });
 
     async function init() {
-      const [predResp, win5Resp, revResp] = await Promise.allSettled([
+      const [predResp, win5Resp, revResp, resResp] = await Promise.allSettled([
         fetch(`./predictions.json?t=${Date.now()}`),
         fetch(`./win5.json?t=${Date.now()}`),
         fetch(`./review.json?t=${Date.now()}`),
+        fetch(`./results.json?t=${Date.now()}`),
       ]);
       if (predResp.status === "fulfilled" && predResp.value.ok) racesData = (await predResp.value.json()).races || [];
       if (win5Resp.status === "fulfilled" && win5Resp.value.ok) {
@@ -1088,6 +1250,12 @@
         });
       }
       if (revResp.status === "fulfilled" && revResp.value.ok) reviewData = await revResp.value.json();
+      if (resResp.status === "fulfilled" && resResp.value.ok) {
+        const resData = await resResp.value.json();
+        const map = resData.results || {};
+        Object.keys(map).forEach((rid) => { loadedResults[rid] = map[rid]; });
+        persistResults();
+      }
 
       currentDate = pickInitialDate();
       renderDateTabs();
