@@ -623,8 +623,50 @@
       const scopeNote = document.getElementById("rev-mark-scope-note");
       if (!rankTbody || !markTbody) return;
 
-      scopeNote.textContent = statScope === "BUY" ? "集計対象: 購入対象（BUY）かつ結果確定済み" : "集計対象: 全レース（結果確定済み）";
+      const hasCumRank = reviewData && reviewData.cumulative_rank_stats && Array.isArray(reviewData.cumulative_rank_stats[statScope]);
+      const hasCumMark = reviewData && reviewData.cumulative_mark_stats && Array.isArray(reviewData.cumulative_mark_stats[statScope]);
 
+      if (hasCumRank && hasCumMark) {
+        scopeNote.textContent = statScope === "BUY"
+          ? "通算累積: 購入対象（BUY）かつ結果確定済み"
+          : "通算累積: 全レース（結果確定済み）";
+
+        const rList = reviewData.cumulative_rank_stats[statScope];
+        rankTbody.innerHTML = rList.length > 0
+          ? rList.map((d) => {
+              const roiCls = Number(d.roi) >= 100 ? "pos" : (d.races > 0 ? "neg" : "");
+              return `
+                <tr>
+                  <td><span class="rank-pill ${getW5RankClass(d.rank)}">${d.rank}</span></td>
+                  <td>${d.races}戦</td>
+                  <td>${d.hits}回</td>
+                  <td><strong>${Number(d.hit_rate).toFixed(1)}%</strong></td>
+                  <td>¥${Number(d.stake).toLocaleString()}</td>
+                  <td>¥${Number(d.return_yen).toLocaleString()}</td>
+                  <td class="${roiCls}"><strong>${Number(d.roi).toFixed(1)}%</strong></td>
+                </tr>
+              `;
+            }).join("")
+          : `<tr><td colspan="7" style="text-align:center;color:var(--text-sub);">通算累積データがまだありません。</td></tr>`;
+
+        const mList = reviewData.cumulative_mark_stats[statScope];
+        const hasRuns = mList.some((d) => d.runs > 0);
+        markTbody.innerHTML = hasRuns
+          ? mList.map((d) => `
+              <tr>
+                <td style="color:var(--amber);font-size:14px;">${d.mark}</td>
+                <td>${d.runs}頭</td>
+                <td>${d.win}回 (<strong>${Number(d.win_rate).toFixed(1)}%</strong>)</td>
+                <td>${d.quinella}回 (<strong>${Number(d.quinella_rate).toFixed(1)}%</strong>)</td>
+                <td class="pos">${d.place}回 (<strong>${Number(d.place_rate).toFixed(1)}%</strong>)</td>
+              </tr>
+            `).join("")
+          : `<tr><td colspan="5" style="text-align:center;color:var(--text-sub);">通算累積データがまだありません。</td></tr>`;
+        return;
+      }
+
+      // 累積データ未生成時のフォールバック（現在表示中の開催分から計算）
+      scopeNote.textContent = statScope === "BUY" ? "集計対象: 購入対象（BUY）かつ結果確定済み" : "集計対象: 全レース（結果確定済み）";
       const targetRaces = racesData.filter((race) => {
         const ev = evaluateRace(race, loadedResults[race.race_id]);
         if (ev.status === "WAIT") return false;
@@ -634,7 +676,6 @@
 
       const rankMap = {};
       RANK_ORDER.forEach((rk) => { rankMap[rk] = { races: 0, hits: 0, stake: 0, ret: 0 }; });
-
       const markMap = {};
       MARK_ORDER.forEach((mk) => { markMap[mk] = { runs: 0, win: 0, quinella: 0, place: 0 }; });
 
@@ -645,14 +686,9 @@
         if (!rankMap[rk]) rankMap[rk] = { races: 0, hits: 0, stake: 0, ret: 0 };
         rankMap[rk].races += 1;
         rankMap[rk].stake += Number(race.stake_amount) || 0;
-        if (ev.hit) {
-          rankMap[rk].hits += 1;
-          rankMap[rk].ret += ev.returnYen;
-        }
+        if (ev.hit) { rankMap[rk].hits += 1; rankMap[rk].ret += ev.returnYen; }
 
-        const p1 = Number(res.p1);
-        const p2 = Number(res.p2);
-        const p3 = Number(res.p3);
+        const p1 = Number(res.p1), p2 = Number(res.p2), p3 = Number(res.p3);
         (race.horses || []).forEach((h) => {
           const mk = h.mark;
           if (!mk || !markMap[mk]) return;
