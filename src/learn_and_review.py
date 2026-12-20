@@ -6,6 +6,8 @@ from typing import Any, Dict, List, Tuple
 JST = datetime.timezone(datetime.timedelta(hours=9))
 
 SCHEMA_VERSION = 3  # Ver.3.0: 重複ゼロ＋正則化（過学習防止）
+RANK_ORDER = ["S", "A+", "A", "B"]
+MARK_ORDER = ["◎", "○", "▲", "☆", "△1", "△2"]
 
 DEFAULT_PARAMS = {
     "w_ability": 1.00,
@@ -72,6 +74,19 @@ def analyze_single_race(race: Dict[str, Any], res: Dict[str, Any]) -> Dict[str, 
     horses = race.get("horses", [])
     surface = (race.get("surface") or "turf").lower()
     rank_map: Dict[int, Tuple[int, Dict[str, Any]]] = {int(h["number"]): (idx, h) for idx, h in enumerate(horses, 1)}
+
+    # 予想印ごとの着順結果を集計用に記録
+    mark_outcomes: Dict[str, Dict[str, int]] = {}
+    for h in horses:
+        mk = h.get("mark") or ""
+        if mk in MARK_ORDER:
+            num = int(h.get("number") or 0)
+            mark_outcomes[mk] = {
+                "runs": 1,
+                "win": 1 if num == p1 else 0,
+                "quinella": 1 if num in (p1, p2) else 0,
+                "place": 1 if num in (p1, p2, p3) else 0,
+            }
 
     axis_ranks: Dict[str, Dict[int, int]] = {}
     for axis_key in ("ability", "stability", "physics"):
@@ -163,7 +178,8 @@ def analyze_single_race(race: Dict[str, Any], res: Dict[str, Any]) -> Dict[str, 
         else:
             comment = "確定データの照合に失敗したか、極端な波乱決着となりました。"
 
-    stake = int(race.get("stake_amount", 1000)) if race.get("action") == "BUY" else 0
+    base_stake = int(race.get("stake_amount", 1000))
+    stake = base_stake if race.get("action") == "BUY" else 0
     ret = payout if (race.get("action") == "BUY" and is_hit) else 0
 
     return {
@@ -187,13 +203,86 @@ def analyze_single_race(race: Dict[str, Any], res: Dict[str, Any]) -> Dict[str, 
         "is_hit": is_hit,
         "match_count": match_cnt,
         "stake": stake,
+        "ref_stake": base_stake,
+        "ref_return_yen": payout if is_hit else 0,
         "return_yen": ret,
         "profit": ret - stake,
+        "mark_outcomes": mark_outcomes,
         "missed_horses": missed_horses,
         "cause_codes": list(dict.fromkeys(cause_codes)),
         "cause_labels": list(dict.fromkeys(cause_labels)),
         "ai_comment": comment,
     }
+
+
+def aggregate_rank_and_mark_stats(
+    records: List[Dict[str, Any]],
+    only_buy: bool = False,
+) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    """累積レコードから信頼度ランク別・予想印別の成績を集計"""
+    rank_acc: Dict[str, Dict[str, int]] = {
+        rk: {"races": 0, "hits": 0, "stake": 0, "return_yen": 0}
+        for rk in RANK_ORDER
+    }
+    mark_acc: Dict[str, Dict[str, int]] = {
+        mk: {"runs": 0, "win": 0, "quinella": 0, "place": 0}
+        for mk in MARK_ORDER
+    }
+
+    for rec in records:
+        if only_buy and rec.get("action") != "BUY":
+            continue
+        rk = rec.get("rank")
+        if rk:
+            if rk not in rank_acc:
+                rank_acc[rk] = {"races": 0, "hits": 0, "stake": 0, "return_yen": 0}
+            rank_acc[rk]["races"] += 1
+            rank_acc[rk]["stake"] += int(rec.get("ref_stake", rec.get("stake", 1000)))
+            if rec.get("is_hit"):
+                rank_acc[rk]["hits"] += 1
+                rank_acc[rk]["return_yen"] += int(rec.get("ref_return_yen", rec.get("return_yen", 0)))
+
+        m_out = rec.get("mark_outcomes") or {}
+        for mk in MARK_ORDER:
+            if mk in m_out:
+                d = m_out[mk]
+                mark_acc[mk]["runs"] += int(d.get("runs", 0))
+                mark_acc[mk]["win"] += int(d.get("win", 0))
+                mark_acc[mk]["quinella"] += int(d.get("quinella", 0))
+                mark_acc[mk]["place"] += int(d.get("place", 0))
+
+    rank_list: List[Dict[str, Any]] = []
+    for rk, d in rank_acc.items():
+        if d["races"] == 0 and only_buy:
+            continue
+        hr = round((d["hits"] / d["races"] * 100.0), 1) if d["races"] > 0 else 0.0
+        roi = round((d["return_yen"] / d["stake"] * 100.0), 1) if d["stake"] > 0 else 0.0
+        rank_list.append({
+            "rank": rk,
+            "races": d["races"],
+            "hits": d["hits"],
+            "hit_rate": hr,
+            "stake": d["stake"],
+            "return_yen": d["return_yen"],
+            "roi": roi,
+        })
+
+    mark_list: List[Dict[str, Any]] = []
+    for mk in MARK_ORDER:
+        d = mark_acc[mk]
+        runs = d["runs"]
+        mark_list.append({
+            "mark": mk,
+            "runs": runs,
+            "win": d["win"],
+            "win_rate": round((d["win"] / runs * 100.0), 1) if runs > 0 else 0.0,
+            "quinella": d["quinella"],
+            "quinella_rate": round((d["quinella"] / runs * 100.0), 1) if runs > 0 else 0.0,
+            "place": d["place"],
+            "place_rate": round((d["place"] / runs * 100.0), 1) if runs > 0 else 0.0,
+        })
+
+    return rank_list, mark_list
 
 
 def apply_learning_step(
@@ -213,7 +302,6 @@ def apply_learning_step(
     if not unlearned:
         return []
 
-    # 学習前に全パラメータを5%基準値へ引き戻す（過去の偏り張り付き防止）
     apply_regularization(params, decay_ratio=0.05)
 
     applied_notes: List[str] = []
@@ -405,8 +493,9 @@ def main() -> None:
             "updated_at": "",
         }
 
-    cum_state = load_json(cum_path, {"records": {}, "updated_at": ""})
+    cum_state = load_json(cum_path, {"records": {}, "all_records": {}, "updated_at": ""})
     records_map: Dict[str, Dict[str, Any]] = cum_state.get("records") or {}
+    all_records_map: Dict[str, Dict[str, Any]] = cum_state.get("all_records") or {}
 
     today_reviews: List[Dict[str, Any]] = []
     for race in pred_data.get("races", []):
@@ -418,17 +507,25 @@ def main() -> None:
         rev = analyze_single_race(race, res)
         today_reviews.append(rev)
 
+        rec_detail = {
+            "race_id": rid,
+            "date": rid[:8] if len(rid) >= 8 else now_jst.strftime("%Y%m%d"),
+            "venue": rev["venue"],
+            "race_no": rev["race_no"],
+            "race_name": rev["race_name"],
+            "action": rev["action"],
+            "rank": rev["rank"],
+            "stake": rev["stake"],
+            "ref_stake": rev["ref_stake"],
+            "return_yen": rev["return_yen"],
+            "ref_return_yen": rev["ref_return_yen"],
+            "is_hit": rev["is_hit"],
+            "mark_outcomes": rev["mark_outcomes"],
+        }
+        all_records_map[rid] = rec_detail
+
         if rev["action"] == "BUY":
-            records_map[rid] = {
-                "race_id": rid,
-                "date": rid[:8] if len(rid) >= 8 else now_jst.strftime("%Y%m%d"),
-                "venue": rev["venue"],
-                "race_no": rev["race_no"],
-                "race_name": rev["race_name"],
-                "stake": rev["stake"],
-                "return_yen": rev["return_yen"],
-                "is_hit": rev["is_hit"],
-            }
+            records_map[rid] = rec_detail
 
     apply_learning_step(learning_state, today_reviews, now_str)
     save_json(learning_path, learning_state)
@@ -442,7 +539,13 @@ def main() -> None:
     cum_hit_rate = round((cum_hits / cum_buy * 100.0), 1) if cum_buy > 0 else 0.0
     cum_roi = round((cum_return / cum_stake * 100.0), 1) if cum_stake > 0 else 0.0
 
+    # 信頼度ランク別・予想印別の通算累積集計
+    all_records_list = list(all_records_map.values())
+    buy_rank_stats, buy_mark_stats = aggregate_rank_and_mark_stats(all_records_list, only_buy=True)
+    all_rank_stats, all_mark_stats = aggregate_rank_and_mark_stats(all_records_list, only_buy=False)
+
     cum_state["records"] = records_map
+    cum_state["all_records"] = all_records_map
     cum_state["updated_at"] = now_str
     save_json(cum_path, cum_state)
 
@@ -480,6 +583,14 @@ def main() -> None:
             "return_yen": cum_return,
             "profit": cum_profit,
             "roi": cum_roi,
+        },
+        "cumulative_rank_stats": {
+            "BUY": buy_rank_stats,
+            "ALL": all_rank_stats,
+        },
+        "cumulative_mark_stats": {
+            "BUY": buy_mark_stats,
+            "ALL": all_mark_stats,
         },
         "today": today_stats,
         "ai_summary": ai_summary,
