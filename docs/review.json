@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20 12:47:16 JST",
+  "updated_at": "2026-12-20 12:58:55 JST",
   "cumulative": {
     "buy_races": 21,
     "hits": 5,
@@ -8,6 +8,192 @@
     "return_yen": 24950,
     "profit": 3950,
     "roi": 118.8
+  },
+  "cumulative_rank_stats": {
+    "BUY": [
+      {
+        "rank": "S",
+        "races": 6,
+        "hits": 2,
+        "hit_rate": 33.3,
+        "stake": 6000,
+        "return_yen": 3020,
+        "roi": 50.3
+      },
+      {
+        "rank": "A+",
+        "races": 3,
+        "hits": 1,
+        "hit_rate": 33.3,
+        "stake": 3000,
+        "return_yen": 16220,
+        "roi": 540.7
+      }
+    ],
+    "ALL": [
+      {
+        "rank": "S",
+        "races": 6,
+        "hits": 2,
+        "hit_rate": 33.3,
+        "stake": 6000,
+        "return_yen": 3020,
+        "roi": 50.3
+      },
+      {
+        "rank": "A+",
+        "races": 3,
+        "hits": 1,
+        "hit_rate": 33.3,
+        "stake": 3000,
+        "return_yen": 16220,
+        "roi": 540.7
+      },
+      {
+        "rank": "A",
+        "races": 2,
+        "hits": 0,
+        "hit_rate": 0.0,
+        "stake": 2000,
+        "return_yen": 0,
+        "roi": 0.0
+      },
+      {
+        "rank": "B",
+        "races": 1,
+        "hits": 0,
+        "hit_rate": 0.0,
+        "stake": 1000,
+        "return_yen": 0,
+        "roi": 0.0
+      }
+    ]
+  },
+  "cumulative_mark_stats": {
+    "BUY": [
+      {
+        "mark": "◎",
+        "runs": 9,
+        "win": 3,
+        "win_rate": 33.3,
+        "quinella": 7,
+        "quinella_rate": 77.8,
+        "place": 7,
+        "place_rate": 77.8
+      },
+      {
+        "mark": "○",
+        "runs": 9,
+        "win": 2,
+        "win_rate": 22.2,
+        "quinella": 2,
+        "quinella_rate": 22.2,
+        "place": 3,
+        "place_rate": 33.3
+      },
+      {
+        "mark": "▲",
+        "runs": 9,
+        "win": 2,
+        "win_rate": 22.2,
+        "quinella": 4,
+        "quinella_rate": 44.4,
+        "place": 4,
+        "place_rate": 44.4
+      },
+      {
+        "mark": "☆",
+        "runs": 9,
+        "win": 0,
+        "win_rate": 0.0,
+        "quinella": 2,
+        "quinella_rate": 22.2,
+        "place": 4,
+        "place_rate": 44.4
+      },
+      {
+        "mark": "△1",
+        "runs": 9,
+        "win": 1,
+        "win_rate": 11.1,
+        "quinella": 1,
+        "quinella_rate": 11.1,
+        "place": 3,
+        "place_rate": 33.3
+      },
+      {
+        "mark": "△2",
+        "runs": 9,
+        "win": 0,
+        "win_rate": 0.0,
+        "quinella": 0,
+        "quinella_rate": 0.0,
+        "place": 0,
+        "place_rate": 0.0
+      }
+    ],
+    "ALL": [
+      {
+        "mark": "◎",
+        "runs": 12,
+        "win": 4,
+        "win_rate": 33.3,
+        "quinella": 8,
+        "quinella_rate": 66.7,
+        "place": 8,
+        "place_rate": 66.7
+      },
+      {
+        "mark": "○",
+        "runs": 12,
+        "win": 2,
+        "win_rate": 16.7,
+        "quinella": 3,
+        "quinella_rate": 25.0,
+        "place": 4,
+        "place_rate": 33.3
+      },
+      {
+        "mark": "▲",
+        "runs": 12,
+        "win": 2,
+        "win_rate": 16.7,
+        "quinella": 4,
+        "quinella_rate": 33.3,
+        "place": 4,
+        "place_rate": 33.3
+      },
+      {
+        "mark": "☆",
+        "runs": 12,
+        "win": 1,
+        "win_rate": 8.3,
+        "quinella": 3,
+        "quinella_rate": 25.0,
+        "place": 5,
+        "place_rate": 41.7
+      },
+      {
+        "mark": "△1",
+        "runs": 12,
+        "win": 1,
+        "win_rate": 8.3,
+        "quinella": 1,
+        "quinella_rate": 8.3,
+        "place": 4,
+        "place_rate": 33.3
+      },
+      {
+        "mark": "△2",
+        "runs": 12,
+        "win": 0,
+        "win_rate": 0.0,
+        "quinella": 1,
+        "quinella_rate": 8.3,
+        "place": 2,
+        "place_rate": 16.7
+      }
+    ]
   },
   "today": {
     "confirmed_races": 12,
@@ -125,8 +311,48 @@
       "is_hit": true,
       "match_count": 3,
       "stake": 1000,
+      "ref_stake": 1000,
+      "ref_return_yen": 2520,
       "return_yen": 2520,
       "profit": 1520,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "○": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 1,
+          "place": 1
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 1
+        },
+        "△1": {
+          "runs": 1,
+          "win": 1,
+          "quinella": 1,
+          "place": 1
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        }
+      },
       "missed_horses": [],
       "cause_codes": [],
       "cause_labels": [],
@@ -162,8 +388,48 @@
       "is_hit": false,
       "match_count": 2,
       "stake": 1000,
+      "ref_stake": 1000,
+      "ref_return_yen": 0,
       "return_yen": 0,
       "profit": -1000,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 1,
+          "quinella": 1,
+          "place": 1
+        },
+        "○": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 1,
+          "place": 1
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        }
+      },
       "missed_horses": [
         {
           "finish_pos": 3,
@@ -217,8 +483,48 @@
       "is_hit": false,
       "match_count": 2,
       "stake": 1000,
+      "ref_stake": 1000,
+      "ref_return_yen": 0,
       "return_yen": 0,
       "profit": -1000,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "○": {
+          "runs": 1,
+          "win": 1,
+          "quinella": 1,
+          "place": 1
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 1
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        }
+      },
       "missed_horses": [
         {
           "finish_pos": 2,
@@ -270,8 +576,48 @@
       "is_hit": false,
       "match_count": 2,
       "stake": 1000,
+      "ref_stake": 1000,
+      "ref_return_yen": 0,
       "return_yen": 0,
       "profit": -1000,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 1,
+          "quinella": 1,
+          "place": 1
+        },
+        "○": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 1,
+          "place": 1
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        }
+      },
       "missed_horses": [
         {
           "finish_pos": 3,
@@ -325,8 +671,48 @@
       "is_hit": false,
       "match_count": 2,
       "stake": 1000,
+      "ref_stake": 1000,
+      "ref_return_yen": 0,
       "return_yen": 0,
       "profit": -1000,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 1,
+          "place": 1
+        },
+        "○": {
+          "runs": 1,
+          "win": 1,
+          "quinella": 1,
+          "place": 1
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        }
+      },
       "missed_horses": [
         {
           "finish_pos": 3,
@@ -380,8 +766,48 @@
       "is_hit": true,
       "match_count": 3,
       "stake": 1000,
+      "ref_stake": 1000,
+      "ref_return_yen": 500,
       "return_yen": 500,
       "profit": -500,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 1,
+          "place": 1
+        },
+        "○": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "▲": {
+          "runs": 1,
+          "win": 1,
+          "quinella": 1,
+          "place": 1
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 1
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        }
+      },
       "missed_horses": [],
       "cause_codes": [],
       "cause_labels": [],
@@ -417,8 +843,48 @@
       "is_hit": false,
       "match_count": 1,
       "stake": 0,
+      "ref_stake": 1000,
+      "ref_return_yen": 0,
       "return_yen": 0,
       "profit": 0,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "○": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 1,
+          "place": 1
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 1
+        }
+      },
       "missed_horses": [
         {
           "finish_pos": 1,
@@ -487,8 +953,48 @@
       "is_hit": true,
       "match_count": 3,
       "stake": 1000,
+      "ref_stake": 1000,
+      "ref_return_yen": 16220,
       "return_yen": 16220,
       "profit": 15220,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 1,
+          "quinella": 1,
+          "place": 1
+        },
+        "○": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 1
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 1,
+          "place": 1
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        }
+      },
       "missed_horses": [],
       "cause_codes": [],
       "cause_labels": [],
@@ -524,8 +1030,48 @@
       "is_hit": false,
       "match_count": 2,
       "stake": 0,
+      "ref_stake": 1000,
+      "ref_return_yen": 0,
       "return_yen": 0,
       "profit": 0,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 1,
+          "quinella": 1,
+          "place": 1
+        },
+        "○": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 1
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        }
+      },
       "missed_horses": [
         {
           "finish_pos": 2,
@@ -585,8 +1131,48 @@
       "is_hit": false,
       "match_count": 1,
       "stake": 0,
+      "ref_stake": 1000,
+      "ref_return_yen": 0,
       "return_yen": 0,
       "profit": 0,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "○": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "☆": {
+          "runs": 1,
+          "win": 1,
+          "quinella": 1,
+          "place": 1
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 1,
+          "place": 1
+        }
+      },
       "missed_horses": [
         {
           "finish_pos": 2,
@@ -655,8 +1241,48 @@
       "is_hit": false,
       "match_count": 2,
       "stake": 1000,
+      "ref_stake": 1000,
+      "ref_return_yen": 0,
       "return_yen": 0,
       "profit": -1000,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 1,
+          "place": 1
+        },
+        "○": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 1
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        }
+      },
       "missed_horses": [
         {
           "finish_pos": 1,
@@ -714,8 +1340,48 @@
       "is_hit": false,
       "match_count": 2,
       "stake": 1000,
+      "ref_stake": 1000,
+      "ref_return_yen": 0,
       "return_yen": 0,
       "profit": -1000,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 1,
+          "place": 1
+        },
+        "○": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "▲": {
+          "runs": 1,
+          "win": 1,
+          "quinella": 1,
+          "place": 1
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        }
+      },
       "missed_horses": [
         {
           "finish_pos": 3,
