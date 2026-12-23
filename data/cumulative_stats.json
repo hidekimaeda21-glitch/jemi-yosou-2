@@ -601,14 +601,14 @@
         "▲": {
           "runs": 1,
           "win": 0,
-          "quinella": 1,
-          "place": 1
+          "quinella": 0,
+          "place": 0
         },
         "☆": {
           "runs": 1,
           "win": 0,
-          "quinella": 0,
-          "place": 0
+          "quinella": 1,
+          "place": 1
         },
         "△1": {
           "runs": 1,
@@ -692,15 +692,15 @@
       "mark_outcomes": {
         "◎": {
           "runs": 1,
-          "win": 0,
-          "quinella": 0,
-          "place": 0
-        },
-        "○": {
-          "runs": 1,
           "win": 1,
           "quinella": 1,
           "place": 1
+        },
+        "○": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
         },
         "▲": {
           "runs": 1,
@@ -958,15 +958,15 @@
         },
         "○": {
           "runs": 1,
-          "win": 0,
-          "quinella": 0,
-          "place": 0
-        },
-        "▲": {
-          "runs": 1,
           "win": 1,
           "quinella": 1,
           "place": 1
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
         },
         "☆": {
           "runs": 1,
@@ -1955,14 +1955,14 @@
         "▲": {
           "runs": 1,
           "win": 0,
-          "quinella": 1,
-          "place": 1
+          "quinella": 0,
+          "place": 0
         },
         "☆": {
           "runs": 1,
           "win": 0,
-          "quinella": 0,
-          "place": 0
+          "quinella": 1,
+          "place": 1
         },
         "△1": {
           "runs": 1,
@@ -2046,15 +2046,15 @@
       "mark_outcomes": {
         "◎": {
           "runs": 1,
-          "win": 0,
-          "quinella": 0,
-          "place": 0
-        },
-        "○": {
-          "runs": 1,
           "win": 1,
           "quinella": 1,
           "place": 1
+        },
+        "○": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
         },
         "▲": {
           "runs": 1,
@@ -2228,13 +2228,13 @@
           "runs": 1,
           "win": 0,
           "quinella": 0,
-          "place": 0
+          "place": 1
         },
         "△2": {
           "runs": 1,
           "win": 0,
           "quinella": 0,
-          "place": 1
+          "place": 0
         }
       }
     },
@@ -2468,15 +2468,15 @@
         },
         "○": {
           "runs": 1,
-          "win": 0,
-          "quinella": 0,
-          "place": 0
-        },
-        "▲": {
-          "runs": 1,
           "win": 1,
           "quinella": 1,
           "place": 1
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
         },
         "☆": {
           "runs": 1,
@@ -2973,7 +2973,7 @@
       "race_no": 12,
       "race_name": "尾張特別",
       "action": "SKIP",
-      "rank": "A",
+      "rank": "B",
       "stake": 0,
       "ref_stake": 1000,
       "return_yen": 0,
@@ -3002,13 +3002,13 @@
           "runs": 1,
           "win": 0,
           "quinella": 0,
-          "place": 0
+          "place": 1
         },
         "△1": {
           "runs": 1,
           "win": 0,
           "quinella": 0,
-          "place": 1
+          "place": 0
         },
         "△2": {
           "runs": 1,
@@ -3123,5 +3123,5 @@
       }
     }
   },
-  "updated_at": "2026-12-23 19:52:48 JST"
+  "updated_at": "2026-12-23 20:02:22 JST"
 }
