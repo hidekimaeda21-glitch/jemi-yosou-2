@@ -3,8 +3,9 @@ import datetime
 import json
 import re
 import time
+from itertools import combinations
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 import requests
 from bs4 import BeautifulSoup
@@ -47,10 +48,108 @@ def fetch_html(url: str, default_enc: str = "euc_jp", retries: int = 3) -> str:
     return ""
 
 
-def scrape_race_result(netkeiba_race_id: str) -> Optional[Dict[str, Any]]:
-    """netkeibaの結果ページから1〜3着の馬番・馬名と3連複払戻金を取得"""
-    url = f"https://race.netkeiba.com/race/result.html?race_id={netkeiba_race_id}"
-    html = fetch_html(url, default_enc="euc_jp", retries=3)
+def derive_fuku3_combos_from_top3(top3: List[Dict[str, Any]]) -> List[List[int]]:
+    """1〜3着の同着情報（top3）からJRAルールに沿った3連複的中組合せを導出"""
+    r1 = [int(e["num"]) for e in top3 if int(e.get("rank", 0)) == 1]
+    r2 = [int(e["num"]) for e in top3 if int(e.get("rank", 0)) == 2]
+    r3 = [int(e["num"]) for e in top3 if int(e.get("rank", 0)) == 3]
+
+    combos: List[List[int]] = []
+    if len(r1) >= 3:
+        combos = [sorted(c) for c in combinations(r1, 3)]
+    elif len(r1) == 2:
+        third_pool = r2 if r2 else r3
+        combos = [sorted([r1[0], r1[1], x]) for x in third_pool]
+    elif len(r1) == 1:
+        if len(r2) >= 2:
+            combos = [sorted([r1[0], a, b]) for a, b in combinations(r2, 2)]
+        elif len(r2) == 1:
+            combos = [sorted([r1[0], r2[0], x]) for x in r3]
+
+    uniq: List[List[int]] = []
+    seen = set()
+    for c in combos:
+        t = tuple(c)
+        if len(set(c)) == 3 and t not in seen:
+            seen.add(t)
+            uniq.append(list(c))
+    return uniq
+
+
+def _extract_fuku3_combos(result_td: Any) -> List[List[int]]:
+    """3連複の結果セル（td.Result）から全ての的中組合せ（3頭組）を抽出"""
+    if not result_td:
+        return []
+
+    combos: List[List[int]] = []
+    seen = set()
+
+    def _add_if_valid(nums: List[int]) -> None:
+        valid = [n for n in nums if 1 <= n <= 18]
+        if len(valid) == 3 and len(set(valid)) == 3:
+            c = sorted(valid)
+            t = tuple(c)
+            if t not in seen:
+                seen.add(t)
+                combos.append(c)
+
+    # 1. netkeiba標準: 組合せごとに <ul> が分かれているケース
+    uls = result_td.find_all("ul")
+    if uls:
+        for ul in uls:
+            nums = [int(x) for x in re.findall(r"\d+", ul.get_text(" ", strip=True))]
+            _add_if_valid(nums)
+        if combos:
+            return combos
+
+    # 2. <div> や <br> 区切りで複数行になっているケース
+    divs = [d for d in result_td.find_all("div") if not d.find("div")]
+    if divs:
+        for d in divs:
+            nums = [int(x) for x in re.findall(r"\d+", d.get_text(" ", strip=True))]
+            _add_if_valid(nums)
+        if combos:
+            return combos
+
+    # 3. 改行 / <br> ごとに抽出
+    raw_lines = result_td.get_text("\n", strip=True).splitlines()
+    for line in raw_lines:
+        nums = [int(x) for x in re.findall(r"\d+", line)]
+        _add_if_valid(nums)
+    if combos:
+        return combos
+
+    # 4. フォールバック: 全数字を3頭ずつチャンク分割
+    all_nums = [int(x) for x in re.findall(r"\d+", result_td.get_text(" ", strip=True)) if 1 <= int(x) <= 18]
+    if len(all_nums) >= 3 and len(all_nums) % 3 == 0:
+        for i in range(0, len(all_nums), 3):
+            _add_if_valid(all_nums[i : i + 3])
+
+    return combos
+
+
+def _extract_fuku3_payout_amounts(pay_td: Any) -> List[int]:
+    """3連複の払戻セル（td.Payout）から全ての払戻金額（円）を順番に抽出"""
+    if not pay_td:
+        return []
+
+    text = pay_td.get_text("\n", strip=True)
+    matches = re.findall(r"([\d,]+)\s*円", text)
+    amounts = [safe_int(m, 0) for m in matches if safe_int(m, 0) > 0]
+    if amounts:
+        return amounts
+
+    # 「円」表記がない場合のフォールバック
+    fallback: List[int] = []
+    for token in re.findall(r"[\d,]+", text):
+        val = safe_int(token, 0)
+        if val >= 100:
+            fallback.append(val)
+    return fallback
+
+
+def parse_race_result_html(html: str) -> Optional[Dict[str, Any]]:
+    """netkeiba結果ページのHTMLから1〜3着全頭（同着対応）と3連複払戻（複数組対応）を抽出"""
     if not html:
         return None
 
@@ -59,7 +158,8 @@ def scrape_race_result(netkeiba_race_id: str) -> Optional[Dict[str, Any]]:
     if not table:
         return None
 
-    top3: Dict[int, Dict[str, Any]] = {}
+    top3: List[Dict[str, Any]] = []
+    seen_nums = set()
     for tr in table.select("tbody tr, tr.HorseList"):
         rank_el = tr.select_one("td.Result_Num") or tr.find("td")
         if not rank_el:
@@ -68,8 +168,6 @@ def scrape_race_result(netkeiba_race_id: str) -> Optional[Dict[str, Any]]:
         if not re.fullmatch(r"[123]", rank_txt):
             continue
         rank_num = int(rank_txt)
-        if rank_num in top3:
-            continue
 
         # 馬番抽出（Wakuクラスを除いた数字セル、または3列目から取得）
         umaban = 0
@@ -84,14 +182,17 @@ def scrape_race_result(netkeiba_race_id: str) -> Optional[Dict[str, Any]]:
         name_el = tr.select_one("span.Horse_Name a, .Horse_Name a, a[href*='/horse/']")
         horse_name = name_el.get_text(strip=True) if name_el else ""
 
-        if 1 <= umaban <= 18:
-            top3[rank_num] = {"num": umaban, "name": horse_name}
+        if 1 <= umaban <= 18 and umaban not in seen_nums:
+            seen_nums.add(umaban)
+            top3.append({"rank": rank_num, "num": umaban, "name": horse_name})
 
-    if not ({1, 2, 3}.issubset(top3.keys())):
+    # 1着が存在し、3着内（同着含む）が3頭以上確定していれば有効
+    if len(top3) < 3 or not any(e["rank"] == 1 for e in top3):
         return None
 
-    # 3連複払戻金の抽出
-    payout = 0
+    top3.sort(key=lambda e: e["rank"])
+
+    # 3連複の組合せ・払戻金（同着による複数組・複数払戻に対応）
     fuku3_row = soup.select_one("tr.Fuku3")
     if not fuku3_row:
         for tr in soup.select("table.Payout_Detail_Table tr, tr"):
@@ -100,32 +201,78 @@ def scrape_race_result(netkeiba_race_id: str) -> Optional[Dict[str, Any]]:
                 fuku3_row = tr
                 break
 
+    scraped_combos: List[List[int]] = []
+    scraped_amounts: List[int] = []
     if fuku3_row:
-        pay_td = fuku3_row.select_one("td.Payout") or fuku3_row.find_all("td")[-1]
-        if pay_td:
-            m_pay = re.search(r"([\d,]+)\s*円?", pay_td.get_text(" ", strip=True))
-            if m_pay:
-                payout = safe_int(m_pay.group(1), 0)
+        res_td = fuku3_row.select_one("td.Result")
+        pay_td = fuku3_row.select_one("td.Payout")
+        if not pay_td:
+            tds = fuku3_row.find_all("td")
+            if tds:
+                pay_td = tds[-1]
+        scraped_combos = _extract_fuku3_combos(res_td)
+        scraped_amounts = _extract_fuku3_payout_amounts(pay_td)
+
+    derived_combos = derive_fuku3_combos_from_top3(top3)
+    combos_for_pairing = scraped_combos if scraped_combos else derived_combos
+
+    fuku3_payouts: List[Dict[str, Any]] = []
+    if combos_for_pairing and scraped_amounts:
+        for idx, combo in enumerate(combos_for_pairing):
+            pay_val = scraped_amounts[idx] if idx < len(scraped_amounts) else scraped_amounts[-1]
+            fuku3_payouts.append({"combo": combo, "payout": pay_val})
+    elif scraped_amounts and len(top3) >= 3:
+        fuku3_payouts.append({
+            "combo": sorted([top3[0]["num"], top3[1]["num"], top3[2]["num"]]),
+            "payout": scraped_amounts[0],
+        })
+
+    payout = fuku3_payouts[0]["payout"] if fuku3_payouts else 0
 
     return {
-        "p1": top3[1]["num"],
-        "p1_name": top3[1]["name"],
-        "p2": top3[2]["num"],
-        "p2_name": top3[2]["name"],
-        "p3": top3[3]["num"],
-        "p3_name": top3[3]["name"],
+        "p1": top3[0]["num"],
+        "p1_name": top3[0]["name"],
+        "p2": top3[1]["num"],
+        "p2_name": top3[1]["name"],
+        "p3": top3[2]["num"],
+        "p3_name": top3[2]["name"],
         "payout": payout,
+        "top3": top3,
+        "fuku3_payouts": fuku3_payouts,
     }
+
+
+def scrape_race_result(netkeiba_race_id: str) -> Optional[Dict[str, Any]]:
+    """netkeibaの結果ページから1〜3着の馬番・馬名（同着含む）と3連複払戻金を取得"""
+    url = f"https://race.netkeiba.com/race/result.html?race_id={netkeiba_race_id}"
+    html = fetch_html(url, default_enc="euc_jp", retries=3)
+    return parse_race_result_html(html)
 
 
 def is_valid_result(entry: Any) -> bool:
     if not isinstance(entry, dict):
         return False
+    top3 = entry.get("top3")
+    if isinstance(top3, list) and len(top3) >= 3:
+        valid_entries = [e for e in top3 if isinstance(e, dict) and safe_int(e.get("num"), 0) > 0]
+        if len(valid_entries) >= 3:
+            return True
     return (
         safe_int(entry.get("p1"), 0) > 0
         and safe_int(entry.get("p2"), 0) > 0
         and safe_int(entry.get("p3"), 0) > 0
     )
+
+
+def has_valid_payout(entry: Any) -> bool:
+    if not isinstance(entry, dict):
+        return False
+    if safe_int(entry.get("payout"), 0) > 0:
+        return True
+    fuku3 = entry.get("fuku3_payouts")
+    if isinstance(fuku3, list):
+        return any(safe_int(item.get("payout"), 0) > 0 for item in fuku3 if isinstance(item, dict))
+    return False
 
 
 def main() -> None:
@@ -165,20 +312,34 @@ def main() -> None:
         p2 = safe_int(row.get("p2"), 0)
         p3 = safe_int(row.get("p3"), 0)
         if p1 > 0 and p2 > 0 and p3 > 0:
+            pay = safe_int(row.get("payout"), 0)
+            p1_name = (row.get("p1_name") or "").strip()
+            p2_name = (row.get("p2_name") or "").strip()
+            p3_name = (row.get("p3_name") or "").strip()
             merged_results[rid] = {
                 "p1": p1,
-                "p1_name": (row.get("p1_name") or "").strip(),
+                "p1_name": p1_name,
                 "p2": p2,
-                "p2_name": (row.get("p2_name") or "").strip(),
+                "p2_name": p2_name,
                 "p3": p3,
-                "p3_name": (row.get("p3_name") or "").strip(),
-                "payout": safe_int(row.get("payout"), 0),
+                "p3_name": p3_name,
+                "payout": pay,
+                "top3": [
+                    {"rank": 1, "num": p1, "name": p1_name},
+                    {"rank": 2, "num": p2, "name": p2_name},
+                    {"rank": 3, "num": p3, "name": p3_name},
+                ],
+                "fuku3_payouts": (
+                    [{"combo": sorted([p1, p2, p3]), "payout": pay}]
+                    if pay > 0 and len({p1, p2, p3}) == 3
+                    else []
+                ),
             }
             continue
 
         # 2. すでに確定済みの結果（払戻金あり）が保存されていれば再取得せず保護
         prev = existing_results.get(rid)
-        if is_valid_result(prev) and safe_int(prev.get("payout"), 0) > 0:
+        if is_valid_result(prev) and has_valid_payout(prev):
             merged_results[rid] = prev
             reused_cnt += 1
             continue
@@ -190,7 +351,9 @@ def main() -> None:
             if scraped:
                 merged_results[rid] = scraped
                 fetched_cnt += 1
-                print(f"[RESULT OK] {rid}: {scraped['p1']}-{scraped['p2']}-{scraped['p3']} (¥{scraped['payout']:,})")
+                top3_str = " / ".join(f"{e['rank']}着:{e['num']}" for e in scraped.get("top3", []))
+                pay_str = "・".join(f"¥{p['payout']:,}" for p in scraped.get("fuku3_payouts", [])) or f"¥{scraped['payout']:,}"
+                print(f"[RESULT OK] {rid}: {top3_str} ({pay_str})")
             elif is_valid_result(prev):
                 merged_results[rid] = prev
                 reused_cnt += 1

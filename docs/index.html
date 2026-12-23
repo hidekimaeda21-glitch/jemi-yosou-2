@@ -560,16 +560,52 @@
       });
     }
 
+    function getTop3Entries(res) {
+      if (!res) return [];
+      if (Array.isArray(res.top3) && res.top3.length >= 3) {
+        return res.top3
+          .map((e) => ({ rank: Number(e.rank), num: Number(e.num), name: e.name || "" }))
+          .filter((e) => e.rank >= 1 && e.rank <= 3 && e.num > 0);
+      }
+      const list = [];
+      if (Number(res.p1) > 0) list.push({ rank: 1, num: Number(res.p1), name: res.p1_name || "" });
+      if (Number(res.p2) > 0) list.push({ rank: 2, num: Number(res.p2), name: res.p2_name || "" });
+      if (Number(res.p3) > 0) list.push({ rank: 3, num: Number(res.p3), name: res.p3_name || "" });
+      return list;
+    }
+
+    function getFuku3Payouts(res) {
+      if (!res) return [];
+      if (Array.isArray(res.fuku3_payouts) && res.fuku3_payouts.length > 0) {
+        return res.fuku3_payouts
+          .filter((item) => item && Array.isArray(item.combo) && item.combo.length === 3)
+          .map((item) => ({ combo: item.combo.map(Number), payout: Number(item.payout) || 0 }));
+      }
+      const nums = [Number(res.p1), Number(res.p2), Number(res.p3)].filter((n) => n > 0);
+      if (new Set(nums).size === 3) {
+        return [{ combo: nums, payout: Number(res.payout) || 0 }];
+      }
+      return [];
+    }
+
     function evaluateRace(race, res) {
-      if (!res || !res.p1 || !res.p2 || !res.p3) {
+      const top3 = getTop3Entries(res);
+      if (top3.length < 3) {
         return { status: "WAIT", hit: false, returnYen: 0, text: "「結果読み込み」をクリックして答え合わせ" };
       }
-      const nums = [Number(res.p1), Number(res.p2), Number(res.p3)];
-      const payout = Number(res.payout) || 0;
       const boxSet = new Set(race.box_numbers);
-      const hit = new Set(nums).size === 3 && nums.every((n) => boxSet.has(n));
-      if (hit) return { status: "HIT", hit: true, returnYen: payout, text: `3連複 BOX 的中！（払戻 ¥${payout.toLocaleString()}）` };
-      const matchCount = nums.filter((n) => boxSet.has(n)).length;
+      const payouts = getFuku3Payouts(res);
+      const hitCombos = payouts.filter((item) => new Set(item.combo).size === 3 && item.combo.every((n) => boxSet.has(n)));
+      if (hitCombos.length > 0) {
+        const totalReturn = hitCombos.reduce((acc, item) => acc + (Number(item.payout) || 0), 0);
+        const label = hitCombos.length >= 2
+          ? `3連複 BOX 同着${hitCombos.length}組 W的中！（合算払戻 ¥${totalReturn.toLocaleString()}）`
+          : `3連複 BOX 的中！（払戻 ¥${totalReturn.toLocaleString()}）`;
+        return { status: "HIT", hit: true, returnYen: totalReturn, text: label };
+      }
+      const matchCount = payouts.length > 0
+        ? Math.max(...payouts.map((item) => item.combo.filter((n) => boxSet.has(n)).length))
+        : top3.filter((e) => boxSet.has(e.num)).length;
       return { status: "MISS", hit: false, returnYen: 0, text: `不的中（BOX内 ${matchCount}/3頭一致）` };
     }
 
@@ -688,15 +724,18 @@
         rankMap[rk].stake += Number(race.stake_amount) || 0;
         if (ev.hit) { rankMap[rk].hits += 1; rankMap[rk].ret += ev.returnYen; }
 
-        const p1 = Number(res.p1), p2 = Number(res.p2), p3 = Number(res.p3);
+        const top3Entries = getTop3Entries(res);
+        const winSet = new Set(top3Entries.filter((e) => e.rank === 1).map((e) => e.num));
+        const quinellaSet = new Set(top3Entries.filter((e) => e.rank <= 2).map((e) => e.num));
+        const placeSet = new Set(top3Entries.filter((e) => e.rank <= 3).map((e) => e.num));
         (race.horses || []).forEach((h) => {
           const mk = h.mark;
           if (!mk || !markMap[mk]) return;
           markMap[mk].runs += 1;
           const num = Number(h.number);
-          if (num === p1) markMap[mk].win += 1;
-          if (num === p1 || num === p2) markMap[mk].quinella += 1;
-          if (num === p1 || num === p2 || num === p3) markMap[mk].place += 1;
+          if (winSet.has(num)) markMap[mk].win += 1;
+          if (quinellaSet.has(num)) markMap[mk].quinella += 1;
+          if (placeSet.has(num)) markMap[mk].place += 1;
         });
       });
 
@@ -774,7 +813,8 @@
         const res = loadedResults[race.race_id];
         const ev = evaluateRace(race, res);
         const boxSet = new Set(race.box_numbers);
-        const top3Set = res ? new Set([Number(res.p1), Number(res.p2), Number(res.p3)]) : new Set();
+        const top3Entries = getTop3Entries(res);
+        const top3Set = new Set(top3Entries.map((e) => e.num));
 
         if (currentFilter === "BUY" && race.action !== "BUY") return;
         if (currentFilter === "HIT" && !ev.hit) return;
@@ -822,22 +862,34 @@
             ? `${ev.returnYen - race.stake_amount >= 0 ? "+" : ""}¥${(ev.returnYen - race.stake_amount).toLocaleString()}`
             : "見送り参考";
 
-        const resultContent = res ? `
-          <div class="result-grid">
-            <div class="result-cell ${boxSet.has(Number(res.p1)) ? "in-box" : ""}">
-              <div class="result-rank">1着</div><div class="result-num">${res.p1}番</div><div class="result-name">${res.p1_name || "—"}</div>
+        const rankCounts = {};
+        top3Entries.forEach((e) => { rankCounts[e.rank] = (rankCounts[e.rank] || 0) + 1; });
+        const fuku3Payouts = getFuku3Payouts(res);
+        const payoutHtml = fuku3Payouts.length >= 2
+          ? fuku3Payouts.map((item) => `
+              <div class="payout-row">
+                <span>3連複（${item.combo.join("-")}）同着払戻</span>
+                <span class="payout-val">¥${(Number(item.payout) || 0).toLocaleString()}</span>
+              </div>
+            `).join("")
+          : `
+            <div class="payout-row">
+              <span>3連複 確定払戻金（100円）</span>
+              <span class="payout-val">¥${(Number(fuku3Payouts[0]?.payout ?? res?.payout) || 0).toLocaleString()}</span>
             </div>
-            <div class="result-cell ${boxSet.has(Number(res.p2)) ? "in-box" : ""}">
-              <div class="result-rank">2着</div><div class="result-num">${res.p2}番</div><div class="result-name">${res.p2_name || "—"}</div>
-            </div>
-            <div class="result-cell ${boxSet.has(Number(res.p3)) ? "in-box" : ""}">
-              <div class="result-rank">3着</div><div class="result-num">${res.p3}番</div><div class="result-name">${res.p3_name || "—"}</div>
-            </div>
+          `;
+
+        const resultContent = top3Entries.length >= 3 ? `
+          <div class="result-grid" style="${top3Entries.length > 3 ? `grid-template-columns: repeat(${Math.min(4, top3Entries.length)}, minmax(0, 1fr));` : ""}">
+            ${top3Entries.map((e) => `
+              <div class="result-cell ${boxSet.has(e.num) ? "in-box" : ""}">
+                <div class="result-rank">${e.rank}着${rankCounts[e.rank] > 1 ? "(同着)" : ""}</div>
+                <div class="result-num">${e.num}番</div>
+                <div class="result-name">${e.name || "—"}</div>
+              </div>
+            `).join("")}
           </div>
-          <div class="payout-row">
-            <span>3連複 確定払戻金（100円）</span>
-            <span class="payout-val">¥${(Number(res.payout) || 0).toLocaleString()}</span>
-          </div>
+          ${payoutHtml}
         ` : "";
 
         const skipHtml = race.skip_reason ? `<div class="skip-note">${race.skip_reason}</div>` : "";
@@ -1002,7 +1054,11 @@
         combos *= Math.max(1, sel.length);
         shape.push(sel.length);
         const res = loadedResults[leg.race_id];
-        if (res && res.p1) { loadedCnt += 1; if (sel.includes(Number(res.p1))) hitCnt += 1; }
+        const winners = getTop3Entries(res).filter((e) => e.rank === 1);
+        if (winners.length > 0) {
+          loadedCnt += 1;
+          if (winners.some((w) => sel.includes(w.num))) hitCnt += 1;
+        }
       });
 
       document.getElementById("w5-kpi-combos").textContent = `${combos}点`;
@@ -1023,8 +1079,10 @@
         const selList = w5Selections[leg.race_id] || [];
         const selSet = new Set(selList);
         const res = loadedResults[leg.race_id];
-        const hasRes = Boolean(res && res.p1);
-        const isHit = hasRes && selSet.has(Number(res.p1));
+        const winners = getTop3Entries(res).filter((e) => e.rank === 1);
+        const hasRes = winners.length > 0;
+        const isHit = hasRes && winners.some((w) => selSet.has(w.num));
+        const winLabel = winners.map((w) => `${w.num}番 ${w.name || ""}`.trim()).join("・");
 
         const card = document.createElement("article");
         card.className = `race-card ${hasRes ? (isHit ? "is-hit" : "is-miss") : ""}`;
@@ -1052,7 +1110,7 @@
 
         const judgeHtml = hasRes
           ? `<div class="judge-banner ${isHit ? "judge-hit" : "judge-miss"}">
-               <span>${isHit ? `WIN${leg.leg_no} 1着突破！` : `突破ならず`}（1着: ${res.p1}番 ${res.p1_name || ""}）</span>
+               <span>${isHit ? `WIN${leg.leg_no} 1着突破！` : `突破ならず`}（1着${winners.length > 1 ? "同着" : ""}: ${winLabel}）</span>
                <span>${isHit ? "CLEAR" : "OUT"}</span>
              </div>`
           : `<div class="judge-banner judge-wait"><span>1着確定待ち</span><span>未読込</span></div>`;
@@ -1157,6 +1215,15 @@
         const causesHtml = (r.cause_labels || []).length
           ? `<div class="filter-tags">${r.cause_labels.map((c) => `<span class="filter-tag">${c}</span>`).join("")}</div>`
           : "";
+        const top3Entries = getTop3Entries(r.result);
+        const isDeadHeat = top3Entries.length > 3 || new Set(top3Entries.map((e) => e.rank)).size < top3Entries.length;
+        const resultLabel = isDeadHeat
+          ? top3Entries.map((e) => `${e.rank}着:${e.num}`).join(" / ")
+          : `${r.result.p1} - ${r.result.p2} - ${r.result.p3}`;
+        const fuku3Payouts = getFuku3Payouts(r.result);
+        const payoutLabel = (!r.is_hit && fuku3Payouts.length >= 2)
+          ? fuku3Payouts.map((item) => `¥${(Number(item.payout) || 0).toLocaleString()}`).join(" / ")
+          : `¥${(r.result.payout || 0).toLocaleString()}`;
         return `
           <article class="race-card ${r.is_hit ? "is-hit" : "is-miss"}">
             <div class="race-header">
@@ -1167,8 +1234,8 @@
               <span class="rank-pill ${r.is_hit ? "rank-BUY" : "rank-SKIP"}">${r.is_hit ? "的中" : "不的中"}</span>
             </div>
             <div class="payout-row">
-              <span>確定: ${r.result.p1} - ${r.result.p2} - ${r.result.p3}</span>
-              <span class="payout-val">払戻 ¥${(r.result.payout || 0).toLocaleString()}</span>
+              <span>確定: ${resultLabel}</span>
+              <span class="payout-val">払戻 ${payoutLabel}</span>
             </div>
             ${causesHtml}
             <div style="font-size:12px;line-height:1.6;color:#e2e8f0;background:var(--bg-panel);padding:10px;border-radius:10px;">
