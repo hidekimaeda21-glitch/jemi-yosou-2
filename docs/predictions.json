@@ -1,6 +1,6 @@
 {
   "version": "Ver.3.2 Calibrated Sim1000 + Video + Torigami Guard",
-  "updated_at": "2026-12-23 20:27:42 JST",
+  "updated_at": "2026-12-23 20:28:30 JST",
   "available_dates": [
     "20261219",
     "20261220"
@@ -2771,7 +2771,7 @@
       "condition": "芝1200m / 良 / 16頭",
       "confidence": 84.7,
       "buy_threshold": 84.5,
-      "top5_excess": 100.6,
+      "top5_excess": 100.5,
       "gap_5_6": 3.2,
       "sim_trials": 1000,
       "sim_box_hit_rate": 20.8,
@@ -3318,7 +3318,7 @@
       "condition": "芝1600m / 良 / 16頭",
       "confidence": 79.5,
       "buy_threshold": 84.5,
-      "top5_excess": 86.8,
+      "top5_excess": 86.7,
       "gap_5_6": 1.7,
       "sim_trials": 1000,
       "sim_box_hit_rate": 17.3,
@@ -4469,7 +4469,7 @@
       "condition": "芝1200m / 良 / 16頭",
       "confidence": 84.9,
       "buy_threshold": 84.5,
-      "top5_excess": 82.1,
+      "top5_excess": 82.0,
       "gap_5_6": 7.0,
       "sim_trials": 1000,
       "sim_box_hit_rate": 15.1,
@@ -5012,7 +5012,7 @@
       "condition": "ダート1200m / 重 / 16頭",
       "confidence": 91.9,
       "buy_threshold": 84.5,
-      "top5_excess": 127.9,
+      "top5_excess": 128.0,
       "gap_5_6": 5.3,
       "sim_trials": 1000,
       "sim_box_hit_rate": 36.8,
