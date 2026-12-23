@@ -20,7 +20,7 @@ DEFAULT_PARAMS = {
     "dirt_style_bias": 0.00,
     "turf_inner_bias": 0.00,
     "dirt_outer_bias": 0.00,
-    "untested_penalty": 0.50,
+    "untested_penalty": 0.00,
 }
 
 # 過学習を防ぐ安全レンジ
@@ -32,7 +32,7 @@ PARAM_BOUNDS = {
     "dirt_style_bias": (-0.80, 0.80),
     "turf_inner_bias": (-0.60, 0.60),
     "dirt_outer_bias": (-0.60, 0.60),
-    "untested_penalty": (0.00, 1.00),
+    "untested_penalty": (-0.50, 1.00),
 }
 
 # バッチ学習・正則化の制御パラメータ

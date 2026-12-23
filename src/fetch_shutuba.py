@@ -30,7 +30,7 @@ CSV_FIELDNAMES = [
     "weight", "running_style", "recent_runs", "ability_raw", "stability_raw",
     "physics_raw", "scenario_raw", "tetsuo_protected", "overseas_missing_gap",
     "early_1111_count", "distance_untested", "adjustment",
-    "win_odds", "popularity",
+    "win_odds", "popularity", "prev_class_diff", "last3f_rank",
 ]
 
 OVERSEAS_KEYWORDS = (
@@ -207,12 +207,203 @@ def _extract_corner_pass(p_txt: str) -> Tuple[int, int, str]:
     return 0, 0, ""
 
 
+def parse_class_level(text: str, icon_classes: Optional[List[str]] = None) -> Optional[float]:
+    """レース名・RaceData02・Icon_GradeTypeから客観クラス水準（0.0〜7.0）を判定"""
+    icons = icon_classes or []
+    t = str(text or "")
+    if "Icon_GradeType1" in icons or re.search(r"\bG[I1]\b|GⅠ|Jpn[I1]", t):
+        return 7.0
+    if "Icon_GradeType2" in icons or re.search(r"\bG(II|2)\b|GⅡ|Jpn(II|2)", t):
+        return 6.0
+    if "Icon_GradeType3" in icons or re.search(r"\bG(III|3)\b|GⅢ|Jpn(III|3)", t):
+        return 5.0
+    if "Icon_GradeType15" in icons or "(L)" in t or "リステッド" in t:
+        return 4.3
+    if "Icon_GradeType5" in icons or "オープン" in t or re.search(r"\bOP\b", t):
+        return 4.0
+    if "Icon_GradeType16" in icons or "3勝" in t or "３勝" in t or "1600万" in t:
+        return 3.0
+    if "Icon_GradeType17" in icons or "2勝" in t or "２勝" in t or "1000万" in t:
+        return 2.0
+    if "Icon_GradeType18" in icons or "1勝" in t or "１勝" in t or "500万" in t:
+        return 1.0
+    if "未勝利" in t or "新馬" in t:
+        return 0.0
+    return None
+
+
+def baseline_last3f_sec(surface: str, dist: int, going: str) -> float:
+    """馬場・距離帯・馬場状態ごとのJRA標準上がり3Fタイム（秒）"""
+    if surface == "turf":
+        base = 34.4 if dist <= 1200 else (34.7 if dist <= 1600 else (35.1 if dist <= 2000 else 35.5))
+    else:
+        base = 36.8 if dist <= 1200 else (37.4 if dist <= 1600 else (38.2 if dist <= 2000 else 38.8))
+    going_add = {"良": 0.0, "稍": 0.2, "稍重": 0.2, "重": 0.5, "不": 0.8, "不良": 0.8}.get(going, 0.0)
+    return base + going_add
+
+
+def _fetch_jra_leading_table(path: str, init_cname: str, max_pages: int = 8) -> Dict[str, Dict[str, Any]]:
+    """JRA公式リーディング表から {氏名: {runs, win_rate, place_rate}} を安全取得"""
+    out: Dict[str, Dict[str, Any]] = {}
+    cname: Optional[str] = init_cname
+    seen_c: Set[str] = set()
+    for _ in range(max_pages):
+        if not cname or cname in seen_c:
+            break
+        seen_c.add(cname)
+        try:
+            r = requests.post(
+                f"https://www.jra.go.jp{path}",
+                data={"cname": cname},
+                headers=HEADERS,
+                timeout=10,
+            )
+            if r.status_code != 200:
+                break
+            html = r.content.decode("cp932", errors="replace")
+            soup = BeautifulSoup(html, "html.parser")
+            for tr in soup.select("table tr")[1:]:
+                tds = [td.get_text(" ", strip=True) for td in tr.select("th, td")]
+                if len(tds) < 13:
+                    continue
+                name = tds[1]
+                try:
+                    runs = int(tds[9].replace(",", ""))
+                    win_rate = float(tds[10])
+                    place_rate = float(tds[12])
+                except ValueError:
+                    continue
+                out[name] = {
+                    "runs": runs,
+                    "win_rate": round(win_rate, 3),
+                    "place_rate": round(place_rate, 3),
+                }
+            next_c = None
+            for a in soup.select("a[onclick*='doAction']"):
+                if "次の" in a.get_text():
+                    m = re.search(r"doAction\(\s*'[^']+'\s*,\s*'([^']+)'\s*\)", a.get("onclick", ""))
+                    if m:
+                        next_c = m.group(1)
+                        break
+            cname = next_c
+            time.sleep(0.15)
+        except Exception:
+            break
+    return out
+
+
+def load_or_refresh_jra_stats(base: Path, now_jst: datetime.datetime) -> Dict[str, Dict[str, Dict[str, Any]]]:
+    """JRA公式の騎手・調教師複勝率キャッシュを読み込み、日次で安全更新（失敗時は既存キャッシュまたは空を返却）"""
+    cache_path = base / "data" / "jockey_trainer_stats.json"
+    today_str = now_jst.strftime("%Y%m%d")
+    cached: Dict[str, Any] = {}
+    if cache_path.exists():
+        try:
+            loaded = json.loads(cache_path.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict):
+                cached = loaded
+        except Exception:
+            cached = {}
+
+    if (
+        cached.get("updated_date") == today_str
+        and isinstance(cached.get("jockeys"), dict)
+        and isinstance(cached.get("trainers"), dict)
+        and len(cached["jockeys"]) >= 20
+        and len(cached["trainers"]) >= 20
+    ):
+        return {"jockeys": cached["jockeys"], "trainers": cached["trainers"]}
+
+    jockeys = _fetch_jra_leading_table("/JRADB/accessK.html", "pt01kld00999999993101/48", max_pages=8)
+    trainers = _fetch_jra_leading_table("/JRADB/accessC.html", "pt02cld00999999993101/8B", max_pages=10)
+
+    if len(jockeys) >= 20 and len(trainers) >= 20:
+        payload = {
+            "updated_date": today_str,
+            "updated_at": now_jst.strftime("%Y-%m-%d %H:%M:%S JST"),
+            "source": "JRA公式リーディング（補助用・低ウェイト）",
+            "jockeys": jockeys,
+            "trainers": trainers,
+        }
+        try:
+            cache_path.parent.mkdir(parents=True, exist_ok=True)
+            cache_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        except Exception:
+            pass
+        print(f"[JRA STATS OK] 騎手:{len(jockeys)}名 / 調教師:{len(trainers)}名を更新")
+        return {"jockeys": jockeys, "trainers": trainers}
+
+    # 取得失敗時は既存キャッシュを安全再利用（未存在なら空）
+    fallback_j = cached.get("jockeys") if isinstance(cached.get("jockeys"), dict) else {}
+    fallback_t = cached.get("trainers") if isinstance(cached.get("trainers"), dict) else {}
+    return {"jockeys": fallback_j, "trainers": fallback_t}
+
+
+def build_jra_name_index(raw_dict: Dict[str, Dict[str, Any]]) -> List[Tuple[str, str, str, Dict[str, Any]]]:
+    entries: List[Tuple[str, str, str, Dict[str, Any]]] = []
+    for full_name, st in (raw_dict or {}).items():
+        if not isinstance(st, dict):
+            continue
+        clean = re.sub(r"\s+", "", str(full_name))
+        no_init = re.sub(r"^[A-Za-zＡ-Ｚ]+\.", "", clean)
+        parts = str(full_name).split()
+        surname = parts[0] if parts else clean
+        entries.append((clean, no_init, surname, st))
+    return entries
+
+
+_FW_ASCII_TRANS = str.maketrans(
+    "ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺ",
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+)
+
+
+def lookup_jra_place_rate(
+    short_name: str,
+    index: List[Tuple[str, str, str, Dict[str, Any]]],
+    strip_stable: bool = False,
+    min_runs: int = 20,
+) -> Optional[float]:
+    """netkeiba略称（例: 岩田望 / 栗東杉山晴）をJRA公式リーディングと安全照合し複勝率を返す"""
+    if not index:
+        return None
+    s = re.sub(r"\s+", "", str(short_name or ""))
+    if strip_stable:
+        s = re.sub(r"^(美浦|栗東|地方|海外)", "", s)
+    if not s or s in ("—", "未定"):
+        return None
+    s_norm = s.translate(_FW_ASCII_TRANS)
+    s_no_init = re.sub(r"^[A-Z]+\.?", "", s_norm)
+
+    matched_st: Optional[Dict[str, Any]] = None
+    for clean, no_init, surname, st in index:
+        if s_norm == clean or s_norm == no_init or (s_no_init and len(s_no_init) >= 3 and s_no_init == no_init):
+            matched_st = st
+            break
+    if matched_st is None:
+        prefix_matches = [st for clean, _, _, st in index if clean.startswith(s_norm)]
+        if len(prefix_matches) == 1:
+            matched_st = prefix_matches[0]
+    if matched_st is None:
+        surname_matches = [st for _, _, surname, st in index if surname == s_norm]
+        if len(surname_matches) == 1:
+            matched_st = surname_matches[0]
+
+    if matched_st and int(matched_st.get("runs") or 0) >= min_runs:
+        try:
+            return float(matched_st["place_rate"])
+        except (KeyError, TypeError, ValueError):
+            return None
+    return None
+
+
 def summarize_past_runs(
     past_runs: List[Dict[str, Any]],
     corner_positions: List[int],
     race_date: datetime.datetime,
     target_surface: str,
     target_dist: int,
+    current_class: Optional[float] = None,
 ) -> Dict[str, Any]:
     finishes: List[int] = []
     gaps: List[float] = []
@@ -221,6 +412,7 @@ def summarize_past_runs(
     overseas_missing_gap = False
     days_since_last: Optional[int] = None
     recent_labels: List[str] = []
+    l3f_advs: List[float] = []
 
     for idx, run in enumerate(past_runs[:5]):
         rk = int(run.get("rank", 0) or 0)
@@ -248,6 +440,16 @@ def summarize_past_runs(
         if dist_val > 0 and run_surface == target_surface and abs(dist_val - target_dist) <= 200:
             same_dist_ok = True
 
+        # 直近3走の同馬場・上がり3F基準短縮幅（大敗時の後方上がり最速は過大評価防止のため0.4掛け）
+        if idx < 3 and dist_val > 0 and run_surface == target_surface:
+            l3f = run.get("last3f")
+            if isinstance(l3f, (int, float)) and 30.0 <= float(l3f) <= 46.0:
+                run_going = str(run.get("going") or "良")
+                adv = max(-1.5, min(1.5, baseline_last3f_sec(run_surface, dist_val, run_going) - float(l3f)))
+                if rk >= 10 and adv > 0:
+                    adv *= 0.4
+                l3f_advs.append(adv)
+
         pass_str = str(run.get("passStr", "")).strip()
         if pass_str:
             parts = [int(x) for x in pass_str.split("-")]
@@ -258,6 +460,30 @@ def summarize_past_runs(
             gaps.append(float(run.get("margin", 0.0)))
         elif bool(run.get("isOverseas", False)):
             overseas_missing_gap = True
+
+    # 前走クラス水準（格上戦経験・降級を評価、勝ち上がり昇級馬は減点せず非勝利格上挑戦のみ減点）
+    class_bonus = 0.0
+    prev_class_diff: Optional[float] = None
+    if current_class is not None and past_runs:
+        r0 = past_runs[0]
+        c0 = r0.get("classLevel")
+        rk0 = int(r0.get("rank", 9) or 9)
+        if isinstance(c0, (int, float)):
+            diff = round(float(c0) - float(current_class), 2)
+            prev_class_diff = diff
+            if diff >= 0.8:
+                class_bonus = min(1.4, 0.65 * min(2.0, diff) + (0.25 if 0 < rk0 <= 5 else 0.0))
+            elif diff <= -0.8:
+                class_bonus = 0.2 if rk0 == 1 else max(-1.4, -0.7 * min(2.0, abs(diff)))
+        if class_bonus == 0.0:
+            hi_board = any(
+                isinstance(x.get("classLevel"), (int, float))
+                and float(x["classLevel"]) >= float(current_class) + 0.8
+                and 0 < int(x.get("rank", 99) or 99) <= 5
+                for x in past_runs[1:3]
+            )
+            if hi_board:
+                class_bonus = 0.45
 
     if corner_positions:
         avg_pos = sum(corner_positions) / len(corner_positions)
@@ -281,6 +507,9 @@ def summarize_past_runs(
         "tetsuo_protected": (days_since_last is not None and days_since_last >= 90),
         "overseas_missing_gap": overseas_missing_gap,
         "recent_runs": " / ".join(recent_labels) if recent_labels else "初出走・データなし",
+        "class_bonus": round(class_bonus, 3),
+        "prev_class_diff": prev_class_diff,
+        "last3f_adv": round(sum(l3f_advs) / len(l3f_advs), 3) if l3f_advs else None,
     }
 
 
@@ -291,6 +520,9 @@ def compute_ver21_raw_scores(
     surface: str,
     weight: float,
     pace_type: str,
+    last3f_pct: float = 0.0,
+    jockey_place_rate: Optional[float] = None,
+    trainer_place_rate: Optional[float] = None,
 ) -> Tuple[float, float, float, float]:
     finishes = past["finishes"]
     gaps = past["gaps"]
@@ -300,10 +532,26 @@ def compute_ver21_raw_scores(
         win_rate = sum(1 for f in finishes if f == 1) / len(finishes)
         avg_gap = sum(gaps) / len(gaps) if gaps else 0.7
         gap_bonus = max(-4.0, min(5.0, (0.6 - avg_gap) * 5.0))
-        ability = 30.5 + top3_rate * 4.5 + win_rate * 2.5 + gap_bonus
+        ability_base = 30.5 + top3_rate * 4.5 + win_rate * 2.5 + gap_bonus
     else:
-        ability = 31.0
-    ability = round(max(24.0, min(38.5, ability)), 1)
+        ability_base = 31.0
+    ability_base = max(24.0, min(38.5, ability_base))
+
+    # Ver.3.3 分散維持型ブレンド：着順・着差を0.90倍に整え、クラス水準・上がり3F順位・騎手/厩舎(低ウェイト補助)を加味
+    ab_centered = 31.5 + (ability_base - 31.5) * 0.90
+    class_add = float(past.get("class_bonus", 0.0) or 0.0) * 0.70
+    l3f_add = max(-1.0, min(1.0, float(last3f_pct or 0.0))) * 0.50
+    jockey_add = (
+        max(-0.4, min(0.5, (float(jockey_place_rate) - 0.23) * 1.5))
+        if jockey_place_rate is not None
+        else 0.0
+    )
+    trainer_add = (
+        max(-0.3, min(0.4, (float(trainer_place_rate) - 0.22) * 1.2))
+        if trainer_place_rate is not None
+        else 0.0
+    )
+    ability = round(max(24.0, min(38.5, ab_centered + class_add + l3f_add + jockey_add + trainer_add)), 1)
 
     if finishes:
         board_rate = sum(1 for f in finishes if f <= 5) / len(finishes)
@@ -313,9 +561,8 @@ def compute_ver21_raw_scores(
         stability = 17.5
     stability = round(max(12.0, min(24.0, stability)), 1)
 
-    physics = 15.5
-    if not past["distance_untested"]:
-        physics += 1.8
+    # 初距離の固定+1.8格差を撤廃しニュートラル基準17.0へ統一
+    physics = 17.0
     if surface == "dirt" and gate >= 5:
         physics += 0.6
     elif surface == "turf" and gate <= 4:
@@ -463,6 +710,8 @@ def scrape_shutuba_race(
     date_str: str,
     race_date: datetime.datetime,
     odds_cache_out: Optional[Dict[str, Dict[str, float]]] = None,
+    jockey_index: Optional[List[Tuple[str, str, str, Dict[str, Any]]]] = None,
+    trainer_index: Optional[List[Tuple[str, str, str, Dict[str, Any]]]] = None,
 ) -> Tuple[List[Dict[str, Any]], str]:
     url_basic = f"https://race.netkeiba.com/race/shutuba.html?race_id={race_id}"
     html = fetch_html(url_basic, default_enc="euc_jp")
@@ -492,6 +741,13 @@ def scrape_shutuba_race(
     r_data02 = soup.select_one(".RaceData02")
     data02_txt = r_data02.get_text(" ", strip=True) if r_data02 else ""
 
+    r_grade_icons = [
+        c for sp in soup.select(".RaceName span, .RaceList_Item02 span")
+        for c in (sp.get("class") or [])
+        if "GradeType" in c
+    ]
+    current_class = parse_class_level(f"{race_name} {data02_txt}", r_grade_icons)
+
     is_handicap = ("ハンデ" in data02_txt) or ("ハンデ" in race_name)
     is_international = "国際" in data02_txt
 
@@ -513,6 +769,18 @@ def scrape_shutuba_race(
     past_map: Dict[str, Dict[str, Any]] = {}
     if html_past and ("Shutuba_Past5_Table" in html_past or "HorseList" in html_past or "Past" in html_past):
         soup_past = BeautifulSoup(html_past, "html.parser")
+        if current_class is None:
+            p_d02 = soup_past.select_one(".RaceData02")
+            p_icons = [
+                c for sp in soup_past.select(".RaceName span, .RaceList_Item02 span")
+                for c in (sp.get("class") or [])
+                if "GradeType" in c
+            ]
+            current_class = parse_class_level(
+                f"{race_name} {p_d02.get_text(' ', strip=True) if p_d02 else ''}",
+                p_icons,
+            )
+
         past_rows = soup_past.select("table.Shutuba_Past5_Table tbody tr, table.Shutuba_Past5_Table tr, tr.HorseList")
         for ptr in past_rows:
             p_name_el = ptr.select_one(".Horse02 a, .HorseName a, .Horse_Name a, .HorseName, .Horse_Info a")
@@ -538,9 +806,27 @@ def scrape_shutuba_race(
                     if len(d1_spans) >= 2 and d1_spans[1].get_text(strip=True).isdigit():
                         rank_num = int(d1_spans[1].get_text(strip=True))
 
+                d2_el = p_td.select_one(".Data02")
+                d2_txt = d2_el.get_text(" ", strip=True) if d2_el else ""
+                d2_icons = [
+                    c for sp in (d2_el.select("span") if d2_el else [])
+                    for c in (sp.get("class") or [])
+                    if "GradeType" in c
+                ]
+                run_class_level = parse_class_level(d2_txt, d2_icons)
+
+                d5_el = p_td.select_one(".Data05")
+                d5_txt = d5_el.get_text(" ", strip=True) if d5_el else p_txt
+                run_going = "不良" if "不" in d5_txt else ("重" if "重" in d5_txt else ("稍" if "稍" in d5_txt else "良"))
+
                 m_dist = re.search(r"(芝|ダ|障)\s*(\d{3,4})", p_txt)
                 is_dirt_run = (m_dist.group(1) == "ダ") if m_dist else ("ダ" in p_txt)
                 dist_val = int(m_dist.group(2)) if m_dist else 0
+
+                d6_el = p_td.select_one(".Data06")
+                d6_txt = d6_el.get_text(" ", strip=True) if d6_el else ""
+                m_3f = re.search(r"\((\d{2}\.\d)\)", d6_txt)
+                last3f_val = float(m_3f.group(1)) if m_3f else None
 
                 m_margin = re.search(r"\((-?\d\.\d)\)", p_txt)
                 has_margin = m_margin is not None
@@ -557,6 +843,9 @@ def scrape_shutuba_race(
                     "rank": rank_num if rank_num > 0 else 6,
                     "dist": dist_val,
                     "isDirt": is_dirt_run,
+                    "going": run_going,
+                    "classLevel": run_class_level,
+                    "last3f": last3f_val,
                     "margin": margin_val,
                     "hasMargin": has_margin,
                     "pass1": pass1_val,
@@ -651,6 +940,7 @@ def scrape_shutuba_race(
             race_date,
             surface,
             distance,
+            current_class=current_class,
         )
         temp_horses.append({
             "gate": waku,
@@ -663,6 +953,21 @@ def scrape_shutuba_race(
             "weight": item["weight"],
             "past": past,
         })
+
+    # メンバー内の上がり3F相対順位を算出（データあり3頭以上の場合のみ反映、欠損馬は0.0）
+    l3f_ranked = [
+        (h["past"]["last3f_adv"], h["number"])
+        for h in temp_horses
+        if h["past"].get("last3f_adv") is not None
+    ]
+    l3f_ranked.sort(key=lambda x: x[0], reverse=True)
+    l3f_rank_map: Dict[int, int] = {}
+    l3f_pct_map: Dict[int, float] = {}
+    n_3f = len(l3f_ranked)
+    if n_3f >= 3:
+        for rk_idx, (_, num) in enumerate(l3f_ranked, 1):
+            l3f_rank_map[num] = rk_idx
+            l3f_pct_map[num] = 1.0 - 2.0 * ((rk_idx - 1) / float(n_3f - 1))
 
     field_size = len(temp_horses)
     escapers = sum(1 for h in temp_horses if h["past"]["style"] == "逃")
@@ -678,12 +983,25 @@ def scrape_shutuba_race(
     records: List[Dict[str, Any]] = []
     for h in temp_horses:
         past = h["past"]
+        num = h["number"]
+        j_pr = lookup_jra_place_rate(h["jockey"], jockey_index or [], strip_stable=False)
+        t_pr = lookup_jra_place_rate(h["trainer"], trainer_index or [], strip_stable=True)
         ability, stability, physics, scenario = compute_ver21_raw_scores(
-            past, h["gate"], field_size, surface, h["weight"], pace_type
+            past,
+            h["gate"],
+            field_size,
+            surface,
+            h["weight"],
+            pace_type,
+            last3f_pct=l3f_pct_map.get(num, 0.0),
+            jockey_place_rate=j_pr,
+            trainer_place_rate=t_pr,
         )
-        o_info = win_odds_map.get(h["number"])
+        o_info = win_odds_map.get(num)
         w_odds_str = f"{o_info[0]:.1f}" if o_info and o_info[0] >= 1.0 else ""
         pop_str = str(o_info[1]) if o_info and o_info[1] > 0 else ""
+        cdiff = past.get("prev_class_diff")
+        l3f_rk = l3f_rank_map.get(num)
         records.append({
             "race_date": date_str,
             "race_id": race_id,
@@ -698,7 +1016,7 @@ def scrape_shutuba_race(
             "is_handicap": str(is_handicap).lower(),
             "is_international": str(is_international).lower(),
             "gate": h["gate"],
-            "number": h["number"],
+            "number": num,
             "horse_name": h["horse_name"],
             "sex_age": h["sex_age"],
             "jockey": h["jockey"],
@@ -718,6 +1036,8 @@ def scrape_shutuba_race(
             "adjustment": 0.0,
             "win_odds": w_odds_str,
             "popularity": pop_str,
+            "prev_class_diff": f"{cdiff:+.1f}" if cdiff is not None else "",
+            "last3f_rank": str(l3f_rk) if l3f_rk is not None else "",
         })
 
     odds_tag = f" / オッズ:{len(win_odds_map)}頭(3連複{len(trio_odds_map)}組)" if win_odds_map else " / オッズ未発売"
@@ -766,13 +1086,22 @@ def scrape_date_batch(
     race_ids: List[str],
     require_majority: bool = True,
     odds_cache_out: Optional[Dict[str, Dict[str, float]]] = None,
+    jockey_index: Optional[List[Tuple[str, str, str, Dict[str, Any]]]] = None,
+    trainer_index: Optional[List[Tuple[str, str, str, Dict[str, Any]]]] = None,
 ) -> Tuple[List[Dict[str, Any]], List[str]]:
     race_date = datetime.datetime.strptime(date_str, "%Y%m%d")
     all_records: List[Dict[str, Any]] = []
     fetched_race_ids: List[str] = []
 
     for rid in race_ids:
-        recs, detail = scrape_shutuba_race(rid, date_str, race_date, odds_cache_out=odds_cache_out)
+        recs, detail = scrape_shutuba_race(
+            rid,
+            date_str,
+            race_date,
+            odds_cache_out=odds_cache_out,
+            jockey_index=jockey_index,
+            trainer_index=trainer_index,
+        )
         if recs:
             all_records.extend(recs)
             fetched_race_ids.append(rid)
@@ -862,12 +1191,24 @@ def main() -> None:
     races_csv = base / "data" / "races_input.csv"
     trio_odds_collected: Dict[str, Dict[str, float]] = {}
 
+    # 補助用JRA公式リーディング（騎手・調教師の複勝率）を日次キャッシュから安全読み込み
+    jra_stats = load_or_refresh_jra_stats(base, now_jst)
+    jockey_index = build_jra_name_index(jra_stats.get("jockeys") or {})
+    trainer_index = build_jra_name_index(jra_stats.get("trainers") or {})
+
     # 1. target_races.txt に手動レースID指定がある場合は最優先
     manual_ids = load_manual_race_ids(base / "data" / "target_races.txt")
     if manual_ids:
         env_date = os.environ.get("TARGET_DATE", "").strip()
         date_str = env_date if re.fullmatch(r"\d{8}", env_date) else today_str
-        recs, _ = scrape_date_batch(date_str, manual_ids, require_majority=False, odds_cache_out=trio_odds_collected)
+        recs, _ = scrape_date_batch(
+            date_str,
+            manual_ids,
+            require_majority=False,
+            odds_cache_out=trio_odds_collected,
+            jockey_index=jockey_index,
+            trainer_index=trainer_index,
+        )
         if recs:
             write_outputs(base, [date_str], recs, trio_odds_collected)
         else:
@@ -886,7 +1227,14 @@ def main() -> None:
                 if not rids:
                     print(f"[INFO] 指定日 {d_str}: 対象レースなし")
                     continue
-                recs, _ = scrape_date_batch(d_str, rids, require_majority=False, odds_cache_out=trio_odds_collected)
+                recs, _ = scrape_date_batch(
+                    d_str,
+                    rids,
+                    require_majority=False,
+                    odds_cache_out=trio_odds_collected,
+                    jockey_index=jockey_index,
+                    trainer_index=trainer_index,
+                )
                 if recs:
                     merged_recs.extend(recs)
                     ok_dates.append(d_str)
@@ -930,7 +1278,14 @@ def main() -> None:
                 has_new_or_active_target = True
             continue
 
-        recs, _ = scrape_date_batch(d_str, rids, require_majority=True, odds_cache_out=trio_odds_collected)
+        recs, _ = scrape_date_batch(
+            d_str,
+            rids,
+            require_majority=True,
+            odds_cache_out=trio_odds_collected,
+            jockey_index=jockey_index,
+            trainer_index=trainer_index,
+        )
         if recs:
             collected_by_date[d_str] = recs
             has_new_or_active_target = True

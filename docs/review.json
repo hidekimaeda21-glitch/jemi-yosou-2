@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-23 20:28:33 JST",
+  "updated_at": "2026-12-23 21:09:14 JST",
   "cumulative": {
     "buy_races": 19,
-    "hits": 3,
-    "hit_rate": 15.8,
+    "hits": 1,
+    "hit_rate": 5.3,
     "stake": 19000,
-    "return_yen": 19690,
-    "profit": 690,
-    "roi": 103.6
+    "return_yen": 950,
+    "profit": -18050,
+    "roi": 5.0
   },
   "cumulative_rank_stats": {
     "BUY": [
@@ -23,47 +23,47 @@
       {
         "rank": "A+",
         "races": 7,
-        "hits": 2,
-        "hit_rate": 28.6,
+        "hits": 0,
+        "hit_rate": 0.0,
         "stake": 7000,
-        "return_yen": 18740,
-        "roi": 267.7
+        "return_yen": 0,
+        "roi": 0.0
       }
     ],
     "ALL": [
       {
         "rank": "S",
-        "races": 12,
-        "hits": 1,
-        "hit_rate": 8.3,
-        "stake": 12000,
-        "return_yen": 950,
-        "roi": 7.9
+        "races": 13,
+        "hits": 2,
+        "hit_rate": 15.4,
+        "stake": 13000,
+        "return_yen": 1650,
+        "roi": 12.7
       },
       {
         "rank": "A+",
-        "races": 9,
-        "hits": 3,
-        "hit_rate": 33.3,
-        "stake": 9000,
-        "return_yen": 19440,
-        "roi": 216.0
+        "races": 8,
+        "hits": 0,
+        "hit_rate": 0.0,
+        "stake": 8000,
+        "return_yen": 0,
+        "roi": 0.0
       },
       {
         "rank": "A",
-        "races": 9,
-        "hits": 2,
-        "hit_rate": 22.2,
-        "stake": 9000,
-        "return_yen": 5260,
-        "roi": 58.4
+        "races": 10,
+        "hits": 4,
+        "hit_rate": 40.0,
+        "stake": 10000,
+        "return_yen": 24000,
+        "roi": 240.0
       },
       {
         "rank": "B",
-        "races": 6,
+        "races": 5,
         "hits": 0,
         "hit_rate": 0.0,
-        "stake": 6000,
+        "stake": 5000,
         "return_yen": 0,
         "roi": 0.0
       }
@@ -76,10 +76,10 @@
         "runs": 19,
         "win": 5,
         "win_rate": 26.3,
-        "quinella": 9,
-        "quinella_rate": 47.4,
-        "place": 11,
-        "place_rate": 57.9
+        "quinella": 10,
+        "quinella_rate": 52.6,
+        "place": 12,
+        "place_rate": 63.2
       },
       {
         "mark": "○",
@@ -96,28 +96,28 @@
         "runs": 19,
         "win": 2,
         "win_rate": 10.5,
-        "quinella": 4,
-        "quinella_rate": 21.1,
-        "place": 7,
-        "place_rate": 36.8
+        "quinella": 3,
+        "quinella_rate": 15.8,
+        "place": 5,
+        "place_rate": 26.3
       },
       {
         "mark": "☆",
         "runs": 19,
         "win": 1,
         "win_rate": 5.3,
-        "quinella": 5,
-        "quinella_rate": 26.3,
-        "place": 7,
-        "place_rate": 36.8
+        "quinella": 4,
+        "quinella_rate": 21.1,
+        "place": 6,
+        "place_rate": 31.6
       },
       {
         "mark": "△1",
         "runs": 19,
-        "win": 1,
-        "win_rate": 5.3,
-        "quinella": 1,
-        "quinella_rate": 5.3,
+        "win": 0,
+        "win_rate": 0.0,
+        "quinella": 0,
+        "quinella_rate": 0.0,
         "place": 3,
         "place_rate": 15.8
       },
@@ -126,10 +126,10 @@
         "runs": 19,
         "win": 1,
         "win_rate": 5.3,
-        "quinella": 2,
-        "quinella_rate": 10.5,
-        "place": 4,
-        "place_rate": 21.1
+        "quinella": 3,
+        "quinella_rate": 15.8,
+        "place": 5,
+        "place_rate": 26.3
       }
     ],
     "ALL": [
@@ -146,12 +146,12 @@
       {
         "mark": "○",
         "runs": 36,
-        "win": 8,
-        "win_rate": 22.2,
-        "quinella": 16,
-        "quinella_rate": 44.4,
-        "place": 17,
-        "place_rate": 47.2
+        "win": 9,
+        "win_rate": 25.0,
+        "quinella": 17,
+        "quinella_rate": 47.2,
+        "place": 19,
+        "place_rate": 52.8
       },
       {
         "mark": "▲",
@@ -160,28 +160,28 @@
         "win_rate": 13.9,
         "quinella": 7,
         "quinella_rate": 19.4,
-        "place": 12,
-        "place_rate": 33.3
+        "place": 11,
+        "place_rate": 30.6
       },
       {
         "mark": "☆",
         "runs": 36,
-        "win": 4,
-        "win_rate": 11.1,
-        "quinella": 8,
-        "quinella_rate": 22.2,
-        "place": 13,
-        "place_rate": 36.1
+        "win": 3,
+        "win_rate": 8.3,
+        "quinella": 6,
+        "quinella_rate": 16.7,
+        "place": 11,
+        "place_rate": 30.6
       },
       {
         "mark": "△1",
         "runs": 36,
         "win": 2,
         "win_rate": 5.6,
-        "quinella": 3,
-        "quinella_rate": 8.3,
-        "place": 9,
-        "place_rate": 25.0
+        "quinella": 4,
+        "quinella_rate": 11.1,
+        "place": 8,
+        "place_rate": 22.2
       },
       {
         "mark": "△2",
@@ -190,8 +190,8 @@
         "win_rate": 2.8,
         "quinella": 6,
         "quinella_rate": 16.7,
-        "place": 10,
-        "place_rate": 27.8
+        "place": 11,
+        "place_rate": 30.6
       }
     ]
   },
@@ -199,20 +199,27 @@
     "confirmed_races": 24,
     "buy_races": 9,
     "skip_races": 15,
-    "hits": 2,
-    "hit_rate": 22.2,
+    "hits": 0,
+    "hit_rate": 0.0,
     "stake": 9000,
-    "return_yen": 18740,
-    "profit": 9740,
-    "roi": 208.2
+    "return_yen": 0,
+    "profit": -9000,
+    "roi": 0.0
   },
-  "ai_summary": "本日は購入対象 9戦（2的中・7不的中 / 回収率 208.2% / 収支 +9,740円）とプラス収支。見送り 15戦を含め全 24戦を分析し、的中・不的中の両方から偏りのない残差データを蓄積しました。",
+  "ai_summary": "本日は購入対象 9戦（0的中・9不的中 / 回収率 0.0% / 収支 -9,000円）。見送り 15戦を含め全 24戦を分析した結果、注目点は「芝レース：逃げ・先行馬のシミュレーション傾向を監視・微調整」。ノイズ暴走を防ぐ双方向バッチ学習で安定運用しています。",
   "proposals": [
     {
       "priority": "高",
       "title": "芝レース：逃げ・先行馬のシミュレーション傾向を監視・微調整",
-      "evidence": "芝の不的中レースで先行抜け 7件（差し抜け 5件）でした。",
+      "evidence": "芝の不的中レースで先行抜け 8件（差し抜け 5件）でした。",
       "suggestion": "的中・不的中を含む全レースの残差としてバッチ学習バッファへ反映します（重複防止のため基礎点には加算しません）。",
+      "auto_applied": true
+    },
+    {
+      "priority": "高",
+      "title": "ダートレース：先行・好位抜け出し傾向を監視・微調整",
+      "evidence": "ダートの不的中レースで先行抜け 6件（差し抜け 4件）でした。",
+      "suggestion": "的中・不的中を含む全レースの残差としてバッチ学習バッファへ反映します。",
       "auto_applied": true
     },
     {
@@ -243,7 +250,7 @@
       "dirt_style_bias": 0.0,
       "turf_inner_bias": 0.0,
       "dirt_outer_bias": 0.0,
-      "untested_penalty": 0.5
+      "untested_penalty": 0.0
     },
     "history": [
       {
@@ -265,9 +272,9 @@
       "start_time": "14:10",
       "surface": "turf",
       "condition": "芝1200m / 良 / 11頭",
-      "action": "BUY",
-      "confidence": 89.2,
-      "rank": "A+",
+      "action": "SKIP",
+      "confidence": 84.1,
+      "rank": "A",
       "box_numbers": [
         1,
         5,
@@ -314,11 +321,11 @@
       },
       "is_hit": true,
       "match_count": 3,
-      "stake": 1000,
+      "stake": 0,
       "ref_stake": 1000,
       "ref_return_yen": 2520,
-      "return_yen": 2520,
-      "profit": 1520,
+      "return_yen": 0,
+      "profit": 0,
       "mark_outcomes": {
         "◎": {
           "runs": 1,
@@ -496,13 +503,13 @@
       "surface": "turf",
       "condition": "芝1600m / 良 / 8頭",
       "action": "SKIP",
-      "confidence": 78.5,
+      "confidence": 79.0,
       "rank": "A",
       "box_numbers": [
+        3,
         4,
         5,
         6,
-        7,
         8
       ],
       "result": {
@@ -543,7 +550,7 @@
         "hit_combos_count": 0
       },
       "is_hit": false,
-      "match_count": 2,
+      "match_count": 1,
       "stake": 0,
       "ref_stake": 1000,
       "ref_return_yen": 0,
@@ -578,13 +585,13 @@
           "runs": 1,
           "win": 0,
           "quinella": 0,
-          "place": 1
+          "place": 0
         },
         "△2": {
           "runs": 1,
           "win": 0,
           "quinella": 0,
-          "place": 0
+          "place": 1
         }
       },
       "missed_horses": [
@@ -593,20 +600,36 @@
           "number": 1,
           "name": "アヴィアトーレ",
           "pred_rank": 8,
-          "sim_place_rate": 7.6,
+          "sim_place_rate": 7.1,
           "style": "逃",
           "gate": 1
+        },
+        {
+          "finish_pos": 3,
+          "number": 7,
+          "name": "サトノフルーク",
+          "pred_rank": 6,
+          "sim_place_rate": 34.9,
+          "style": "逃",
+          "gate": 7
         }
       ],
       "cause_codes": [
         "TURF_FRONT_MISSED",
-        "TURF_INNER_MISSED"
+        "TURF_INNER_MISSED",
+        "TURF_OUTER_MISSED",
+        "BORDER_MISS",
+        "UNTESTED_UNDERPENALIZED"
       ],
       "cause_labels": [
         "芝・前残り取りこぼし(1番:逃)",
-        "芝内枠有利の過小評価(1枠1番)"
+        "芝内枠有利の過小評価(1枠1番)",
+        "芝・前残り取りこぼし(7番:逃)",
+        "芝外枠好走の取りこぼし(7枠7番)",
+        "惜敗ボーダー(確率6位が馬券内)",
+        "距離初挑戦馬の凡走(3番)"
       ],
-      "ai_comment": "BOX漏れ：2着1番アヴィアトーレ(確率8位)。主因は【芝・前残り取りこぼし(1番:逃)、芝内枠有利の過小評価(1枠1番)】と分析。バッチ学習バッファへ蓄積し、一定戦数ごとにバランス調整します。"
+      "ai_comment": "BOX漏れ：2着1番アヴィアトーレ(確率8位)・3着7番サトノフルーク(確率6位)。主因は【芝・前残り取りこぼし(1番:逃)、芝内枠有利の過小評価(1枠1番)、芝・前残り取りこぼし(7番:逃)】と分析。バッチ学習バッファへ蓄積し、一定戦数ごとにバランス調整します。"
     },
     {
       "race_id": "202607040510",
@@ -618,11 +641,11 @@
       "surface": "dirt",
       "condition": "ダート1400m / 稍重 / 16頭",
       "action": "BUY",
-      "confidence": 90.8,
+      "confidence": 94.3,
       "rank": "S",
       "box_numbers": [
         5,
-        10,
+        7,
         12,
         15,
         16
@@ -714,8 +737,8 @@
           "finish_pos": 3,
           "number": 1,
           "name": "サンコンクエスト",
-          "pred_rank": 10,
-          "sim_place_rate": 7.5,
+          "pred_rank": 11,
+          "sim_place_rate": 3.8,
           "style": "差",
           "gate": 1
         }
@@ -724,15 +747,17 @@
         "DIRT_CLOSER_MISSED",
         "DIRT_INNER_MISSED",
         "BIG_UPSET",
+        "UNTESTED_UNDERPENALIZED",
         "LARGE_FIELD_VOLATILITY"
       ],
       "cause_labels": [
         "ダ・差し追込台頭(1番:差)",
         "ダート内枠好走の取りこぼし(1枠1番)",
-        "伏兵激走(確率10位・映像チェック推奨)",
+        "伏兵激走(確率11位・映像チェック推奨)",
+        "距離初挑戦馬の凡走(7番)",
         "多頭数(16頭以上)の紛れ"
       ],
-      "ai_comment": "BOX漏れ：3着1番サンコンクエスト(確率10位)。主因は【ダ・差し追込台頭(1番:差)、ダート内枠好走の取りこぼし(1枠1番)、伏兵激走(確率10位・映像チェック推奨)】と分析。バッチ学習バッファへ蓄積し、一定戦数ごとにバランス調整します。"
+      "ai_comment": "BOX漏れ：3着1番サンコンクエスト(確率11位)。主因は【ダ・差し追込台頭(1番:差)、ダート内枠好走の取りこぼし(1枠1番)、伏兵激走(確率11位・映像チェック推奨)】と分析。バッチ学習バッファへ蓄積し、一定戦数ごとにバランス調整します。"
     },
     {
       "race_id": "202609050510",
@@ -744,7 +769,7 @@
       "surface": "turf",
       "condition": "芝2400m / 良 / 9頭",
       "action": "SKIP",
-      "confidence": 89.5,
+      "confidence": 88.8,
       "rank": "A+",
       "box_numbers": [
         1,
@@ -840,23 +865,21 @@
           "finish_pos": 3,
           "number": 2,
           "name": "シホノペルフェット",
-          "pred_rank": 7,
-          "sim_place_rate": 11.4,
+          "pred_rank": 8,
+          "sim_place_rate": 11.2,
           "style": "差",
           "gate": 2
         }
       ],
       "cause_codes": [
         "TURF_CLOSER_MISSED",
-        "TURF_INNER_MISSED",
-        "BORDER_MISS"
+        "TURF_INNER_MISSED"
       ],
       "cause_labels": [
         "芝・差し追込台頭(2番:差)",
-        "芝内枠有利の過小評価(2枠2番)",
-        "惜敗ボーダー(確率7位が馬券内)"
+        "芝内枠有利の過小評価(2枠2番)"
       ],
-      "ai_comment": "BOX漏れ：3着2番シホノペルフェット(確率7位)。主因は【芝・差し追込台頭(2番:差)、芝内枠有利の過小評価(2枠2番)、惜敗ボーダー(確率7位が馬券内)】と分析。バッチ学習バッファへ蓄積し、一定戦数ごとにバランス調整します。"
+      "ai_comment": "BOX漏れ：3着2番シホノペルフェット(確率8位)。主因は【芝・差し追込台頭(2番:差)、芝内枠有利の過小評価(2枠2番)】と分析。バッチ学習バッファへ蓄積し、一定戦数ごとにバランス調整します。"
     },
     {
       "race_id": "202606050510",
@@ -868,7 +891,7 @@
       "surface": "dirt",
       "condition": "ダート2400m / 重 / 9頭",
       "action": "SKIP",
-      "confidence": 82.2,
+      "confidence": 79.9,
       "rank": "A",
       "box_numbers": [
         1,
@@ -930,27 +953,27 @@
         },
         "○": {
           "runs": 1,
-          "win": 0,
-          "quinella": 0,
-          "place": 0
-        },
-        "▲": {
-          "runs": 1,
           "win": 1,
           "quinella": 1,
           "place": 1
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
         },
         "☆": {
           "runs": 1,
           "win": 0,
           "quinella": 0,
-          "place": 0
+          "place": 1
         },
         "△1": {
           "runs": 1,
           "win": 0,
           "quinella": 0,
-          "place": 1
+          "place": 0
         },
         "△2": {
           "runs": 1,
@@ -974,14 +997,14 @@
       "surface": "dirt",
       "condition": "ダート1800m / 稍重 / 12頭",
       "action": "SKIP",
-      "confidence": 67.2,
+      "confidence": 67.7,
       "rank": "B",
       "box_numbers": [
         1,
         3,
-        5,
         6,
-        7
+        7,
+        8
       ],
       "result": {
         "p1": 2,
@@ -1021,7 +1044,7 @@
         "hit_combos_count": 0
       },
       "is_hit": false,
-      "match_count": 2,
+      "match_count": 1,
       "stake": 0,
       "ref_stake": 1000,
       "ref_return_yen": 0,
@@ -1056,7 +1079,7 @@
           "runs": 1,
           "win": 0,
           "quinella": 0,
-          "place": 1
+          "place": 0
         },
         "△2": {
           "runs": 1,
@@ -1070,10 +1093,19 @@
           "finish_pos": 1,
           "number": 2,
           "name": "ミスタージーティー",
-          "pred_rank": 11,
-          "sim_place_rate": 13.3,
+          "pred_rank": 9,
+          "sim_place_rate": 19.7,
           "style": "差",
           "gate": 2
+        },
+        {
+          "finish_pos": 3,
+          "number": 5,
+          "name": "タマモキャリコ",
+          "pred_rank": 10,
+          "sim_place_rate": 18.2,
+          "style": "先",
+          "gate": 5
         }
       ],
       "cause_codes": [
@@ -1081,6 +1113,7 @@
         "DIRT_INNER_MISSED",
         "ABILITY_UNDERWEIGHTED",
         "UNTESTED_OVERPENALIZED",
+        "DIRT_FRONT_MISSED",
         "BIG_UPSET"
       ],
       "cause_labels": [
@@ -1088,9 +1121,10 @@
         "ダート内枠好走の取りこぼし(2枠2番)",
         "能力上位の取りこぼし(2番:能力3位)",
         "距離初挑戦馬の過剰減点(2番)",
-        "伏兵激走(確率11位・映像チェック推奨)"
+        "ダ・前残り取りこぼし(5番:先)",
+        "伏兵激走(確率10位・映像チェック推奨)"
       ],
-      "ai_comment": "BOX漏れ：1着2番ミスタージーティー(確率11位)。主因は【ダ・差し追込台頭(2番:差)、ダート内枠好走の取りこぼし(2枠2番)、能力上位の取りこぼし(2番:能力3位)】と分析。バッチ学習バッファへ蓄積し、一定戦数ごとにバランス調整します。"
+      "ai_comment": "BOX漏れ：1着2番ミスタージーティー(確率9位)・3着5番タマモキャリコ(確率10位)。主因は【ダ・差し追込台頭(2番:差)、ダート内枠好走の取りこぼし(2枠2番)、能力上位の取りこぼし(2番:能力3位)】と分析。バッチ学習バッファへ蓄積し、一定戦数ごとにバランス調整します。"
     },
     {
       "race_id": "202609050511",
@@ -1101,9 +1135,9 @@
       "start_time": "15:30",
       "surface": "turf",
       "condition": "芝1200m / 良 / 16頭",
-      "action": "BUY",
-      "confidence": 84.7,
-      "rank": "A+",
+      "action": "SKIP",
+      "confidence": 81.1,
+      "rank": "A",
       "box_numbers": [
         2,
         5,
@@ -1150,11 +1184,11 @@
       },
       "is_hit": true,
       "match_count": 3,
-      "stake": 1000,
+      "stake": 0,
       "ref_stake": 1000,
       "ref_return_yen": 16220,
-      "return_yen": 16220,
-      "profit": 15220,
+      "return_yen": 0,
+      "profit": 0,
       "mark_outcomes": {
         "◎": {
           "runs": 1,
@@ -1177,14 +1211,14 @@
         "☆": {
           "runs": 1,
           "win": 0,
-          "quinella": 1,
-          "place": 1
+          "quinella": 0,
+          "place": 0
         },
         "△1": {
           "runs": 1,
           "win": 0,
-          "quinella": 0,
-          "place": 0
+          "quinella": 1,
+          "place": 1
         },
         "△2": {
           "runs": 1,
@@ -1208,10 +1242,10 @@
       "surface": "turf",
       "condition": "芝1600m / 良 / 16頭",
       "action": "SKIP",
-      "confidence": 79.5,
+      "confidence": 78.6,
       "rank": "A",
       "box_numbers": [
-        1,
+        2,
         7,
         8,
         12,
@@ -1255,7 +1289,7 @@
         "hit_combos_count": 0
       },
       "is_hit": false,
-      "match_count": 1,
+      "match_count": 2,
       "stake": 0,
       "ref_stake": 1000,
       "ref_return_yen": 0,
@@ -1290,13 +1324,13 @@
           "runs": 1,
           "win": 0,
           "quinella": 0,
-          "place": 0
+          "place": 1
         },
         "△2": {
           "runs": 1,
           "win": 0,
           "quinella": 0,
-          "place": 1
+          "place": 0
         }
       },
       "missed_horses": [
@@ -1305,28 +1339,16 @@
           "number": 15,
           "name": "ワタシマツワ",
           "pred_rank": 10,
-          "sim_place_rate": 12.2,
+          "sim_place_rate": 12.9,
           "style": "先",
           "gate": 8
-        },
-        {
-          "finish_pos": 3,
-          "number": 2,
-          "name": "エリカエクスプレス",
-          "pred_rank": 6,
-          "sim_place_rate": 21.5,
-          "style": "逃",
-          "gate": 1
         }
       ],
       "cause_codes": [
         "TURF_FRONT_MISSED",
         "TURF_OUTER_MISSED",
         "ABILITY_UNDERWEIGHTED",
-        "PHYSICS_UNDERWEIGHTED",
         "BIG_UPSET",
-        "TURF_INNER_MISSED",
-        "BORDER_MISS",
         "UNTESTED_UNDERPENALIZED",
         "HANDICAP_VOLATILITY",
         "LARGE_FIELD_VOLATILITY"
@@ -1335,16 +1357,12 @@
         "芝・前残り取りこぼし(15番:先)",
         "芝外枠好走の取りこぼし(8枠15番)",
         "能力上位の取りこぼし(15番:能力5位)",
-        "物理適性上位の取りこぼし(15番:物理5位)",
         "伏兵激走(確率10位・映像チェック推奨)",
-        "芝・前残り取りこぼし(2番:逃)",
-        "芝内枠有利の過小評価(1枠2番)",
-        "惜敗ボーダー(確率6位が馬券内)",
         "距離初挑戦馬の凡走(7番)",
         "ハンデ戦の紛れ",
         "多頭数(16頭以上)の紛れ"
       ],
-      "ai_comment": "BOX漏れ：2着15番ワタシマツワ(確率10位)・3着2番エリカエクスプレス(確率6位)。主因は【芝・前残り取りこぼし(15番:先)、芝外枠好走の取りこぼし(8枠15番)、能力上位の取りこぼし(15番:能力5位)】と分析。バッチ学習バッファへ蓄積し、一定戦数ごとにバランス調整します。"
+      "ai_comment": "BOX漏れ：2着15番ワタシマツワ(確率10位)。主因は【芝・前残り取りこぼし(15番:先)、芝外枠好走の取りこぼし(8枠15番)、能力上位の取りこぼし(15番:能力5位)】と分析。バッチ学習バッファへ蓄積し、一定戦数ごとにバランス調整します。"
     },
     {
       "race_id": "202607040512",
@@ -1356,7 +1374,7 @@
       "surface": "turf",
       "condition": "芝1400m / 良 / 18頭",
       "action": "SKIP",
-      "confidence": 82.0,
+      "confidence": 81.3,
       "rank": "A",
       "box_numbers": [
         4,
@@ -1424,15 +1442,15 @@
         },
         "▲": {
           "runs": 1,
-          "win": 0,
-          "quinella": 0,
-          "place": 0
-        },
-        "☆": {
-          "runs": 1,
           "win": 1,
           "quinella": 1,
           "place": 1
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
         },
         "△1": {
           "runs": 1,
@@ -1453,7 +1471,7 @@
           "number": 11,
           "name": "ベルサ",
           "pred_rank": 6,
-          "sim_place_rate": 23.4,
+          "sim_place_rate": 24.0,
           "style": "先",
           "gate": 6
         },
@@ -1462,7 +1480,7 @@
           "number": 7,
           "name": "ホーリーステップ",
           "pred_rank": 7,
-          "sim_place_rate": 21.3,
+          "sim_place_rate": 21.7,
           "style": "逃",
           "gate": 4
         }
@@ -1497,7 +1515,7 @@
       "surface": "turf",
       "condition": "芝1200m / 良 / 16頭",
       "action": "BUY",
-      "confidence": 84.9,
+      "confidence": 85.7,
       "rank": "A+",
       "box_numbers": [
         1,
@@ -1593,8 +1611,8 @@
           "finish_pos": 1,
           "number": 3,
           "name": "メランコリニスタ",
-          "pred_rank": 8,
-          "sim_place_rate": 16.1,
+          "pred_rank": 7,
+          "sim_place_rate": 17.0,
           "style": "先",
           "gate": 2
         }
@@ -1603,15 +1621,17 @@
         "TURF_FRONT_MISSED",
         "TURF_INNER_MISSED",
         "ABILITY_UNDERWEIGHTED",
+        "BORDER_MISS",
         "LARGE_FIELD_VOLATILITY"
       ],
       "cause_labels": [
         "芝・前残り取りこぼし(3番:先)",
         "芝内枠有利の過小評価(2枠3番)",
         "能力上位の取りこぼし(3番:能力4位)",
+        "惜敗ボーダー(確率7位が馬券内)",
         "多頭数(16頭以上)の紛れ"
       ],
-      "ai_comment": "BOX漏れ：1着3番メランコリニスタ(確率8位)。主因は【芝・前残り取りこぼし(3番:先)、芝内枠有利の過小評価(2枠3番)、能力上位の取りこぼし(3番:能力4位)】と分析。バッチ学習バッファへ蓄積し、一定戦数ごとにバランス調整します。"
+      "ai_comment": "BOX漏れ：1着3番メランコリニスタ(確率7位)。主因は【芝・前残り取りこぼし(3番:先)、芝内枠有利の過小評価(2枠3番)、能力上位の取りこぼし(3番:能力4位)】と分析。バッチ学習バッファへ蓄積し、一定戦数ごとにバランス調整します。"
     },
     {
       "race_id": "202606050512",
@@ -1623,7 +1643,7 @@
       "surface": "dirt",
       "condition": "ダート1200m / 重 / 16頭",
       "action": "BUY",
-      "confidence": 91.9,
+      "confidence": 91.2,
       "rank": "S",
       "box_numbers": [
         3,
@@ -1719,8 +1739,8 @@
           "finish_pos": 3,
           "number": 10,
           "name": "エンプレスフレーム",
-          "pred_rank": 16,
-          "sim_place_rate": 1.4,
+          "pred_rank": 14,
+          "sim_place_rate": 2.0,
           "style": "先",
           "gate": 5
         }
@@ -1734,10 +1754,10 @@
       "cause_labels": [
         "ダ・前残り取りこぼし(10番:先)",
         "距離初挑戦馬の過剰減点(10番)",
-        "伏兵激走(確率16位・映像チェック推奨)",
+        "伏兵激走(確率14位・映像チェック推奨)",
         "多頭数(16頭以上)の紛れ"
       ],
-      "ai_comment": "BOX漏れ：3着10番エンプレスフレーム(確率16位)。主因は【ダ・前残り取りこぼし(10番:先)、距離初挑戦馬の過剰減点(10番)、伏兵激走(確率16位・映像チェック推奨)】と分析。バッチ学習バッファへ蓄積し、一定戦数ごとにバランス調整します。"
+      "ai_comment": "BOX漏れ：3着10番エンプレスフレーム(確率14位)。主因は【ダ・前残り取りこぼし(10番:先)、距離初挑戦馬の過剰減点(10番)、伏兵激走(確率14位・映像チェック推奨)】と分析。バッチ学習バッファへ蓄積し、一定戦数ごとにバランス調整します。"
     },
     {
       "race_id": "202607040609",
@@ -1874,9 +1894,9 @@
       "start_time": "14:10",
       "surface": "turf",
       "condition": "芝2000m / 重 / 18頭",
-      "action": "SKIP",
-      "confidence": 79.4,
-      "rank": "A",
+      "action": "BUY",
+      "confidence": 87.5,
+      "rank": "A+",
       "box_numbers": [
         3,
         12,
@@ -1923,11 +1943,11 @@
       },
       "is_hit": false,
       "match_count": 2,
-      "stake": 0,
+      "stake": 1000,
       "ref_stake": 1000,
       "ref_return_yen": 0,
       "return_yen": 0,
-      "profit": 0,
+      "profit": -1000,
       "mark_outcomes": {
         "◎": {
           "runs": 1,
@@ -1951,13 +1971,13 @@
           "runs": 1,
           "win": 0,
           "quinella": 0,
-          "place": 1
+          "place": 0
         },
         "△1": {
           "runs": 1,
           "win": 0,
           "quinella": 0,
-          "place": 0
+          "place": 1
         },
         "△2": {
           "runs": 1,
@@ -1972,7 +1992,7 @@
           "number": 5,
           "name": "オモイヲノセテ",
           "pred_rank": 6,
-          "sim_place_rate": 28.3,
+          "sim_place_rate": 19.9,
           "style": "差",
           "gate": 3
         }
@@ -2001,7 +2021,7 @@
       "surface": "dirt",
       "condition": "ダート1400m / 稍重 / 12頭",
       "action": "BUY",
-      "confidence": 89.5,
+      "confidence": 89.8,
       "rank": "A+",
       "box_numbers": [
         2,
@@ -2097,8 +2117,8 @@
           "finish_pos": 1,
           "number": 9,
           "name": "モズカトレア",
-          "pred_rank": 12,
-          "sim_place_rate": 1.6,
+          "pred_rank": 11,
+          "sim_place_rate": 4.1,
           "style": "先",
           "gate": 7
         }
@@ -2114,10 +2134,10 @@
         "ダ・前残り取りこぼし(9番:先)",
         "ダート外枠有利の過小評価(7枠9番)",
         "距離初挑戦馬の過剰減点(9番)",
-        "伏兵激走(確率12位・映像チェック推奨)",
+        "伏兵激走(確率11位・映像チェック推奨)",
         "ハンデ戦の紛れ"
       ],
-      "ai_comment": "BOX漏れ：1着9番モズカトレア(確率12位)。主因は【ダ・前残り取りこぼし(9番:先)、ダート外枠有利の過小評価(7枠9番)、距離初挑戦馬の過剰減点(9番)】と分析。バッチ学習バッファへ蓄積し、一定戦数ごとにバランス調整します。"
+      "ai_comment": "BOX漏れ：1着9番モズカトレア(確率11位)。主因は【ダ・前残り取りこぼし(9番:先)、ダート外枠有利の過小評価(7枠9番)、距離初挑戦馬の過剰減点(9番)】と分析。バッチ学習バッファへ蓄積し、一定戦数ごとにバランス調整します。"
     },
     {
       "race_id": "202607040610",
@@ -2129,7 +2149,7 @@
       "surface": "turf",
       "condition": "芝2000m / 稍重 / 14頭",
       "action": "BUY",
-      "confidence": 93.2,
+      "confidence": 90.7,
       "rank": "S",
       "box_numbers": [
         2,
@@ -2226,7 +2246,7 @@
           "number": 6,
           "name": "メイショウアイル",
           "pred_rank": 7,
-          "sim_place_rate": 20.1,
+          "sim_place_rate": 20.5,
           "style": "差",
           "gate": 4
         }
@@ -2251,8 +2271,8 @@
       "surface": "dirt",
       "condition": "ダート1800m / 重 / 10頭",
       "action": "SKIP",
-      "confidence": 89.0,
-      "rank": "A+",
+      "confidence": 91.8,
+      "rank": "S",
       "box_numbers": [
         1,
         3,
@@ -2357,7 +2377,7 @@
       "surface": "dirt",
       "condition": "ダート1800m / 稍重 / 16頭",
       "action": "SKIP",
-      "confidence": 76.4,
+      "confidence": 77.1,
       "rank": "B",
       "box_numbers": [
         3,
@@ -2454,7 +2474,7 @@
           "number": 13,
           "name": "リアライズカミオン",
           "pred_rank": 6,
-          "sim_place_rate": 18.7,
+          "sim_place_rate": 19.0,
           "style": "先",
           "gate": 7
         },
@@ -2463,7 +2483,7 @@
           "number": 14,
           "name": "カナルビーグル",
           "pred_rank": 8,
-          "sim_place_rate": 16.0,
+          "sim_place_rate": 16.6,
           "style": "差",
           "gate": 7
         }
@@ -2495,7 +2515,7 @@
       "surface": "dirt",
       "condition": "ダート1400m / 稍重 / 16頭",
       "action": "BUY",
-      "confidence": 85.5,
+      "confidence": 87.0,
       "rank": "A+",
       "box_numbers": [
         5,
@@ -2592,7 +2612,7 @@
           "number": 8,
           "name": "スマートジュリアス",
           "pred_rank": 12,
-          "sim_place_rate": 8.7,
+          "sim_place_rate": 7.7,
           "style": "先",
           "gate": 4
         }
@@ -2618,9 +2638,9 @@
       "start_time": "15:20",
       "surface": "turf",
       "condition": "芝1800m / 重 / 16頭",
-      "action": "SKIP",
-      "confidence": 81.0,
-      "rank": "A",
+      "action": "BUY",
+      "confidence": 85.1,
+      "rank": "A+",
       "box_numbers": [
         7,
         8,
@@ -2667,11 +2687,11 @@
       },
       "is_hit": false,
       "match_count": 2,
-      "stake": 0,
+      "stake": 1000,
       "ref_stake": 1000,
       "ref_return_yen": 0,
       "return_yen": 0,
-      "profit": 0,
+      "profit": -1000,
       "mark_outcomes": {
         "◎": {
           "runs": 1,
@@ -2695,13 +2715,13 @@
           "runs": 1,
           "win": 0,
           "quinella": 0,
-          "place": 0
+          "place": 1
         },
         "△1": {
           "runs": 1,
           "win": 0,
           "quinella": 0,
-          "place": 1
+          "place": 0
         },
         "△2": {
           "runs": 1,
@@ -2715,8 +2735,8 @@
           "finish_pos": 1,
           "number": 16,
           "name": "シルトホルン",
-          "pred_rank": 10,
-          "sim_place_rate": 9.7,
+          "pred_rank": 11,
+          "sim_place_rate": 10.3,
           "style": "先",
           "gate": 8
         }
@@ -2730,10 +2750,10 @@
       "cause_labels": [
         "芝・前残り取りこぼし(16番:先)",
         "芝外枠好走の取りこぼし(8枠16番)",
-        "伏兵激走(確率10位・映像チェック推奨)",
+        "伏兵激走(確率11位・映像チェック推奨)",
         "多頭数(16頭以上)の紛れ"
       ],
-      "ai_comment": "BOX漏れ：1着16番シルトホルン(確率10位)。主因は【芝・前残り取りこぼし(16番:先)、芝外枠好走の取りこぼし(8枠16番)、伏兵激走(確率10位・映像チェック推奨)】と分析。バッチ学習バッファへ蓄積し、一定戦数ごとにバランス調整します。"
+      "ai_comment": "BOX漏れ：1着16番シルトホルン(確率11位)。主因は【芝・前残り取りこぼし(16番:先)、芝外枠好走の取りこぼし(8枠16番)、伏兵激走(確率11位・映像チェック推奨)】と分析。バッチ学習バッファへ蓄積し、一定戦数ごとにバランス調整します。"
     },
     {
       "race_id": "202609050611",
@@ -2882,14 +2902,14 @@
       "surface": "turf",
       "condition": "芝1400m / 稍重 / 18頭",
       "action": "SKIP",
-      "confidence": 77.4,
-      "rank": "B",
+      "confidence": 81.5,
+      "rank": "A",
       "box_numbers": [
+        1,
         7,
         12,
         14,
-        17,
-        18
+        17
       ],
       "result": {
         "p1": 14,
@@ -2929,7 +2949,7 @@
         "hit_combos_count": 0
       },
       "is_hit": false,
-      "match_count": 2,
+      "match_count": 1,
       "stake": 0,
       "ref_stake": 1000,
       "ref_return_yen": 0,
@@ -2958,7 +2978,7 @@
           "runs": 1,
           "win": 0,
           "quinella": 0,
-          "place": 1
+          "place": 0
         },
         "△1": {
           "runs": 1,
@@ -2970,7 +2990,7 @@
           "runs": 1,
           "win": 0,
           "quinella": 0,
-          "place": 0
+          "place": 1
         }
       },
       "missed_horses": [
@@ -2979,8 +2999,17 @@
           "number": 16,
           "name": "ワインクーラー",
           "pred_rank": 8,
-          "sim_place_rate": 16.5,
+          "sim_place_rate": 17.0,
           "style": "差",
+          "gate": 8
+        },
+        {
+          "finish_pos": 3,
+          "number": 18,
+          "name": "ストップザタイム",
+          "pred_rank": 6,
+          "sim_place_rate": 24.8,
+          "style": "逃",
           "gate": 8
         }
       ],
@@ -2989,6 +3018,9 @@
         "TURF_OUTER_MISSED",
         "ABILITY_UNDERWEIGHTED",
         "PHYSICS_UNDERWEIGHTED",
+        "TURF_FRONT_MISSED",
+        "STABILITY_UNDERWEIGHTED",
+        "BORDER_MISS",
         "HANDICAP_VOLATILITY",
         "LARGE_FIELD_VOLATILITY"
       ],
@@ -2997,10 +3029,15 @@
         "芝外枠好走の取りこぼし(8枠16番)",
         "能力上位の取りこぼし(16番:能力5位)",
         "物理適性上位の取りこぼし(16番:物理5位)",
+        "芝・前残り取りこぼし(18番:逃)",
+        "芝外枠好走の取りこぼし(8枠18番)",
+        "能力上位の取りこぼし(18番:能力4位)",
+        "安定性上位の取りこぼし(18番:安定4位)",
+        "惜敗ボーダー(確率6位が馬券内)",
         "ハンデ戦の紛れ",
         "多頭数(16頭以上)の紛れ"
       ],
-      "ai_comment": "BOX漏れ：2着16番ワインクーラー(確率8位)。主因は【芝・差し追込台頭(16番:差)、芝外枠好走の取りこぼし(8枠16番)、能力上位の取りこぼし(16番:能力5位)】と分析。バッチ学習バッファへ蓄積し、一定戦数ごとにバランス調整します。"
+      "ai_comment": "BOX漏れ：2着16番ワインクーラー(確率8位)・3着18番ストップザタイム(確率6位)。主因は【芝・差し追込台頭(16番:差)、芝外枠好走の取りこぼし(8枠16番)、能力上位の取りこぼし(16番:能力5位)】と分析。バッチ学習バッファへ蓄積し、一定戦数ごとにバランス調整します。"
     },
     {
       "race_id": "202606050612",
@@ -3012,7 +3049,7 @@
       "surface": "turf",
       "condition": "芝1600m / 重 / 15頭",
       "action": "BUY",
-      "confidence": 92.4,
+      "confidence": 92.5,
       "rank": "S",
       "box_numbers": [
         1,
@@ -3076,13 +3113,13 @@
           "runs": 1,
           "win": 0,
           "quinella": 0,
-          "place": 0
+          "place": 1
         },
         "▲": {
           "runs": 1,
           "win": 0,
           "quinella": 0,
-          "place": 1
+          "place": 0
         },
         "☆": {
           "runs": 1,
@@ -3109,7 +3146,7 @@
           "number": 9,
           "name": "レッドレナート",
           "pred_rank": 10,
-          "sim_place_rate": 9.0,
+          "sim_place_rate": 10.0,
           "style": "先",
           "gate": 5
         }
@@ -3134,7 +3171,7 @@
       "surface": "turf",
       "condition": "芝1400m / 稍重 / 18頭",
       "action": "SKIP",
-      "confidence": 83.2,
+      "confidence": 84.1,
       "rank": "A",
       "box_numbers": [
         5,
@@ -3239,8 +3276,8 @@
           "finish_pos": 3,
           "number": 2,
           "name": "ジョヴィアン",
-          "pred_rank": 9,
-          "sim_place_rate": 16.4,
+          "pred_rank": 8,
+          "sim_place_rate": 16.6,
           "style": "追",
           "gate": 1
         }
@@ -3258,7 +3295,7 @@
         "芝内枠有利の過小評価(1枠2番)",
         "多頭数(16頭以上)の紛れ"
       ],
-      "ai_comment": "BOX漏れ：2着10番マテンロウサン(確率12位)・3着2番ジョヴィアン(確率9位)。主因は【芝・差し追込台頭(10番:差)、伏兵激走(確率12位・映像チェック推奨)、芝・差し追込台頭(2番:追)】と分析。バッチ学習バッファへ蓄積し、一定戦数ごとにバランス調整します。"
+      "ai_comment": "BOX漏れ：2着10番マテンロウサン(確率12位)・3着2番ジョヴィアン(確率8位)。主因は【芝・差し追込台頭(10番:差)、伏兵激走(確率12位・映像チェック推奨)、芝・差し追込台頭(2番:追)】と分析。バッチ学習バッファへ蓄積し、一定戦数ごとにバランス調整します。"
     }
   ]
 }

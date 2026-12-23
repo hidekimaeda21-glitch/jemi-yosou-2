@@ -180,7 +180,7 @@ def evaluate_win5_race(
             win_repro += 0.5
         win_repro = round(max(10.0, min(25.0, win_repro)), 1)
 
-        phys_base = 15.5 + (0.0 if dist_untested else 1.8) - (params["untested_penalty"] if dist_untested else 0.0)
+        phys_base = 17.0 - (params["untested_penalty"] if dist_untested else 0.0)
         if weight <= 54.0:
             phys_base += 0.5
         elif weight >= 58.5:

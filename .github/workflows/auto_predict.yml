@@ -76,7 +76,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          for f in data/races_input.csv data/results_input.csv data/active_date.txt data/horse_features.json data/learning_state.json data/cumulative_stats.json data/odds_cache.json docs/predictions.json docs/win5.json docs/results.json docs/review.json; do
+          for f in data/races_input.csv data/results_input.csv data/active_date.txt data/horse_features.json data/learning_state.json data/cumulative_stats.json data/odds_cache.json data/jockey_trainer_stats.json docs/predictions.json docs/win5.json docs/results.json docs/review.json; do
             if [ -f "$f" ]; then
               git add "$f"
             fi

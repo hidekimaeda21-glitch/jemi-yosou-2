@@ -18,12 +18,18 @@ DEFAULT_LEARNING_PARAMS = {
     "dirt_style_bias": 0.00,   # ダ：＋先行寄り / −差し寄り（-0.80〜+0.80）
     "turf_inner_bias": 0.00,   # 芝内枠補正（-0.60〜+0.60）
     "dirt_outer_bias": 0.00,   # ダ外枠補正（-0.60〜+0.60）
-    "untested_penalty": 0.50,  # 距離未経験の減点（0.00〜1.00）
+    "untested_penalty": 0.00,  # 距離未経験の減点（-0.50〜+1.00 / ニュートラル初期値0.00）
 }
 
 MARKS = ["◎", "○", "▲", "☆", "△1", "△2"]
 
-# Ver.3.2 キャリブレーション済み試走ノイズ標準偏差（過信補正）
+# 映像学習DB（手動メモ vs 自動生成分）の厳密分離レンジ
+MANUAL_VIDEO_MIN_BONUS = -1.0
+MANUAL_VIDEO_MAX_BONUS = 3.0
+AUTO_VIDEO_MIN_BONUS = -0.3
+AUTO_VIDEO_MAX_BONUS = 0.6
+
+# Ver.3.3 キャリブレーション済み試走ノイズ標準偏差（過信補正）
 SIM_NOISE_SIGMA_NORMAL = 8.0
 SIM_NOISE_SIGMA_VOLATILE = 8.6
 
@@ -91,9 +97,19 @@ def load_odds_cache(path: Path) -> Dict[str, Dict[str, float]]:
     return {}
 
 
+def is_auto_video_feature(feat: Any) -> bool:
+    """data/horse_features.json のエントリが自動生成分（auto_result等）か判定"""
+    if not isinstance(feat, dict):
+        return False
+    src = str(feat.get("source") or "").strip().lower()
+    return src.startswith("auto")
+
+
 def calc_video_qualitative_bonus(feat: Dict[str, Any], now_jst: datetime.datetime) -> Tuple[float, str]:
     """
-    映像学習DBから独立した補正値（-1.0〜+3.0点）とメモを算出。
+    映像学習DBから独立した補正値とメモを算出。
+    - 人間の手動映像メモ（source != auto*）: -1.0〜+3.0点（フル活用）
+    - 自動生成分（source == auto_result等）: -0.3〜+0.6点へ厳格圧縮（+3.0飽和を防止）
     タイムディケイ：60日以内=1.0、61〜90日=0.5、91日以上=0.0
     """
     if not isinstance(feat, dict) or not feat:
@@ -140,9 +156,17 @@ def calc_video_qualitative_bonus(feat: Dict[str, Any], now_jst: datetime.datetim
         elif effort <= -1.0:
             bonus -= 0.6
 
-    bonus = round(max(-1.0, min(3.0, bonus * decay)), 1)
+    clamped_manual = max(MANUAL_VIDEO_MIN_BONUS, min(MANUAL_VIDEO_MAX_BONUS, bonus * decay))
+    is_auto = is_auto_video_feature(feat)
+    if is_auto:
+        # 自動生成分は -0.3〜+0.6 へ比例圧縮し、手動映像メモ（最大+3.0）と明確に分離
+        scaled = clamped_manual * (AUTO_VIDEO_MAX_BONUS / MANUAL_VIDEO_MAX_BONUS)
+        final_bonus = round(max(AUTO_VIDEO_MIN_BONUS, min(AUTO_VIDEO_MAX_BONUS, scaled)), 2)
+    else:
+        final_bonus = round(clamped_manual, 1)
+
     memo = str(feat.get("memo", "")).strip()
-    if not memo and (abs(bonus) >= 0.6 or flags):
+    if not memo and ((not is_auto and (abs(final_bonus) >= 0.4 or flags)) or (is_auto and abs(final_bonus) >= 0.3)):
         tags = []
         if "blocked_in_straight" in flags or safe_int(feat.get("traffic_disadvantage"), 0) >= 2:
             tags.append("前走直線不利")
@@ -155,7 +179,7 @@ def calc_video_qualitative_bonus(feat: Dict[str, Any], now_jst: datetime.datetim
         if safe_float(feat.get("finish_effort"), 0.0) >= 1.0 or "left_with_energy" in flags:
             tags.append("余力残し")
         memo = "・".join(tags)
-    return bonus, memo
+    return final_bonus, memo
 
 
 def load_learning_state(path: Path) -> Dict[str, Any]:
@@ -533,7 +557,8 @@ def score_race(
         stab_adj = (0.4 if tetsuo_protected else 0.0) + (0.4 if overseas_missing else 0.0)
         stability = round(max(10.0, min(25.0, stability_raw * params["w_stability"] + stab_adj)), 1)
 
-        phys_base = 15.5 + (0.0 if dist_untested else 1.8) - (params["untested_penalty"] if dist_untested else 0.0)
+        # 初距離の固定+1.8格差を撤廃しニュートラル基準17.0へ統一（学習パラメータのみで制御）
+        phys_base = 17.0 - (params["untested_penalty"] if dist_untested else 0.0)
         if weight <= 54.0:
             phys_base += 0.5
         elif weight >= 58.5:
@@ -542,6 +567,7 @@ def score_race(
 
         feat = horse_features.get(norm_horse_name(name), {})
         video_bonus, video_memo = calc_video_qualitative_bonus(feat, now_jst)
+        video_is_manual = bool(feat) and (not is_auto_video_feature(feat)) and (abs(video_bonus) > 0.0 or bool(video_memo))
         base_power = round(ability + stability + physics + video_bonus + adjustment, 1)
 
         horses_out.append({
@@ -558,6 +584,7 @@ def score_race(
             "distance_untested": dist_untested,
             "video_bonus": video_bonus,
             "video_memo": video_memo,
+            "video_is_manual": video_is_manual,
             "win_odds": round(w_odds, 1) if w_odds >= 1.0 else None,
             "popularity": pop_num if pop_num > 0 else None,
             "base_power": base_power,
@@ -669,11 +696,17 @@ def score_race(
         tags = "・".join(caution_notes) if caution_notes else "信頼度不足"
         skip_reason = f"厳選見送り（基準{buy_threshold}点未満 / {tags}）"
 
-    video_notes = [
-        f"{h['number']}番{h['name']}({h['mark'] or '無'} / 映像{h['video_bonus']:+.1f}点): {h['video_memo'] or '映像特注'}"
+    manual_video_notes = [
+        f"【手動映像】{h['number']}番{h['name']}({h['mark'] or '無'} / {h['video_bonus']:+.1f}点): {h['video_memo'] or '映像特注'}"
         for h in horses_out[:7]
-        if abs(h["video_bonus"]) >= 0.6 or h["video_memo"]
+        if h.get("video_is_manual") and (abs(h["video_bonus"]) >= 0.3 or h["video_memo"])
     ]
+    auto_video_notes = [
+        f"【自動回顧】{h['number']}番{h['name']}({h['mark'] or '無'} / {h['video_bonus']:+.2f}点): {h['video_memo']}"
+        for h in horses_out[:7]
+        if (not h.get("video_is_manual")) and abs(h["video_bonus"]) >= 0.4 and h["video_memo"]
+    ]
+    video_notes = manual_video_notes + auto_video_notes
 
     return {
         "race_date": race_date,
@@ -701,6 +734,8 @@ def score_race(
         "torigami_filtered": torigami_filtered,
         "investment_filter": inv_filter,
         "video_notes": video_notes,
+        "manual_video_notes": manual_video_notes,
+        "auto_video_notes": auto_video_notes,
         "rank": rank,
         "action": action,
         "combo_count": 10,
@@ -741,7 +776,7 @@ def main() -> None:
     tori_cnt = sum(1 for r in races_list if r.get("torigami_filtered"))
 
     payload = {
-        "version": "Ver.3.2 Calibrated Sim1000 + Video + Torigami Guard",
+        "version": "Ver.3.3 Calibrated Sim1000 + Features + Video Separation",
         "updated_at": now_jst.strftime("%Y-%m-%d %H:%M:%S JST"),
         "available_dates": available_dates,
         "learning_races_count": learning["learned_count"],
@@ -755,7 +790,7 @@ def main() -> None:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     print(
-        f"[ENGINE OK] Ver.3.2 {len(races_list)}レース採点完了"
+        f"[ENGINE OK] Ver.3.3 {len(races_list)}レース採点完了"
         f"（BUY:{buy_cnt}戦 / トリガミ回避:{tori_cnt}戦 / 日程:{available_dates or ['最新開催']} / 映像DB:{len(horse_features)}頭）"
     )
 
