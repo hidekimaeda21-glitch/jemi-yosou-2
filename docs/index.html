@@ -150,12 +150,13 @@
     }
     .race-meta { font-size: 12px; color: var(--text-sub); margin-top: 3px; }
     .skip-note { font-size: 11px; color: #fda4af; margin-top: 4px; }
+    .torigami-note { font-size: 11px; color: #fde68a; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.45); border-radius: 8px; padding: 6px 9px; margin-top: 6px; line-height: 1.5; font-weight: 600; }
     .video-note-box { font-size: 11px; color: #fde68a; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 9px; padding: 7px 10px; line-height: 1.5; }
 
     .rank-pill { padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap; flex-shrink: 0; }
     .rank-BUY, .rank-S { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.5); }
     .rank-AP { background: rgba(56, 189, 248, 0.18); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.45); }
-    .rank-A { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .rank-A, .rank-TORIGAMI { background: rgba(245, 158, 11, 0.20); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.55); }
     .rank-SKIP, .rank-B { background: rgba(244, 63, 94, 0.16); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.4); }
 
     .pace-bar { display: flex; height: 7px; border-radius: 999px; overflow: hidden; background: rgba(255, 255, 255, 0.06); }
@@ -198,6 +199,7 @@
     .bet-box { background: linear-gradient(135deg, rgba(56, 189, 248, 0.10), rgba(168, 85, 247, 0.10)); border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 12px; padding: 10px 14px; }
     .bet-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-sub); gap: 8px; }
     .bet-nums { margin-top: 4px; font-size: 17px; font-weight: 800; letter-spacing: 0.08em; }
+    .bet-sub { margin-top: 5px; font-size: 11px; color: var(--text-sub); display: flex; flex-wrap: wrap; gap: 8px; }
 
     .verifier-box { background: var(--bg-panel); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
     .verifier-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
@@ -277,7 +279,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <span class="brand-badge" id="brand-badge">SIM1000 V3.1</span>
+        <span class="brand-badge" id="brand-badge">SIM1000 V3.2</span>
         <div>
           <h1>ジェミ予想2</h1>
           <div class="brand-sub" id="brand-sub">重複ゼロ設計 × 1,000回試走 × 映像学習＆土日切替</div>
@@ -892,7 +894,34 @@
           ${payoutHtml}
         ` : "";
 
-        const skipHtml = race.skip_reason ? `<div class="skip-note">${race.skip_reason}</div>` : "";
+        const isTorigamiSkip = Boolean(race.torigami_filtered || race.skip_type === "TORIGAMI");
+        const skipHtml = race.skip_reason
+          ? (isTorigamiSkip
+              ? `<div class="torigami-note">🛡️ ${race.skip_reason}</div>`
+              : `<div class="skip-note">${race.skip_reason}</div>`)
+          : "";
+        const pillCls = isTorigamiSkip ? "rank-TORIGAMI" : `rank-${race.action}`;
+        const pillText = race.action === "BUY"
+          ? `${race.rank} 購入対象`
+          : (isTorigamiSkip ? `${race.rank} トリガミ回避` : `${race.rank} 見送り`);
+
+        const inv = race.investment_filter || null;
+        let betSubHtml = "";
+        if (inv) {
+          const parts = [];
+          if (inv.sim_box_hit_rate !== undefined) parts.push(`試走BOX的中率 ${Number(inv.sim_box_hit_rate).toFixed(1)}%`);
+          if (inv.odds_available) {
+            parts.push(`想定最低 ¥${Number(inv.est_min_payout || 0).toLocaleString()}`);
+            parts.push(`的中期待配当 ¥${Number(inv.est_expected_hit_payout || 0).toLocaleString()}`);
+            parts.push(`期待値 ${Number(inv.est_ev_pct || 0).toFixed(1)}%`);
+            parts.push(`(${inv.odds_source_label || "オッズ反映"})`);
+          } else {
+            if (inv.est_min_payout) parts.push(`試走想定最低 ≒¥${Number(inv.est_min_payout).toLocaleString()}`);
+            parts.push("オッズ未取得・試走推定");
+          }
+          betSubHtml = `<div class="bet-sub">${parts.map((p) => `<span>${p}</span>`).join("<span>／</span>")}</div>`;
+        }
+
         const videoNotesHtml = (race.video_notes && race.video_notes.length)
           ? `<div class="video-note-box">🎬 映像学習ピックアップ：${race.video_notes.join(" ／ ")}</div>`
           : "";
@@ -910,8 +939,8 @@
               <div class="race-meta">${race.condition} ／ 信頼度 <strong>${race.confidence}点</strong>${gapTxt}</div>
               ${skipHtml}
             </div>
-            <span class="rank-pill rank-${race.action}">
-              ${race.action === "BUY" ? `${race.rank} 購入対象` : `${race.rank} 見送り`}
+            <span class="rank-pill ${pillCls}">
+              ${pillText}
             </span>
           </div>
 
@@ -945,9 +974,10 @@
           <div class="bet-box">
             <div class="bet-top">
               <span>買い目：3連複 5頭BOX（試走3着内確率上位5頭）</span>
-              <span>${race.action === "BUY" ? `投資 ¥${race.stake_amount.toLocaleString()}` : "参考買い目"}</span>
+              <span>${race.action === "BUY" ? `投資 ¥${race.stake_amount.toLocaleString()}` : (isTorigamiSkip ? "トリガミ回避（見送り）" : "参考買い目")}</span>
             </div>
             <div class="bet-nums">${race.box_numbers.join(" - ")}</div>
+            ${betSubHtml}
           </div>
 
           <div class="verifier-box">
@@ -1280,7 +1310,7 @@
         document.getElementById("view-review").classList.toggle("active", activeTab === "review");
         document.getElementById("kpi-normal").style.display = activeTab === "win5" ? "none" : "flex";
         document.getElementById("kpi-win5").style.display = activeTab === "win5" ? "flex" : "none";
-        document.getElementById("brand-badge").textContent = activeTab === "win5" ? "WIN5 SIM1000" : (activeTab === "review" ? "AI LEARNING" : "SIM1000 V3.1");
+        document.getElementById("brand-badge").textContent = activeTab === "win5" ? "WIN5 SIM1000" : (activeTab === "review" ? "AI LEARNING" : "SIM1000 V3.2");
       });
     });
 

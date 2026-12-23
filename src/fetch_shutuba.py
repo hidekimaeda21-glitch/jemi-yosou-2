@@ -1,5 +1,6 @@
 import csv
 import datetime
+import json
 import os
 import re
 import time
@@ -29,6 +30,7 @@ CSV_FIELDNAMES = [
     "weight", "running_style", "recent_runs", "ability_raw", "stability_raw",
     "physics_raw", "scenario_raw", "tetsuo_protected", "overseas_missing_gap",
     "early_1111_count", "distance_untested", "adjustment",
+    "win_odds", "popularity",
 ]
 
 OVERSEAS_KEYWORDS = (
@@ -339,7 +341,129 @@ def compute_ver21_raw_scores(
     return ability, stability, physics, scenario
 
 
-def scrape_shutuba_race(race_id: str, date_str: str, race_date: datetime.datetime) -> Tuple[List[Dict[str, Any]], str]:
+def parse_jra_win_odds_json(payload: Any) -> Dict[int, Tuple[float, int]]:
+    """netkeiba公式オッズAPI(type=1)のJSONから {馬番: (単勝オッズ, 人気)} を安全に抽出"""
+    if not isinstance(payload, dict) or payload.get("status") != "result":
+        return {}
+    data = payload.get("data")
+    if not isinstance(data, dict):
+        return {}
+    odds_root = data.get("odds")
+    if not isinstance(odds_root, dict):
+        return {}
+    win_map = odds_root.get("1")
+    if not isinstance(win_map, dict):
+        return {}
+
+    parsed: Dict[int, Tuple[float, int]] = {}
+    for raw_k, raw_v in win_map.items():
+        try:
+            umaban = int(str(raw_k).strip())
+        except (TypeError, ValueError):
+            continue
+        if not (1 <= umaban <= 18) or not isinstance(raw_v, list) or not raw_v:
+            continue
+        try:
+            odds_val = float(str(raw_v[0]).replace(",", "").strip())
+        except (TypeError, ValueError):
+            continue
+        if odds_val < 1.0:
+            continue
+        pop_val = 0
+        if len(raw_v) >= 3:
+            try:
+                pop_val = int(str(raw_v[2]).strip())
+            except (TypeError, ValueError):
+                pop_val = 0
+        parsed[umaban] = (round(odds_val, 1), pop_val)
+    return parsed
+
+
+def parse_jra_trio_odds_json(payload: Any) -> Dict[str, float]:
+    """netkeiba公式オッズAPI(type=7: 3連複)のJSONから {'a-b-c': オッズ} を安全に抽出"""
+    if not isinstance(payload, dict) or payload.get("status") != "result":
+        return {}
+    data = payload.get("data")
+    if not isinstance(data, dict):
+        return {}
+    odds_root = data.get("odds")
+    if not isinstance(odds_root, dict):
+        return {}
+    trio_map = odds_root.get("7")
+    if not isinstance(trio_map, dict):
+        return {}
+
+    parsed: Dict[str, float] = {}
+    for raw_k, raw_v in trio_map.items():
+        k_str = str(raw_k).strip()
+        nums: List[int] = []
+        if re.fullmatch(r"\d{6}", k_str):
+            nums = [int(k_str[0:2]), int(k_str[2:4]), int(k_str[4:6])]
+        else:
+            parts = re.findall(r"\d+", k_str)
+            if len(parts) == 3:
+                nums = [int(p) for p in parts]
+        if len(nums) != 3 or len(set(nums)) != 3 or not all(1 <= n <= 18 for n in nums):
+            continue
+        if not isinstance(raw_v, list) or not raw_v:
+            continue
+        try:
+            odds_val = float(str(raw_v[0]).replace(",", "").strip())
+        except (TypeError, ValueError):
+            continue
+        if odds_val < 1.0:
+            continue
+        key = "-".join(str(n) for n in sorted(nums))
+        parsed[key] = round(odds_val, 1)
+    return parsed
+
+
+def fetch_race_odds(race_id: str) -> Tuple[Dict[int, Tuple[float, int]], Dict[str, float]]:
+    """
+    発走前の単勝オッズ(type=1)・3連複オッズ(type=7)をベストエフォートで取得。
+    前日予想（未発売）や通信失敗時は例外を出さず空辞書を返す。
+    ※取得したオッズは能力評価・印には一切使用せず、BUY/SKIPのトリガミ回避フィルタ専用。
+    """
+    win_odds: Dict[int, Tuple[float, int]] = {}
+    trio_odds: Dict[str, float] = {}
+
+    base_api = "https://race.netkeiba.com/api/api_get_jra_odds.html"
+    api_headers = dict(HEADERS)
+    api_headers["Referer"] = f"https://race.netkeiba.com/odds/index.html?race_id={race_id}"
+
+    try:
+        res1 = requests.get(
+            f"{base_api}?race_id={race_id}&type=1&action=init&compress=0",
+            headers=api_headers,
+            timeout=8,
+        )
+        if res1.status_code == 200:
+            win_odds = parse_jra_win_odds_json(res1.json())
+    except Exception:
+        return {}, {}
+
+    # 単勝オッズが発売済みの場合のみ3連複オッズ(type=7)も取得
+    if win_odds:
+        try:
+            res7 = requests.get(
+                f"{base_api}?race_id={race_id}&type=7&action=init&compress=0",
+                headers=api_headers,
+                timeout=8,
+            )
+            if res7.status_code == 200:
+                trio_odds = parse_jra_trio_odds_json(res7.json())
+        except Exception:
+            trio_odds = {}
+
+    return win_odds, trio_odds
+
+
+def scrape_shutuba_race(
+    race_id: str,
+    date_str: str,
+    race_date: datetime.datetime,
+    odds_cache_out: Optional[Dict[str, Dict[str, float]]] = None,
+) -> Tuple[List[Dict[str, Any]], str]:
     url_basic = f"https://race.netkeiba.com/race/shutuba.html?race_id={race_id}"
     html = fetch_html(url_basic, default_enc="euc_jp")
 
@@ -546,12 +670,20 @@ def scrape_shutuba_race(race_id: str, date_str: str, race_date: datetime.datetim
     pressure = escapers * 1.5 + fronts * 0.6
     pace_type = "HIGH" if pressure >= 6.5 else ("SLOW" if pressure <= 3.5 else "AVG")
 
+    # 発走前オッズ（トリガミ回避フィルタ専用・未発売やエラー時は空のまま安全継続）
+    win_odds_map, trio_odds_map = fetch_race_odds(race_id)
+    if trio_odds_map and odds_cache_out is not None:
+        odds_cache_out[race_id] = trio_odds_map
+
     records: List[Dict[str, Any]] = []
     for h in temp_horses:
         past = h["past"]
         ability, stability, physics, scenario = compute_ver21_raw_scores(
             past, h["gate"], field_size, surface, h["weight"], pace_type
         )
+        o_info = win_odds_map.get(h["number"])
+        w_odds_str = f"{o_info[0]:.1f}" if o_info and o_info[0] >= 1.0 else ""
+        pop_str = str(o_info[1]) if o_info and o_info[1] > 0 else ""
         records.append({
             "race_date": date_str,
             "race_id": race_id,
@@ -584,9 +716,12 @@ def scrape_shutuba_race(race_id: str, date_str: str, race_date: datetime.datetim
             "early_1111_count": past["early_1111_count"],
             "distance_untested": str(past["distance_untested"]).lower(),
             "adjustment": 0.0,
+            "win_odds": w_odds_str,
+            "popularity": pop_str,
         })
 
-    return records, f"{venue}{race_no}R {race_name} / 過去走紐づけ:{matched_past_cnt}/{field_size}頭"
+    odds_tag = f" / オッズ:{len(win_odds_map)}頭(3連複{len(trio_odds_map)}組)" if win_odds_map else " / オッズ未発売"
+    return records, f"{venue}{race_no}R {race_name} / 過去走紐づけ:{matched_past_cnt}/{field_size}頭{odds_tag}"
 
 
 def sync_results_input_csv(results_csv: Path, race_ids: List[str]) -> None:
@@ -630,13 +765,14 @@ def scrape_date_batch(
     date_str: str,
     race_ids: List[str],
     require_majority: bool = True,
+    odds_cache_out: Optional[Dict[str, Dict[str, float]]] = None,
 ) -> Tuple[List[Dict[str, Any]], List[str]]:
     race_date = datetime.datetime.strptime(date_str, "%Y%m%d")
     all_records: List[Dict[str, Any]] = []
     fetched_race_ids: List[str] = []
 
     for rid in race_ids:
-        recs, detail = scrape_shutuba_race(rid, date_str, race_date)
+        recs, detail = scrape_shutuba_race(rid, date_str, race_date, odds_cache_out=odds_cache_out)
         if recs:
             all_records.extend(recs)
             fetched_race_ids.append(rid)
@@ -654,7 +790,47 @@ def scrape_date_batch(
     return all_records, fetched_race_ids
 
 
-def write_outputs(base: Path, active_dates: List[str], all_records: List[Dict[str, Any]]) -> None:
+def sync_odds_cache(
+    base: Path,
+    active_race_ids: List[str],
+    new_trio_odds: Optional[Dict[str, Dict[str, float]]] = None,
+) -> None:
+    """現在保持中の対象レース分について3連複オッズキャッシュを更新・保護"""
+    cache_path = base / "data" / "odds_cache.json"
+    existing_trio: Dict[str, Dict[str, float]] = {}
+    if cache_path.exists():
+        try:
+            loaded = json.loads(cache_path.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict) and isinstance(loaded.get("trio_odds"), dict):
+                existing_trio = loaded["trio_odds"]
+        except Exception:
+            existing_trio = {}
+
+    active_set = set(active_race_ids)
+    merged: Dict[str, Dict[str, float]] = {
+        rid: val for rid, val in existing_trio.items()
+        if rid in active_set and isinstance(val, dict) and val
+    }
+    if new_trio_odds:
+        for rid, val in new_trio_odds.items():
+            if rid in active_set and isinstance(val, dict) and val:
+                merged[rid] = val
+
+    if merged or cache_path.exists():
+        payload = {
+            "updated_at": datetime.datetime.now(JST).strftime("%Y-%m-%d %H:%M:%S JST"),
+            "trio_odds": merged,
+        }
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        cache_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def write_outputs(
+    base: Path,
+    active_dates: List[str],
+    all_records: List[Dict[str, Any]],
+    trio_odds_by_race: Optional[Dict[str, Dict[str, float]]] = None,
+) -> None:
     races_csv = base / "data" / "races_input.csv"
     with races_csv.open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=CSV_FIELDNAMES)
@@ -671,6 +847,7 @@ def write_outputs(base: Path, active_dates: List[str], all_records: List[Dict[st
             ordered_race_ids.append(rid)
 
     sync_results_input_csv(base / "data" / "results_input.csv", ordered_race_ids)
+    sync_odds_cache(base, ordered_race_ids, trio_odds_by_race)
 
     active_date_file = base / "data" / "active_date.txt"
     latest_date = sorted(set(active_dates))[-1]
@@ -683,15 +860,16 @@ def main() -> None:
     now_jst = datetime.datetime.now(JST)
     today_str = now_jst.strftime("%Y%m%d")
     races_csv = base / "data" / "races_input.csv"
+    trio_odds_collected: Dict[str, Dict[str, float]] = {}
 
     # 1. target_races.txt に手動レースID指定がある場合は最優先
     manual_ids = load_manual_race_ids(base / "data" / "target_races.txt")
     if manual_ids:
         env_date = os.environ.get("TARGET_DATE", "").strip()
         date_str = env_date if re.fullmatch(r"\d{8}", env_date) else today_str
-        recs, _ = scrape_date_batch(date_str, manual_ids, require_majority=False)
+        recs, _ = scrape_date_batch(date_str, manual_ids, require_majority=False, odds_cache_out=trio_odds_collected)
         if recs:
-            write_outputs(base, [date_str], recs)
+            write_outputs(base, [date_str], recs, trio_odds_collected)
         else:
             print("[INFO] 手動指定レースの有効な出馬表が0件のため既存CSVを保持します。")
         return
@@ -708,12 +886,12 @@ def main() -> None:
                 if not rids:
                     print(f"[INFO] 指定日 {d_str}: 対象レースなし")
                     continue
-                recs, _ = scrape_date_batch(d_str, rids, require_majority=False)
+                recs, _ = scrape_date_batch(d_str, rids, require_majority=False, odds_cache_out=trio_odds_collected)
                 if recs:
                     merged_recs.extend(recs)
                     ok_dates.append(d_str)
             if merged_recs:
-                write_outputs(base, ok_dates, merged_recs)
+                write_outputs(base, ok_dates, merged_recs, trio_odds_collected)
             else:
                 print("[INFO] 指定日の有効な出馬表が0件のため既存CSVを保持します。")
             return
@@ -752,7 +930,7 @@ def main() -> None:
                 has_new_or_active_target = True
             continue
 
-        recs, _ = scrape_date_batch(d_str, rids, require_majority=True)
+        recs, _ = scrape_date_batch(d_str, rids, require_majority=True, odds_cache_out=trio_odds_collected)
         if recs:
             collected_by_date[d_str] = recs
             has_new_or_active_target = True
@@ -777,7 +955,7 @@ def main() -> None:
     for d_str in sorted_dates:
         merged_records.extend(collected_by_date[d_str])
 
-    write_outputs(base, sorted_dates, merged_records)
+    write_outputs(base, sorted_dates, merged_records, trio_odds_collected)
 
 
 if __name__ == "__main__":

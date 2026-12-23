@@ -3,8 +3,10 @@ import datetime
 import json
 import random
 import re
+from collections import Counter
+from itertools import combinations, permutations
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 JST = datetime.timezone(datetime.timedelta(hours=9))
 
@@ -20,6 +22,23 @@ DEFAULT_LEARNING_PARAMS = {
 }
 
 MARKS = ["◎", "○", "▲", "☆", "△1", "△2"]
+
+# Ver.3.2 キャリブレーション済み試走ノイズ標準偏差（過信補正）
+SIM_NOISE_SIGMA_NORMAL = 8.0
+SIM_NOISE_SIGMA_VOLATILE = 8.6
+
+# BUY判定の統一閾値＆トリガミ防止フィルタ基準（投資額1,000円＝3連複5頭BOX 10点前提）
+BUY_THRESHOLD = 84.5
+JRA_TRIO_RETURN_RATE = 0.75
+
+TORIGAMI_MIN_EXPECTED_HIT_PAYOUT = 1200  # オッズ取得時：的中時期待配当の下限（円）
+TORIGAMI_MAX_HIT_SHARE_PCT = 50.0        # オッズ取得時：的中時トリガミ（¥1,000未満）割合の上限（%）
+TORIGAMI_MIN_EV_YEN = 800                # オッズ取得時：期待回収額の下限（円＝EV 80%）
+
+FALLBACK_SMALL_FIELD_MAX_N = 10          # オッズ未取得時：少頭数ガチガチ判定の頭数上限
+FALLBACK_SMALL_FIELD_BOX_PCT = 45.0      # オッズ未取得時：少頭数での試走BOX的中率上限（%）
+FALLBACK_TOP_COMBO_MAX_PCT = 12.0        # オッズ未取得時：最頻出1組の試走確率上限（% ≒ 想定最低¥620）
+FALLBACK_CONCENTRATED_BOX_PCT = 42.0     # オッズ未取得時：集中決着での試走BOX的中率上限（%）
 
 
 def safe_float(val: Any, default: float = 0.0) -> float:
@@ -57,6 +76,19 @@ def load_horse_features(path: Path) -> Dict[str, Dict[str, Any]]:
         return {norm_horse_name(k): v for k, v in raw.items() if isinstance(v, dict)}
     except Exception:
         return {}
+
+
+def load_odds_cache(path: Path) -> Dict[str, Dict[str, float]]:
+    """3連複オッズキャッシュ（data/odds_cache.json）を安全に読み込む"""
+    if not path.exists():
+        return {}
+    try:
+        loaded = json.loads(path.read_text(encoding="utf-8"))
+        if isinstance(loaded, dict) and isinstance(loaded.get("trio_odds"), dict):
+            return loaded["trio_odds"]
+    except Exception:
+        pass
+    return {}
 
 
 def calc_video_qualitative_bonus(feat: Dict[str, Any], now_jst: datetime.datetime) -> Tuple[float, str]:
@@ -173,17 +205,17 @@ def simulate_race_monte_carlo(
     params: Dict[str, float],
     is_handicap: bool = False,
     n_trials: int = 1000,
-) -> Tuple[Dict[int, Dict[str, float]], Dict[str, int]]:
+) -> Tuple[Dict[int, Dict[str, float]], Dict[str, int], Dict[Tuple[int, int, int], float]]:
     n_horses = len(horses)
     if n_horses == 0:
-        return {}, {"high": 33, "average": 34, "slow": 33}
+        return {}, {"high": 33, "average": 34, "slow": 33}, {}
 
     seed_val = safe_int(race_id[-6:], 42) + 2026
     rng = random.Random(seed_val)
 
     closer_bias, straight_type, frame_bias = get_course_sim_profile(venue, surface, distance)
     style_axis = params["turf_style_bias"] if surface == "turf" else params["dirt_style_bias"]
-    noise_sigma = 6.2 if (n_horses >= 16 or is_handicap) else 5.8
+    noise_sigma = SIM_NOISE_SIGMA_VOLATILE if (n_horses >= 16 or is_handicap) else SIM_NOISE_SIGMA_NORMAL
 
     nige_cnt = sum(1 for h in horses if h["running_style"] in ("逃", "逃げ"))
     senko_cnt = sum(1 for h in horses if h["running_style"] in ("先", "先行"))
@@ -192,6 +224,7 @@ def simulate_race_monte_carlo(
     win_counts = {h["number"]: 0 for h in horses}
     place_counts = {h["number"]: 0 for h in horses}
     pace_counts = {"high": 0, "average": 0, "slow": 0}
+    combo_counts: Counter = Counter()
 
     for _ in range(n_trials):
         pace_idx = max(-2.2, min(2.2, pace_mean + rng.gauss(0.0, 0.95)))
@@ -247,8 +280,11 @@ def simulate_race_monte_carlo(
 
         trial_scores.sort(key=lambda x: x[0], reverse=True)
         win_counts[trial_scores[0][1]] += 1
-        for _, p_num in trial_scores[:3]:
+        top3_nums = [p_num for _, p_num in trial_scores[:3]]
+        for p_num in top3_nums:
             place_counts[p_num] += 1
+        if len(top3_nums) == 3:
+            combo_counts[tuple(sorted(top3_nums))] += 1
 
     sim_stats = {
         h["number"]: {
@@ -264,7 +300,180 @@ def simulate_race_monte_carlo(
     }
     diff_pct = 100 - (scenarios["high"] + scenarios["average"] + scenarios["slow"])
     scenarios["average"] += diff_pct
-    return sim_stats, scenarios
+    combo_probs = {c: cnt / float(n_trials) for c, cnt in combo_counts.items()}
+    return sim_stats, scenarios, combo_probs
+
+
+def estimate_trio_payouts_from_win_odds(
+    win_odds_map: Dict[int, float],
+    combos: List[Tuple[int, int, int]],
+    field_size: int,
+) -> Dict[Tuple[int, int, int], int]:
+    """
+    単勝オッズから Harville（Plackett-Luce）公式で各3連複組合せの想定配当（100円あたり）を推定。
+    ※予想順位・印には一切使用せず、BUY/SKIPのトリガミ判定専用。
+    """
+    valid = {num: o for num, o in win_odds_map.items() if o >= 1.0}
+    if not valid or len(valid) < max(5, int(field_size * 0.75)):
+        return {}
+
+    inv_sum = sum(1.0 / o for o in valid.values())
+    if inv_sum <= 0.0:
+        return {}
+    q = {num: (1.0 / o) / inv_sum for num, o in valid.items()}
+
+    est_map: Dict[Tuple[int, int, int], int] = {}
+    for combo in combos:
+        if not all(n in q for n in combo):
+            return {}
+        q_trio = 0.0
+        for i, j, k in permutations(combo, 3):
+            qi, qj, qk = q[i], q[j], q[k]
+            d1 = 1.0 - qi
+            d2 = 1.0 - qi - qj
+            if d1 > 1e-9 and d2 > 1e-9:
+                q_trio += qi * (qj / d1) * (qk / d2)
+        if q_trio <= 1e-9:
+            est_map[combo] = 99990
+        else:
+            raw_pay = (100.0 * JRA_TRIO_RETURN_RATE) / q_trio
+            est_map[combo] = max(100, int(raw_pay // 10) * 10)
+    return est_map
+
+
+def evaluate_torigami_filter(
+    box_numbers: List[int],
+    field_size: int,
+    stake_amount: int,
+    combo_probs: Dict[Tuple[int, int, int], float],
+    win_odds_map: Dict[int, float],
+    trio_odds_for_race: Optional[Dict[str, float]] = None,
+) -> Dict[str, Any]:
+    """
+    3連複5頭BOX（10点・投資1,000円）に対するトリガミ防止＆EV投資フィルタ。
+    - オッズは予想順位・印・BOX5頭には一切関与せず、ここで最終投資適否のみ判定する。
+    - 優先順位: (1) 3連複実オッズ → (2) 単勝オッズからHarville推定 → (3) オッズ未取得フォールバック（試走分布のみ）
+    """
+    box_combos: List[Tuple[int, int, int]] = [
+        tuple(sorted(c)) for c in combinations(sorted(box_numbers), 3)
+    ]
+    sim_box_hit_prob = sum(combo_probs.get(c, 0.0) for c in box_combos)
+    sim_box_hit_rate = round(sim_box_hit_prob * 100.0, 1)
+    sim_top_combo_prob = round(
+        max((combo_probs.get(c, 0.0) for c in box_combos), default=0.0) * 100.0, 1
+    )
+    sim_implied_min_payout = (
+        max(100, int(((100.0 * JRA_TRIO_RETURN_RATE) / (sim_top_combo_prob / 100.0)) // 10) * 10)
+        if sim_top_combo_prob > 0.0
+        else 0
+    )
+
+    # 1. 3連複オッズ（type=7）があれば最優先で使用
+    combo_payouts: Dict[Tuple[int, int, int], int] = {}
+    odds_source = "fallback_sim"
+    if isinstance(trio_odds_for_race, dict) and trio_odds_for_race and box_combos:
+        matched: Dict[Tuple[int, int, int], int] = {}
+        for c in box_combos:
+            key = "-".join(str(n) for n in c)
+            val = safe_float(trio_odds_for_race.get(key), 0.0)
+            if val >= 1.0:
+                matched[c] = max(100, int(round(val * 100.0)))
+        if len(matched) == len(box_combos):
+            combo_payouts = matched
+            odds_source = "jra_trio"
+
+    # 2. 単勝オッズ（type=1）があればHarville公式で3連複想定配当を推定
+    if not combo_payouts and win_odds_map and box_combos:
+        harville = estimate_trio_payouts_from_win_odds(win_odds_map, box_combos, field_size)
+        if len(harville) == len(box_combos):
+            combo_payouts = harville
+            odds_source = "harville_win"
+
+    # オッズ取得時（jra_trio / harville_win）の投資フィルタ評価
+    if combo_payouts:
+        payout_vals = list(combo_payouts.values())
+        est_min_payout = min(payout_vals)
+        est_max_payout = max(payout_vals)
+        est_ev_yen = int(round(sum(combo_probs.get(c, 0.0) * combo_payouts[c] for c in box_combos)))
+        est_ev_pct = round((est_ev_yen / stake_amount * 100.0), 1) if stake_amount > 0 else 0.0
+
+        if sim_box_hit_prob > 1e-6:
+            est_expected_hit_payout = int(round(est_ev_yen / sim_box_hit_prob))
+            torigami_prob = sum(
+                combo_probs.get(c, 0.0) for c in box_combos if combo_payouts[c] < stake_amount
+            )
+            torigami_hit_share = round((torigami_prob / sim_box_hit_prob) * 100.0, 1)
+        else:
+            est_expected_hit_payout = int(round(sum(payout_vals) / len(payout_vals)))
+            torigami_hit_share = round(
+                sum(1 for p in payout_vals if p < stake_amount) / len(payout_vals) * 100.0, 1
+            )
+
+        reasons: List[str] = []
+        if est_expected_hit_payout < TORIGAMI_MIN_EXPECTED_HIT_PAYOUT:
+            reasons.append(f"的中時期待配当 ¥{est_expected_hit_payout:,}（基準¥{TORIGAMI_MIN_EXPECTED_HIT_PAYOUT:,}未満）")
+        if torigami_hit_share >= TORIGAMI_MAX_HIT_SHARE_PCT:
+            reasons.append(f"トリガミ率 {torigami_hit_share:.0f}%（最低想定¥{est_min_payout:,}）")
+        if est_ev_yen < TORIGAMI_MIN_EV_YEN:
+            reasons.append(f"期待回収率 {est_ev_pct:.1f}%（基準80%未満）")
+
+        source_label = "3連複オッズ" if odds_source == "jra_trio" else "単勝オッズ推定"
+        should_skip = len(reasons) > 0
+        skip_reason = (
+            f"トリガミ回避見送り（{' ／ '.join(reasons)}・{source_label}）"
+            if should_skip
+            else ""
+        )
+        return {
+            "odds_available": True,
+            "odds_source": odds_source,
+            "odds_source_label": source_label,
+            "sim_box_hit_rate": sim_box_hit_rate,
+            "sim_top_combo_prob": sim_top_combo_prob,
+            "est_min_payout": est_min_payout,
+            "est_max_payout": est_max_payout,
+            "est_expected_hit_payout": est_expected_hit_payout,
+            "torigami_hit_share": torigami_hit_share,
+            "est_ev_yen": est_ev_yen,
+            "est_ev_pct": est_ev_pct,
+            "should_skip": should_skip,
+            "skip_reason": skip_reason,
+        }
+
+    # 3. オッズ未取得時（前日予想など）の安全フォールバック判定
+    is_small_chalk = (field_size <= FALLBACK_SMALL_FIELD_MAX_N and sim_box_hit_rate >= FALLBACK_SMALL_FIELD_BOX_PCT)
+    is_concentrated_chalk = (
+        sim_top_combo_prob >= FALLBACK_TOP_COMBO_MAX_PCT
+        and sim_box_hit_rate >= FALLBACK_CONCENTRATED_BOX_PCT
+    )
+    should_skip = is_small_chalk or is_concentrated_chalk
+
+    fb_reasons: List[str] = []
+    if is_small_chalk:
+        fb_reasons.append(f"少頭数({field_size}頭)・試走BOX的中率 {sim_box_hit_rate:.1f}%")
+    if is_concentrated_chalk:
+        fb_reasons.append(f"最頻出1組 {sim_top_combo_prob:.1f}%（試走想定最低≒¥{sim_implied_min_payout:,}）")
+
+    skip_reason = (
+        f"トリガミ回避見送り（{' ／ '.join(fb_reasons)}・オッズ未取得フォールバック）"
+        if should_skip
+        else ""
+    )
+    return {
+        "odds_available": False,
+        "odds_source": "fallback_sim",
+        "odds_source_label": "試走分布フォールバック（オッズ未取得）",
+        "sim_box_hit_rate": sim_box_hit_rate,
+        "sim_top_combo_prob": sim_top_combo_prob,
+        "est_min_payout": sim_implied_min_payout,
+        "est_max_payout": 0,
+        "est_expected_hit_payout": 0,
+        "torigami_hit_share": 0.0,
+        "est_ev_yen": 0,
+        "est_ev_pct": 0.0,
+        "should_skip": should_skip,
+        "skip_reason": skip_reason,
+    }
 
 
 def score_race(
@@ -273,6 +482,7 @@ def score_race(
     params: Dict[str, float],
     horse_features: Dict[str, Dict[str, Any]],
     now_jst: datetime.datetime,
+    trio_odds_for_race: Optional[Dict[str, float]] = None,
 ) -> Dict[str, Any]:
     first = rows[0]
     raw_date = (first.get("race_date") or "").strip()
@@ -291,6 +501,8 @@ def score_race(
     surface_jp = "芝" if surface == "turf" else "ダート"
     condition = f"{surface_jp}{distance}m / {going} / {field_size}頭"
 
+    # オッズは能力評価・試走順位には一切使わない（後段のトリガミ判定専用に別枠で退避）
+    win_odds_map: Dict[int, float] = {}
     horses_out: List[Dict[str, Any]] = []
     for r in rows:
         gate = safe_int(r.get("gate"), 1)
@@ -303,6 +515,11 @@ def score_race(
         weight = safe_float(r.get("weight"), 56.0)
         style = (r.get("running_style") or "差").strip()
         recent_runs = (r.get("recent_runs") or "—").strip()
+
+        w_odds = safe_float(r.get("win_odds"), 0.0)
+        pop_num = safe_int(r.get("popularity"), 0)
+        if number > 0 and w_odds >= 1.0:
+            win_odds_map[number] = round(w_odds, 1)
 
         ability_raw = safe_float(r.get("ability_raw"), 30.0)
         stability_raw = safe_float(r.get("stability_raw"), 17.0)
@@ -341,6 +558,8 @@ def score_race(
             "distance_untested": dist_untested,
             "video_bonus": video_bonus,
             "video_memo": video_memo,
+            "win_odds": round(w_odds, 1) if w_odds >= 1.0 else None,
+            "popularity": pop_num if pop_num > 0 else None,
             "base_power": base_power,
             "scores": {
                 "ability": ability,
@@ -351,7 +570,7 @@ def score_race(
             },
         })
 
-    sim_stats, scenarios = simulate_race_monte_carlo(
+    sim_stats, scenarios, combo_probs = simulate_race_monte_carlo(
         race_id, venue, surface, distance, horses_out, params,
         is_handicap=is_handicap, n_trials=1000
     )
@@ -377,22 +596,29 @@ def score_race(
     sixth_place = horses_out[5]["sim_place_rate"] if len(horses_out) > 5 else 10.0
     gap_5_6 = round(max(0.0, fifth_place - sixth_place), 1)
 
+    # 少頭数バイアス解消：出走頭数Nにおけるランダム期待値（5/N × 300%）からの超過分で正規化
+    effective_n = max(5, len(horses_out))
+    rand_top5_sum = min(300.0, (5.0 / effective_n) * 300.0)
+    top5_excess = round(max(0.0, top5_place_sum - rand_top5_sum), 1)
+    rand_top1 = min(100.0, 300.0 / max(3, len(horses_out)))
+    top1_excess = round(max(0.0, top1_place - rand_top1), 1)
+
     confidence = (
-        76.0
-        + (top5_place_sum - 170.0) * 0.20
-        + max(-4.0, min(6.0, (top1_place - 48.0) * 0.25))
-        + min(5.0, gap_5_6 * 0.55)
+        65.0
+        + top5_excess * 0.20
+        + max(-3.0, min(6.0, (top1_excess - 28.0) * 0.22))
+        + min(4.5, gap_5_6 * 0.45)
     )
     caution_notes: List[str] = []
 
     if is_handicap:
-        confidence -= 3.0
+        confidence -= 2.0
         caution_notes.append("ハンデ戦")
     if is_international:
         confidence -= 1.0
         caution_notes.append("国際戦")
     if field_size >= 16:
-        confidence -= 2.5
+        confidence -= 1.5
         caution_notes.append("多頭数16頭以上")
     if going in ("重", "不良"):
         confidence -= 1.5
@@ -402,9 +628,7 @@ def score_race(
         caution_notes.append(f"5-6位確率僅差({gap_5_6}%)")
 
     confidence = round(max(55.0, min(95.0, confidence)), 1)
-
-    is_volatile = is_handicap or field_size >= 16
-    buy_threshold = 87.0 if is_volatile else 84.5
+    buy_threshold = BUY_THRESHOLD
 
     if confidence >= 90.0 and confidence >= buy_threshold:
         rank = "S"
@@ -419,8 +643,29 @@ def score_race(
         rank = "B"
         action = "SKIP"
 
+    box_numbers = sorted(h["number"] for h in top5)
+    stake_amount = 1000
+
+    # 最終投資フィルタ：トリガミ防止（順位・印・BOX確定後に独立評価）
+    inv_filter = evaluate_torigami_filter(
+        box_numbers=box_numbers,
+        field_size=field_size,
+        stake_amount=stake_amount,
+        combo_probs=combo_probs,
+        win_odds_map=win_odds_map,
+        trio_odds_for_race=trio_odds_for_race,
+    )
+
+    torigami_filtered = False
+    skip_type = ""
     skip_reason = ""
-    if action == "SKIP":
+    if action == "BUY" and inv_filter["should_skip"]:
+        action = "SKIP"
+        torigami_filtered = True
+        skip_type = "TORIGAMI"
+        skip_reason = inv_filter["skip_reason"]
+    elif action == "SKIP":
+        skip_type = "CONFIDENCE"
         tags = "・".join(caution_notes) if caution_notes else "信頼度不足"
         skip_reason = f"厳選見送り（基準{buy_threshold}点未満 / {tags}）"
 
@@ -429,8 +674,6 @@ def score_race(
         for h in horses_out[:7]
         if abs(h["video_bonus"]) >= 0.6 or h["video_memo"]
     ]
-
-    box_numbers = sorted(h["number"] for h in top5)
 
     return {
         "race_date": race_date,
@@ -448,15 +691,20 @@ def score_race(
         "condition": condition,
         "confidence": confidence,
         "buy_threshold": buy_threshold,
+        "top5_excess": top5_excess,
         "gap_5_6": gap_5_6,
         "sim_trials": 1000,
+        "sim_box_hit_rate": inv_filter["sim_box_hit_rate"],
         "caution_notes": caution_notes,
+        "skip_type": skip_type,
         "skip_reason": skip_reason,
+        "torigami_filtered": torigami_filtered,
+        "investment_filter": inv_filter,
         "video_notes": video_notes,
         "rank": rank,
         "action": action,
         "combo_count": 10,
-        "stake_amount": 1000,
+        "stake_amount": stake_amount,
         "box_numbers": box_numbers,
         "scenarios": scenarios,
         "horses": horses_out,
@@ -470,6 +718,7 @@ def main() -> None:
     learning = load_learning_state(base / "data" / "learning_state.json")
     params = learning["params"]
     horse_features = load_horse_features(base / "data" / "horse_features.json")
+    odds_cache = load_odds_cache(base / "data" / "odds_cache.json")
 
     races_csv = base / "data" / "races_input.csv"
     grouped: Dict[str, List[Dict[str, Any]]] = {}
@@ -480,12 +729,19 @@ def main() -> None:
                 if rid:
                     grouped.setdefault(rid, []).append(row)
 
-    races_list = [score_race(rid, rows, params, horse_features, now_jst) for rid, rows in grouped.items() if rows]
+    races_list = [
+        score_race(rid, rows, params, horse_features, now_jst, trio_odds_for_race=odds_cache.get(rid))
+        for rid, rows in grouped.items()
+        if rows
+    ]
     races_list.sort(key=lambda r: (r["race_date"], r["start_time"], r["race_no"], r["venue"]))
     available_dates = sorted({r["race_date"] for r in races_list if r["race_date"]})
 
+    buy_cnt = sum(1 for r in races_list if r["action"] == "BUY")
+    tori_cnt = sum(1 for r in races_list if r.get("torigami_filtered"))
+
     payload = {
-        "version": "Ver.3.1 Calibrated Sim1000 + Video",
+        "version": "Ver.3.2 Calibrated Sim1000 + Video + Torigami Guard",
         "updated_at": now_jst.strftime("%Y-%m-%d %H:%M:%S JST"),
         "available_dates": available_dates,
         "learning_races_count": learning["learned_count"],
@@ -498,7 +754,10 @@ def main() -> None:
     out_path = base / "docs" / "predictions.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"[ENGINE OK] Ver.3.1 {len(races_list)}レース採点完了（日程:{available_dates or ['最新開催']} / 映像DB:{len(horse_features)}頭）")
+    print(
+        f"[ENGINE OK] Ver.3.2 {len(races_list)}レース採点完了"
+        f"（BUY:{buy_cnt}戦 / トリガミ回避:{tori_cnt}戦 / 日程:{available_dates or ['最新開催']} / 映像DB:{len(horse_features)}頭）"
+    )
 
 
 if __name__ == "__main__":

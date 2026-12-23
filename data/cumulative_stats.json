@@ -527,7 +527,7 @@
       "race_no": 9,
       "race_name": "クリスマスローズS",
       "action": "BUY",
-      "rank": "S",
+      "rank": "A+",
       "stake": 1000,
       "ref_stake": 1000,
       "return_yen": 2520,
@@ -562,110 +562,6 @@
           "runs": 1,
           "win": 1,
           "quinella": 1,
-          "place": 1
-        },
-        "△2": {
-          "runs": 1,
-          "win": 0,
-          "quinella": 0,
-          "place": 0
-        }
-      }
-    },
-    "202609050509": {
-      "race_id": "202609050509",
-      "date": "20261219",
-      "venue": "阪神",
-      "race_no": 9,
-      "race_name": "ポインセチアS",
-      "action": "BUY",
-      "rank": "A+",
-      "stake": 1000,
-      "ref_stake": 1000,
-      "return_yen": 0,
-      "ref_return_yen": 0,
-      "is_hit": false,
-      "mark_outcomes": {
-        "◎": {
-          "runs": 1,
-          "win": 1,
-          "quinella": 1,
-          "place": 1
-        },
-        "○": {
-          "runs": 1,
-          "win": 0,
-          "quinella": 0,
-          "place": 0
-        },
-        "▲": {
-          "runs": 1,
-          "win": 0,
-          "quinella": 0,
-          "place": 0
-        },
-        "☆": {
-          "runs": 1,
-          "win": 0,
-          "quinella": 1,
-          "place": 1
-        },
-        "△1": {
-          "runs": 1,
-          "win": 0,
-          "quinella": 0,
-          "place": 0
-        },
-        "△2": {
-          "runs": 1,
-          "win": 0,
-          "quinella": 0,
-          "place": 0
-        }
-      }
-    },
-    "202606050509": {
-      "race_id": "202606050509",
-      "date": "20261219",
-      "venue": "中山",
-      "race_no": 9,
-      "race_name": "ひいらぎ賞",
-      "action": "BUY",
-      "rank": "S",
-      "stake": 1000,
-      "ref_stake": 1000,
-      "return_yen": 0,
-      "ref_return_yen": 0,
-      "is_hit": false,
-      "mark_outcomes": {
-        "◎": {
-          "runs": 1,
-          "win": 0,
-          "quinella": 0,
-          "place": 0
-        },
-        "○": {
-          "runs": 1,
-          "win": 1,
-          "quinella": 1,
-          "place": 1
-        },
-        "▲": {
-          "runs": 1,
-          "win": 0,
-          "quinella": 0,
-          "place": 0
-        },
-        "☆": {
-          "runs": 1,
-          "win": 0,
-          "quinella": 0,
-          "place": 0
-        },
-        "△1": {
-          "runs": 1,
-          "win": 0,
-          "quinella": 0,
           "place": 1
         },
         "△2": {
@@ -719,110 +615,6 @@
           "win": 0,
           "quinella": 0,
           "place": 0
-        },
-        "△2": {
-          "runs": 1,
-          "win": 0,
-          "quinella": 0,
-          "place": 0
-        }
-      }
-    },
-    "202609050510": {
-      "race_id": "202609050510",
-      "date": "20261219",
-      "venue": "阪神",
-      "race_no": 10,
-      "race_name": "境港特別",
-      "action": "BUY",
-      "rank": "S",
-      "stake": 1000,
-      "ref_stake": 1000,
-      "return_yen": 0,
-      "ref_return_yen": 0,
-      "is_hit": false,
-      "mark_outcomes": {
-        "◎": {
-          "runs": 1,
-          "win": 0,
-          "quinella": 1,
-          "place": 1
-        },
-        "○": {
-          "runs": 1,
-          "win": 1,
-          "quinella": 1,
-          "place": 1
-        },
-        "▲": {
-          "runs": 1,
-          "win": 0,
-          "quinella": 0,
-          "place": 0
-        },
-        "☆": {
-          "runs": 1,
-          "win": 0,
-          "quinella": 0,
-          "place": 0
-        },
-        "△1": {
-          "runs": 1,
-          "win": 0,
-          "quinella": 0,
-          "place": 0
-        },
-        "△2": {
-          "runs": 1,
-          "win": 0,
-          "quinella": 0,
-          "place": 0
-        }
-      }
-    },
-    "202606050510": {
-      "race_id": "202606050510",
-      "date": "20261219",
-      "venue": "中山",
-      "race_no": 10,
-      "race_name": "香取特別",
-      "action": "BUY",
-      "rank": "S",
-      "stake": 1000,
-      "ref_stake": 1000,
-      "return_yen": 500,
-      "ref_return_yen": 500,
-      "is_hit": true,
-      "mark_outcomes": {
-        "◎": {
-          "runs": 1,
-          "win": 0,
-          "quinella": 1,
-          "place": 1
-        },
-        "○": {
-          "runs": 1,
-          "win": 0,
-          "quinella": 0,
-          "place": 0
-        },
-        "▲": {
-          "runs": 1,
-          "win": 1,
-          "quinella": 1,
-          "place": 1
-        },
-        "☆": {
-          "runs": 1,
-          "win": 0,
-          "quinella": 0,
-          "place": 0
-        },
-        "△1": {
-          "runs": 1,
-          "win": 0,
-          "quinella": 0,
-          "place": 1
         },
         "△2": {
           "runs": 1,
@@ -995,7 +787,7 @@
       "race_no": 9,
       "race_name": "御影S",
       "action": "BUY",
-      "rank": "S",
+      "rank": "A+",
       "stake": 1000,
       "ref_stake": 1000,
       "return_yen": 0,
@@ -1059,58 +851,6 @@
           "win": 0,
           "quinella": 0,
           "place": 0
-        },
-        "○": {
-          "runs": 1,
-          "win": 0,
-          "quinella": 1,
-          "place": 1
-        },
-        "▲": {
-          "runs": 1,
-          "win": 0,
-          "quinella": 0,
-          "place": 1
-        },
-        "☆": {
-          "runs": 1,
-          "win": 0,
-          "quinella": 0,
-          "place": 0
-        },
-        "△1": {
-          "runs": 1,
-          "win": 0,
-          "quinella": 0,
-          "place": 0
-        },
-        "△2": {
-          "runs": 1,
-          "win": 0,
-          "quinella": 0,
-          "place": 0
-        }
-      }
-    },
-    "202606050610": {
-      "race_id": "202606050610",
-      "date": "20261220",
-      "venue": "中山",
-      "race_no": 10,
-      "race_name": "北総S",
-      "action": "BUY",
-      "rank": "S",
-      "stake": 1000,
-      "ref_stake": 1000,
-      "return_yen": 700,
-      "ref_return_yen": 700,
-      "is_hit": true,
-      "mark_outcomes": {
-        "◎": {
-          "runs": 1,
-          "win": 1,
-          "quinella": 1,
-          "place": 1
         },
         "○": {
           "runs": 1,
@@ -1881,7 +1621,7 @@
       "race_no": 9,
       "race_name": "クリスマスローズS",
       "action": "BUY",
-      "rank": "S",
+      "rank": "A+",
       "stake": 1000,
       "ref_stake": 1000,
       "return_yen": 2520,
@@ -1932,9 +1672,9 @@
       "venue": "阪神",
       "race_no": 9,
       "race_name": "ポインセチアS",
-      "action": "BUY",
-      "rank": "A+",
-      "stake": 1000,
+      "action": "SKIP",
+      "rank": "B",
+      "stake": 0,
       "ref_stake": 1000,
       "return_yen": 0,
       "ref_return_yen": 0,
@@ -1961,14 +1701,14 @@
         "☆": {
           "runs": 1,
           "win": 0,
-          "quinella": 1,
-          "place": 1
+          "quinella": 0,
+          "place": 0
         },
         "△1": {
           "runs": 1,
           "win": 0,
-          "quinella": 0,
-          "place": 0
+          "quinella": 1,
+          "place": 1
         },
         "△2": {
           "runs": 1,
@@ -1984,9 +1724,9 @@
       "venue": "中山",
       "race_no": 9,
       "race_name": "ひいらぎ賞",
-      "action": "BUY",
-      "rank": "S",
-      "stake": 1000,
+      "action": "SKIP",
+      "rank": "A",
+      "stake": 0,
       "ref_stake": 1000,
       "return_yen": 0,
       "ref_return_yen": 0,
@@ -2088,9 +1828,9 @@
       "venue": "阪神",
       "race_no": 10,
       "race_name": "境港特別",
-      "action": "BUY",
-      "rank": "S",
-      "stake": 1000,
+      "action": "SKIP",
+      "rank": "A+",
+      "stake": 0,
       "ref_stake": 1000,
       "return_yen": 0,
       "ref_return_yen": 0,
@@ -2140,11 +1880,11 @@
       "venue": "中山",
       "race_no": 10,
       "race_name": "香取特別",
-      "action": "BUY",
-      "rank": "S",
-      "stake": 1000,
+      "action": "SKIP",
+      "rank": "A",
+      "stake": 0,
       "ref_stake": 1000,
-      "return_yen": 500,
+      "return_yen": 0,
       "ref_return_yen": 500,
       "is_hit": true,
       "mark_outcomes": {
@@ -2520,15 +2260,15 @@
         },
         "○": {
           "runs": 1,
-          "win": 1,
-          "quinella": 1,
-          "place": 1
-        },
-        "▲": {
-          "runs": 1,
           "win": 0,
           "quinella": 0,
           "place": 0
+        },
+        "▲": {
+          "runs": 1,
+          "win": 1,
+          "quinella": 1,
+          "place": 1
         },
         "☆": {
           "runs": 1,
@@ -2609,7 +2349,7 @@
       "race_no": 9,
       "race_name": "御影S",
       "action": "BUY",
-      "rank": "S",
+      "rank": "A+",
       "stake": 1000,
       "ref_stake": 1000,
       "return_yen": 0,
@@ -2712,11 +2452,11 @@
       "venue": "中山",
       "race_no": 10,
       "race_name": "北総S",
-      "action": "BUY",
-      "rank": "S",
-      "stake": 1000,
+      "action": "SKIP",
+      "rank": "A+",
+      "stake": 0,
       "ref_stake": 1000,
-      "return_yen": 700,
+      "return_yen": 0,
       "ref_return_yen": 700,
       "is_hit": true,
       "mark_outcomes": {
@@ -2765,7 +2505,7 @@
       "race_no": 10,
       "race_name": "ベテルギウスS",
       "action": "SKIP",
-      "rank": "A",
+      "rank": "B",
       "stake": 0,
       "ref_stake": 1000,
       "return_yen": 0,
@@ -2799,14 +2539,14 @@
         "△1": {
           "runs": 1,
           "win": 0,
-          "quinella": 1,
-          "place": 1
+          "quinella": 0,
+          "place": 0
         },
         "△2": {
           "runs": 1,
           "win": 0,
-          "quinella": 0,
-          "place": 0
+          "quinella": 1,
+          "place": 1
         }
       }
     },
@@ -2904,13 +2644,13 @@
           "runs": 1,
           "win": 0,
           "quinella": 0,
-          "place": 0
+          "place": 1
         },
         "△2": {
           "runs": 1,
           "win": 0,
           "quinella": 0,
-          "place": 1
+          "place": 0
         }
       }
     },
@@ -3123,5 +2863,5 @@
       }
     }
   },
-  "updated_at": "2026-12-23 20:02:22 JST"
+  "updated_at": "2026-12-23 20:27:43 JST"
 }
