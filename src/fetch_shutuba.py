@@ -211,15 +211,22 @@ def parse_class_level(text: str, icon_classes: Optional[List[str]] = None) -> Op
     """レース名・RaceData02・Icon_GradeTypeから客観クラス水準（0.0〜7.0）を判定"""
     icons = icon_classes or []
     t = str(text or "")
-    if "Icon_GradeType1" in icons or re.search(r"\bG[I1]\b|GⅠ|Jpn[I1]", t):
+    if "Icon_GradeType1" in icons:
         return 7.0
-    if "Icon_GradeType2" in icons or re.search(r"\bG(II|2)\b|GⅡ|Jpn(II|2)", t):
+    if "Icon_GradeType2" in icons:
         return 6.0
-    if "Icon_GradeType3" in icons or re.search(r"\bG(III|3)\b|GⅢ|Jpn(III|3)", t):
+    if "Icon_GradeType3" in icons:
         return 5.0
+    # テキスト判定は III → II → I の順かつ英字境界で照合（JpnII/JpnIII の GI 誤判定を防止）
+    if re.search(r"(?<![A-Za-z])(?:G|Jpn)(?:III|3|Ⅲ)(?![A-Za-z0-9I])", t):
+        return 5.0
+    if re.search(r"(?<![A-Za-z])(?:G|Jpn)(?:II|2|Ⅱ)(?![A-Za-z0-9I])", t):
+        return 6.0
+    if re.search(r"(?<![A-Za-z])(?:G|Jpn)(?:I|1|Ⅰ)(?![A-Za-z0-9I])", t):
+        return 7.0
     if "Icon_GradeType15" in icons or "(L)" in t or "リステッド" in t:
         return 4.3
-    if "Icon_GradeType5" in icons or "オープン" in t or re.search(r"\bOP\b", t):
+    if "Icon_GradeType5" in icons or "オープン" in t or re.search(r"(?<![A-Za-z])OP(?![A-Za-z])", t):
         return 4.0
     if "Icon_GradeType16" in icons or "3勝" in t or "３勝" in t or "1600万" in t:
         return 3.0
@@ -339,32 +346,46 @@ def load_or_refresh_jra_stats(base: Path, now_jst: datetime.datetime) -> Dict[st
     return {"jockeys": fallback_j, "trainers": fallback_t}
 
 
-def build_jra_name_index(raw_dict: Dict[str, Dict[str, Any]]) -> List[Tuple[str, str, str, Dict[str, Any]]]:
-    entries: List[Tuple[str, str, str, Dict[str, Any]]] = []
+_FW_ASCII_TRANS = str.maketrans(
+    "ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺ．・",
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZ..",
+)
+
+
+def build_jra_name_index(raw_dict: Dict[str, Dict[str, Any]]) -> List[Dict[str, Any]]:
+    entries: List[Dict[str, Any]] = []
     for full_name, st in (raw_dict or {}).items():
         if not isinstance(st, dict):
             continue
-        clean = re.sub(r"\s+", "", str(full_name))
-        no_init = re.sub(r"^[A-Za-zＡ-Ｚ]+\.", "", clean)
-        parts = str(full_name).split()
+        raw_str = str(full_name)
+        is_annotated = "注釈" in raw_str
+        base_name = re.sub(r"\s*[（(]注釈[)）]\s*$", "", raw_str).strip()
+        base_norm = base_name.translate(_FW_ASCII_TRANS)
+        clean = re.sub(r"\s+", "", base_norm)
+        clean_nodot = clean.replace(".", "")
+        no_init = re.sub(r"^[A-Za-z]+\.", "", clean)
+        parts = base_norm.split()
         surname = parts[0] if parts else clean
-        entries.append((clean, no_init, surname, st))
+        abbrev_last = (parts[0] + parts[-1][-1]) if len(parts) >= 2 and parts[-1] else ""
+        entries.append({
+            "clean": clean,
+            "clean_nodot": clean_nodot,
+            "no_init": no_init,
+            "surname": surname,
+            "abbrev_last": abbrev_last,
+            "is_annotated": is_annotated,
+            "st": st,
+        })
     return entries
-
-
-_FW_ASCII_TRANS = str.maketrans(
-    "ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺ",
-    "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
-)
 
 
 def lookup_jra_place_rate(
     short_name: str,
-    index: List[Tuple[str, str, str, Dict[str, Any]]],
+    index: List[Dict[str, Any]],
     strip_stable: bool = False,
     min_runs: int = 20,
 ) -> Optional[float]:
-    """netkeiba略称（例: 岩田望 / 栗東杉山晴）をJRA公式リーディングと安全照合し複勝率を返す"""
+    """netkeiba略称（例: 岩田望 / 鮫島駿 / モレイラ / Ｍデムーロ / 栗東杉山晴）をJRA公式リーディングと安全照合し複勝率を返す"""
     if not index:
         return None
     s = re.sub(r"\s+", "", str(short_name or ""))
@@ -373,21 +394,54 @@ def lookup_jra_place_rate(
     if not s or s in ("—", "未定"):
         return None
     s_norm = s.translate(_FW_ASCII_TRANS)
+    s_nodot = s_norm.replace(".", "")
     s_no_init = re.sub(r"^[A-Z]+\.?", "", s_norm)
 
     matched_st: Optional[Dict[str, Any]] = None
-    for clean, no_init, surname, st in index:
-        if s_norm == clean or s_norm == no_init or (s_no_init and len(s_no_init) >= 3 and s_no_init == no_init):
-            matched_st = st
-            break
+    # 1. 完全一致 / ドット除去完全一致 / イニシャル除去一致（モレイラ・ルメール・Ｍデムーロ等）
+    exact_matches = [
+        e for e in index
+        if s_norm == e["clean"]
+        or s_nodot == e["clean_nodot"]
+        or s_norm == e["no_init"]
+        or (s_no_init and len(s_no_init) >= 3 and s_no_init == e["no_init"])
+    ]
+    if len(exact_matches) == 1:
+        matched_st = exact_matches[0]["st"]
+    elif len(exact_matches) > 1:
+        # 同名衝突時はイニシャル付き完全一致またはJRA通年所属を優先
+        strict = [e for e in exact_matches if s_norm == e["clean"] or s_nodot == e["clean_nodot"]]
+        if len(strict) == 1:
+            matched_st = strict[0]["st"]
+        else:
+            regulars = [e for e in exact_matches if not e["is_annotated"]]
+            if len(regulars) == 1:
+                matched_st = regulars[0]["st"]
+
+    # 2. 前方一致（岩田望・横山武・Ｃ．ルメ・Ｍ．デム等）
     if matched_st is None:
-        prefix_matches = [st for clean, _, _, st in index if clean.startswith(s_norm)]
+        prefix_matches = [
+            e for e in index
+            if e["clean"].startswith(s_norm) or e["clean_nodot"].startswith(s_nodot)
+        ]
         if len(prefix_matches) == 1:
-            matched_st = prefix_matches[0]
+            matched_st = prefix_matches[0]["st"]
+
+    # 3. netkeiba略称（姓＋名末尾1字：鮫島駿←鮫島克駿、角田和←角田大和、手塚久←手塚貴久 等）
+    if matched_st is None and len(s_norm) >= 3:
+        abbrev_matches = [e for e in index if e["abbrev_last"] and e["abbrev_last"] == s_norm]
+        if len(abbrev_matches) == 1:
+            matched_st = abbrev_matches[0]["st"]
+
+    # 4. 姓一致（川田・石川 等。同姓に短期/地方の注釈騎手が混ざる場合はJRA通年所属を優先）
     if matched_st is None:
-        surname_matches = [st for _, _, surname, st in index if surname == s_norm]
+        surname_matches = [e for e in index if e["surname"] == s_norm]
         if len(surname_matches) == 1:
-            matched_st = surname_matches[0]
+            matched_st = surname_matches[0]["st"]
+        elif len(surname_matches) > 1:
+            regulars = [e for e in surname_matches if not e["is_annotated"]]
+            if len(regulars) == 1:
+                matched_st = regulars[0]["st"]
 
     if matched_st and int(matched_st.get("runs") or 0) >= min_runs:
         try:
@@ -710,8 +764,8 @@ def scrape_shutuba_race(
     date_str: str,
     race_date: datetime.datetime,
     odds_cache_out: Optional[Dict[str, Dict[str, float]]] = None,
-    jockey_index: Optional[List[Tuple[str, str, str, Dict[str, Any]]]] = None,
-    trainer_index: Optional[List[Tuple[str, str, str, Dict[str, Any]]]] = None,
+    jockey_index: Optional[List[Dict[str, Any]]] = None,
+    trainer_index: Optional[List[Dict[str, Any]]] = None,
 ) -> Tuple[List[Dict[str, Any]], str]:
     url_basic = f"https://race.netkeiba.com/race/shutuba.html?race_id={race_id}"
     html = fetch_html(url_basic, default_enc="euc_jp")
@@ -1086,8 +1140,8 @@ def scrape_date_batch(
     race_ids: List[str],
     require_majority: bool = True,
     odds_cache_out: Optional[Dict[str, Dict[str, float]]] = None,
-    jockey_index: Optional[List[Tuple[str, str, str, Dict[str, Any]]]] = None,
-    trainer_index: Optional[List[Tuple[str, str, str, Dict[str, Any]]]] = None,
+    jockey_index: Optional[List[Dict[str, Any]]] = None,
+    trainer_index: Optional[List[Dict[str, Any]]] = None,
 ) -> Tuple[List[Dict[str, Any]], List[str]]:
     race_date = datetime.datetime.strptime(date_str, "%Y%m%d")
     all_records: List[Dict[str, Any]] = []

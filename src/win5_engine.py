@@ -11,8 +11,11 @@ import requests
 from bs4 import BeautifulSoup
 
 from engine import (
+    SIM_NOISE_SIGMA_NORMAL,
+    SIM_NOISE_SIGMA_VOLATILE,
     calc_video_qualitative_bonus,
     get_course_sim_profile,
+    is_auto_video_feature,
     load_horse_features,
     load_learning_state,
     norm_horse_name,
@@ -189,14 +192,17 @@ def evaluate_win5_race(
 
         feat = horse_features.get(norm_horse_name(name), {})
         video_bonus, video_memo = calc_video_qualitative_bonus(feat, now_jst)
+        video_is_manual = bool(feat) and (not is_auto_video_feature(feat)) and (abs(video_bonus) > 0.0 or bool(video_memo))
 
         win_base_power = round(ability_win + win_repro + physics_win + video_bonus + adjustment, 1)
 
         tags: List[str] = []
         if early_1111 >= 1 and escapers <= 2:
             tags.append("単騎主導権")
-        if video_memo:
-            tags.append(f"映像:{video_memo}")
+        if video_is_manual and (abs(video_bonus) >= 0.3 or video_memo):
+            tags.append(f"手動映像:{video_memo or '映像特注'}")
+        elif (not video_is_manual) and abs(video_bonus) >= 0.4 and video_memo:
+            tags.append(f"自動回顧:{video_memo}")
 
         evaluated_horses.append({
             "number": number,
@@ -206,6 +212,7 @@ def evaluate_win5_race(
             "style": style,
             "video_bonus": video_bonus,
             "video_memo": video_memo,
+            "video_is_manual": video_is_manual,
             "win_base_power": win_base_power,
             "scores": {
                 "ability": ability_win,
@@ -221,7 +228,7 @@ def evaluate_win5_race(
     rng = random.Random(safe_int(race_id[-6:], 42) + 5555)
     closer_bias, straight_type, frame_bias = get_course_sim_profile(venue, surface, distance)
     style_axis = params["turf_style_bias"] if surface == "turf" else params["dirt_style_bias"]
-    noise_sigma = 6.2 if (field_size >= 16 or is_handicap) else 5.8
+    noise_sigma = SIM_NOISE_SIGMA_VOLATILE if (field_size >= 16 or is_handicap) else SIM_NOISE_SIGMA_NORMAL
     pace_mean = max(-1.4, min(1.4, (escapers - 1) * 0.55 + (fronts / max(1, len(evaluated_horses)) - 0.28) * 1.8))
 
     win_counts = {h["number"]: 0 for h in evaluated_horses}
@@ -293,11 +300,18 @@ def evaluate_win5_race(
     top3_w_sum = sum(h["sim_win_rate"] for h in evaluated_horses[:3])
     gap_1_2 = round(max(0.0, top1_w - top2_w), 1)
 
+    # 少頭数バイアス解消：出走頭数Nのランダム期待値（1/N×100%, 3/N×100%）からの超過分で正規化
+    effective_n = max(5, len(evaluated_horses))
+    rand_top1_w = 100.0 / effective_n
+    rand_top3_w = min(100.0, 300.0 / effective_n)
+    top1_w_excess = round(max(0.0, top1_w - rand_top1_w), 1)
+    top3_w_excess = round(max(0.0, top3_w_sum - rand_top3_w), 1)
+
     confidence = (
-        65.0
-        + top1_w * 0.58
-        + min(9.0, gap_1_2 * 0.75)
-        + max(-5.0, min(7.0, (top3_w_sum - 48.0) * 0.22))
+        62.0
+        + top1_w_excess * 0.58
+        + min(8.0, gap_1_2 * 0.45)
+        + min(8.0, top3_w_excess * 0.18)
     )
     filter_notes: List[str] = []
     if is_handicap:
@@ -318,15 +332,15 @@ def evaluate_win5_race(
 
     confidence = round(max(55.0, min(95.0, confidence)), 1)
 
-    if confidence >= 88.0 and top1_w >= 26.0 and gap_1_2 >= 6.0:
+    if confidence >= 88.0 and top1_w_excess >= 22.0 and gap_1_2 >= 10.0:
         rank = "S"
         base_picks = 1
         strategy_hint = "1点突破候補（1着確率突出）"
-    elif confidence >= 82.0:
+    elif confidence >= 80.0:
         rank = "A+"
         base_picks = 2
         strategy_hint = "2頭絞り推奨（上位2頭有力）"
-    elif confidence >= 76.0:
+    elif confidence >= 73.0:
         rank = "A"
         base_picks = 3
         strategy_hint = "3頭押さえ推奨（やや混戦）"
@@ -488,7 +502,7 @@ def main() -> None:
         total_combos *= max(1, c)
 
     payload = {
-        "version": "WIN5専用 Ver.3.1 Calibrated Sim1000",
+        "version": "WIN5専用 Ver.3.3 Calibrated Sim1000",
         "updated_at": now_jst.strftime("%Y-%m-%d %H:%M:%S JST"),
         "target_date": resolved_date,
         "is_official_win5": is_official,

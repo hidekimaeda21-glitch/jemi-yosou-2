@@ -1064,7 +1064,7 @@
         }).join(" / ");
         return `WIN${leg.leg_no} [${leg.venue}${leg.race_no}R ${leg.race_name}](${leg.rank}): ${selStr}`;
       });
-      return `【ジェミ予想2 WIN5専用 Ver.3.1 1,000回試走】計${combos}点（予算 ¥${(combos * 100).toLocaleString()}）\n` + lines.join("\n");
+      return `【ジェミ予想2 WIN5専用 Ver.3.3 1,000回試走】計${combos}点（予算 ¥${(combos * 100).toLocaleString()}）\n` + lines.join("\n");
     }
 
     function buildChatPromptText() {
@@ -1075,7 +1075,7 @@
         ).join("\n");
         return `■ WIN${leg.leg_no}: ${leg.start_time} ${leg.venue}${leg.race_no}R ${leg.race_name}（${leg.condition} / ${leg.pace_label} / 信頼度${leg.confidence}点 ${leg.rank}）\n${top5}`;
       });
-      return `【ジェミ予想2 WIN5専用 Ver.3.1 最終検証依頼】\n以下の1,000回シミュレーション（重複ゼロ設計＋映像学習反映）の結果を基準に、最終買い目を検証してください。\n\n` + blocks.join("\n\n");
+      return `【ジェミ予想2 WIN5専用 Ver.3.3 最終検証依頼】\n以下の1,000回シミュレーション（重複ゼロ設計＋映像学習反映）の結果を基準に、最終買い目を検証してください。\n\n` + blocks.join("\n\n");
     }
 
     function renderWin5() {
@@ -1135,7 +1135,12 @@
 
         const horsesHtml = leg.horses.slice(0, 6).map((h) => {
           const isSel = selSet.has(h.number);
-          const vTxt = Number(h.video_bonus || 0) !== 0 ? ` / 🎬映像${h.video_bonus > 0 ? "+" : ""}${h.video_bonus}` : "";
+          const vVal = Number(h.video_bonus || 0);
+          const vTxt = vVal !== 0
+            ? (h.video_is_manual
+                ? ` / 🎬手動映像${vVal > 0 ? "+" : ""}${vVal.toFixed(1)}`
+                : ` / 📝自動微補正${vVal > 0 ? "+" : ""}${vVal.toFixed(2)}`)
+            : "";
           return `
             <div class="win5-horse-row ${isSel ? "selected" : ""}" data-w5-toggle="${leg.race_id}:${h.number}">
               <div>

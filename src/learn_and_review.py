@@ -293,8 +293,8 @@ def extract_race_learning_signal(
     if untested_e and tested_e:
         sig["untested_outperf"] = round(_mean(untested_e) - _mean(tested_e), 5)
 
-    # 4. 3軸ウェイト（能力・安定性・物理）：レース内標準化スコアと残差の共分散を3軸平均でセンタリング
-    raw_axis_cov: Dict[str, float] = {}
+    # 4. 3軸ウェイト（能力・安定性・物理）：分散のある有効軸（sd > 0）のみでセンタリングしゴースト学習を防止
+    valid_axis_cov: Dict[str, float] = {}
     for axis_key in ("ability", "stability", "physics"):
         scores = [float((h.get("scores") or {}).get(axis_key, 0.0)) for h, _ in items]
         mu = _mean(scores)
@@ -302,14 +302,12 @@ def extract_race_learning_signal(
         sd = math.sqrt(var)
         if sd > 1e-6:
             cov = sum(((s - mu) / sd) * e for s, (_, e) in zip(scores, items)) / len(items)
-            raw_axis_cov[axis_key] = cov
-        else:
-            raw_axis_cov[axis_key] = 0.0
+            valid_axis_cov[axis_key] = cov
 
-    axis_mean = sum(raw_axis_cov.values()) / 3.0
-    sig["axis_ability"] = round(raw_axis_cov["ability"] - axis_mean, 5)
-    sig["axis_stability"] = round(raw_axis_cov["stability"] - axis_mean, 5)
-    sig["axis_physics"] = round(raw_axis_cov["physics"] - axis_mean, 5)
+    if len(valid_axis_cov) >= 2:
+        axis_mean = sum(valid_axis_cov.values()) / float(len(valid_axis_cov))
+        for axis_key, cov_val in valid_axis_cov.items():
+            sig[f"axis_{axis_key}"] = round(cov_val - axis_mean, 5)
 
     return sig
 
@@ -702,32 +700,31 @@ def apply_learning_step(
         sign=-1.0,
     )
 
-    # 3. 3軸ウェイト（能力・安定性・物理）：ゼロサム対称更新
+    # 3. 3軸ウェイト（能力・安定性・物理）：分散あり有効軸（MIN_SUBSAMPLE以上）のみでゼロサム対称更新
     axis_map = [
         ("axis_ability", "w_ability", "能力ウェイト"),
         ("axis_stability", "w_stability", "安定性ウェイト"),
         ("axis_physics", "w_physics", "物理ウェイト"),
     ]
-    axis_means: Dict[str, float] = {}
-    axis_counts: List[int] = []
-    for sig_k, param_k, _ in axis_map:
+    eligible_axes: List[Tuple[str, str, float, int]] = []
+    for sig_k, param_k, lbl in axis_map:
         vals = [float(s[sig_k]) for s in batch if sig_k in s and s[sig_k] is not None]
-        if vals:
-            axis_means[param_k] = sum(vals) / len(vals)
-            axis_counts.append(len(vals))
+        if len(vals) >= MIN_SUBSAMPLE:
+            shrink = min(1.0, len(vals) / float(TARGET_SUBSAMPLE))
+            weighted_mean = (sum(vals) / len(vals)) * shrink
+            eligible_axes.append((param_k, lbl, weighted_mean, len(vals)))
 
-    if len(axis_means) == 3 and min(axis_counts) >= MIN_SUBSAMPLE:
-        shrink = min(1.0, min(axis_counts) / float(TARGET_SUBSAMPLE))
-        center = sum(axis_means.values()) / 3.0
-        for _, param_k, lbl in axis_map:
-            centered = axis_means[param_k] - center
-            delta = clamp_delta(centered * AXIS_STEP_GAIN * shrink, AXIS_MAX_DELTA)
+    if len(eligible_axes) >= 2:
+        center = sum(wm for _, _, wm, _ in eligible_axes) / float(len(eligible_axes))
+        for param_k, lbl, wm, cnt in eligible_axes:
+            centered = wm - center
+            delta = clamp_delta(centered * AXIS_STEP_GAIN, AXIS_MAX_DELTA)
             before = params[param_k]
             after = clamp_param(param_k, before + delta)
             actual_delta = round(after - before, 3)
             params[param_k] = after
             if abs(actual_delta) >= 0.002:
-                applied_notes.append(f"{lbl}を微調整 ({actual_delta:+.3f})")
+                applied_notes.append(f"{lbl}を微調整 ({actual_delta:+.3f} / 対象{cnt}戦)")
 
     history = list(learning_state.get("history") or [])
     history.insert(0, {
