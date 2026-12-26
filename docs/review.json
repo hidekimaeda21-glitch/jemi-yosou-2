@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26 16:49:21 JST",
+  "updated_at": "2026-12-26 17:46:42 JST",
   "cumulative": {
     "buy_races": 22,
     "hits": 1,
@@ -286,7 +286,7 @@
       "surface": "dirt",
       "condition": "ダート1400m / 重 / 16頭",
       "action": "SKIP",
-      "confidence": 84.3,
+      "confidence": 84.4,
       "rank": "A",
       "box_numbers": [
         1,
@@ -687,7 +687,7 @@
       "surface": "dirt",
       "condition": "ダート4100m / 重 / 10頭",
       "action": "SKIP",
-      "confidence": 80.0,
+      "confidence": 79.9,
       "rank": "A",
       "box_numbers": [
         2,
@@ -793,7 +793,7 @@
       "surface": "turf",
       "condition": "芝1400m / 稍重 / 14頭",
       "action": "BUY",
-      "confidence": 85.4,
+      "confidence": 85.3,
       "rank": "A+",
       "box_numbers": [
         1,
@@ -1014,7 +1014,7 @@
           "number": 13,
           "name": "アゴルディーノ",
           "pred_rank": 7,
-          "sim_place_rate": 20.6,
+          "sim_place_rate": 20.7,
           "style": "差",
           "gate": 7
         }
@@ -1043,7 +1043,7 @@
       "surface": "turf",
       "condition": "芝1800m / 稍重 / 17頭",
       "action": "BUY",
-      "confidence": 85.2,
+      "confidence": 85.5,
       "rank": "A+",
       "box_numbers": [
         2,
@@ -1169,7 +1169,7 @@
       "surface": "turf",
       "condition": "芝2500m / 重 / 16頭",
       "action": "SKIP",
-      "confidence": 76.8,
+      "confidence": 76.9,
       "rank": "B",
       "box_numbers": [
         1,

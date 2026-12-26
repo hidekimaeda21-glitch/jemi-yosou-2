@@ -1,6 +1,6 @@
 {
   "version": "WIN5専用 Ver.3.3 Calibrated Sim1000",
-  "updated_at": "2026-12-26 16:49:01 JST",
+  "updated_at": "2026-12-26 17:46:32 JST",
   "target_date": "20261226",
   "is_official_win5": true,
   "source_label": "netkeiba公式WIN5対象5レース",
@@ -53,9 +53,9 @@
       "start_time": "14:20",
       "condition": "芝1200m / 重 / 16頭",
       "pace_label": "平均ペース想定",
-      "confidence": 77.0,
+      "confidence": 77.2,
       "rank": "A",
-      "gap_1_2": 5.4,
+      "gap_1_2": 5.5,
       "base_picks": 3,
       "strategy_hint": "3頭押さえ推奨（やや混戦）",
       "filter_notes": [
@@ -79,13 +79,13 @@
             "physics": 17.0,
             "video": 0.0,
             "total": 75.6,
-            "sim_win_rate": 24.0,
+            "sim_win_rate": 24.1,
             "sim_place_rate": 53.2
           },
           "tags": [
             "単騎主導権"
           ],
-          "sim_win_rate": 24.0,
+          "sim_win_rate": 24.1,
           "sim_place_rate": 53.2,
           "mark": "◎"
         },
@@ -106,11 +106,11 @@
             "video": 0.0,
             "total": 75.0,
             "sim_win_rate": 18.6,
-            "sim_place_rate": 51.4
+            "sim_place_rate": 51.3
           },
           "tags": [],
           "sim_win_rate": 18.6,
-          "sim_place_rate": 51.4,
+          "sim_place_rate": 51.3,
           "mark": "○"
         },
         {
@@ -154,11 +154,11 @@
             "video": 0.0,
             "total": 72.5,
             "sim_win_rate": 11.9,
-            "sim_place_rate": 35.4
+            "sim_place_rate": 35.5
           },
           "tags": [],
           "sim_win_rate": 11.9,
-          "sim_place_rate": 35.4,
+          "sim_place_rate": 35.5,
           "mark": "☆"
         },
         {
@@ -178,13 +178,13 @@
             "video": 0.0,
             "total": 71.8,
             "sim_win_rate": 11.2,
-            "sim_place_rate": 37.1
+            "sim_place_rate": 37.0
           },
           "tags": [
             "単騎主導権"
           ],
           "sim_win_rate": 11.2,
-          "sim_place_rate": 37.1,
+          "sim_place_rate": 37.0,
           "mark": "△"
         },
         {
@@ -203,12 +203,12 @@
             "physics": 17.0,
             "video": 0.0,
             "total": 68.5,
-            "sim_win_rate": 6.1,
-            "sim_place_rate": 19.9
+            "sim_win_rate": 6.0,
+            "sim_place_rate": 19.8
           },
           "tags": [],
-          "sim_win_rate": 6.1,
-          "sim_place_rate": 19.9,
+          "sim_win_rate": 6.0,
+          "sim_place_rate": 19.8,
           "mark": ""
         },
         {
@@ -254,11 +254,11 @@
             "video": 0.0,
             "total": 63.5,
             "sim_win_rate": 1.4,
-            "sim_place_rate": 7.5
+            "sim_place_rate": 7.7
           },
           "tags": [],
           "sim_win_rate": 1.4,
-          "sim_place_rate": 7.5,
+          "sim_place_rate": 7.7,
           "mark": ""
         },
         {
@@ -470,7 +470,7 @@
       "pace_label": "スローペース想定",
       "confidence": 92.6,
       "rank": "S",
-      "gap_1_2": 18.9,
+      "gap_1_2": 18.8,
       "base_picks": 1,
       "strategy_hint": "1点突破候補（1着確率突出）",
       "filter_notes": [
@@ -520,11 +520,11 @@
             "physics": 17.0,
             "video": 0.0,
             "total": 77.4,
-            "sim_win_rate": 26.6,
+            "sim_win_rate": 26.7,
             "sim_place_rate": 70.1
           },
           "tags": [],
-          "sim_win_rate": 26.6,
+          "sim_win_rate": 26.7,
           "sim_place_rate": 70.1,
           "mark": "○"
         },
@@ -569,11 +569,11 @@
             "video": 0.0,
             "total": 67.4,
             "sim_win_rate": 4.3,
-            "sim_place_rate": 23.8
+            "sim_place_rate": 23.7
           },
           "tags": [],
           "sim_win_rate": 4.3,
-          "sim_place_rate": 23.8,
+          "sim_place_rate": 23.7,
           "mark": "☆"
         },
         {
@@ -616,11 +616,11 @@
             "physics": 17.0,
             "video": 0.0,
             "total": 61.6,
-            "sim_win_rate": 1.3,
+            "sim_win_rate": 1.2,
             "sim_place_rate": 10.5
           },
           "tags": [],
-          "sim_win_rate": 1.3,
+          "sim_win_rate": 1.2,
           "sim_place_rate": 10.5,
           "mark": ""
         },
@@ -761,11 +761,11 @@
             "video": 0.0,
             "total": 57.9,
             "sim_win_rate": 0.2,
-            "sim_place_rate": 3.3
+            "sim_place_rate": 3.4
           },
           "tags": [],
           "sim_win_rate": 0.2,
-          "sim_place_rate": 3.3,
+          "sim_place_rate": 3.4,
           "mark": ""
         }
       ],
@@ -832,11 +832,11 @@
             "video": 0.0,
             "total": 72.1,
             "sim_win_rate": 14.4,
-            "sim_place_rate": 47.6
+            "sim_place_rate": 47.5
           },
           "tags": [],
           "sim_win_rate": 14.4,
-          "sim_place_rate": 47.6,
+          "sim_place_rate": 47.5,
           "mark": "○"
         },
         {
@@ -930,13 +930,13 @@
             "video": 0.0,
             "total": 68.0,
             "sim_win_rate": 6.0,
-            "sim_place_rate": 28.2
+            "sim_place_rate": 28.3
           },
           "tags": [
             "単騎主導権"
           ],
           "sim_win_rate": 6.0,
-          "sim_place_rate": 28.2,
+          "sim_place_rate": 28.3,
           "mark": ""
         },
         {
@@ -1050,9 +1050,9 @@
       "start_time": "15:20",
       "condition": "芝1400m / 稍重 / 14頭",
       "pace_label": "スローペース想定",
-      "confidence": 92.0,
+      "confidence": 91.7,
       "rank": "S",
-      "gap_1_2": 12.9,
+      "gap_1_2": 12.6,
       "base_picks": 1,
       "strategy_hint": "1点突破候補（1着確率突出）",
       "filter_notes": [
@@ -1075,13 +1075,13 @@
             "physics": 17.0,
             "video": 0.0,
             "total": 77.0,
-            "sim_win_rate": 38.4,
+            "sim_win_rate": 38.2,
             "sim_place_rate": 73.6
           },
           "tags": [
             "単騎主導権"
           ],
-          "sim_win_rate": 38.4,
+          "sim_win_rate": 38.2,
           "sim_place_rate": 73.6,
           "mark": "◎"
         },
@@ -1101,11 +1101,11 @@
             "physics": 17.0,
             "video": 0.0,
             "total": 75.6,
-            "sim_win_rate": 25.5,
+            "sim_win_rate": 25.6,
             "sim_place_rate": 61.9
           },
           "tags": [],
-          "sim_win_rate": 25.5,
+          "sim_win_rate": 25.6,
           "sim_place_rate": 61.9,
           "mark": "○"
         },
@@ -1125,11 +1125,11 @@
             "physics": 17.0,
             "video": 0.0,
             "total": 68.7,
-            "sim_win_rate": 7.3,
+            "sim_win_rate": 7.4,
             "sim_place_rate": 28.6
           },
           "tags": [],
-          "sim_win_rate": 7.3,
+          "sim_win_rate": 7.4,
           "sim_place_rate": 28.6,
           "mark": "▲"
         },
@@ -1293,36 +1293,12 @@
             "physics": 17.0,
             "video": 0.3,
             "total": 62.7,
-            "sim_win_rate": 1.6,
+            "sim_win_rate": 1.7,
             "sim_place_rate": 10.4
           },
           "tags": [],
-          "sim_win_rate": 1.6,
+          "sim_win_rate": 1.7,
           "sim_place_rate": 10.4,
-          "mark": ""
-        },
-        {
-          "number": 6,
-          "gate": 4,
-          "name": "エコロヴァルツ",
-          "jockey": "田口",
-          "style": "先",
-          "video_bonus": 0.0,
-          "video_memo": "",
-          "video_is_manual": false,
-          "win_base_power": 60.8,
-          "scores": {
-            "ability": 28.6,
-            "win_repro": 15.2,
-            "physics": 17.0,
-            "video": 0.0,
-            "total": 60.8,
-            "sim_win_rate": 1.5,
-            "sim_place_rate": 7.9
-          },
-          "tags": [],
-          "sim_win_rate": 1.5,
-          "sim_place_rate": 7.9,
           "mark": ""
         },
         {
@@ -1341,6 +1317,30 @@
             "physics": 17.0,
             "video": 0.0,
             "total": 62.7,
+            "sim_win_rate": 1.4,
+            "sim_place_rate": 7.9
+          },
+          "tags": [],
+          "sim_win_rate": 1.4,
+          "sim_place_rate": 7.9,
+          "mark": ""
+        },
+        {
+          "number": 6,
+          "gate": 4,
+          "name": "エコロヴァルツ",
+          "jockey": "田口",
+          "style": "先",
+          "video_bonus": 0.0,
+          "video_memo": "",
+          "video_is_manual": false,
+          "win_base_power": 60.8,
+          "scores": {
+            "ability": 28.6,
+            "win_repro": 15.2,
+            "physics": 17.0,
+            "video": 0.0,
+            "total": 60.8,
             "sim_win_rate": 1.4,
             "sim_place_rate": 7.9
           },
@@ -1441,11 +1441,11 @@
             "video": 0.0,
             "total": 79.9,
             "sim_win_rate": 9.9,
-            "sim_place_rate": 25.3
+            "sim_place_rate": 25.4
           },
           "tags": [],
           "sim_win_rate": 9.9,
-          "sim_place_rate": 25.3,
+          "sim_place_rate": 25.4,
           "mark": "◎"
         },
         {
@@ -1465,11 +1465,11 @@
             "video": 0.0,
             "total": 80.1,
             "sim_win_rate": 8.6,
-            "sim_place_rate": 26.9
+            "sim_place_rate": 27.0
           },
           "tags": [],
           "sim_win_rate": 8.6,
-          "sim_place_rate": 26.9,
+          "sim_place_rate": 27.0,
           "mark": "○"
         },
         {
@@ -1513,11 +1513,11 @@
             "video": 0.0,
             "total": 80.1,
             "sim_win_rate": 8.0,
-            "sim_place_rate": 21.9
+            "sim_place_rate": 22.0
           },
           "tags": [],
           "sim_win_rate": 8.0,
-          "sim_place_rate": 21.9,
+          "sim_place_rate": 22.0,
           "mark": "☆"
         },
         {
@@ -1633,11 +1633,11 @@
             "video": 0.0,
             "total": 78.6,
             "sim_win_rate": 6.9,
-            "sim_place_rate": 20.5
+            "sim_place_rate": 20.4
           },
           "tags": [],
           "sim_win_rate": 6.9,
-          "sim_place_rate": 20.5,
+          "sim_place_rate": 20.4,
           "mark": ""
         },
         {
@@ -1656,11 +1656,11 @@
             "physics": 17.0,
             "video": 0.0,
             "total": 79.0,
-            "sim_win_rate": 6.5,
+            "sim_win_rate": 6.6,
             "sim_place_rate": 20.9
           },
           "tags": [],
-          "sim_win_rate": 6.5,
+          "sim_win_rate": 6.6,
           "sim_place_rate": 20.9,
           "mark": ""
         },
@@ -1704,12 +1704,12 @@
             "physics": 17.0,
             "video": 0.0,
             "total": 77.9,
-            "sim_win_rate": 5.6,
-            "sim_place_rate": 19.5
+            "sim_win_rate": 5.5,
+            "sim_place_rate": 19.3
           },
           "tags": [],
-          "sim_win_rate": 5.6,
-          "sim_place_rate": 19.5,
+          "sim_win_rate": 5.5,
+          "sim_place_rate": 19.3,
           "mark": ""
         },
         {
