@@ -1,6 +1,6 @@
 {
   "version": "WIN5専用 Ver.3.3 Calibrated Sim1000",
-  "updated_at": "2026-12-25 18:10:09 JST",
+  "updated_at": "2026-12-26 11:47:07 JST",
   "target_date": "20261226",
   "is_official_win5": true,
   "source_label": "netkeiba公式WIN5対象5レース",
@@ -778,7 +778,7 @@
       "venue": "中山",
       "race_no": 10,
       "race_name": "中山大障害",
-      "start_time": "15:00",
+      "start_time": "15:01",
       "condition": "ダート4100m / 重 / 10頭",
       "pace_label": "平均ペース想定",
       "confidence": 90.6,
