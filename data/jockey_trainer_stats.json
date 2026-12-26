@@ -1,140 +1,140 @@
 {
-  "updated_date": "20261226",
-  "updated_at": "2026-12-26 11:46:26 JST",
+  "updated_date": "20261227",
+  "updated_at": "2026-12-27 00:16:24 JST",
   "source": "JRA公式リーディング（補助用・低ウェイト）",
   "jockeys": {
     "C.ルメール": {
-      "runs": 604,
-      "win_rate": 0.286,
-      "place_rate": 0.594
+      "runs": 610,
+      "win_rate": 0.285,
+      "place_rate": 0.592
     },
     "岩田 望来": {
-      "runs": 783,
-      "win_rate": 0.178,
-      "place_rate": 0.421
+      "runs": 792,
+      "win_rate": 0.177,
+      "place_rate": 0.422
     },
     "松山 弘平": {
-      "runs": 846,
-      "win_rate": 0.162,
-      "place_rate": 0.397
+      "runs": 849,
+      "win_rate": 0.161,
+      "place_rate": 0.396
     },
     "横山 武史": {
-      "runs": 774,
+      "runs": 778,
       "win_rate": 0.149,
       "place_rate": 0.373
     },
     "川田 将雅": {
-      "runs": 504,
-      "win_rate": 0.208,
-      "place_rate": 0.542
+      "runs": 513,
+      "win_rate": 0.214,
+      "place_rate": 0.548
     },
     "西村 淳也": {
-      "runs": 786,
-      "win_rate": 0.131,
-      "place_rate": 0.355
+      "runs": 790,
+      "win_rate": 0.13,
+      "place_rate": 0.353
     },
     "坂井 瑠星": {
-      "runs": 639,
+      "runs": 640,
       "win_rate": 0.155,
-      "place_rate": 0.382
+      "place_rate": 0.381
     },
     "戸崎 圭太": {
-      "runs": 657,
+      "runs": 661,
       "win_rate": 0.129,
-      "place_rate": 0.42
+      "place_rate": 0.419
     },
     "横山 和生": {
-      "runs": 597,
-      "win_rate": 0.142,
-      "place_rate": 0.333
+      "runs": 602,
+      "win_rate": 0.141,
+      "place_rate": 0.334
     },
     "丹内 祐次": {
-      "runs": 940,
-      "win_rate": 0.082,
-      "place_rate": 0.277
+      "runs": 948,
+      "win_rate": 0.081,
+      "place_rate": 0.274
     },
     "武 豊": {
-      "runs": 563,
-      "win_rate": 0.135,
-      "place_rate": 0.373
+      "runs": 566,
+      "win_rate": 0.134,
+      "place_rate": 0.375
     },
     "荻野 極": {
-      "runs": 582,
-      "win_rate": 0.129,
-      "place_rate": 0.347
+      "runs": 590,
+      "win_rate": 0.127,
+      "place_rate": 0.346
     },
     "津村 明秀": {
-      "runs": 663,
-      "win_rate": 0.1,
-      "place_rate": 0.303
+      "runs": 667,
+      "win_rate": 0.099,
+      "place_rate": 0.301
     },
     "斎藤 新": {
-      "runs": 688,
-      "win_rate": 0.092,
-      "place_rate": 0.24
+      "runs": 694,
+      "win_rate": 0.091,
+      "place_rate": 0.238
     },
     "北村 友一": {
-      "runs": 626,
+      "runs": 627,
       "win_rate": 0.096,
-      "place_rate": 0.307
+      "place_rate": 0.306
     },
     "鮫島 克駿": {
-      "runs": 685,
-      "win_rate": 0.088,
-      "place_rate": 0.263
+      "runs": 687,
+      "win_rate": 0.087,
+      "place_rate": 0.262
     },
     "佐々木 大輔": {
-      "runs": 797,
+      "runs": 805,
       "win_rate": 0.073,
-      "place_rate": 0.246
+      "place_rate": 0.247
     },
     "三浦 皇成": {
-      "runs": 571,
+      "runs": 578,
       "win_rate": 0.102,
       "place_rate": 0.277
     },
     "田山 旺佑": {
-      "runs": 808,
+      "runs": 817,
       "win_rate": 0.066,
       "place_rate": 0.204
     },
     "松若 風馬": {
-      "runs": 745,
+      "runs": 752,
       "win_rate": 0.068,
-      "place_rate": 0.221
+      "place_rate": 0.222
     },
     "菊沢 一樹": {
-      "runs": 863,
+      "runs": 871,
       "win_rate": 0.059,
-      "place_rate": 0.176
+      "place_rate": 0.175
     },
     "吉村 誠之助": {
-      "runs": 860,
+      "runs": 867,
       "win_rate": 0.058,
-      "place_rate": 0.221
+      "place_rate": 0.22
     },
     "小林 美駒": {
-      "runs": 499,
-      "win_rate": 0.098,
+      "runs": 504,
+      "win_rate": 0.097,
       "place_rate": 0.226
     },
     "幸 英明": {
-      "runs": 767,
-      "win_rate": 0.063,
-      "place_rate": 0.206
+      "runs": 774,
+      "win_rate": 0.062,
+      "place_rate": 0.207
     },
     "田口 貫太": {
-      "runs": 716,
+      "runs": 721,
       "win_rate": 0.067,
       "place_rate": 0.215
     },
     "高杉 吏麒": {
-      "runs": 523,
+      "runs": 526,
       "win_rate": 0.082,
-      "place_rate": 0.258
+      "place_rate": 0.259
     },
     "浜中 俊": {
-      "runs": 412,
+      "runs": 413,
       "win_rate": 0.104,
       "place_rate": 0.291
     },
@@ -149,9 +149,9 @@
       "place_rate": 0.3
     },
     "横山 典弘": {
-      "runs": 307,
-      "win_rate": 0.117,
-      "place_rate": 0.28
+      "runs": 310,
+      "win_rate": 0.116,
+      "place_rate": 0.277
     },
     "団野 大成": {
       "runs": 504,
@@ -159,44 +159,44 @@
       "place_rate": 0.26
     },
     "小沢 大仁": {
-      "runs": 550,
+      "runs": 556,
       "win_rate": 0.056,
       "place_rate": 0.158
     },
-    "河原田 菜々": {
-      "runs": 470,
-      "win_rate": 0.064,
-      "place_rate": 0.149
-    },
     "大野 拓弥": {
-      "runs": 540,
-      "win_rate": 0.054,
-      "place_rate": 0.204
+      "runs": 547,
+      "win_rate": 0.055,
+      "place_rate": 0.205
     },
     "菱田 裕二": {
-      "runs": 533,
-      "win_rate": 0.054,
+      "runs": 539,
+      "win_rate": 0.056,
       "place_rate": 0.208
     },
+    "河原田 菜々": {
+      "runs": 474,
+      "win_rate": 0.063,
+      "place_rate": 0.148
+    },
     "原 優介": {
-      "runs": 723,
+      "runs": 729,
       "win_rate": 0.04,
-      "place_rate": 0.133
+      "place_rate": 0.132
     },
     "西塚 洸二": {
-      "runs": 440,
+      "runs": 441,
       "win_rate": 0.066,
       "place_rate": 0.193
     },
     "池添 謙一": {
-      "runs": 405,
+      "runs": 407,
       "win_rate": 0.069,
-      "place_rate": 0.195
+      "place_rate": 0.194
     },
     "横山 琉人": {
-      "runs": 566,
+      "runs": 570,
       "win_rate": 0.049,
-      "place_rate": 0.141
+      "place_rate": 0.14
     },
     "D.レーン （注釈）": {
       "runs": 131,
@@ -204,94 +204,94 @@
       "place_rate": 0.511
     },
     "富田 暁": {
-      "runs": 503,
-      "win_rate": 0.05,
-      "place_rate": 0.211
+      "runs": 510,
+      "win_rate": 0.049,
+      "place_rate": 0.21
     },
     "吉田 隼人": {
-      "runs": 369,
-      "win_rate": 0.068,
+      "runs": 373,
+      "win_rate": 0.067,
       "place_rate": 0.214
     },
     "C.デムーロ": {
-      "runs": 125,
-      "win_rate": 0.2,
-      "place_rate": 0.448
+      "runs": 128,
+      "win_rate": 0.195,
+      "place_rate": 0.445
     },
     "丸山 元気": {
-      "runs": 432,
-      "win_rate": 0.056,
-      "place_rate": 0.229
+      "runs": 433,
+      "win_rate": 0.055,
+      "place_rate": 0.231
     },
     "岩田 康誠": {
-      "runs": 530,
+      "runs": 534,
       "win_rate": 0.045,
-      "place_rate": 0.191
+      "place_rate": 0.189
     },
     "酒井 学": {
-      "runs": 501,
-      "win_rate": 0.044,
-      "place_rate": 0.138
-    },
-    "M.デムーロ": {
-      "runs": 308,
-      "win_rate": 0.071,
-      "place_rate": 0.195
+      "runs": 506,
+      "win_rate": 0.043,
+      "place_rate": 0.136
     },
     "角田 大和": {
-      "runs": 426,
-      "win_rate": 0.049,
-      "place_rate": 0.185
+      "runs": 428,
+      "win_rate": 0.051,
+      "place_rate": 0.187
     },
-    "小崎 綾也": {
-      "runs": 462,
-      "win_rate": 0.045,
-      "place_rate": 0.156
-    },
-    "杉原 誠人": {
-      "runs": 423,
-      "win_rate": 0.05,
-      "place_rate": 0.137
-    },
-    "長浜 鴻緒": {
-      "runs": 617,
-      "win_rate": 0.032,
-      "place_rate": 0.12
+    "M.デムーロ": {
+      "runs": 313,
+      "win_rate": 0.07,
+      "place_rate": 0.195
     },
     "今村 聖奈": {
-      "runs": 383,
-      "win_rate": 0.052,
-      "place_rate": 0.183
+      "runs": 386,
+      "win_rate": 0.054,
+      "place_rate": 0.184
+    },
+    "小崎 綾也": {
+      "runs": 466,
+      "win_rate": 0.045,
+      "place_rate": 0.155
+    },
+    "杉原 誠人": {
+      "runs": 428,
+      "win_rate": 0.049,
+      "place_rate": 0.136
+    },
+    "石川 裕紀人": {
+      "runs": 376,
+      "win_rate": 0.053,
+      "place_rate": 0.202
+    },
+    "長浜 鴻緒": {
+      "runs": 621,
+      "win_rate": 0.032,
+      "place_rate": 0.119
     },
     "松本 大輝": {
-      "runs": 331,
+      "runs": 332,
       "win_rate": 0.06,
       "place_rate": 0.157
     },
     "木幡 巧也": {
-      "runs": 643,
+      "runs": 649,
       "win_rate": 0.028,
       "place_rate": 0.134
     },
-    "石川 裕紀人": {
-      "runs": 372,
-      "win_rate": 0.048,
-      "place_rate": 0.199
-    },
-    "武藤 雅": {
-      "runs": 387,
-      "win_rate": 0.047,
-      "place_rate": 0.116
+    "T.マーカンド": {
+      "runs": 128,
+      "win_rate": 0.141,
+      "place_rate": 0.406
     },
     "古川 吉洋": {
-      "runs": 403,
-      "win_rate": 0.042,
-      "place_rate": 0.149
+      "runs": 407,
+      "win_rate": 0.044,
+      "place_rate": 0.15
     },
-    "T.マーカンド": {
-      "runs": 119,
-      "win_rate": 0.143,
-      "place_rate": 0.395
+    "武藤 雅": {
+      "runs": 392,
+      "win_rate": 0.046,
+      "place_rate": 0.117
     },
     "R.キング （注釈）": {
       "runs": 94,
@@ -299,17 +299,22 @@
       "place_rate": 0.394
     },
     "石神 深道": {
-      "runs": 466,
+      "runs": 468,
       "win_rate": 0.032,
-      "place_rate": 0.157
+      "place_rate": 0.156
     },
     "永島 まなみ": {
       "runs": 336,
       "win_rate": 0.045,
       "place_rate": 0.119
     },
+    "菅原 明良": {
+      "runs": 314,
+      "win_rate": 0.045,
+      "place_rate": 0.229
+    },
     "石橋 脩": {
-      "runs": 414,
+      "runs": 416,
       "win_rate": 0.034,
       "place_rate": 0.135
     },
@@ -319,33 +324,28 @@
       "place_rate": 0.242
     },
     "上野 翔": {
-      "runs": 107,
-      "win_rate": 0.131,
-      "place_rate": 0.299
+      "runs": 108,
+      "win_rate": 0.13,
+      "place_rate": 0.306
     },
     "嶋田 純次": {
-      "runs": 249,
+      "runs": 250,
       "win_rate": 0.056,
-      "place_rate": 0.161
+      "place_rate": 0.16
     },
     "藤懸 貴志": {
-      "runs": 418,
+      "runs": 419,
       "win_rate": 0.031,
-      "place_rate": 0.144
-    },
-    "菅原 明良": {
-      "runs": 310,
-      "win_rate": 0.042,
-      "place_rate": 0.229
+      "place_rate": 0.143
     },
     "太宰 啓介": {
-      "runs": 283,
-      "win_rate": 0.046,
-      "place_rate": 0.17
+      "runs": 286,
+      "win_rate": 0.045,
+      "place_rate": 0.168
     },
     "秋山 稔樹": {
-      "runs": 313,
-      "win_rate": 0.042,
+      "runs": 314,
+      "win_rate": 0.041,
       "place_rate": 0.166
     },
     "F.ゴンサルベス （注釈）": {
@@ -359,59 +359,64 @@
       "place_rate": 0.309
     },
     "和田 陽希": {
-      "runs": 373,
+      "runs": 376,
       "win_rate": 0.032,
-      "place_rate": 0.134
+      "place_rate": 0.133
     },
     "吉田 豊": {
-      "runs": 321,
+      "runs": 322,
       "win_rate": 0.037,
       "place_rate": 0.137
     },
+    "小牧 加矢太": {
+      "runs": 94,
+      "win_rate": 0.128,
+      "place_rate": 0.266
+    },
     "石田 拓郎": {
-      "runs": 453,
+      "runs": 454,
       "win_rate": 0.024,
       "place_rate": 0.097
     },
-    "小牧 加矢太": {
-      "runs": 93,
-      "win_rate": 0.118,
-      "place_rate": 0.258
+    "A.プーシャン": {
+      "runs": 111,
+      "win_rate": 0.099,
+      "place_rate": 0.216
     },
     "柴田 裕一郎": {
-      "runs": 349,
-      "win_rate": 0.032,
-      "place_rate": 0.083
-    },
-    "A.プーシャン": {
-      "runs": 105,
-      "win_rate": 0.105,
-      "place_rate": 0.21
+      "runs": 353,
+      "win_rate": 0.031,
+      "place_rate": 0.082
     },
     "佐藤 翔馬": {
-      "runs": 384,
+      "runs": 386,
       "win_rate": 0.026,
-      "place_rate": 0.107
+      "place_rate": 0.106
     },
     "五十嵐 雄祐": {
-      "runs": 89,
-      "win_rate": 0.112,
-      "place_rate": 0.337
+      "runs": 90,
+      "win_rate": 0.111,
+      "place_rate": 0.333
     },
     "高田 潤": {
-      "runs": 60,
-      "win_rate": 0.167,
-      "place_rate": 0.5
+      "runs": 61,
+      "win_rate": 0.164,
+      "place_rate": 0.508
     },
     "草野 太郎": {
-      "runs": 94,
-      "win_rate": 0.106,
-      "place_rate": 0.34
+      "runs": 95,
+      "win_rate": 0.105,
+      "place_rate": 0.337
+    },
+    "松岡 正海": {
+      "runs": 374,
+      "win_rate": 0.024,
+      "place_rate": 0.12
     },
     "森田 誠也": {
-      "runs": 389,
+      "runs": 392,
       "win_rate": 0.023,
-      "place_rate": 0.1
+      "place_rate": 0.099
     },
     "T.ハマーハンセン （注釈）": {
       "runs": 111,
@@ -424,29 +429,34 @@
       "place_rate": 0.098
     },
     "江田 照男": {
-      "runs": 336,
+      "runs": 339,
       "win_rate": 0.024,
-      "place_rate": 0.122
+      "place_rate": 0.121
     },
     "国分 恭介": {
-      "runs": 335,
+      "runs": 337,
       "win_rate": 0.024,
       "place_rate": 0.122
     },
+    "丸田 恭介": {
+      "runs": 303,
+      "win_rate": 0.026,
+      "place_rate": 0.089
+    },
     "難波 剛健": {
-      "runs": 82,
-      "win_rate": 0.098,
-      "place_rate": 0.354
+      "runs": 83,
+      "win_rate": 0.096,
+      "place_rate": 0.349
     },
     "亀田 温心": {
-      "runs": 271,
-      "win_rate": 0.03,
+      "runs": 272,
+      "win_rate": 0.029,
       "place_rate": 0.092
     },
     "荻野 琢真": {
-      "runs": 164,
-      "win_rate": 0.049,
-      "place_rate": 0.134
+      "runs": 165,
+      "win_rate": 0.048,
+      "place_rate": 0.133
     },
     "伴 啓太": {
       "runs": 86,
@@ -454,29 +464,19 @@
       "place_rate": 0.221
     },
     "大江原 圭": {
-      "runs": 98,
-      "win_rate": 0.082,
-      "place_rate": 0.214
-    },
-    "松岡 正海": {
-      "runs": 370,
-      "win_rate": 0.019,
-      "place_rate": 0.116
-    },
-    "丸田 恭介": {
-      "runs": 299,
-      "win_rate": 0.023,
-      "place_rate": 0.087
+      "runs": 99,
+      "win_rate": 0.081,
+      "place_rate": 0.212
     },
     "柴田 大知": {
-      "runs": 386,
+      "runs": 389,
       "win_rate": 0.018,
       "place_rate": 0.075
     },
     "坂口 智康": {
-      "runs": 82,
-      "win_rate": 0.085,
-      "place_rate": 0.293
+      "runs": 83,
+      "win_rate": 0.084,
+      "place_rate": 0.289
     },
     "川又 賢治": {
       "runs": 175,
@@ -489,12 +489,12 @@
       "place_rate": 0.393
     },
     "国分 優作": {
-      "runs": 329,
+      "runs": 331,
       "win_rate": 0.021,
       "place_rate": 0.088
     },
     "原田 和真": {
-      "runs": 234,
+      "runs": 236,
       "win_rate": 0.03,
       "place_rate": 0.085
     },
@@ -514,24 +514,24 @@
       "place_rate": 0.31
     },
     "古川 奈穂": {
-      "runs": 249,
+      "runs": 250,
       "win_rate": 0.024,
       "place_rate": 0.104
     },
     "中井 裕二": {
-      "runs": 224,
+      "runs": 226,
       "win_rate": 0.027,
       "place_rate": 0.08
     },
     "高倉 稜": {
-      "runs": 212,
-      "win_rate": 0.024,
-      "place_rate": 0.108
+      "runs": 215,
+      "win_rate": 0.023,
+      "place_rate": 0.112
     },
     "木幡 初也": {
-      "runs": 207,
+      "runs": 209,
       "win_rate": 0.024,
-      "place_rate": 0.097
+      "place_rate": 0.1
     },
     "中村 将之": {
       "runs": 77,
@@ -539,19 +539,19 @@
       "place_rate": 0.208
     },
     "野中 悠太郎": {
-      "runs": 285,
+      "runs": 287,
       "win_rate": 0.014,
-      "place_rate": 0.081
+      "place_rate": 0.084
     },
     "森 一馬": {
-      "runs": 53,
-      "win_rate": 0.075,
-      "place_rate": 0.321
+      "runs": 54,
+      "win_rate": 0.074,
+      "place_rate": 0.315
     },
     "小坂 忠士": {
-      "runs": 37,
-      "win_rate": 0.108,
-      "place_rate": 0.351
+      "runs": 38,
+      "win_rate": 0.105,
+      "place_rate": 0.342
     },
     "M.ミシェル （注釈）": {
       "runs": 63,
@@ -564,17 +564,17 @@
       "place_rate": 0.478
     },
     "川端 海翼": {
-      "runs": 169,
+      "runs": 170,
       "win_rate": 0.018,
       "place_rate": 0.071
     },
     "水沼 元輝": {
-      "runs": 213,
+      "runs": 217,
       "win_rate": 0.014,
-      "place_rate": 0.056
+      "place_rate": 0.055
     },
     "黛 弘人": {
-      "runs": 224,
+      "runs": 225,
       "win_rate": 0.013,
       "place_rate": 0.076
     },
@@ -589,9 +589,9 @@
       "place_rate": 0.103
     },
     "菅原 隆一": {
-      "runs": 70,
-      "win_rate": 0.043,
-      "place_rate": 0.086
+      "runs": 71,
+      "win_rate": 0.042,
+      "place_rate": 0.085
     },
     "引退 石神 深一": {
       "runs": 37,
@@ -604,24 +604,24 @@
       "place_rate": 0.625
     },
     "長岡 禎仁": {
-      "runs": 219,
+      "runs": 220,
       "win_rate": 0.009,
-      "place_rate": 0.11
+      "place_rate": 0.109
     },
     "川須 栄彦": {
-      "runs": 130,
+      "runs": 131,
       "win_rate": 0.015,
-      "place_rate": 0.123
+      "place_rate": 0.122
     },
     "小野寺 祐太": {
-      "runs": 65,
-      "win_rate": 0.031,
-      "place_rate": 0.2
+      "runs": 66,
+      "win_rate": 0.03,
+      "place_rate": 0.197
     },
     "加藤 祥太": {
-      "runs": 117,
+      "runs": 118,
       "win_rate": 0.017,
-      "place_rate": 0.111
+      "place_rate": 0.11
     },
     "泉谷 楓真": {
       "runs": 56,
@@ -654,7 +654,7 @@
       "place_rate": 0.074
     },
     "遠藤 汰月": {
-      "runs": 383,
+      "runs": 385,
       "win_rate": 0.003,
       "place_rate": 0.057
     },
@@ -664,9 +664,9 @@
       "place_rate": 0.059
     },
     "城戸 義政": {
-      "runs": 109,
+      "runs": 111,
       "win_rate": 0.009,
-      "place_rate": 0.064
+      "place_rate": 0.063
     },
     "大久保 友雅": {
       "runs": 145,
@@ -674,9 +674,9 @@
       "place_rate": 0.034
     },
     "木幡 育也": {
-      "runs": 136,
+      "runs": 138,
       "win_rate": 0.007,
-      "place_rate": 0.059
+      "place_rate": 0.058
     },
     "渡辺 竜也 （注釈）": {
       "runs": 40,
@@ -689,9 +689,9 @@
       "place_rate": 0.098
     },
     "金子 光希": {
-      "runs": 29,
-      "win_rate": 0.034,
-      "place_rate": 0.138
+      "runs": 30,
+      "win_rate": 0.033,
+      "place_rate": 0.133
     },
     "土田 真翔": {
       "runs": 39,
@@ -734,9 +734,9 @@
       "place_rate": 0.143
     },
     "内田 博幸": {
-      "runs": 153,
+      "runs": 158,
       "win_rate": 0.0,
-      "place_rate": 0.098
+      "place_rate": 0.108
     },
     "小林 凌大": {
       "runs": 80,
@@ -753,15 +753,15 @@
       "win_rate": 0.0,
       "place_rate": 0.231
     },
+    "伊藤 工真": {
+      "runs": 57,
+      "win_rate": 0.0,
+      "place_rate": 0.053
+    },
     "引退 岡田 祥嗣": {
       "runs": 20,
       "win_rate": 0.0,
       "place_rate": 0.15
-    },
-    "伊藤 工真": {
-      "runs": 54,
-      "win_rate": 0.0,
-      "place_rate": 0.056
     },
     "C.スミヨン （注釈）": {
       "runs": 3,
@@ -769,7 +769,7 @@
       "place_rate": 0.667
     },
     "岩部 純二": {
-      "runs": 38,
+      "runs": 39,
       "win_rate": 0.0,
       "place_rate": 0.026
     },
@@ -806,99 +806,99 @@
   },
   "trainers": {
     "杉山 晴紀": {
-      "runs": 398,
-      "win_rate": 0.156,
-      "place_rate": 0.382
+      "runs": 399,
+      "win_rate": 0.155,
+      "place_rate": 0.381
     },
     "斎藤 誠": {
-      "runs": 406,
-      "win_rate": 0.126,
+      "runs": 409,
+      "win_rate": 0.125,
       "place_rate": 0.293
     },
     "矢作 芳人": {
-      "runs": 512,
-      "win_rate": 0.098,
+      "runs": 516,
+      "win_rate": 0.097,
       "place_rate": 0.271
     },
     "池江 泰寿": {
-      "runs": 311,
-      "win_rate": 0.141,
-      "place_rate": 0.305
+      "runs": 315,
+      "win_rate": 0.143,
+      "place_rate": 0.308
     },
     "田中 博康": {
-      "runs": 208,
-      "win_rate": 0.202,
-      "place_rate": 0.49
+      "runs": 212,
+      "win_rate": 0.198,
+      "place_rate": 0.486
     },
     "大竹 正博": {
-      "runs": 292,
-      "win_rate": 0.14,
+      "runs": 295,
+      "win_rate": 0.139,
       "place_rate": 0.363
     },
     "寺島 良": {
-      "runs": 335,
-      "win_rate": 0.116,
+      "runs": 338,
+      "win_rate": 0.118,
       "place_rate": 0.331
     },
     "斉藤 崇史": {
-      "runs": 322,
-      "win_rate": 0.121,
+      "runs": 325,
+      "win_rate": 0.123,
       "place_rate": 0.314
     },
     "中舘 英二": {
-      "runs": 356,
-      "win_rate": 0.11,
-      "place_rate": 0.326
-    },
-    "友道 康夫": {
-      "runs": 288,
-      "win_rate": 0.132,
-      "place_rate": 0.323
-    },
-    "手塚 貴久": {
-      "runs": 312,
-      "win_rate": 0.122,
-      "place_rate": 0.272
-    },
-    "藤原 英昭": {
-      "runs": 333,
-      "win_rate": 0.111,
+      "runs": 358,
+      "win_rate": 0.109,
       "place_rate": 0.33
     },
-    "宮田 敬介": {
-      "runs": 229,
-      "win_rate": 0.162,
-      "place_rate": 0.371
+    "友道 康夫": {
+      "runs": 292,
+      "win_rate": 0.134,
+      "place_rate": 0.322
+    },
+    "手塚 貴久": {
+      "runs": 314,
+      "win_rate": 0.124,
+      "place_rate": 0.274
     },
     "福永 祐一": {
-      "runs": 253,
-      "win_rate": 0.142,
-      "place_rate": 0.391
+      "runs": 257,
+      "win_rate": 0.148,
+      "place_rate": 0.397
+    },
+    "藤原 英昭": {
+      "runs": 335,
+      "win_rate": 0.11,
+      "place_rate": 0.328
     },
     "伊藤 圭三": {
-      "runs": 385,
-      "win_rate": 0.094,
-      "place_rate": 0.229
+      "runs": 388,
+      "win_rate": 0.095,
+      "place_rate": 0.232
+    },
+    "宮田 敬介": {
+      "runs": 231,
+      "win_rate": 0.16,
+      "place_rate": 0.372
     },
     "上村 洋行": {
-      "runs": 239,
-      "win_rate": 0.151,
-      "place_rate": 0.385
+      "runs": 242,
+      "win_rate": 0.149,
+      "place_rate": 0.38
     },
     "加藤 士津八": {
-      "runs": 252,
-      "win_rate": 0.143,
-      "place_rate": 0.345
-    },
-    "鹿戸 雄一": {
-      "runs": 298,
-      "win_rate": 0.117,
-      "place_rate": 0.309
+      "runs": 254,
+      "win_rate": 0.142,
+      "place_rate": 0.346
     },
     "松永 幹夫": {
-      "runs": 322,
-      "win_rate": 0.109,
-      "place_rate": 0.292
+      "runs": 327,
+      "win_rate": 0.11,
+      "place_rate": 0.294
+    },
+    "鹿戸 雄一": {
+      "runs": 299,
+      "win_rate": 0.117,
+      "place_rate": 0.308
     },
     "上原 佑紀": {
       "runs": 241,
@@ -906,34 +906,49 @@
       "place_rate": 0.361
     },
     "高野 友和": {
-      "runs": 295,
-      "win_rate": 0.115,
-      "place_rate": 0.319
+      "runs": 298,
+      "win_rate": 0.114,
+      "place_rate": 0.322
     },
     "堀 宣行": {
-      "runs": 198,
-      "win_rate": 0.167,
-      "place_rate": 0.414
+      "runs": 199,
+      "win_rate": 0.166,
+      "place_rate": 0.417
     },
     "奥村 豊": {
-      "runs": 296,
-      "win_rate": 0.111,
-      "place_rate": 0.257
+      "runs": 300,
+      "win_rate": 0.11,
+      "place_rate": 0.253
     },
     "佐藤 悠太": {
-      "runs": 291,
-      "win_rate": 0.11,
-      "place_rate": 0.34
+      "runs": 295,
+      "win_rate": 0.108,
+      "place_rate": 0.336
     },
     "加藤 征弘": {
-      "runs": 264,
+      "runs": 265,
       "win_rate": 0.117,
-      "place_rate": 0.277
+      "place_rate": 0.275
     },
     "大久保 龍志": {
-      "runs": 240,
+      "runs": 241,
       "win_rate": 0.129,
-      "place_rate": 0.292
+      "place_rate": 0.29
+    },
+    "武 幸四郎": {
+      "runs": 259,
+      "win_rate": 0.116,
+      "place_rate": 0.336
+    },
+    "河嶋 宏樹": {
+      "runs": 321,
+      "win_rate": 0.093,
+      "place_rate": 0.287
+    },
+    "中内田 充正": {
+      "runs": 213,
+      "win_rate": 0.141,
+      "place_rate": 0.385
     },
     "松下 武士": {
       "runs": 264,
@@ -941,29 +956,14 @@
       "place_rate": 0.265
     },
     "安田 翔伍": {
-      "runs": 240,
-      "win_rate": 0.125,
-      "place_rate": 0.313
-    },
-    "武 幸四郎": {
-      "runs": 257,
-      "win_rate": 0.113,
-      "place_rate": 0.335
-    },
-    "河嶋 宏樹": {
-      "runs": 319,
-      "win_rate": 0.091,
-      "place_rate": 0.285
+      "runs": 241,
+      "win_rate": 0.124,
+      "place_rate": 0.315
     },
     "田中 克典": {
-      "runs": 254,
-      "win_rate": 0.114,
-      "place_rate": 0.307
-    },
-    "中内田 充正": {
-      "runs": 212,
-      "win_rate": 0.137,
-      "place_rate": 0.382
+      "runs": 256,
+      "win_rate": 0.113,
+      "place_rate": 0.313
     },
     "栗田 徹": {
       "runs": 337,
@@ -971,34 +971,34 @@
       "place_rate": 0.252
     },
     "清水 久詞": {
-      "runs": 420,
-      "win_rate": 0.067,
+      "runs": 424,
+      "win_rate": 0.066,
       "place_rate": 0.21
     },
+    "四位 洋文": {
+      "runs": 234,
+      "win_rate": 0.12,
+      "place_rate": 0.282
+    },
     "武 英智": {
-      "runs": 321,
-      "win_rate": 0.084,
+      "runs": 325,
+      "win_rate": 0.083,
       "place_rate": 0.271
     },
     "池添 学": {
-      "runs": 265,
-      "win_rate": 0.102,
-      "place_rate": 0.287
-    },
-    "四位 洋文": {
-      "runs": 233,
-      "win_rate": 0.116,
-      "place_rate": 0.279
+      "runs": 267,
+      "win_rate": 0.101,
+      "place_rate": 0.288
     },
     "岩戸 孝樹": {
-      "runs": 262,
-      "win_rate": 0.103,
-      "place_rate": 0.233
+      "runs": 264,
+      "win_rate": 0.102,
+      "place_rate": 0.231
     },
     "長谷川 浩大": {
-      "runs": 263,
-      "win_rate": 0.099,
-      "place_rate": 0.259
+      "runs": 265,
+      "win_rate": 0.098,
+      "place_rate": 0.257
     },
     "野中 賢二": {
       "runs": 237,
@@ -1006,14 +1006,14 @@
       "place_rate": 0.274
     },
     "吉岡 辰弥": {
-      "runs": 247,
+      "runs": 248,
       "win_rate": 0.101,
-      "place_rate": 0.352
+      "place_rate": 0.355
     },
     "中竹 和也": {
-      "runs": 324,
-      "win_rate": 0.077,
-      "place_rate": 0.201
+      "runs": 327,
+      "win_rate": 0.076,
+      "place_rate": 0.199
     },
     "森 秀行": {
       "runs": 264,
@@ -1021,159 +1021,169 @@
       "place_rate": 0.22
     },
     "渡辺 薫彦": {
-      "runs": 280,
+      "runs": 282,
       "win_rate": 0.089,
-      "place_rate": 0.232
-    },
-    "黒岩 陽一": {
-      "runs": 257,
-      "win_rate": 0.093,
-      "place_rate": 0.272
-    },
-    "鈴木 慎太郎": {
-      "runs": 272,
-      "win_rate": 0.088,
-      "place_rate": 0.272
-    },
-    "木村 哲也": {
-      "runs": 177,
-      "win_rate": 0.136,
-      "place_rate": 0.339
-    },
-    "高橋 一哉": {
-      "runs": 250,
-      "win_rate": 0.096,
-      "place_rate": 0.272
-    },
-    "杉山 佳明": {
-      "runs": 309,
-      "win_rate": 0.078,
-      "place_rate": 0.214
-    },
-    "前川 恭子": {
-      "runs": 278,
-      "win_rate": 0.086,
-      "place_rate": 0.212
+      "place_rate": 0.23
     },
     "小栗 実": {
-      "runs": 275,
-      "win_rate": 0.084,
-      "place_rate": 0.276
+      "runs": 276,
+      "win_rate": 0.087,
+      "place_rate": 0.279
     },
-    "小椋 研介": {
-      "runs": 281,
-      "win_rate": 0.082,
-      "place_rate": 0.26
+    "黒岩 陽一": {
+      "runs": 259,
+      "win_rate": 0.093,
+      "place_rate": 0.27
     },
     "林 徹": {
-      "runs": 213,
-      "win_rate": 0.108,
+      "runs": 216,
+      "win_rate": 0.111,
       "place_rate": 0.343
     },
+    "鈴木 慎太郎": {
+      "runs": 273,
+      "win_rate": 0.088,
+      "place_rate": 0.275
+    },
+    "高橋 一哉": {
+      "runs": 252,
+      "win_rate": 0.095,
+      "place_rate": 0.274
+    },
+    "木村 哲也": {
+      "runs": 180,
+      "win_rate": 0.133,
+      "place_rate": 0.333
+    },
+    "杉山 佳明": {
+      "runs": 310,
+      "win_rate": 0.077,
+      "place_rate": 0.213
+    },
+    "前川 恭子": {
+      "runs": 279,
+      "win_rate": 0.086,
+      "place_rate": 0.215
+    },
+    "小椋 研介": {
+      "runs": 283,
+      "win_rate": 0.081,
+      "place_rate": 0.258
+    },
     "久保田 貴士": {
-      "runs": 240,
-      "win_rate": 0.096,
+      "runs": 243,
+      "win_rate": 0.095,
       "place_rate": 0.3
     },
     "高橋 義忠": {
-      "runs": 259,
-      "win_rate": 0.089,
-      "place_rate": 0.247
+      "runs": 261,
+      "win_rate": 0.088,
+      "place_rate": 0.245
     },
     "村田 一誠": {
-      "runs": 218,
-      "win_rate": 0.106,
-      "place_rate": 0.261
+      "runs": 220,
+      "win_rate": 0.105,
+      "place_rate": 0.259
+    },
+    "高木 登": {
+      "runs": 308,
+      "win_rate": 0.071,
+      "place_rate": 0.263
     },
     "高柳 大輔": {
-      "runs": 261,
+      "runs": 263,
       "win_rate": 0.084,
-      "place_rate": 0.28
+      "place_rate": 0.278
     },
     "高橋 亮": {
-      "runs": 239,
+      "runs": 240,
       "win_rate": 0.092,
-      "place_rate": 0.255
+      "place_rate": 0.254
     },
     "菊沢 隆徳": {
-      "runs": 256,
+      "runs": 257,
       "win_rate": 0.086,
-      "place_rate": 0.277
+      "place_rate": 0.276
     },
     "浜田 多実雄": {
-      "runs": 270,
+      "runs": 271,
       "win_rate": 0.081,
       "place_rate": 0.207
     },
-    "高木 登": {
-      "runs": 307,
-      "win_rate": 0.068,
-      "place_rate": 0.261
-    },
     "石坂 公一": {
-      "runs": 248,
-      "win_rate": 0.085,
-      "place_rate": 0.266
+      "runs": 249,
+      "win_rate": 0.084,
+      "place_rate": 0.265
     },
     "中村 直也": {
-      "runs": 257,
-      "win_rate": 0.082,
-      "place_rate": 0.261
-    },
-    "西園 翔太": {
       "runs": 259,
       "win_rate": 0.081,
-      "place_rate": 0.239
+      "place_rate": 0.259
     },
-    "千田 輝彦": {
+    "西園 翔太": {
       "runs": 262,
       "win_rate": 0.08,
-      "place_rate": 0.195
+      "place_rate": 0.237
     },
-    "伊坂 重信": {
-      "runs": 247,
-      "win_rate": 0.081,
-      "place_rate": 0.215
+    "千田 輝彦": {
+      "runs": 267,
+      "win_rate": 0.079,
+      "place_rate": 0.191
     },
     "茶木 太樹": {
-      "runs": 242,
-      "win_rate": 0.083,
-      "place_rate": 0.219
+      "runs": 244,
+      "win_rate": 0.082,
+      "place_rate": 0.221
+    },
+    "伊坂 重信": {
+      "runs": 248,
+      "win_rate": 0.081,
+      "place_rate": 0.214
     },
     "吉村 圭司": {
-      "runs": 254,
-      "win_rate": 0.079,
-      "place_rate": 0.22
+      "runs": 258,
+      "win_rate": 0.078,
+      "place_rate": 0.221
     },
     "角田 晃一": {
-      "runs": 247,
+      "runs": 248,
       "win_rate": 0.081,
-      "place_rate": 0.211
+      "place_rate": 0.21
     },
     "蛯名 正義": {
-      "runs": 230,
-      "win_rate": 0.083,
-      "place_rate": 0.278
+      "runs": 231,
+      "win_rate": 0.082,
+      "place_rate": 0.277
     },
     "鈴木 孝志": {
       "runs": 252,
       "win_rate": 0.075,
       "place_rate": 0.266
     },
+    "千葉 直人": {
+      "runs": 272,
+      "win_rate": 0.07,
+      "place_rate": 0.221
+    },
     "大橋 勇樹": {
-      "runs": 263,
+      "runs": 264,
       "win_rate": 0.072,
-      "place_rate": 0.243
+      "place_rate": 0.242
+    },
+    "小崎 憲": {
+      "runs": 266,
+      "win_rate": 0.071,
+      "place_rate": 0.233
     },
     "鈴木 伸尋": {
-      "runs": 232,
+      "runs": 233,
       "win_rate": 0.082,
-      "place_rate": 0.241
+      "place_rate": 0.24
     },
     "岡田 稲男": {
-      "runs": 256,
+      "runs": 258,
       "win_rate": 0.074,
-      "place_rate": 0.207
+      "place_rate": 0.205
     },
     "尾形 和幸": {
       "runs": 259,
@@ -1181,79 +1191,74 @@
       "place_rate": 0.201
     },
     "石橋 守": {
-      "runs": 238,
-      "win_rate": 0.076,
-      "place_rate": 0.298
+      "runs": 240,
+      "win_rate": 0.075,
+      "place_rate": 0.296
     },
     "橋口 慎介": {
-      "runs": 255,
-      "win_rate": 0.071,
-      "place_rate": 0.239
+      "runs": 257,
+      "win_rate": 0.07,
+      "place_rate": 0.237
+    },
+    "奥村 武": {
+      "runs": 248,
+      "win_rate": 0.073,
+      "place_rate": 0.278
     },
     "宮地 貴稔": {
-      "runs": 273,
-      "win_rate": 0.066,
-      "place_rate": 0.234
-    },
-    "千葉 直人": {
-      "runs": 270,
-      "win_rate": 0.067,
-      "place_rate": 0.219
-    },
-    "小崎 憲": {
-      "runs": 263,
-      "win_rate": 0.068,
+      "runs": 276,
+      "win_rate": 0.065,
       "place_rate": 0.232
-    },
-    "藤岡 健一": {
-      "runs": 262,
-      "win_rate": 0.069,
-      "place_rate": 0.225
     },
     "牧浦 充徳": {
-      "runs": 259,
+      "runs": 260,
       "win_rate": 0.069,
-      "place_rate": 0.228
+      "place_rate": 0.231
     },
     "今野 貞一": {
-      "runs": 233,
-      "win_rate": 0.077,
-      "place_rate": 0.232
+      "runs": 236,
+      "win_rate": 0.076,
+      "place_rate": 0.233
+    },
+    "藤岡 健一": {
+      "runs": 263,
+      "win_rate": 0.068,
+      "place_rate": 0.224
     },
     "森 一誠": {
-      "runs": 196,
-      "win_rate": 0.092,
-      "place_rate": 0.255
+      "runs": 198,
+      "win_rate": 0.091,
+      "place_rate": 0.253
     },
     "東田 明士": {
-      "runs": 292,
+      "runs": 293,
       "win_rate": 0.058,
       "place_rate": 0.229
     },
     "宮 徹": {
-      "runs": 244,
-      "win_rate": 0.07,
-      "place_rate": 0.189
+      "runs": 248,
+      "win_rate": 0.069,
+      "place_rate": 0.185
     },
     "須貝 尚介": {
-      "runs": 321,
+      "runs": 323,
       "win_rate": 0.05,
-      "place_rate": 0.249
+      "place_rate": 0.248
     },
-    "奥村 武": {
-      "runs": 244,
-      "win_rate": 0.066,
-      "place_rate": 0.275
+    "伊藤 大士": {
+      "runs": 256,
+      "win_rate": 0.063,
+      "place_rate": 0.203
     },
     "田島 俊明": {
-      "runs": 277,
+      "runs": 278,
       "win_rate": 0.058,
-      "place_rate": 0.181
+      "place_rate": 0.18
     },
     "嘉藤 貴行": {
-      "runs": 260,
-      "win_rate": 0.062,
-      "place_rate": 0.212
+      "runs": 261,
+      "win_rate": 0.061,
+      "place_rate": 0.211
     },
     "竹内 正洋": {
       "runs": 240,
@@ -1261,29 +1266,29 @@
       "place_rate": 0.192
     },
     "新谷 功一": {
-      "runs": 256,
-      "win_rate": 0.063,
-      "place_rate": 0.191
+      "runs": 258,
+      "win_rate": 0.062,
+      "place_rate": 0.19
     },
     "稲垣 幸雄": {
-      "runs": 201,
-      "win_rate": 0.08,
-      "place_rate": 0.219
+      "runs": 204,
+      "win_rate": 0.078,
+      "place_rate": 0.216
+    },
+    "矢野 英一": {
+      "runs": 245,
+      "win_rate": 0.065,
+      "place_rate": 0.163
     },
     "牧 光二": {
-      "runs": 316,
+      "runs": 320,
       "win_rate": 0.047,
-      "place_rate": 0.174
-    },
-    "伊藤 大士": {
-      "runs": 255,
-      "win_rate": 0.059,
-      "place_rate": 0.2
+      "place_rate": 0.175
     },
     "辻 哲英": {
-      "runs": 209,
-      "win_rate": 0.072,
-      "place_rate": 0.22
+      "runs": 212,
+      "win_rate": 0.071,
+      "place_rate": 0.217
     },
     "庄野 靖志": {
       "runs": 242,
@@ -1291,59 +1296,54 @@
       "place_rate": 0.178
     },
     "梅田 智之": {
-      "runs": 275,
-      "win_rate": 0.055,
-      "place_rate": 0.171
+      "runs": 276,
+      "win_rate": 0.054,
+      "place_rate": 0.17
     },
     "池上 昌和": {
-      "runs": 235,
-      "win_rate": 0.064,
-      "place_rate": 0.191
-    },
-    "矢野 英一": {
-      "runs": 242,
-      "win_rate": 0.062,
-      "place_rate": 0.157
+      "runs": 238,
+      "win_rate": 0.063,
+      "place_rate": 0.189
     },
     "昆 貢": {
-      "runs": 178,
-      "win_rate": 0.084,
-      "place_rate": 0.242
+      "runs": 180,
+      "win_rate": 0.083,
+      "place_rate": 0.239
     },
     "笹田 和秀": {
-      "runs": 201,
-      "win_rate": 0.075,
+      "runs": 202,
+      "win_rate": 0.074,
       "place_rate": 0.149
     },
     "吉田 直弘": {
-      "runs": 228,
-      "win_rate": 0.066,
-      "place_rate": 0.154
+      "runs": 231,
+      "win_rate": 0.065,
+      "place_rate": 0.152
     },
     "小林 真也": {
-      "runs": 254,
+      "runs": 256,
       "win_rate": 0.055,
-      "place_rate": 0.205
+      "place_rate": 0.203
     },
     "矢嶋 大樹": {
       "runs": 255,
       "win_rate": 0.055,
       "place_rate": 0.216
     },
-    "北出 成人": {
-      "runs": 292,
-      "win_rate": 0.048,
-      "place_rate": 0.178
-    },
     "辻野 泰之": {
-      "runs": 229,
-      "win_rate": 0.061,
+      "runs": 233,
+      "win_rate": 0.06,
       "place_rate": 0.223
     },
+    "北出 成人": {
+      "runs": 294,
+      "win_rate": 0.048,
+      "place_rate": 0.177
+    },
     "武井 亮": {
-      "runs": 299,
-      "win_rate": 0.047,
-      "place_rate": 0.184
+      "runs": 303,
+      "win_rate": 0.046,
+      "place_rate": 0.182
     },
     "高柳 瑞樹": {
       "runs": 233,
@@ -1351,9 +1351,9 @@
       "place_rate": 0.202
     },
     "加藤 公太": {
-      "runs": 234,
+      "runs": 235,
       "win_rate": 0.06,
-      "place_rate": 0.171
+      "place_rate": 0.17
     },
     "大根田 裕之": {
       "runs": 225,
@@ -1361,34 +1361,34 @@
       "place_rate": 0.187
     },
     "畠山 吉宏": {
-      "runs": 235,
-      "win_rate": 0.06,
-      "place_rate": 0.166
+      "runs": 240,
+      "win_rate": 0.058,
+      "place_rate": 0.163
     },
     "藤野 健太": {
-      "runs": 274,
+      "runs": 277,
       "win_rate": 0.051,
-      "place_rate": 0.168
+      "place_rate": 0.17
     },
     "高橋 康之": {
-      "runs": 283,
+      "runs": 287,
       "win_rate": 0.049,
-      "place_rate": 0.159
+      "place_rate": 0.16
     },
     "西村 真幸": {
-      "runs": 288,
+      "runs": 290,
       "win_rate": 0.045,
-      "place_rate": 0.156
+      "place_rate": 0.155
     },
     "中川 公成": {
-      "runs": 190,
+      "runs": 191,
       "win_rate": 0.068,
-      "place_rate": 0.247
+      "place_rate": 0.246
     },
     "水野 貴広": {
-      "runs": 285,
-      "win_rate": 0.046,
-      "place_rate": 0.172
+      "runs": 287,
+      "win_rate": 0.045,
+      "place_rate": 0.171
     },
     "牧田 和弥": {
       "runs": 266,
@@ -1396,19 +1396,19 @@
       "place_rate": 0.173
     },
     "田中 勝春": {
-      "runs": 198,
-      "win_rate": 0.066,
-      "place_rate": 0.177
+      "runs": 199,
+      "win_rate": 0.065,
+      "place_rate": 0.176
+    },
+    "西田 雄一郎": {
+      "runs": 253,
+      "win_rate": 0.051,
+      "place_rate": 0.166
     },
     "引退 田村 康仁": {
       "runs": 141,
       "win_rate": 0.092,
       "place_rate": 0.248
-    },
-    "西田 雄一郎": {
-      "runs": 249,
-      "win_rate": 0.052,
-      "place_rate": 0.165
     },
     "小笠 倫弘": {
       "runs": 214,
@@ -1416,7 +1416,7 @@
       "place_rate": 0.182
     },
     "上原 博之": {
-      "runs": 257,
+      "runs": 258,
       "win_rate": 0.047,
       "place_rate": 0.167
     },
@@ -1426,82 +1426,82 @@
       "place_rate": 0.168
     },
     "柴田 卓": {
-      "runs": 183,
-      "win_rate": 0.066,
-      "place_rate": 0.257
+      "runs": 184,
+      "win_rate": 0.065,
+      "place_rate": 0.255
     },
     "坂口 智康": {
-      "runs": 231,
+      "runs": 233,
       "win_rate": 0.052,
-      "place_rate": 0.182
+      "place_rate": 0.18
     },
     "谷 潔": {
-      "runs": 231,
-      "win_rate": 0.052,
-      "place_rate": 0.173
+      "runs": 234,
+      "win_rate": 0.051,
+      "place_rate": 0.171
     },
     "小手川 準": {
-      "runs": 249,
+      "runs": 252,
       "win_rate": 0.048,
-      "place_rate": 0.165
+      "place_rate": 0.163
     },
     "武藤 善則": {
-      "runs": 224,
-      "win_rate": 0.054,
-      "place_rate": 0.152
+      "runs": 227,
+      "win_rate": 0.053,
+      "place_rate": 0.15
     },
     "尾関 知人": {
-      "runs": 232,
-      "win_rate": 0.052,
-      "place_rate": 0.172
+      "runs": 234,
+      "win_rate": 0.051,
+      "place_rate": 0.171
     },
     "杉浦 宏昭": {
-      "runs": 263,
-      "win_rate": 0.046,
-      "place_rate": 0.129
-    },
-    "相沢 郁": {
-      "runs": 287,
-      "win_rate": 0.038,
-      "place_rate": 0.178
-    },
-    "橋田 宜長": {
-      "runs": 173,
-      "win_rate": 0.064,
-      "place_rate": 0.243
-    },
-    "秋山 真一郎": {
-      "runs": 296,
-      "win_rate": 0.037,
-      "place_rate": 0.162
-    },
-    "小野 次郎": {
-      "runs": 245,
-      "win_rate": 0.045,
-      "place_rate": 0.127
-    },
-    "大和田 成": {
-      "runs": 242,
+      "runs": 265,
       "win_rate": 0.045,
       "place_rate": 0.136
     },
+    "相沢 郁": {
+      "runs": 289,
+      "win_rate": 0.038,
+      "place_rate": 0.176
+    },
+    "橋田 宜長": {
+      "runs": 174,
+      "win_rate": 0.063,
+      "place_rate": 0.241
+    },
+    "秋山 真一郎": {
+      "runs": 299,
+      "win_rate": 0.037,
+      "place_rate": 0.161
+    },
+    "小野 次郎": {
+      "runs": 246,
+      "win_rate": 0.045,
+      "place_rate": 0.126
+    },
+    "大和田 成": {
+      "runs": 244,
+      "win_rate": 0.045,
+      "place_rate": 0.135
+    },
     "浅利 英明": {
-      "runs": 219,
-      "win_rate": 0.046,
-      "place_rate": 0.224
+      "runs": 221,
+      "win_rate": 0.045,
+      "place_rate": 0.222
     },
     "緒方 努": {
-      "runs": 245,
+      "runs": 246,
       "win_rate": 0.041,
       "place_rate": 0.171
     },
     "古賀 慎明": {
-      "runs": 221,
+      "runs": 224,
       "win_rate": 0.045,
-      "place_rate": 0.176
+      "place_rate": 0.179
     },
     "高橋 文雅": {
-      "runs": 217,
+      "runs": 218,
       "win_rate": 0.046,
       "place_rate": 0.138
     },
@@ -1511,82 +1511,82 @@
       "place_rate": 0.119
     },
     "中尾 秀正": {
-      "runs": 219,
-      "win_rate": 0.046,
+      "runs": 220,
+      "win_rate": 0.045,
       "place_rate": 0.164
     },
     "松尾 卓哉": {
-      "runs": 141,
-      "win_rate": 0.071,
-      "place_rate": 0.227
+      "runs": 143,
+      "win_rate": 0.07,
+      "place_rate": 0.231
     },
     "天間 昭一": {
-      "runs": 242,
+      "runs": 243,
       "win_rate": 0.041,
       "place_rate": 0.103
     },
     "本田 優": {
-      "runs": 290,
+      "runs": 293,
       "win_rate": 0.031,
-      "place_rate": 0.162
+      "place_rate": 0.164
     },
     "井上 智史": {
-      "runs": 222,
-      "win_rate": 0.041,
-      "place_rate": 0.225
+      "runs": 223,
+      "win_rate": 0.04,
+      "place_rate": 0.224
     },
     "平田 修": {
-      "runs": 269,
+      "runs": 270,
       "win_rate": 0.033,
       "place_rate": 0.141
     },
     "菊川 正達": {
-      "runs": 243,
+      "runs": 246,
       "win_rate": 0.037,
-      "place_rate": 0.14
+      "place_rate": 0.138
     },
     "飯田 祐史": {
-      "runs": 223,
+      "runs": 227,
       "win_rate": 0.04,
-      "place_rate": 0.148
+      "place_rate": 0.145
     },
     "畑端 省吾": {
       "runs": 235,
       "win_rate": 0.038,
       "place_rate": 0.111
     },
-    "小島 茂之": {
-      "runs": 192,
-      "win_rate": 0.047,
-      "place_rate": 0.12
-    },
     "荒川 義之": {
-      "runs": 271,
+      "runs": 274,
       "win_rate": 0.033,
-      "place_rate": 0.133
+      "place_rate": 0.135
+    },
+    "小島 茂之": {
+      "runs": 194,
+      "win_rate": 0.046,
+      "place_rate": 0.119
     },
     "粕谷 昌央": {
-      "runs": 239,
-      "win_rate": 0.038,
-      "place_rate": 0.117
+      "runs": 241,
+      "win_rate": 0.037,
+      "place_rate": 0.116
     },
     "萱野 浩二": {
-      "runs": 221,
-      "win_rate": 0.041,
-      "place_rate": 0.131
+      "runs": 223,
+      "win_rate": 0.04,
+      "place_rate": 0.13
     },
     "室井 潔": {
-      "runs": 167,
-      "win_rate": 0.054,
-      "place_rate": 0.132
+      "runs": 169,
+      "win_rate": 0.053,
+      "place_rate": 0.13
     },
     "蛯名 利弘": {
-      "runs": 219,
+      "runs": 221,
       "win_rate": 0.041,
-      "place_rate": 0.096
+      "place_rate": 0.095
     },
     "羽月 友彦": {
-      "runs": 247,
+      "runs": 248,
       "win_rate": 0.036,
       "place_rate": 0.093
     },
@@ -1595,10 +1595,20 @@
       "win_rate": 0.031,
       "place_rate": 0.188
     },
-    "武市 康男": {
-      "runs": 274,
+    "堀内 岳志": {
+      "runs": 276,
       "win_rate": 0.029,
-      "place_rate": 0.153
+      "place_rate": 0.159
+    },
+    "武市 康男": {
+      "runs": 277,
+      "win_rate": 0.029,
+      "place_rate": 0.152
+    },
+    "平岩 大典": {
+      "runs": 160,
+      "win_rate": 0.05,
+      "place_rate": 0.213
     },
     "和田 勇介": {
       "runs": 232,
@@ -1606,24 +1616,19 @@
       "place_rate": 0.129
     },
     "秋本 大介": {
-      "runs": 142,
+      "runs": 144,
       "win_rate": 0.056,
-      "place_rate": 0.176
+      "place_rate": 0.174
     },
     "奥平 雅士": {
-      "runs": 199,
+      "runs": 200,
       "win_rate": 0.04,
-      "place_rate": 0.126
+      "place_rate": 0.125
     },
     "柄崎 将寿": {
-      "runs": 185,
+      "runs": 187,
       "win_rate": 0.043,
-      "place_rate": 0.114
-    },
-    "堀内 岳志": {
-      "runs": 271,
-      "win_rate": 0.026,
-      "place_rate": 0.159
+      "place_rate": 0.112
     },
     "手塚 貴徳": {
       "runs": 155,
@@ -1635,25 +1640,20 @@
       "win_rate": 0.036,
       "place_rate": 0.181
     },
-    "平岩 大典": {
-      "runs": 159,
-      "win_rate": 0.044,
-      "place_rate": 0.208
-    },
     "勢司 和浩": {
-      "runs": 210,
+      "runs": 211,
       "win_rate": 0.033,
-      "place_rate": 0.157
+      "place_rate": 0.156
+    },
+    "戸田 博文": {
+      "runs": 208,
+      "win_rate": 0.034,
+      "place_rate": 0.144
     },
     "青木 孝文": {
       "runs": 291,
       "win_rate": 0.024,
       "place_rate": 0.12
-    },
-    "戸田 博文": {
-      "runs": 206,
-      "win_rate": 0.034,
-      "place_rate": 0.141
     },
     "引退 萩原 清": {
       "runs": 77,
@@ -1661,14 +1661,14 @@
       "place_rate": 0.273
     },
     "松山 将樹": {
-      "runs": 226,
-      "win_rate": 0.027,
-      "place_rate": 0.155
+      "runs": 227,
+      "win_rate": 0.026,
+      "place_rate": 0.154
     },
     "深山 雅史": {
-      "runs": 260,
+      "runs": 264,
       "win_rate": 0.023,
-      "place_rate": 0.135
+      "place_rate": 0.14
     },
     "新開 幸一": {
       "runs": 198,
@@ -1681,34 +1681,34 @@
       "place_rate": 0.254
     },
     "松永 康利": {
-      "runs": 213,
+      "runs": 216,
       "win_rate": 0.023,
-      "place_rate": 0.136
+      "place_rate": 0.134
     },
     "和田 雄二": {
-      "runs": 241,
-      "win_rate": 0.021,
-      "place_rate": 0.046
+      "runs": 244,
+      "win_rate": 0.02,
+      "place_rate": 0.045
     },
     "本間 忍": {
-      "runs": 199,
+      "runs": 201,
       "win_rate": 0.025,
       "place_rate": 0.06
     },
     "森田 直行": {
-      "runs": 271,
-      "win_rate": 0.015,
-      "place_rate": 0.092
+      "runs": 276,
+      "win_rate": 0.014,
+      "place_rate": 0.094
     },
     "和田 正一郎": {
-      "runs": 212,
+      "runs": 214,
       "win_rate": 0.019,
-      "place_rate": 0.118
+      "place_rate": 0.117
     },
     "伊藤 伸一": {
-      "runs": 218,
+      "runs": 221,
       "win_rate": 0.018,
-      "place_rate": 0.092
+      "place_rate": 0.09
     },
     "引退 国枝 栄": {
       "runs": 59,
@@ -1721,9 +1721,9 @@
       "place_rate": 0.195
     },
     "的場 均": {
-      "runs": 172,
+      "runs": 178,
       "win_rate": 0.017,
-      "place_rate": 0.023
+      "place_rate": 0.022
     },
     "引退 西園 正都": {
       "runs": 67,
@@ -1731,19 +1731,19 @@
       "place_rate": 0.149
     },
     "佐藤 吉勝": {
-      "runs": 222,
+      "runs": 226,
       "win_rate": 0.009,
-      "place_rate": 0.032
+      "place_rate": 0.031
     },
     "清水 英克": {
-      "runs": 219,
+      "runs": 220,
       "win_rate": 0.005,
       "place_rate": 0.073
     },
     "三樹 祐輔": {
-      "runs": 30,
-      "win_rate": 0.033,
-      "place_rate": 0.367
+      "runs": 33,
+      "win_rate": 0.03,
+      "place_rate": 0.394
     },
     "引退 根本 康広": {
       "runs": 47,
@@ -1751,7 +1751,7 @@
       "place_rate": 0.085
     },
     "加藤 和宏": {
-      "runs": 200,
+      "runs": 201,
       "win_rate": 0.005,
       "place_rate": 0.03
     },
