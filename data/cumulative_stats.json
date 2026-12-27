@@ -1102,6 +1102,64 @@
       "form_ref_return_yen": 0,
       "form_is_hit": false
     },
+    "202609050709": {
+      "race_id": "202609050709",
+      "date": "20261226",
+      "venue": "阪神",
+      "race_no": 9,
+      "race_name": "3歳以上2勝クラス",
+      "action": "BUY",
+      "rank": "A+",
+      "stake": 1000,
+      "ref_stake": 1000,
+      "return_yen": 0,
+      "ref_return_yen": 0,
+      "is_hit": false,
+      "form_points": 12,
+      "form_stake": 1200,
+      "form_ref_stake": 1200,
+      "form_return_yen": 0,
+      "form_ref_return_yen": 0,
+      "form_is_hit": false,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "○": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "☆": {
+          "runs": 1,
+          "win": 1,
+          "quinella": 1,
+          "place": 1
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        }
+      }
+    },
     "202606050709": {
       "race_id": "202606050709",
       "date": "20261226",
@@ -3720,15 +3778,15 @@
       "venue": "阪神",
       "race_no": 9,
       "race_name": "3歳以上2勝クラス",
-      "action": "SKIP",
-      "rank": "A",
-      "stake": 0,
+      "action": "BUY",
+      "rank": "A+",
+      "stake": 1000,
       "ref_stake": 1000,
       "return_yen": 0,
       "ref_return_yen": 0,
       "is_hit": false,
       "form_points": 12,
-      "form_stake": 0,
+      "form_stake": 1200,
       "form_ref_stake": 1200,
       "form_return_yen": 0,
       "form_ref_return_yen": 0,
@@ -4643,5 +4701,5 @@
       }
     }
   },
-  "updated_at": "2026-12-27 16:45:54 JST"
+  "updated_at": "2026-12-27 17:58:29 JST"
 }

@@ -1,42 +1,42 @@
 {
-  "updated_at": "2026-12-27 16:45:54 JST",
+  "updated_at": "2026-12-27 17:58:29 JST",
   "cumulative": {
-    "buy_races": 28,
+    "buy_races": 29,
     "hits": 2,
-    "hit_rate": 7.1,
-    "stake": 28000,
+    "hit_rate": 6.9,
+    "stake": 29000,
     "return_yen": 8850,
-    "profit": -19150,
-    "roi": 31.6
+    "profit": -20150,
+    "roi": 30.5
   },
   "cumulative_by_strategy": {
     "BUY": {
       "box": {
-        "races": 28,
+        "races": 29,
         "hits": 2,
-        "hit_rate": 7.1,
-        "stake": 28000,
+        "hit_rate": 6.9,
+        "stake": 29000,
         "return_yen": 8850,
-        "profit": -19150,
-        "roi": 31.6
+        "profit": -20150,
+        "roi": 30.5
       },
       "formation": {
-        "races": 28,
+        "races": 29,
         "hits": 4,
-        "hit_rate": 14.3,
-        "stake": 33600,
+        "hit_rate": 13.8,
+        "stake": 34800,
         "return_yen": 17220,
-        "profit": -16380,
-        "roi": 51.2
+        "profit": -17580,
+        "roi": 49.5
       },
       "both": {
-        "races": 28,
+        "races": 29,
         "hits": 4,
-        "hit_rate": 14.3,
-        "stake": 61600,
+        "hit_rate": 13.8,
+        "stake": 63800,
         "return_yen": 26070,
-        "profit": -35530,
-        "roi": 42.3,
+        "profit": -37730,
+        "roi": 40.9,
         "double_hits": 2
       }
     },
@@ -84,10 +84,10 @@
       },
       {
         "rank": "A+",
-        "races": 14,
+        "races": 15,
         "hits": 0,
         "hit_rate": 0.0,
-        "stake": 14000,
+        "stake": 15000,
         "return_yen": 0,
         "roi": 0.0
       }
@@ -104,21 +104,21 @@
       },
       {
         "rank": "A+",
-        "races": 16,
+        "races": 17,
         "hits": 0,
         "hit_rate": 0.0,
-        "stake": 16000,
+        "stake": 17000,
         "return_yen": 0,
         "roi": 0.0
       },
       {
         "rank": "A",
-        "races": 14,
+        "races": 13,
         "hits": 5,
-        "hit_rate": 35.7,
-        "stake": 14000,
+        "hit_rate": 38.5,
+        "stake": 13000,
         "return_yen": 29560,
-        "roi": 211.1
+        "roi": 227.4
       },
       {
         "rank": "B",
@@ -135,63 +135,63 @@
     "BUY": [
       {
         "mark": "◎",
-        "runs": 28,
+        "runs": 29,
         "win": 6,
-        "win_rate": 21.4,
+        "win_rate": 20.7,
         "quinella": 14,
-        "quinella_rate": 50.0,
+        "quinella_rate": 48.3,
         "place": 16,
-        "place_rate": 57.1
+        "place_rate": 55.2
       },
       {
         "mark": "○",
-        "runs": 28,
+        "runs": 29,
         "win": 6,
-        "win_rate": 21.4,
+        "win_rate": 20.7,
         "quinella": 13,
-        "quinella_rate": 46.4,
+        "quinella_rate": 44.8,
         "place": 14,
-        "place_rate": 50.0
+        "place_rate": 48.3
       },
       {
         "mark": "▲",
-        "runs": 28,
+        "runs": 29,
         "win": 3,
-        "win_rate": 10.7,
+        "win_rate": 10.3,
         "quinella": 4,
-        "quinella_rate": 14.3,
+        "quinella_rate": 13.8,
         "place": 10,
-        "place_rate": 35.7
+        "place_rate": 34.5
       },
       {
         "mark": "☆",
-        "runs": 28,
-        "win": 2,
-        "win_rate": 7.1,
-        "quinella": 5,
-        "quinella_rate": 17.9,
-        "place": 8,
-        "place_rate": 28.6
+        "runs": 29,
+        "win": 3,
+        "win_rate": 10.3,
+        "quinella": 6,
+        "quinella_rate": 20.7,
+        "place": 9,
+        "place_rate": 31.0
       },
       {
         "mark": "△1",
-        "runs": 28,
+        "runs": 29,
         "win": 1,
-        "win_rate": 3.6,
+        "win_rate": 3.4,
         "quinella": 2,
-        "quinella_rate": 7.1,
+        "quinella_rate": 6.9,
         "place": 5,
-        "place_rate": 17.9
+        "place_rate": 17.2
       },
       {
         "mark": "△2",
-        "runs": 28,
+        "runs": 29,
         "win": 1,
-        "win_rate": 3.6,
+        "win_rate": 3.4,
         "quinella": 3,
-        "quinella_rate": 10.7,
+        "quinella_rate": 10.3,
         "place": 7,
-        "place_rate": 25.0
+        "place_rate": 24.1
       }
     ],
     "ALL": [
@@ -259,43 +259,43 @@
   },
   "today": {
     "confirmed_races": 16,
-    "buy_races": 9,
-    "skip_races": 7,
+    "buy_races": 10,
+    "skip_races": 6,
     "hits": 1,
-    "hit_rate": 11.1,
-    "stake": 9000,
+    "hit_rate": 10.0,
+    "stake": 10000,
     "return_yen": 7900,
-    "profit": -1100,
-    "roi": 87.8
+    "profit": -2100,
+    "roi": 79.0
   },
   "today_by_strategy": {
     "BUY": {
       "box": {
-        "races": 9,
+        "races": 10,
         "hits": 1,
-        "hit_rate": 11.1,
-        "stake": 9000,
+        "hit_rate": 10.0,
+        "stake": 10000,
         "return_yen": 7900,
-        "profit": -1100,
-        "roi": 87.8
+        "profit": -2100,
+        "roi": 79.0
       },
       "formation": {
-        "races": 9,
+        "races": 10,
         "hits": 1,
-        "hit_rate": 11.1,
-        "stake": 10800,
+        "hit_rate": 10.0,
+        "stake": 12000,
         "return_yen": 7900,
-        "profit": -2900,
-        "roi": 73.1
+        "profit": -4100,
+        "roi": 65.8
       },
       "both": {
-        "races": 9,
+        "races": 10,
         "hits": 1,
-        "hit_rate": 11.1,
-        "stake": 19800,
+        "hit_rate": 10.0,
+        "stake": 22000,
         "return_yen": 15800,
-        "profit": -4000,
-        "roi": 79.8,
+        "profit": -6200,
+        "roi": 71.8,
         "double_hits": 1
       }
     },
@@ -330,7 +330,7 @@
       }
     }
   },
-  "ai_summary": "本日は購入対象 9戦（1的中・8不的中 / 回収率 87.8% / 収支 -1,100円）。見送り 7戦を含め全 16戦を分析した結果、注目点は「芝レース：差し・追込馬のシミュレーション傾向を監視・微調整」。ノイズ暴走を防ぐ双方向バッチ学習で安定運用しています。",
+  "ai_summary": "本日は購入対象 10戦（1的中・9不的中 / 回収率 79.0% / 収支 -2,100円）。見送り 6戦を含め全 16戦を分析した結果、注目点は「芝レース：差し・追込馬のシミュレーション傾向を監視・微調整」。ノイズ暴走を防ぐ双方向バッチ学習で安定運用しています。",
   "proposals": [
     {
       "priority": "高",
@@ -422,9 +422,9 @@
       "start_time": "14:05",
       "surface": "dirt",
       "condition": "ダート1400m / 重 / 16頭",
-      "action": "SKIP",
-      "confidence": 84.4,
-      "rank": "A",
+      "action": "BUY",
+      "confidence": 84.5,
+      "rank": "A+",
       "box_numbers": [
         1,
         3,
@@ -471,18 +471,18 @@
       },
       "is_hit": false,
       "match_count": 1,
-      "stake": 0,
+      "stake": 1000,
       "ref_stake": 1000,
       "ref_return_yen": 0,
       "return_yen": 0,
-      "profit": 0,
+      "profit": -1000,
       "form_points": 12,
       "form_is_hit": false,
-      "form_stake": 0,
+      "form_stake": 1200,
       "form_ref_stake": 1200,
       "form_return_yen": 0,
       "form_ref_return_yen": 0,
-      "form_profit": 0,
+      "form_profit": -1200,
       "mark_outcomes": {
         "◎": {
           "runs": 1,
@@ -568,7 +568,7 @@
       "surface": "turf",
       "condition": "芝1200m / 重 / 16頭",
       "action": "BUY",
-      "confidence": 86.8,
+      "confidence": 86.9,
       "rank": "A+",
       "box_numbers": [
         1,
@@ -1089,14 +1089,14 @@
       "surface": "turf",
       "condition": "芝2000m / 重 / 17頭",
       "action": "SKIP",
-      "confidence": 61.0,
+      "confidence": 60.9,
       "rank": "B",
       "box_numbers": [
         2,
         3,
         6,
-        11,
-        15
+        10,
+        11
       ],
       "result": {
         "p1": 11,
@@ -1222,7 +1222,7 @@
       "surface": "turf",
       "condition": "芝1800m / 稍重 / 17頭",
       "action": "BUY",
-      "confidence": 85.5,
+      "confidence": 85.4,
       "rank": "A+",
       "box_numbers": [
         2,
@@ -1459,7 +1459,7 @@
           "number": 7,
           "name": "ビーオンザカバー",
           "pred_rank": 14,
-          "sim_place_rate": 7.5,
+          "sim_place_rate": 7.4,
           "style": "差",
           "gate": 4
         },
@@ -1502,7 +1502,7 @@
       "surface": "turf",
       "condition": "芝1600m / 良 / 14頭",
       "action": "BUY",
-      "confidence": 85.4,
+      "confidence": 85.3,
       "rank": "A+",
       "box_numbers": [
         2,
@@ -1749,7 +1749,7 @@
           "number": 12,
           "name": "ジュンライデン",
           "pred_rank": 7,
-          "sim_place_rate": 18.7,
+          "sim_place_rate": 18.8,
           "style": "先",
           "gate": 7
         },
@@ -2146,7 +2146,7 @@
           "number": 8,
           "name": "ニシキギミッチー",
           "pred_rank": 7,
-          "sim_place_rate": 19.7,
+          "sim_place_rate": 19.9,
           "style": "追",
           "gate": 5
         }
@@ -2176,7 +2176,7 @@
       "surface": "turf",
       "condition": "芝2500m / 稍重 / 16頭",
       "action": "SKIP",
-      "confidence": 79.1,
+      "confidence": 79.0,
       "rank": "A",
       "box_numbers": [
         1,
@@ -2280,7 +2280,7 @@
           "number": 15,
           "name": "バステール",
           "pred_rank": 11,
-          "sim_place_rate": 11.9,
+          "sim_place_rate": 12.0,
           "style": "追",
           "gate": 8
         }
@@ -2549,7 +2549,7 @@
           "number": 11,
           "name": "クールデイトナ",
           "pred_rank": 8,
-          "sim_place_rate": 22.4,
+          "sim_place_rate": 22.5,
           "style": "先",
           "gate": 6
         }

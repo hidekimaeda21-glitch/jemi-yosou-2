@@ -1,6 +1,6 @@
 {
   "version": "WIN5専用 Ver.3.3 Calibrated Sim1000",
-  "updated_at": "2026-12-27 16:45:45 JST",
+  "updated_at": "2026-12-27 17:58:28 JST",
   "target_date": "20261227",
   "is_official_win5": true,
   "source_label": "netkeiba公式WIN5対象5レース",
@@ -127,13 +127,13 @@
             "video": 0.0,
             "total": 77.9,
             "sim_win_rate": 19.3,
-            "sim_place_rate": 54.8
+            "sim_place_rate": 54.9
           },
           "tags": [
             "単騎主導権"
           ],
           "sim_win_rate": 19.3,
-          "sim_place_rate": 54.8,
+          "sim_place_rate": 54.9,
           "mark": "▲"
         },
         {
@@ -203,13 +203,13 @@
             "video": 0.4,
             "total": 69.4,
             "sim_win_rate": 4.0,
-            "sim_place_rate": 17.9
+            "sim_place_rate": 17.8
           },
           "tags": [
             "自動回顧:11/23 東京9R(Lジョッキーカップ): ドスロー(PCI:102.3)後方届かず"
           ],
           "sim_win_rate": 4.0,
-          "sim_place_rate": 17.9,
+          "sim_place_rate": 17.8,
           "mark": ""
         },
         {
@@ -301,13 +301,13 @@
             "video": 0.0,
             "total": 66.1,
             "sim_win_rate": 1.5,
-            "sim_place_rate": 10.2
+            "sim_place_rate": 10.3
           },
           "tags": [
             "単騎主導権"
           ],
           "sim_win_rate": 1.5,
-          "sim_place_rate": 10.2,
+          "sim_place_rate": 10.3,
           "mark": ""
         },
         {
@@ -351,11 +351,11 @@
             "video": 0.0,
             "total": 57.0,
             "sim_win_rate": 0.2,
-            "sim_place_rate": 1.7
+            "sim_place_rate": 1.6
           },
           "tags": [],
           "sim_win_rate": 0.2,
-          "sim_place_rate": 1.7,
+          "sim_place_rate": 1.6,
           "mark": ""
         },
         {
@@ -419,13 +419,13 @@
             "video": 0.0,
             "total": 77.3,
             "sim_win_rate": 29.7,
-            "sim_place_rate": 62.3
+            "sim_place_rate": 62.4
           },
           "tags": [
             "単騎主導権"
           ],
           "sim_win_rate": 29.7,
-          "sim_place_rate": 62.3,
+          "sim_place_rate": 62.4,
           "mark": "◎"
         },
         {
@@ -469,13 +469,13 @@
             "video": 0.0,
             "total": 75.3,
             "sim_win_rate": 18.8,
-            "sim_place_rate": 51.9
+            "sim_place_rate": 52.0
           },
           "tags": [
             "単騎主導権"
           ],
           "sim_win_rate": 18.8,
-          "sim_place_rate": 51.9,
+          "sim_place_rate": 52.0,
           "mark": "▲"
         },
         {
@@ -495,13 +495,13 @@
             "video": 0.6,
             "total": 72.9,
             "sim_win_rate": 12.9,
-            "sim_place_rate": 42.8
+            "sim_place_rate": 42.9
           },
           "tags": [
             "自動回顧:11/21 京都10R(比叡S): ドスロー(PCI:104.5)後方届かず・8枠外回りロスも0.3秒差"
           ],
           "sim_win_rate": 12.9,
-          "sim_place_rate": 42.8,
+          "sim_place_rate": 42.9,
           "mark": "☆"
         },
         {
@@ -569,13 +569,13 @@
             "video": 0.6,
             "total": 62.5,
             "sim_win_rate": 1.0,
-            "sim_place_rate": 7.3
+            "sim_place_rate": 7.0
           },
           "tags": [
             "自動回顧:12/06 阪神10R(元町S): 上がり3位(34.1秒)も7着・不発・ドスロー(PCI:105.9)後方届かず"
           ],
           "sim_win_rate": 1.0,
-          "sim_place_rate": 7.3,
+          "sim_place_rate": 7.0,
           "mark": ""
         },
         {
@@ -713,7 +713,7 @@
       "pace_label": "ハイペース想定",
       "confidence": 95.0,
       "rank": "S",
-      "gap_1_2": 52.3,
+      "gap_1_2": 52.4,
       "base_picks": 1,
       "strategy_hint": "1点突破候補（1着確率突出）",
       "filter_notes": [],
@@ -734,13 +734,13 @@
             "physics": 17.0,
             "video": 0.0,
             "total": 80.5,
-            "sim_win_rate": 66.4,
+            "sim_win_rate": 66.5,
             "sim_place_rate": 92.1
           },
           "tags": [
             "単騎主導権"
           ],
-          "sim_win_rate": 66.4,
+          "sim_win_rate": 66.5,
           "sim_place_rate": 92.1,
           "mark": "◎"
         },
@@ -858,13 +858,13 @@
             "physics": 17.0,
             "video": 0.0,
             "total": 62.6,
-            "sim_win_rate": 2.3,
+            "sim_win_rate": 2.2,
             "sim_place_rate": 19.2
           },
           "tags": [
             "単騎主導権"
           ],
-          "sim_win_rate": 2.3,
+          "sim_win_rate": 2.2,
           "sim_place_rate": 19.2,
           "mark": ""
         },
@@ -1075,11 +1075,11 @@
             "video": 0.0,
             "total": 75.9,
             "sim_win_rate": 29.1,
-            "sim_place_rate": 62.9
+            "sim_place_rate": 63.0
           },
           "tags": [],
           "sim_win_rate": 29.1,
-          "sim_place_rate": 62.9,
+          "sim_place_rate": 63.0,
           "mark": "◎"
         },
         {
@@ -1099,11 +1099,11 @@
             "video": 0.0,
             "total": 74.6,
             "sim_win_rate": 21.1,
-            "sim_place_rate": 54.3
+            "sim_place_rate": 54.2
           },
           "tags": [],
           "sim_win_rate": 21.1,
-          "sim_place_rate": 54.3,
+          "sim_place_rate": 54.2,
           "mark": "○"
         },
         {
@@ -1123,11 +1123,11 @@
             "video": 0.0,
             "total": 73.6,
             "sim_win_rate": 19.6,
-            "sim_place_rate": 54.2
+            "sim_place_rate": 54.1
           },
           "tags": [],
           "sim_win_rate": 19.6,
-          "sim_place_rate": 54.2,
+          "sim_place_rate": 54.1,
           "mark": "▲"
         },
         {
@@ -1147,13 +1147,13 @@
             "video": 0.0,
             "total": 70.2,
             "sim_win_rate": 10.0,
-            "sim_place_rate": 34.1
+            "sim_place_rate": 34.0
           },
           "tags": [
             "単騎主導権"
           ],
           "sim_win_rate": 10.0,
-          "sim_place_rate": 34.1,
+          "sim_place_rate": 34.0,
           "mark": "☆"
         },
         {
@@ -1221,13 +1221,13 @@
             "video": 0.6,
             "total": 66.5,
             "sim_win_rate": 4.1,
-            "sim_place_rate": 20.2
+            "sim_place_rate": 20.4
           },
           "tags": [
             "自動回顧:10/31 東京11R(ペルセウスS): 上がり2位(35.2秒)も8着・不発・ドスロー(PCI:103.3)後方届かず"
           ],
           "sim_win_rate": 4.1,
-          "sim_place_rate": 20.2,
+          "sim_place_rate": 20.4,
           "mark": ""
         },
         {
@@ -1439,9 +1439,9 @@
       "start_time": "15:40",
       "condition": "芝2500m / 稍重 / 16頭",
       "pace_label": "平均ペース想定",
-      "confidence": 76.7,
+      "confidence": 76.6,
       "rank": "A",
-      "gap_1_2": 7.6,
+      "gap_1_2": 7.5,
       "base_picks": 3,
       "strategy_hint": "3頭押さえ推奨（やや混戦）",
       "filter_notes": [
@@ -1465,12 +1465,12 @@
             "physics": 17.0,
             "video": 0.0,
             "total": 79.3,
-            "sim_win_rate": 23.4,
-            "sim_place_rate": 49.4
+            "sim_win_rate": 23.3,
+            "sim_place_rate": 49.3
           },
           "tags": [],
-          "sim_win_rate": 23.4,
-          "sim_place_rate": 49.4,
+          "sim_win_rate": 23.3,
+          "sim_place_rate": 49.3,
           "mark": "◎"
         },
         {
@@ -1490,11 +1490,11 @@
             "video": 0.0,
             "total": 77.0,
             "sim_win_rate": 15.8,
-            "sim_place_rate": 39.7
+            "sim_place_rate": 39.6
           },
           "tags": [],
           "sim_win_rate": 15.8,
-          "sim_place_rate": 39.7,
+          "sim_place_rate": 39.6,
           "mark": "○"
         },
         {
@@ -1564,13 +1564,13 @@
             "video": 0.0,
             "total": 77.2,
             "sim_win_rate": 11.0,
-            "sim_place_rate": 35.4
+            "sim_place_rate": 35.5
           },
           "tags": [
             "単騎主導権"
           ],
           "sim_win_rate": 11.0,
-          "sim_place_rate": 35.4,
+          "sim_place_rate": 35.5,
           "mark": "△"
         },
         {
@@ -1638,11 +1638,11 @@
             "video": 0.0,
             "total": 70.9,
             "sim_win_rate": 3.8,
-            "sim_place_rate": 14.1
+            "sim_place_rate": 14.2
           },
           "tags": [],
           "sim_win_rate": 3.8,
-          "sim_place_rate": 14.1,
+          "sim_place_rate": 14.2,
           "mark": ""
         },
         {
@@ -1662,11 +1662,11 @@
             "video": 0.0,
             "total": 70.9,
             "sim_win_rate": 3.0,
-            "sim_place_rate": 12.1
+            "sim_place_rate": 12.0
           },
           "tags": [],
           "sim_win_rate": 3.0,
-          "sim_place_rate": 12.1,
+          "sim_place_rate": 12.0,
           "mark": ""
         },
         {
@@ -1685,11 +1685,11 @@
             "physics": 17.0,
             "video": 0.0,
             "total": 69.3,
-            "sim_win_rate": 2.5,
+            "sim_win_rate": 2.6,
             "sim_place_rate": 9.9
           },
           "tags": [],
-          "sim_win_rate": 2.5,
+          "sim_win_rate": 2.6,
           "sim_place_rate": 9.9,
           "mark": ""
         },
@@ -1760,13 +1760,13 @@
             "video": 0.0,
             "total": 65.7,
             "sim_win_rate": 1.3,
-            "sim_place_rate": 6.2
+            "sim_place_rate": 6.3
           },
           "tags": [
             "単騎主導権"
           ],
           "sim_win_rate": 1.3,
-          "sim_place_rate": 6.2,
+          "sim_place_rate": 6.3,
           "mark": ""
         },
         {
@@ -1786,11 +1786,11 @@
             "video": 0.0,
             "total": 66.5,
             "sim_win_rate": 1.3,
-            "sim_place_rate": 5.8
+            "sim_place_rate": 5.7
           },
           "tags": [],
           "sim_win_rate": 1.3,
-          "sim_place_rate": 5.8,
+          "sim_place_rate": 5.7,
           "mark": ""
         },
         {
@@ -1834,13 +1834,13 @@
             "video": 0.0,
             "total": 56.8,
             "sim_win_rate": 0.0,
-            "sim_place_rate": 0.5
+            "sim_place_rate": 0.6
           },
           "tags": [
             "単騎主導権"
           ],
           "sim_win_rate": 0.0,
-          "sim_place_rate": 0.5,
+          "sim_place_rate": 0.6,
           "mark": ""
         }
       ],
