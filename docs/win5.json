@@ -1,9 +1,9 @@
 {
   "version": "WIN5専用 Ver.3.3 Calibrated Sim1000",
-  "updated_at": "2026-12-27 00:16:42 JST",
+  "updated_at": "2026-12-27 11:17:15 JST",
   "target_date": "20261227",
   "is_official_win5": true,
-  "source_label": "JRA公式WIN5対象5レース",
+  "source_label": "netkeiba公式WIN5対象5レース",
   "ai_total_combos": 24,
   "ai_budget_yen": 2400,
   "presets": {
@@ -393,7 +393,7 @@
       "race_no": 10,
       "race_name": "サンクフルS",
       "start_time": "14:35",
-      "condition": "芝2000m / 稍重 / 12頭",
+      "condition": "芝2000m / 良 / 12頭",
       "pace_label": "平均ペース想定",
       "confidence": 86.4,
       "rank": "A+",
@@ -1049,16 +1049,15 @@
       "race_no": 11,
       "race_name": "ギャラクシーS",
       "start_time": "15:15",
-      "condition": "ダート1400m / 重 / 15頭",
+      "condition": "ダート1400m / 稍重 / 15頭",
       "pace_label": "平均ペース想定",
-      "confidence": 82.1,
+      "confidence": 84.6,
       "rank": "A+",
       "gap_1_2": 8.0,
       "base_picks": 2,
       "strategy_hint": "2頭絞り推奨（上位2頭有力）",
       "filter_notes": [
-        "国際戦(-2.0)",
-        "道悪重(-2.5)"
+        "国際戦(-2.0)"
       ],
       "horses": [
         {
