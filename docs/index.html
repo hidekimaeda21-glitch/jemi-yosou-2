@@ -202,6 +202,13 @@
     .bet-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-sub); gap: 8px; }
     .bet-nums { margin-top: 4px; font-size: 17px; font-weight: 800; letter-spacing: 0.08em; }
     .bet-sub { margin-top: 5px; font-size: 11px; color: var(--text-sub); display: flex; flex-wrap: wrap; gap: 8px; }
+    .ref-form-box { border: 1px dashed rgba(148, 163, 184, 0.32); background: rgba(15, 23, 42, 0.55); border-radius: 10px; padding: 8px 12px; display: flex; flex-direction: column; gap: 4px; }
+    .ref-form-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; font-size: 11px; color: var(--text-sub); }
+    .ref-form-nums { font-size: 13px; font-weight: 700; color: #e2e8f0; letter-spacing: 0.03em; word-break: break-word; }
+    .ref-form-badge { display: inline-block; font-size: 10px; font-weight: 800; padding: 1px 7px; border-radius: 999px; background: rgba(168, 85, 247, 0.20); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.48); margin-left: 4px; vertical-align: middle; }
+    .ref-judge-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11px; padding: 5px 9px; border-radius: 8px; border: 1px dashed rgba(148, 163, 184, 0.28); background: rgba(15, 23, 42, 0.55); color: var(--text-sub); }
+    .ref-judge-hit { color: #6ee7b7; border-color: rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.10); font-weight: 700; }
+    .ref-judge-miss { color: #94a3b8; }
 
     .verifier-box { background: var(--bg-panel); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
     .verifier-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
@@ -592,6 +599,54 @@
       return [];
     }
 
+    function buildRefFormationB(race) {
+      const horses = [...(race.horses || [])].sort((a, b) =>
+        (Number(b.sim_place_rate) || 0) - (Number(a.sim_place_rate) || 0)
+        || (Number(b.sim_win_rate) || 0) - (Number(a.sim_win_rate) || 0)
+        || (Number(b.base_power) || 0) - (Number(a.base_power) || 0)
+        || (Number(a.number) - Number(b.number))
+      );
+      const top = horses.slice(0, 7);
+      if (top.length < 3) return null;
+      const col1 = [Number(top[0].number)];
+      const col2 = top.slice(1, 4).map((h) => Number(h.number));
+      const col3 = top.slice(1, 7).map((h) => Number(h.number));
+      const comboSet = new Set();
+      col1.forEach((a) => {
+        col2.forEach((b) => {
+          col3.forEach((c) => {
+            if (new Set([a, b, c]).size === 3) {
+              const key = [a, b, c].sort((x, y) => x - y).join("-");
+              comboSet.add(key);
+            }
+          });
+        });
+      });
+      const points = comboSet.size;
+      const stake = points * 100;
+      const isLargeField = (Number(race.field_size) || (race.horses || []).length) >= 15;
+      return { col1, col2, col3, horseCount: top.length, points, stake, comboSet, isLargeField };
+    }
+
+    function evaluateRefFormationB(refForm, res) {
+      if (!refForm || getTop3Entries(res).length < 3) return null;
+      const payouts = getFuku3Payouts(res);
+      const hitCombos = payouts.filter((item) => {
+        if (!Array.isArray(item.combo) || new Set(item.combo).size !== 3) return false;
+        const key = [...item.combo].map(Number).sort((x, y) => x - y).join("-");
+        return refForm.comboSet.has(key);
+      });
+      if (hitCombos.length > 0) {
+        const totalReturn = hitCombos.reduce((acc, item) => acc + (Number(item.payout) || 0), 0);
+        const isTorigami = totalReturn < refForm.stake;
+        const label = hitCombos.length >= 2
+          ? `参考F${refForm.points}：同着${hitCombos.length}組的中（¥${totalReturn.toLocaleString()}）`
+          : `参考F${refForm.points}：的中（¥${totalReturn.toLocaleString()}${isTorigami ? "・トリガミ" : ""}）`;
+        return { hit: true, returnYen: totalReturn, isTorigami, label };
+      }
+      return { hit: false, returnYen: 0, isTorigami: false, label: `参考F${refForm.points}：不的中` };
+    }
+
     function evaluateRace(race, res) {
       const top3 = getTop3Entries(res);
       if (top3.length < 3) {
@@ -941,6 +996,23 @@
         const dateBadge = /^\d{8}$/.test(race.race_date || "")
           ? `<span class="race-date-pill">${formatDateLabel(race.race_date)}</span>`
           : "";
+        const refForm = buildRefFormationB(race);
+        const refEv = evaluateRefFormationB(refForm, res);
+        const refFormHtml = refForm ? `
+          <div class="ref-form-box">
+            <div class="ref-form-head">
+              <span>参考F（${refForm.horseCount}頭${refForm.points}点・多頭数向け）${refForm.isLargeField ? `<span class="ref-form-badge">多頭数推奨</span>` : ""}</span>
+              <span>参考 ¥${refForm.stake.toLocaleString()}（集計外）</span>
+            </div>
+            <div class="ref-form-nums">◎ ${refForm.col1.join(",")} - ○▲☆ ${refForm.col2.join(",")} - 相手 ${refForm.col3.join(",")}</div>
+          </div>
+        ` : "";
+        const refJudgeHtml = refEv ? `
+          <div class="ref-judge-row ${refEv.hit ? "ref-judge-hit" : "ref-judge-miss"}">
+            <span>${refEv.label}</span>
+            <span>${refEv.hit ? `${refEv.returnYen - refForm.stake >= 0 ? "+" : ""}¥${(refEv.returnYen - refForm.stake).toLocaleString()}（参考）` : `参考 ¥${refForm.stake.toLocaleString()}`}</span>
+          </div>
+        ` : "";
 
         const card = document.createElement("article");
         card.className = `race-card ${ev.hit ? "is-hit" : ""}`;
@@ -991,6 +1063,7 @@
             <div class="bet-nums">${race.box_numbers.join(" - ")}</div>
             ${betSubHtml}
           </div>
+          ${refFormHtml}
 
           <div class="verifier-box">
             <div class="verifier-head">
@@ -1002,6 +1075,7 @@
               <span>${ev.text}</span>
               <span>${diffText}</span>
             </div>
+            ${refJudgeHtml}
           </div>
         `;
         grid.appendChild(card);
