@@ -1,73 +1,73 @@
 {
-  "updated_at": "2026-12-27 13:34:33 JST",
+  "updated_at": "2026-12-27 16:45:54 JST",
   "cumulative": {
-    "buy_races": 22,
-    "hits": 1,
-    "hit_rate": 4.5,
-    "stake": 22000,
-    "return_yen": 950,
-    "profit": -21050,
-    "roi": 4.3
+    "buy_races": 28,
+    "hits": 2,
+    "hit_rate": 7.1,
+    "stake": 28000,
+    "return_yen": 8850,
+    "profit": -19150,
+    "roi": 31.6
   },
   "cumulative_by_strategy": {
     "BUY": {
       "box": {
-        "races": 22,
-        "hits": 1,
-        "hit_rate": 4.5,
-        "stake": 22000,
-        "return_yen": 950,
-        "profit": -21050,
-        "roi": 4.3
+        "races": 28,
+        "hits": 2,
+        "hit_rate": 7.1,
+        "stake": 28000,
+        "return_yen": 8850,
+        "profit": -19150,
+        "roi": 31.6
       },
       "formation": {
-        "races": 22,
-        "hits": 3,
-        "hit_rate": 13.6,
-        "stake": 26400,
-        "return_yen": 9320,
-        "profit": -17080,
-        "roi": 35.3
+        "races": 28,
+        "hits": 4,
+        "hit_rate": 14.3,
+        "stake": 33600,
+        "return_yen": 17220,
+        "profit": -16380,
+        "roi": 51.2
       },
       "both": {
-        "races": 22,
-        "hits": 3,
-        "hit_rate": 13.6,
-        "stake": 48400,
-        "return_yen": 10270,
-        "profit": -38130,
-        "roi": 21.2,
-        "double_hits": 1
+        "races": 28,
+        "hits": 4,
+        "hit_rate": 14.3,
+        "stake": 61600,
+        "return_yen": 26070,
+        "profit": -35530,
+        "roi": 42.3,
+        "double_hits": 2
       }
     },
     "ALL": {
       "box": {
-        "races": 44,
-        "hits": 7,
-        "hit_rate": 15.9,
-        "stake": 44000,
-        "return_yen": 31210,
-        "profit": -12790,
-        "roi": 70.9
+        "races": 52,
+        "hits": 8,
+        "hit_rate": 15.4,
+        "stake": 52000,
+        "return_yen": 39110,
+        "profit": -12890,
+        "roi": 75.2
       },
       "formation": {
-        "races": 44,
-        "hits": 8,
-        "hit_rate": 18.2,
-        "stake": 52800,
-        "return_yen": 46110,
-        "profit": -6690,
-        "roi": 87.3
+        "races": 52,
+        "hits": 9,
+        "hit_rate": 17.3,
+        "stake": 62400,
+        "return_yen": 54010,
+        "profit": -8390,
+        "roi": 86.6
       },
       "both": {
-        "races": 44,
-        "hits": 10,
-        "hit_rate": 22.7,
-        "stake": 96800,
-        "return_yen": 77320,
-        "profit": -19480,
-        "roi": 79.9,
-        "double_hits": 5
+        "races": 52,
+        "hits": 11,
+        "hit_rate": 21.2,
+        "stake": 114400,
+        "return_yen": 93120,
+        "profit": -21280,
+        "roi": 81.4,
+        "double_hits": 6
       }
     }
   },
@@ -75,19 +75,19 @@
     "BUY": [
       {
         "rank": "S",
-        "races": 12,
-        "hits": 1,
-        "hit_rate": 8.3,
-        "stake": 12000,
-        "return_yen": 950,
-        "roi": 7.9
+        "races": 14,
+        "hits": 2,
+        "hit_rate": 14.3,
+        "stake": 14000,
+        "return_yen": 8850,
+        "roi": 63.2
       },
       {
         "rank": "A+",
-        "races": 10,
+        "races": 14,
         "hits": 0,
         "hit_rate": 0.0,
-        "stake": 10000,
+        "stake": 14000,
         "return_yen": 0,
         "roi": 0.0
       }
@@ -95,30 +95,30 @@
     "ALL": [
       {
         "rank": "S",
-        "races": 13,
-        "hits": 2,
-        "hit_rate": 15.4,
-        "stake": 13000,
-        "return_yen": 1650,
-        "roi": 12.7
+        "races": 15,
+        "hits": 3,
+        "hit_rate": 20.0,
+        "stake": 15000,
+        "return_yen": 9550,
+        "roi": 63.7
       },
       {
         "rank": "A+",
-        "races": 12,
+        "races": 16,
         "hits": 0,
         "hit_rate": 0.0,
-        "stake": 12000,
+        "stake": 16000,
         "return_yen": 0,
         "roi": 0.0
       },
       {
         "rank": "A",
-        "races": 12,
+        "races": 14,
         "hits": 5,
-        "hit_rate": 41.7,
-        "stake": 12000,
+        "hit_rate": 35.7,
+        "stake": 14000,
         "return_yen": 29560,
-        "roi": 246.3
+        "roi": 211.1
       },
       {
         "rank": "B",
@@ -135,214 +135,214 @@
     "BUY": [
       {
         "mark": "◎",
-        "runs": 22,
+        "runs": 28,
         "win": 6,
-        "win_rate": 27.3,
-        "quinella": 11,
+        "win_rate": 21.4,
+        "quinella": 14,
         "quinella_rate": 50.0,
-        "place": 13,
-        "place_rate": 59.1
+        "place": 16,
+        "place_rate": 57.1
       },
       {
         "mark": "○",
-        "runs": 22,
-        "win": 4,
-        "win_rate": 18.2,
-        "quinella": 11,
-        "quinella_rate": 50.0,
-        "place": 12,
-        "place_rate": 54.5
+        "runs": 28,
+        "win": 6,
+        "win_rate": 21.4,
+        "quinella": 13,
+        "quinella_rate": 46.4,
+        "place": 14,
+        "place_rate": 50.0
       },
       {
         "mark": "▲",
-        "runs": 22,
-        "win": 2,
-        "win_rate": 9.1,
-        "quinella": 3,
-        "quinella_rate": 13.6,
-        "place": 7,
-        "place_rate": 31.8
+        "runs": 28,
+        "win": 3,
+        "win_rate": 10.7,
+        "quinella": 4,
+        "quinella_rate": 14.3,
+        "place": 10,
+        "place_rate": 35.7
       },
       {
         "mark": "☆",
-        "runs": 22,
-        "win": 1,
-        "win_rate": 4.5,
-        "quinella": 4,
-        "quinella_rate": 18.2,
-        "place": 7,
-        "place_rate": 31.8
+        "runs": 28,
+        "win": 2,
+        "win_rate": 7.1,
+        "quinella": 5,
+        "quinella_rate": 17.9,
+        "place": 8,
+        "place_rate": 28.6
       },
       {
         "mark": "△1",
-        "runs": 22,
-        "win": 0,
-        "win_rate": 0.0,
-        "quinella": 1,
-        "quinella_rate": 4.5,
-        "place": 4,
-        "place_rate": 18.2
+        "runs": 28,
+        "win": 1,
+        "win_rate": 3.6,
+        "quinella": 2,
+        "quinella_rate": 7.1,
+        "place": 5,
+        "place_rate": 17.9
       },
       {
         "mark": "△2",
-        "runs": 22,
+        "runs": 28,
         "win": 1,
-        "win_rate": 4.5,
+        "win_rate": 3.6,
         "quinella": 3,
-        "quinella_rate": 13.6,
-        "place": 5,
-        "place_rate": 22.7
+        "quinella_rate": 10.7,
+        "place": 7,
+        "place_rate": 25.0
       }
     ],
     "ALL": [
       {
         "mark": "◎",
-        "runs": 44,
+        "runs": 52,
         "win": 10,
-        "win_rate": 22.7,
-        "quinella": 18,
-        "quinella_rate": 40.9,
-        "place": 21,
-        "place_rate": 47.7
+        "win_rate": 19.2,
+        "quinella": 21,
+        "quinella_rate": 40.4,
+        "place": 25,
+        "place_rate": 48.1
       },
       {
         "mark": "○",
-        "runs": 44,
-        "win": 11,
-        "win_rate": 25.0,
-        "quinella": 20,
-        "quinella_rate": 45.5,
-        "place": 23,
-        "place_rate": 52.3
+        "runs": 52,
+        "win": 14,
+        "win_rate": 26.9,
+        "quinella": 23,
+        "quinella_rate": 44.2,
+        "place": 26,
+        "place_rate": 50.0
       },
       {
         "mark": "▲",
-        "runs": 44,
-        "win": 5,
-        "win_rate": 11.4,
-        "quinella": 7,
-        "quinella_rate": 15.9,
-        "place": 13,
-        "place_rate": 29.5
+        "runs": 52,
+        "win": 6,
+        "win_rate": 11.5,
+        "quinella": 8,
+        "quinella_rate": 15.4,
+        "place": 16,
+        "place_rate": 30.8
       },
       {
         "mark": "☆",
-        "runs": 44,
-        "win": 4,
-        "win_rate": 9.1,
-        "quinella": 8,
-        "quinella_rate": 18.2,
-        "place": 14,
-        "place_rate": 31.8
+        "runs": 52,
+        "win": 5,
+        "win_rate": 9.6,
+        "quinella": 10,
+        "quinella_rate": 19.2,
+        "place": 16,
+        "place_rate": 30.8
       },
       {
         "mark": "△1",
-        "runs": 44,
-        "win": 4,
-        "win_rate": 9.1,
-        "quinella": 7,
-        "quinella_rate": 15.9,
-        "place": 11,
-        "place_rate": 25.0
+        "runs": 52,
+        "win": 5,
+        "win_rate": 9.6,
+        "quinella": 8,
+        "quinella_rate": 15.4,
+        "place": 12,
+        "place_rate": 23.1
       },
       {
         "mark": "△2",
-        "runs": 44,
+        "runs": 52,
         "win": 1,
-        "win_rate": 2.3,
+        "win_rate": 1.9,
         "quinella": 6,
-        "quinella_rate": 13.6,
-        "place": 12,
-        "place_rate": 27.3
+        "quinella_rate": 11.5,
+        "place": 14,
+        "place_rate": 26.9
       }
     ]
   },
   "today": {
-    "confirmed_races": 8,
-    "buy_races": 3,
-    "skip_races": 5,
-    "hits": 0,
-    "hit_rate": 0.0,
-    "stake": 3000,
-    "return_yen": 0,
-    "profit": -3000,
-    "roi": 0.0
+    "confirmed_races": 16,
+    "buy_races": 9,
+    "skip_races": 7,
+    "hits": 1,
+    "hit_rate": 11.1,
+    "stake": 9000,
+    "return_yen": 7900,
+    "profit": -1100,
+    "roi": 87.8
   },
   "today_by_strategy": {
     "BUY": {
       "box": {
-        "races": 3,
-        "hits": 0,
-        "hit_rate": 0.0,
-        "stake": 3000,
-        "return_yen": 0,
-        "profit": -3000,
-        "roi": 0.0
+        "races": 9,
+        "hits": 1,
+        "hit_rate": 11.1,
+        "stake": 9000,
+        "return_yen": 7900,
+        "profit": -1100,
+        "roi": 87.8
       },
       "formation": {
-        "races": 3,
-        "hits": 0,
-        "hit_rate": 0.0,
-        "stake": 3600,
-        "return_yen": 0,
-        "profit": -3600,
-        "roi": 0.0
+        "races": 9,
+        "hits": 1,
+        "hit_rate": 11.1,
+        "stake": 10800,
+        "return_yen": 7900,
+        "profit": -2900,
+        "roi": 73.1
       },
       "both": {
-        "races": 3,
-        "hits": 0,
-        "hit_rate": 0.0,
-        "stake": 6600,
-        "return_yen": 0,
-        "profit": -6600,
-        "roi": 0.0,
-        "double_hits": 0
+        "races": 9,
+        "hits": 1,
+        "hit_rate": 11.1,
+        "stake": 19800,
+        "return_yen": 15800,
+        "profit": -4000,
+        "roi": 79.8,
+        "double_hits": 1
       }
     },
     "ALL": {
       "box": {
-        "races": 8,
-        "hits": 1,
+        "races": 16,
+        "hits": 2,
         "hit_rate": 12.5,
-        "stake": 8000,
-        "return_yen": 5560,
-        "profit": -2440,
-        "roi": 69.5
+        "stake": 16000,
+        "return_yen": 13460,
+        "profit": -2540,
+        "roi": 84.1
       },
       "formation": {
-        "races": 8,
-        "hits": 1,
+        "races": 16,
+        "hits": 2,
         "hit_rate": 12.5,
-        "stake": 9600,
-        "return_yen": 14610,
-        "profit": 5010,
-        "roi": 152.2
+        "stake": 19200,
+        "return_yen": 22510,
+        "profit": 3310,
+        "roi": 117.2
       },
       "both": {
-        "races": 8,
-        "hits": 2,
-        "hit_rate": 25.0,
-        "stake": 17600,
-        "return_yen": 20170,
-        "profit": 2570,
-        "roi": 114.6,
-        "double_hits": 0
+        "races": 16,
+        "hits": 3,
+        "hit_rate": 18.8,
+        "stake": 35200,
+        "return_yen": 35970,
+        "profit": 770,
+        "roi": 102.2,
+        "double_hits": 1
       }
     }
   },
-  "ai_summary": "本日は購入対象 3戦（0的中・3不的中 / 回収率 0.0% / 収支 -3,000円）。見送り 5戦を含め全 8戦を分析した結果、注目点は「芝レース：差し・追込馬のシミュレーション傾向を監視・微調整」。ノイズ暴走を防ぐ双方向バッチ学習で安定運用しています。",
+  "ai_summary": "本日は購入対象 9戦（1的中・8不的中 / 回収率 87.8% / 収支 -1,100円）。見送り 7戦を含め全 16戦を分析した結果、注目点は「芝レース：差し・追込馬のシミュレーション傾向を監視・微調整」。ノイズ暴走を防ぐ双方向バッチ学習で安定運用しています。",
   "proposals": [
     {
       "priority": "高",
       "title": "芝レース：差し・追込馬のシミュレーション傾向を監視・微調整",
-      "evidence": "芝の不的中レースで差し抜け 4件（先行抜け 1件）でした。",
+      "evidence": "芝の不的中レースで差し抜け 8件（先行抜け 3件）でした。",
       "suggestion": "的中・不的中を含む全レースの残差としてバッチ学習バッファへ反映します。",
       "auto_applied": true
     },
     {
       "priority": "高",
       "title": "ダートレース：差し・捲り勢の傾向を監視・微調整",
-      "evidence": "ダートの不的中レースで差し抜け 2件（先行抜け 0件）でした。",
+      "evidence": "ダートの不的中レースで差し抜け 3件（先行抜け 1件）でした。",
       "suggestion": "的中・不的中を含む全レースの残差としてバッチ学習バッファへ反映します。",
       "auto_applied": true
     },
@@ -356,13 +356,13 @@
     {
       "priority": "中",
       "title": "レース映像チェック推奨（伏兵の不利・余力確認）",
-      "evidence": "試走確率10位以下の伏兵が馬券内に入ったケースが 4件ありました。",
+      "evidence": "試走確率10位以下の伏兵が馬券内に入ったケースが 7件ありました。",
       "suggestion": "数字に表れにくい前走不利や外回しロスがあった馬を data/horse_features.json へ登録すると、次回から映像補正として1回だけ正確に反映されます。",
       "auto_applied": false
     }
   ],
   "learning_state": {
-    "learned_races_count": 44,
+    "learned_races_count": 52,
     "pending_batch_count": 0,
     "min_batch_races": 8,
     "guard_info": "双方向・全レース残差バッチ学習稼働中（最低8戦バッチ / 蓄積 0/8戦 / 1戦0.5%正則化）",
@@ -370,13 +370,26 @@
       "w_ability": 0.999,
       "w_stability": 1.0,
       "w_physics": 1.001,
-      "turf_style_bias": -0.01,
-      "dirt_style_bias": -0.026,
-      "turf_inner_bias": -0.008,
-      "dirt_outer_bias": 0.002,
-      "untested_penalty": -0.02
+      "turf_style_bias": 0.007,
+      "dirt_style_bias": -0.032,
+      "turf_inner_bias": -0.028,
+      "dirt_outer_bias": -0.005,
+      "untested_penalty": -0.021
     },
     "history": [
+      {
+        "updated_at": "2026-12-27 16:45:54 JST",
+        "learned_count": 8,
+        "hit_races": 1,
+        "miss_races": 7,
+        "decay_pct": 3.93,
+        "notes": [
+          "芝・脚質を先行寄りへ微調整 (+0.017 / 対象6戦)",
+          "ダ・脚質を差し寄りへ微調整 (-0.007 / 対象2戦)",
+          "芝・内枠バイアスを緩和（外枠寄り） (-0.020 / 対象6戦)",
+          "ダ・外枠バイアスを緩和（内枠寄り） (-0.007 / 対象2戦)"
+        ]
+      },
       {
         "updated_at": "2026-12-26 16:49:21 JST",
         "learned_count": 8,
@@ -1478,6 +1491,1086 @@
         "多頭数(16頭以上)の紛れ"
       ],
       "ai_comment": "BOX漏れ：2着7番ビーオンザカバー(確率14位)・3着13番バレンタインガール(確率8位)。主因は【芝・差し追込台頭(7番:差)、距離初挑戦馬の過剰減点(7番)、伏兵激走(確率14位・映像チェック推奨)】と分析。バッチ学習バッファへ蓄積し、一定戦数ごとにバランス調整します。"
+    },
+    {
+      "race_id": "202609050809",
+      "race_date": "20261227",
+      "venue": "阪神",
+      "race_no": 9,
+      "race_name": "フォーチュンC",
+      "start_time": "14:00",
+      "surface": "turf",
+      "condition": "芝1600m / 良 / 14頭",
+      "action": "BUY",
+      "confidence": 85.4,
+      "rank": "A+",
+      "box_numbers": [
+        2,
+        4,
+        9,
+        10,
+        13
+      ],
+      "result": {
+        "p1": 10,
+        "p1_name": "サーディンラン",
+        "p2": 12,
+        "p2_name": "セルズパワー",
+        "p3": 1,
+        "p3_name": "オーシャントライブ",
+        "payout": 21390,
+        "top3": [
+          {
+            "rank": 1,
+            "num": 10,
+            "name": "サーディンラン"
+          },
+          {
+            "rank": 2,
+            "num": 12,
+            "name": "セルズパワー"
+          },
+          {
+            "rank": 3,
+            "num": 1,
+            "name": "オーシャントライブ"
+          }
+        ],
+        "fuku3_payouts": [
+          {
+            "combo": [
+              1,
+              10,
+              12
+            ],
+            "payout": 21390
+          }
+        ],
+        "hit_combos_count": 0
+      },
+      "is_hit": false,
+      "match_count": 1,
+      "stake": 1000,
+      "ref_stake": 1000,
+      "ref_return_yen": 0,
+      "return_yen": 0,
+      "profit": -1000,
+      "form_points": 12,
+      "form_is_hit": false,
+      "form_stake": 1200,
+      "form_ref_stake": 1200,
+      "form_return_yen": 0,
+      "form_ref_return_yen": 0,
+      "form_profit": -1200,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "○": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "▲": {
+          "runs": 1,
+          "win": 1,
+          "quinella": 1,
+          "place": 1
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 1
+        }
+      },
+      "missed_horses": [
+        {
+          "finish_pos": 2,
+          "number": 12,
+          "name": "セルズパワー",
+          "pred_rank": 9,
+          "sim_place_rate": 14.8,
+          "style": "追",
+          "gate": 7
+        },
+        {
+          "finish_pos": 3,
+          "number": 1,
+          "name": "オーシャントライブ",
+          "pred_rank": 6,
+          "sim_place_rate": 22.8,
+          "style": "差",
+          "gate": 1
+        }
+      ],
+      "cause_codes": [
+        "TURF_CLOSER_MISSED",
+        "TURF_OUTER_MISSED",
+        "TURF_INNER_MISSED",
+        "BORDER_MISS"
+      ],
+      "cause_labels": [
+        "芝・差し追込台頭(12番:追)",
+        "芝外枠好走の取りこぼし(7枠12番)",
+        "芝・差し追込台頭(1番:差)",
+        "芝内枠有利の過小評価(1枠1番)",
+        "惜敗ボーダー(確率6位が馬券内)"
+      ],
+      "ai_comment": "BOX漏れ：2着12番セルズパワー(確率9位)・3着1番オーシャントライブ(確率6位)。主因は【芝・差し追込台頭(12番:追)、芝外枠好走の取りこぼし(7枠12番)、芝・差し追込台頭(1番:差)】と分析。バッチ学習バッファへ蓄積し、一定戦数ごとにバランス調整します。"
+    },
+    {
+      "race_id": "202606050809",
+      "race_date": "20261227",
+      "venue": "中山",
+      "race_no": 9,
+      "race_name": "グッドラックHC",
+      "start_time": "14:15",
+      "surface": "turf",
+      "condition": "芝2500m / 稍重 / 13頭",
+      "action": "BUY",
+      "confidence": 88.7,
+      "rank": "A+",
+      "box_numbers": [
+        1,
+        3,
+        5,
+        8,
+        14
+      ],
+      "result": {
+        "p1": 8,
+        "p1_name": "イブキ",
+        "p2": 12,
+        "p2_name": "ジュンライデン",
+        "p3": 6,
+        "p3_name": "カレンラップスター",
+        "payout": 23930,
+        "top3": [
+          {
+            "rank": 1,
+            "num": 8,
+            "name": "イブキ"
+          },
+          {
+            "rank": 2,
+            "num": 12,
+            "name": "ジュンライデン"
+          },
+          {
+            "rank": 3,
+            "num": 6,
+            "name": "カレンラップスター"
+          }
+        ],
+        "fuku3_payouts": [
+          {
+            "combo": [
+              6,
+              8,
+              12
+            ],
+            "payout": 23930
+          }
+        ],
+        "hit_combos_count": 0
+      },
+      "is_hit": false,
+      "match_count": 1,
+      "stake": 1000,
+      "ref_stake": 1000,
+      "ref_return_yen": 0,
+      "return_yen": 0,
+      "profit": -1000,
+      "form_points": 12,
+      "form_is_hit": false,
+      "form_stake": 1200,
+      "form_ref_stake": 1200,
+      "form_return_yen": 0,
+      "form_ref_return_yen": 0,
+      "form_profit": -1200,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "○": {
+          "runs": 1,
+          "win": 1,
+          "quinella": 1,
+          "place": 1
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 1
+        }
+      },
+      "missed_horses": [
+        {
+          "finish_pos": 2,
+          "number": 12,
+          "name": "ジュンライデン",
+          "pred_rank": 7,
+          "sim_place_rate": 18.7,
+          "style": "先",
+          "gate": 7
+        },
+        {
+          "finish_pos": 3,
+          "number": 6,
+          "name": "カレンラップスター",
+          "pred_rank": 6,
+          "sim_place_rate": 21.6,
+          "style": "差",
+          "gate": 4
+        }
+      ],
+      "cause_codes": [
+        "TURF_FRONT_MISSED",
+        "TURF_OUTER_MISSED",
+        "ABILITY_UNDERWEIGHTED",
+        "BORDER_MISS",
+        "TURF_CLOSER_MISSED",
+        "HANDICAP_VOLATILITY"
+      ],
+      "cause_labels": [
+        "芝・前残り取りこぼし(12番:先)",
+        "芝外枠好走の取りこぼし(7枠12番)",
+        "能力上位の取りこぼし(12番:能力5位)",
+        "惜敗ボーダー(確率7位が馬券内)",
+        "芝・差し追込台頭(6番:差)",
+        "能力上位の取りこぼし(6番:能力4位)",
+        "惜敗ボーダー(確率6位が馬券内)",
+        "ハンデ戦の紛れ"
+      ],
+      "ai_comment": "BOX漏れ：2着12番ジュンライデン(確率7位)・3着6番カレンラップスター(確率6位)。主因は【芝・前残り取りこぼし(12番:先)、芝外枠好走の取りこぼし(7枠12番)、能力上位の取りこぼし(12番:能力5位)】と分析。バッチ学習バッファへ蓄積し、一定戦数ごとにバランス調整します。"
+    },
+    {
+      "race_id": "202609050810",
+      "race_date": "20261227",
+      "venue": "阪神",
+      "race_no": 10,
+      "race_name": "サンクフルS",
+      "start_time": "14:35",
+      "surface": "turf",
+      "condition": "芝2000m / 良 / 12頭",
+      "action": "BUY",
+      "confidence": 91.8,
+      "rank": "S",
+      "box_numbers": [
+        6,
+        7,
+        8,
+        9,
+        12
+      ],
+      "result": {
+        "p1": 7,
+        "p1_name": "ゴッドエスパーダ",
+        "p2": 9,
+        "p2_name": "パフュームセント",
+        "p3": 12,
+        "p3_name": "クルミナーレ",
+        "payout": 7900,
+        "top3": [
+          {
+            "rank": 1,
+            "num": 7,
+            "name": "ゴッドエスパーダ"
+          },
+          {
+            "rank": 2,
+            "num": 9,
+            "name": "パフュームセント"
+          },
+          {
+            "rank": 3,
+            "num": 12,
+            "name": "クルミナーレ"
+          }
+        ],
+        "fuku3_payouts": [
+          {
+            "combo": [
+              7,
+              9,
+              12
+            ],
+            "payout": 7900
+          }
+        ],
+        "hit_combos_count": 1
+      },
+      "is_hit": true,
+      "match_count": 3,
+      "stake": 1000,
+      "ref_stake": 1000,
+      "ref_return_yen": 7900,
+      "return_yen": 7900,
+      "profit": 6900,
+      "form_points": 12,
+      "form_is_hit": true,
+      "form_stake": 1200,
+      "form_ref_stake": 1200,
+      "form_return_yen": 7900,
+      "form_ref_return_yen": 7900,
+      "form_profit": 6700,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 1,
+          "place": 1
+        },
+        "○": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 1
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△1": {
+          "runs": 1,
+          "win": 1,
+          "quinella": 1,
+          "place": 1
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        }
+      },
+      "missed_horses": [],
+      "cause_codes": [],
+      "cause_labels": [],
+      "ai_comment": "1,000回試走の上位BOX内で的確に捕捉（払戻 ¥7,900）。的中レースも全レース残差学習に反映されます。"
+    },
+    {
+      "race_id": "202606050810",
+      "race_date": "20261227",
+      "venue": "中山",
+      "race_no": 10,
+      "race_name": "フェアウェルS",
+      "start_time": "14:50",
+      "surface": "dirt",
+      "condition": "ダート1200m / 稍重 / 13頭",
+      "action": "BUY",
+      "confidence": 94.6,
+      "rank": "S",
+      "box_numbers": [
+        3,
+        6,
+        7,
+        12,
+        13
+      ],
+      "result": {
+        "p1": 6,
+        "p1_name": "イノセントキャット",
+        "p2": 3,
+        "p2_name": "ハードセルツァー",
+        "p3": 5,
+        "p3_name": "ウィステリアリヴァ",
+        "payout": 2300,
+        "top3": [
+          {
+            "rank": 1,
+            "num": 6,
+            "name": "イノセントキャット"
+          },
+          {
+            "rank": 2,
+            "num": 3,
+            "name": "ハードセルツァー"
+          },
+          {
+            "rank": 3,
+            "num": 5,
+            "name": "ウィステリアリヴァ"
+          }
+        ],
+        "fuku3_payouts": [
+          {
+            "combo": [
+              3,
+              5,
+              6
+            ],
+            "payout": 2300
+          }
+        ],
+        "hit_combos_count": 0
+      },
+      "is_hit": false,
+      "match_count": 2,
+      "stake": 1000,
+      "ref_stake": 1000,
+      "ref_return_yen": 0,
+      "return_yen": 0,
+      "profit": -1000,
+      "form_points": 12,
+      "form_is_hit": false,
+      "form_stake": 1200,
+      "form_ref_stake": 1200,
+      "form_return_yen": 0,
+      "form_ref_return_yen": 0,
+      "form_profit": -1200,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 1,
+          "place": 1
+        },
+        "○": {
+          "runs": 1,
+          "win": 1,
+          "quinella": 1,
+          "place": 1
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        }
+      },
+      "missed_horses": [
+        {
+          "finish_pos": 3,
+          "number": 5,
+          "name": "ウィステリアリヴァ",
+          "pred_rank": 9,
+          "sim_place_rate": 8.1,
+          "style": "先",
+          "gate": 4
+        }
+      ],
+      "cause_codes": [
+        "DIRT_FRONT_MISSED"
+      ],
+      "cause_labels": [
+        "ダ・前残り取りこぼし(5番:先)"
+      ],
+      "ai_comment": "BOX漏れ：3着5番ウィステリアリヴァ(確率9位)。主因は【ダ・前残り取りこぼし(5番:先)】と分析。バッチ学習バッファへ蓄積し、一定戦数ごとにバランス調整します。"
+    },
+    {
+      "race_id": "202609050811",
+      "race_date": "20261227",
+      "venue": "阪神",
+      "race_no": 11,
+      "race_name": "ギャラクシーS",
+      "start_time": "15:15",
+      "surface": "dirt",
+      "condition": "ダート1400m / 稍重 / 15頭",
+      "action": "BUY",
+      "confidence": 84.8,
+      "rank": "A+",
+      "box_numbers": [
+        4,
+        5,
+        6,
+        10,
+        11
+      ],
+      "result": {
+        "p1": 7,
+        "p1_name": "スリーピース",
+        "p2": 10,
+        "p2_name": "ヨリノレジェンド",
+        "p3": 8,
+        "p3_name": "ニシキギミッチー",
+        "payout": 27790,
+        "top3": [
+          {
+            "rank": 1,
+            "num": 7,
+            "name": "スリーピース"
+          },
+          {
+            "rank": 2,
+            "num": 10,
+            "name": "ヨリノレジェンド"
+          },
+          {
+            "rank": 3,
+            "num": 8,
+            "name": "ニシキギミッチー"
+          }
+        ],
+        "fuku3_payouts": [
+          {
+            "combo": [
+              7,
+              8,
+              10
+            ],
+            "payout": 27790
+          }
+        ],
+        "hit_combos_count": 0
+      },
+      "is_hit": false,
+      "match_count": 1,
+      "stake": 1000,
+      "ref_stake": 1000,
+      "ref_return_yen": 0,
+      "return_yen": 0,
+      "profit": -1000,
+      "form_points": 12,
+      "form_is_hit": false,
+      "form_stake": 1200,
+      "form_ref_stake": 1200,
+      "form_return_yen": 0,
+      "form_ref_return_yen": 0,
+      "form_profit": -1200,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 1,
+          "place": 1
+        },
+        "○": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        }
+      },
+      "missed_horses": [
+        {
+          "finish_pos": 1,
+          "number": 7,
+          "name": "スリーピース",
+          "pred_rank": 13,
+          "sim_place_rate": 2.9,
+          "style": "差",
+          "gate": 4
+        },
+        {
+          "finish_pos": 3,
+          "number": 8,
+          "name": "ニシキギミッチー",
+          "pred_rank": 7,
+          "sim_place_rate": 19.7,
+          "style": "追",
+          "gate": 5
+        }
+      ],
+      "cause_codes": [
+        "DIRT_CLOSER_MISSED",
+        "BIG_UPSET",
+        "BORDER_MISS",
+        "UNTESTED_UNDERPENALIZED"
+      ],
+      "cause_labels": [
+        "ダ・差し追込台頭(7番:差)",
+        "伏兵激走(確率13位・映像チェック推奨)",
+        "ダ・差し追込台頭(8番:追)",
+        "惜敗ボーダー(確率7位が馬券内)",
+        "距離初挑戦馬の凡走(6番)"
+      ],
+      "ai_comment": "BOX漏れ：1着7番スリーピース(確率13位)・3着8番ニシキギミッチー(確率7位)。主因は【ダ・差し追込台頭(7番:差)、伏兵激走(確率13位・映像チェック推奨)、ダ・差し追込台頭(8番:追)】と分析。バッチ学習バッファへ蓄積し、一定戦数ごとにバランス調整します。"
+    },
+    {
+      "race_id": "202606050811",
+      "race_date": "20261227",
+      "venue": "中山",
+      "race_no": 11,
+      "race_name": "有馬記念",
+      "start_time": "15:40",
+      "surface": "turf",
+      "condition": "芝2500m / 稍重 / 16頭",
+      "action": "SKIP",
+      "confidence": 79.1,
+      "rank": "A",
+      "box_numbers": [
+        1,
+        2,
+        13,
+        14,
+        16
+      ],
+      "result": {
+        "p1": 1,
+        "p1_name": "クロワデュノール",
+        "p2": 15,
+        "p2_name": "バステール",
+        "p3": 2,
+        "p3_name": "ダノンデサイル",
+        "payout": 2900,
+        "top3": [
+          {
+            "rank": 1,
+            "num": 1,
+            "name": "クロワデュノール"
+          },
+          {
+            "rank": 2,
+            "num": 15,
+            "name": "バステール"
+          },
+          {
+            "rank": 3,
+            "num": 2,
+            "name": "ダノンデサイル"
+          }
+        ],
+        "fuku3_payouts": [
+          {
+            "combo": [
+              1,
+              2,
+              15
+            ],
+            "payout": 2900
+          }
+        ],
+        "hit_combos_count": 0
+      },
+      "is_hit": false,
+      "match_count": 2,
+      "stake": 0,
+      "ref_stake": 1000,
+      "ref_return_yen": 0,
+      "return_yen": 0,
+      "profit": 0,
+      "form_points": 12,
+      "form_is_hit": false,
+      "form_stake": 0,
+      "form_ref_stake": 1200,
+      "form_return_yen": 0,
+      "form_ref_return_yen": 0,
+      "form_profit": 0,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 1
+        },
+        "○": {
+          "runs": 1,
+          "win": 1,
+          "quinella": 1,
+          "place": 1
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        }
+      },
+      "missed_horses": [
+        {
+          "finish_pos": 2,
+          "number": 15,
+          "name": "バステール",
+          "pred_rank": 11,
+          "sim_place_rate": 11.9,
+          "style": "追",
+          "gate": 8
+        }
+      ],
+      "cause_codes": [
+        "TURF_CLOSER_MISSED",
+        "TURF_OUTER_MISSED",
+        "BIG_UPSET",
+        "LARGE_FIELD_VOLATILITY"
+      ],
+      "cause_labels": [
+        "芝・差し追込台頭(15番:追)",
+        "芝外枠好走の取りこぼし(8枠15番)",
+        "伏兵激走(確率11位・映像チェック推奨)",
+        "多頭数(16頭以上)の紛れ"
+      ],
+      "ai_comment": "BOX漏れ：2着15番バステール(確率11位)。主因は【芝・差し追込台頭(15番:追)、芝外枠好走の取りこぼし(8枠15番)、伏兵激走(確率11位・映像チェック推奨)】と分析。バッチ学習バッファへ蓄積し、一定戦数ごとにバランス調整します。"
+    },
+    {
+      "race_id": "202609050812",
+      "race_date": "20261227",
+      "venue": "阪神",
+      "race_no": 12,
+      "race_name": "カウントダウンS",
+      "start_time": "16:05",
+      "surface": "turf",
+      "condition": "芝1200m / 良 / 12頭",
+      "action": "BUY",
+      "confidence": 86.0,
+      "rank": "A+",
+      "box_numbers": [
+        2,
+        4,
+        6,
+        9,
+        11
+      ],
+      "result": {
+        "p1": 6,
+        "p1_name": "シカゴスティング",
+        "p2": 5,
+        "p2_name": "ジュンヴァンケット",
+        "p3": 9,
+        "p3_name": "ゼロヴィジビリティ",
+        "payout": 3640,
+        "top3": [
+          {
+            "rank": 1,
+            "num": 6,
+            "name": "シカゴスティング"
+          },
+          {
+            "rank": 2,
+            "num": 5,
+            "name": "ジュンヴァンケット"
+          },
+          {
+            "rank": 3,
+            "num": 9,
+            "name": "ゼロヴィジビリティ"
+          }
+        ],
+        "fuku3_payouts": [
+          {
+            "combo": [
+              5,
+              6,
+              9
+            ],
+            "payout": 3640
+          }
+        ],
+        "hit_combos_count": 0
+      },
+      "is_hit": false,
+      "match_count": 2,
+      "stake": 1000,
+      "ref_stake": 1000,
+      "ref_return_yen": 0,
+      "return_yen": 0,
+      "profit": -1000,
+      "form_points": 12,
+      "form_is_hit": false,
+      "form_stake": 1200,
+      "form_ref_stake": 1200,
+      "form_return_yen": 0,
+      "form_ref_return_yen": 0,
+      "form_profit": -1200,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "○": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 1
+        },
+        "☆": {
+          "runs": 1,
+          "win": 1,
+          "quinella": 1,
+          "place": 1
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        }
+      },
+      "missed_horses": [
+        {
+          "finish_pos": 2,
+          "number": 5,
+          "name": "ジュンヴァンケット",
+          "pred_rank": 8,
+          "sim_place_rate": 11.2,
+          "style": "差",
+          "gate": 5
+        }
+      ],
+      "cause_codes": [
+        "TURF_CLOSER_MISSED"
+      ],
+      "cause_labels": [
+        "芝・差し追込台頭(5番:差)"
+      ],
+      "ai_comment": "BOX漏れ：2着5番ジュンヴァンケット(確率8位)。主因は【芝・差し追込台頭(5番:差)】と分析。バッチ学習バッファへ蓄積し、一定戦数ごとにバランス調整します。"
+    },
+    {
+      "race_id": "202606050812",
+      "race_date": "20261227",
+      "venue": "中山",
+      "race_no": 12,
+      "race_name": "ファイナルS",
+      "start_time": "16:25",
+      "surface": "turf",
+      "condition": "芝1600m / 稍重 / 16頭",
+      "action": "SKIP",
+      "confidence": 80.5,
+      "rank": "A",
+      "box_numbers": [
+        2,
+        5,
+        8,
+        12,
+        13
+      ],
+      "result": {
+        "p1": 15,
+        "p1_name": "アルデトップガン",
+        "p2": 13,
+        "p2_name": "インパクトシー",
+        "p3": 11,
+        "p3_name": "クールデイトナ",
+        "payout": 14010,
+        "top3": [
+          {
+            "rank": 1,
+            "num": 15,
+            "name": "アルデトップガン"
+          },
+          {
+            "rank": 2,
+            "num": 13,
+            "name": "インパクトシー"
+          },
+          {
+            "rank": 3,
+            "num": 11,
+            "name": "クールデイトナ"
+          }
+        ],
+        "fuku3_payouts": [
+          {
+            "combo": [
+              11,
+              13,
+              15
+            ],
+            "payout": 14010
+          }
+        ],
+        "hit_combos_count": 0
+      },
+      "is_hit": false,
+      "match_count": 1,
+      "stake": 0,
+      "ref_stake": 1000,
+      "ref_return_yen": 0,
+      "return_yen": 0,
+      "profit": 0,
+      "form_points": 12,
+      "form_is_hit": false,
+      "form_stake": 0,
+      "form_ref_stake": 1200,
+      "form_return_yen": 0,
+      "form_ref_return_yen": 0,
+      "form_profit": 0,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "○": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 1,
+          "place": 1
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        }
+      },
+      "missed_horses": [
+        {
+          "finish_pos": 1,
+          "number": 15,
+          "name": "アルデトップガン",
+          "pred_rank": 11,
+          "sim_place_rate": 7.5,
+          "style": "先",
+          "gate": 8
+        },
+        {
+          "finish_pos": 3,
+          "number": 11,
+          "name": "クールデイトナ",
+          "pred_rank": 8,
+          "sim_place_rate": 22.4,
+          "style": "先",
+          "gate": 6
+        }
+      ],
+      "cause_codes": [
+        "TURF_FRONT_MISSED",
+        "TURF_OUTER_MISSED",
+        "BIG_UPSET",
+        "HANDICAP_VOLATILITY",
+        "LARGE_FIELD_VOLATILITY"
+      ],
+      "cause_labels": [
+        "芝・前残り取りこぼし(15番:先)",
+        "芝外枠好走の取りこぼし(8枠15番)",
+        "伏兵激走(確率11位・映像チェック推奨)",
+        "芝・前残り取りこぼし(11番:先)",
+        "芝外枠好走の取りこぼし(6枠11番)",
+        "ハンデ戦の紛れ",
+        "多頭数(16頭以上)の紛れ"
+      ],
+      "ai_comment": "BOX漏れ：1着15番アルデトップガン(確率11位)・3着11番クールデイトナ(確率8位)。主因は【芝・前残り取りこぼし(15番:先)、芝外枠好走の取りこぼし(8枠15番)、伏兵激走(確率11位・映像チェック推奨)】と分析。バッチ学習バッファへ蓄積し、一定戦数ごとにバランス調整します。"
     }
   ]
 }

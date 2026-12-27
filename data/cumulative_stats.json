@@ -1275,6 +1275,354 @@
           "place": 0
         }
       }
+    },
+    "202609050809": {
+      "race_id": "202609050809",
+      "date": "20261227",
+      "venue": "阪神",
+      "race_no": 9,
+      "race_name": "フォーチュンC",
+      "action": "BUY",
+      "rank": "A+",
+      "stake": 1000,
+      "ref_stake": 1000,
+      "return_yen": 0,
+      "ref_return_yen": 0,
+      "is_hit": false,
+      "form_points": 12,
+      "form_stake": 1200,
+      "form_ref_stake": 1200,
+      "form_return_yen": 0,
+      "form_ref_return_yen": 0,
+      "form_is_hit": false,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "○": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "▲": {
+          "runs": 1,
+          "win": 1,
+          "quinella": 1,
+          "place": 1
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 1
+        }
+      }
+    },
+    "202606050809": {
+      "race_id": "202606050809",
+      "date": "20261227",
+      "venue": "中山",
+      "race_no": 9,
+      "race_name": "グッドラックHC",
+      "action": "BUY",
+      "rank": "A+",
+      "stake": 1000,
+      "ref_stake": 1000,
+      "return_yen": 0,
+      "ref_return_yen": 0,
+      "is_hit": false,
+      "form_points": 12,
+      "form_stake": 1200,
+      "form_ref_stake": 1200,
+      "form_return_yen": 0,
+      "form_ref_return_yen": 0,
+      "form_is_hit": false,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "○": {
+          "runs": 1,
+          "win": 1,
+          "quinella": 1,
+          "place": 1
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 1
+        }
+      }
+    },
+    "202609050810": {
+      "race_id": "202609050810",
+      "date": "20261227",
+      "venue": "阪神",
+      "race_no": 10,
+      "race_name": "サンクフルS",
+      "action": "BUY",
+      "rank": "S",
+      "stake": 1000,
+      "ref_stake": 1000,
+      "return_yen": 7900,
+      "ref_return_yen": 7900,
+      "is_hit": true,
+      "form_points": 12,
+      "form_stake": 1200,
+      "form_ref_stake": 1200,
+      "form_return_yen": 7900,
+      "form_ref_return_yen": 7900,
+      "form_is_hit": true,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 1,
+          "place": 1
+        },
+        "○": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 1
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△1": {
+          "runs": 1,
+          "win": 1,
+          "quinella": 1,
+          "place": 1
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        }
+      }
+    },
+    "202606050810": {
+      "race_id": "202606050810",
+      "date": "20261227",
+      "venue": "中山",
+      "race_no": 10,
+      "race_name": "フェアウェルS",
+      "action": "BUY",
+      "rank": "S",
+      "stake": 1000,
+      "ref_stake": 1000,
+      "return_yen": 0,
+      "ref_return_yen": 0,
+      "is_hit": false,
+      "form_points": 12,
+      "form_stake": 1200,
+      "form_ref_stake": 1200,
+      "form_return_yen": 0,
+      "form_ref_return_yen": 0,
+      "form_is_hit": false,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 1,
+          "place": 1
+        },
+        "○": {
+          "runs": 1,
+          "win": 1,
+          "quinella": 1,
+          "place": 1
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        }
+      }
+    },
+    "202609050811": {
+      "race_id": "202609050811",
+      "date": "20261227",
+      "venue": "阪神",
+      "race_no": 11,
+      "race_name": "ギャラクシーS",
+      "action": "BUY",
+      "rank": "A+",
+      "stake": 1000,
+      "ref_stake": 1000,
+      "return_yen": 0,
+      "ref_return_yen": 0,
+      "is_hit": false,
+      "form_points": 12,
+      "form_stake": 1200,
+      "form_ref_stake": 1200,
+      "form_return_yen": 0,
+      "form_ref_return_yen": 0,
+      "form_is_hit": false,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 1,
+          "place": 1
+        },
+        "○": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        }
+      }
+    },
+    "202609050812": {
+      "race_id": "202609050812",
+      "date": "20261227",
+      "venue": "阪神",
+      "race_no": 12,
+      "race_name": "カウントダウンS",
+      "action": "BUY",
+      "rank": "A+",
+      "stake": 1000,
+      "ref_stake": 1000,
+      "return_yen": 0,
+      "ref_return_yen": 0,
+      "is_hit": false,
+      "form_points": 12,
+      "form_stake": 1200,
+      "form_ref_stake": 1200,
+      "form_return_yen": 0,
+      "form_ref_return_yen": 0,
+      "form_is_hit": false,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "○": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 1
+        },
+        "☆": {
+          "runs": 1,
+          "win": 1,
+          "quinella": 1,
+          "place": 1
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        }
+      }
     }
   },
   "all_records": {
@@ -3829,7 +4177,471 @@
           "place": 0
         }
       }
+    },
+    "202609050809": {
+      "race_id": "202609050809",
+      "date": "20261227",
+      "venue": "阪神",
+      "race_no": 9,
+      "race_name": "フォーチュンC",
+      "action": "BUY",
+      "rank": "A+",
+      "stake": 1000,
+      "ref_stake": 1000,
+      "return_yen": 0,
+      "ref_return_yen": 0,
+      "is_hit": false,
+      "form_points": 12,
+      "form_stake": 1200,
+      "form_ref_stake": 1200,
+      "form_return_yen": 0,
+      "form_ref_return_yen": 0,
+      "form_is_hit": false,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "○": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "▲": {
+          "runs": 1,
+          "win": 1,
+          "quinella": 1,
+          "place": 1
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 1
+        }
+      }
+    },
+    "202606050809": {
+      "race_id": "202606050809",
+      "date": "20261227",
+      "venue": "中山",
+      "race_no": 9,
+      "race_name": "グッドラックHC",
+      "action": "BUY",
+      "rank": "A+",
+      "stake": 1000,
+      "ref_stake": 1000,
+      "return_yen": 0,
+      "ref_return_yen": 0,
+      "is_hit": false,
+      "form_points": 12,
+      "form_stake": 1200,
+      "form_ref_stake": 1200,
+      "form_return_yen": 0,
+      "form_ref_return_yen": 0,
+      "form_is_hit": false,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "○": {
+          "runs": 1,
+          "win": 1,
+          "quinella": 1,
+          "place": 1
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 1
+        }
+      }
+    },
+    "202609050810": {
+      "race_id": "202609050810",
+      "date": "20261227",
+      "venue": "阪神",
+      "race_no": 10,
+      "race_name": "サンクフルS",
+      "action": "BUY",
+      "rank": "S",
+      "stake": 1000,
+      "ref_stake": 1000,
+      "return_yen": 7900,
+      "ref_return_yen": 7900,
+      "is_hit": true,
+      "form_points": 12,
+      "form_stake": 1200,
+      "form_ref_stake": 1200,
+      "form_return_yen": 7900,
+      "form_ref_return_yen": 7900,
+      "form_is_hit": true,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 1,
+          "place": 1
+        },
+        "○": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 1
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△1": {
+          "runs": 1,
+          "win": 1,
+          "quinella": 1,
+          "place": 1
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        }
+      }
+    },
+    "202606050810": {
+      "race_id": "202606050810",
+      "date": "20261227",
+      "venue": "中山",
+      "race_no": 10,
+      "race_name": "フェアウェルS",
+      "action": "BUY",
+      "rank": "S",
+      "stake": 1000,
+      "ref_stake": 1000,
+      "return_yen": 0,
+      "ref_return_yen": 0,
+      "is_hit": false,
+      "form_points": 12,
+      "form_stake": 1200,
+      "form_ref_stake": 1200,
+      "form_return_yen": 0,
+      "form_ref_return_yen": 0,
+      "form_is_hit": false,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 1,
+          "place": 1
+        },
+        "○": {
+          "runs": 1,
+          "win": 1,
+          "quinella": 1,
+          "place": 1
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        }
+      }
+    },
+    "202609050811": {
+      "race_id": "202609050811",
+      "date": "20261227",
+      "venue": "阪神",
+      "race_no": 11,
+      "race_name": "ギャラクシーS",
+      "action": "BUY",
+      "rank": "A+",
+      "stake": 1000,
+      "ref_stake": 1000,
+      "return_yen": 0,
+      "ref_return_yen": 0,
+      "is_hit": false,
+      "form_points": 12,
+      "form_stake": 1200,
+      "form_ref_stake": 1200,
+      "form_return_yen": 0,
+      "form_ref_return_yen": 0,
+      "form_is_hit": false,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 1,
+          "place": 1
+        },
+        "○": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        }
+      }
+    },
+    "202606050811": {
+      "race_id": "202606050811",
+      "date": "20261227",
+      "venue": "中山",
+      "race_no": 11,
+      "race_name": "有馬記念",
+      "action": "SKIP",
+      "rank": "A",
+      "stake": 0,
+      "ref_stake": 1000,
+      "return_yen": 0,
+      "ref_return_yen": 0,
+      "is_hit": false,
+      "form_points": 12,
+      "form_stake": 0,
+      "form_ref_stake": 1200,
+      "form_return_yen": 0,
+      "form_ref_return_yen": 0,
+      "form_is_hit": false,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 1
+        },
+        "○": {
+          "runs": 1,
+          "win": 1,
+          "quinella": 1,
+          "place": 1
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        }
+      }
+    },
+    "202609050812": {
+      "race_id": "202609050812",
+      "date": "20261227",
+      "venue": "阪神",
+      "race_no": 12,
+      "race_name": "カウントダウンS",
+      "action": "BUY",
+      "rank": "A+",
+      "stake": 1000,
+      "ref_stake": 1000,
+      "return_yen": 0,
+      "ref_return_yen": 0,
+      "is_hit": false,
+      "form_points": 12,
+      "form_stake": 1200,
+      "form_ref_stake": 1200,
+      "form_return_yen": 0,
+      "form_ref_return_yen": 0,
+      "form_is_hit": false,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "○": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 1
+        },
+        "☆": {
+          "runs": 1,
+          "win": 1,
+          "quinella": 1,
+          "place": 1
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        }
+      }
+    },
+    "202606050812": {
+      "race_id": "202606050812",
+      "date": "20261227",
+      "venue": "中山",
+      "race_no": 12,
+      "race_name": "ファイナルS",
+      "action": "SKIP",
+      "rank": "A",
+      "stake": 0,
+      "ref_stake": 1000,
+      "return_yen": 0,
+      "ref_return_yen": 0,
+      "is_hit": false,
+      "form_points": 12,
+      "form_stake": 0,
+      "form_ref_stake": 1200,
+      "form_return_yen": 0,
+      "form_ref_return_yen": 0,
+      "form_is_hit": false,
+      "mark_outcomes": {
+        "◎": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "○": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "▲": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "☆": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 1,
+          "place": 1
+        },
+        "△1": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        },
+        "△2": {
+          "runs": 1,
+          "win": 0,
+          "quinella": 0,
+          "place": 0
+        }
+      }
     }
   },
-  "updated_at": "2026-12-27 13:34:33 JST"
+  "updated_at": "2026-12-27 16:45:54 JST"
 }
