@@ -1,6 +1,6 @@
 {
   "version": "Ver.3.3 Calibrated Sim1000 + Features + Video Separation",
-  "updated_at": "2026-12-27 12:01:03 JST",
+  "updated_at": "2026-12-27 12:32:34 JST",
   "available_dates": [
     "20261226",
     "20261227"
@@ -35,7 +35,7 @@
       "condition": "ダート1400m / 重 / 16頭",
       "confidence": 84.4,
       "buy_threshold": 84.5,
-      "top5_excess": 120.0,
+      "top5_excess": 119.9,
       "gap_5_6": 0.9,
       "sim_trials": 1000,
       "sim_box_hit_rate": 32.3,
@@ -76,6 +76,28 @@
         7,
         15
       ],
+      "formation_b": {
+        "col1": [
+          1
+        ],
+        "col2": [
+          3,
+          6,
+          15
+        ],
+        "col3": [
+          3,
+          6,
+          15,
+          7,
+          8,
+          9
+        ],
+        "horse_count": 7,
+        "points": 12,
+        "stake_amount": 1200,
+        "is_large_field": true
+      },
       "scenarios": {
         "high": 23,
         "average": 53,
@@ -594,9 +616,9 @@
       "is_handicap": false,
       "is_international": false,
       "condition": "芝1200m / 重 / 16頭",
-      "confidence": 86.8,
+      "confidence": 86.7,
       "buy_threshold": 84.5,
-      "top5_excess": 108.4,
+      "top5_excess": 108.3,
       "gap_5_6": 7.8,
       "sim_trials": 1000,
       "sim_box_hit_rate": 27.5,
@@ -636,6 +658,28 @@
         8,
         9
       ],
+      "formation_b": {
+        "col1": [
+          9
+        ],
+        "col2": [
+          4,
+          8,
+          1
+        ],
+        "col3": [
+          4,
+          8,
+          1,
+          5,
+          2,
+          12
+        ],
+        "horse_count": 7,
+        "points": 12,
+        "stake_amount": 1200,
+        "is_large_field": true
+      },
       "scenarios": {
         "high": 26,
         "average": 54,
@@ -1196,6 +1240,28 @@
         9,
         11
       ],
+      "formation_b": {
+        "col1": [
+          11
+        ],
+        "col2": [
+          9,
+          5,
+          6
+        ],
+        "col3": [
+          9,
+          5,
+          6,
+          4,
+          3,
+          8
+        ],
+        "horse_count": 7,
+        "points": 12,
+        "stake_amount": 1200,
+        "is_large_field": false
+      },
       "scenarios": {
         "high": 7,
         "average": 45,
@@ -1632,6 +1698,28 @@
         8,
         10
       ],
+      "formation_b": {
+        "col1": [
+          2
+        ],
+        "col2": [
+          3,
+          10,
+          4
+        ],
+        "col3": [
+          3,
+          10,
+          4,
+          8,
+          9,
+          5
+        ],
+        "horse_count": 7,
+        "points": 12,
+        "stake_amount": 1200,
+        "is_large_field": false
+      },
       "scenarios": {
         "high": 28,
         "average": 54,
@@ -2005,6 +2093,28 @@
         9,
         11
       ],
+      "formation_b": {
+        "col1": [
+          5
+        ],
+        "col2": [
+          11,
+          1,
+          9
+        ],
+        "col3": [
+          11,
+          1,
+          9,
+          4,
+          12,
+          7
+        ],
+        "horse_count": 7,
+        "points": 12,
+        "stake_amount": 1200,
+        "is_large_field": false
+      },
       "scenarios": {
         "high": 9,
         "average": 48,
@@ -2505,6 +2615,28 @@
         11,
         15
       ],
+      "formation_b": {
+        "col1": [
+          2
+        ],
+        "col2": [
+          11,
+          3,
+          6
+        ],
+        "col3": [
+          11,
+          3,
+          6,
+          15,
+          10,
+          13
+        ],
+        "horse_count": 7,
+        "points": 12,
+        "stake_amount": 1200,
+        "is_large_field": true
+      },
       "scenarios": {
         "high": 44,
         "average": 48,
@@ -3095,6 +3227,28 @@
         11,
         14
       ],
+      "formation_b": {
+        "col1": [
+          6
+        ],
+        "col2": [
+          11,
+          2,
+          10
+        ],
+        "col3": [
+          11,
+          2,
+          10,
+          14,
+          5,
+          12
+        ],
+        "horse_count": 7,
+        "points": 12,
+        "stake_amount": 1200,
+        "is_large_field": true
+      },
       "scenarios": {
         "high": 11,
         "average": 46,
@@ -3691,6 +3845,28 @@
         15,
         16
       ],
+      "formation_b": {
+        "col1": [
+          15
+        ],
+        "col2": [
+          12,
+          16,
+          3
+        ],
+        "col3": [
+          12,
+          16,
+          3,
+          1,
+          5,
+          14
+        ],
+        "horse_count": 7,
+        "points": 12,
+        "stake_amount": 1200,
+        "is_large_field": true
+      },
       "scenarios": {
         "high": 17,
         "average": 54,
@@ -4248,6 +4424,28 @@
         10,
         13
       ],
+      "formation_b": {
+        "col1": [
+          4
+        ],
+        "col2": [
+          9,
+          10,
+          2
+        ],
+        "col3": [
+          9,
+          10,
+          2,
+          13,
+          1,
+          7
+        ],
+        "horse_count": 7,
+        "points": 12,
+        "stake_amount": 1200,
+        "is_large_field": false
+      },
       "scenarios": {
         "high": 38,
         "average": 49,
@@ -4749,6 +4947,28 @@
         8,
         14
       ],
+      "formation_b": {
+        "col1": [
+          5
+        ],
+        "col2": [
+          8,
+          14,
+          1
+        ],
+        "col3": [
+          8,
+          14,
+          1,
+          3,
+          6,
+          12
+        ],
+        "horse_count": 7,
+        "points": 12,
+        "stake_amount": 1200,
+        "is_large_field": false
+      },
       "scenarios": {
         "high": 21,
         "average": 52,
@@ -5219,6 +5439,28 @@
         9,
         12
       ],
+      "formation_b": {
+        "col1": [
+          9
+        ],
+        "col2": [
+          8,
+          12,
+          6
+        ],
+        "col3": [
+          8,
+          12,
+          6,
+          7,
+          1,
+          3
+        ],
+        "horse_count": 7,
+        "points": 12,
+        "stake_amount": 1200,
+        "is_large_field": false
+      },
       "scenarios": {
         "high": 25,
         "average": 53,
@@ -5654,6 +5896,28 @@
         12,
         13
       ],
+      "formation_b": {
+        "col1": [
+          3
+        ],
+        "col2": [
+          6,
+          7,
+          13
+        ],
+        "col3": [
+          6,
+          7,
+          13,
+          12,
+          11,
+          1
+        ],
+        "horse_count": 7,
+        "points": 12,
+        "stake_amount": 1200,
+        "is_large_field": false
+      },
       "scenarios": {
         "high": 51,
         "average": 42,
@@ -6125,6 +6389,28 @@
         10,
         11
       ],
+      "formation_b": {
+        "col1": [
+          10
+        ],
+        "col2": [
+          5,
+          11,
+          6
+        ],
+        "col3": [
+          5,
+          11,
+          6,
+          4,
+          2,
+          8
+        ],
+        "horse_count": 7,
+        "points": 12,
+        "stake_amount": 1200,
+        "is_large_field": true
+      },
       "scenarios": {
         "high": 20,
         "average": 51,
@@ -6658,6 +6944,28 @@
         14,
         16
       ],
+      "formation_b": {
+        "col1": [
+          2
+        ],
+        "col2": [
+          1,
+          14,
+          16
+        ],
+        "col3": [
+          1,
+          14,
+          16,
+          13,
+          11,
+          9
+        ],
+        "horse_count": 7,
+        "points": 12,
+        "stake_amount": 1200,
+        "is_large_field": true
+      },
       "scenarios": {
         "high": 18,
         "average": 54,
@@ -7219,6 +7527,28 @@
         9,
         11
       ],
+      "formation_b": {
+        "col1": [
+          4
+        ],
+        "col2": [
+          2,
+          9,
+          6
+        ],
+        "col3": [
+          2,
+          9,
+          6,
+          11,
+          7,
+          3
+        ],
+        "horse_count": 7,
+        "points": 12,
+        "stake_amount": 1200,
+        "is_large_field": false
+      },
       "scenarios": {
         "high": 3,
         "average": 35,
@@ -7655,6 +7985,28 @@
         12,
         13
       ],
+      "formation_b": {
+        "col1": [
+          8
+        ],
+        "col2": [
+          5,
+          2,
+          13
+        ],
+        "col3": [
+          5,
+          2,
+          13,
+          12,
+          4,
+          3
+        ],
+        "horse_count": 7,
+        "points": 12,
+        "stake_amount": 1200,
+        "is_large_field": true
+      },
       "scenarios": {
         "high": 8,
         "average": 46,

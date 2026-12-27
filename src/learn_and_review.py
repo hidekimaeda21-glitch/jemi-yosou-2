@@ -312,6 +312,43 @@ def extract_race_learning_signal(
     return sig
 
 
+def build_formation_b_combos(race: Dict[str, Any]) -> Tuple[List[List[int]], int]:
+    """案Bフォーメーション（◎ − ○▲☆ − ○▲☆△1△2・7番手）の重複なし3連複組合せと点数を算出"""
+    fb = race.get("formation_b")
+    col1: List[int] = []
+    col2: List[int] = []
+    col3: List[int] = []
+    if isinstance(fb, dict) and fb.get("col1") and fb.get("col2") and fb.get("col3"):
+        col1 = [int(x) for x in fb["col1"] if int(x or 0) > 0]
+        col2 = [int(x) for x in fb["col2"] if int(x or 0) > 0]
+        col3 = [int(x) for x in fb["col3"] if int(x or 0) > 0]
+    else:
+        horses = sorted(
+            list(race.get("horses") or []),
+            key=lambda h: (
+                float(h.get("sim_place_rate") or 0.0),
+                float(h.get("sim_win_rate") or 0.0),
+                float(h.get("base_power") or 0.0),
+                -int(h.get("number") or 0),
+            ),
+            reverse=True,
+        )
+        top = horses[:7]
+        if len(top) >= 3:
+            col1 = [int(top[0].get("number") or 0)]
+            col2 = [int(h.get("number") or 0) for h in top[1:4] if int(h.get("number") or 0) > 0]
+            col3 = [int(h.get("number") or 0) for h in top[1:7] if int(h.get("number") or 0) > 0]
+
+    combo_set: Set[Tuple[int, int, int]] = set()
+    for a in col1:
+        for b in col2:
+            for c in col3:
+                if len({a, b, c}) == 3 and a > 0 and b > 0 and c > 0:
+                    combo_set.add(tuple(sorted((a, b, c))))
+    combos = [list(t) for t in sorted(combo_set)]
+    return combos, len(combos)
+
+
 def analyze_single_race(race: Dict[str, Any], res: Dict[str, Any]) -> Dict[str, Any]:
     top3 = extract_top3_entries(res)
     fuku3_payouts = extract_fuku3_payouts(res, top3)
@@ -339,6 +376,16 @@ def analyze_single_race(race: Dict[str, Any], res: Dict[str, Any]) -> Dict[str, 
     display_payout = hit_payout if is_hit else (
         int(fuku3_payouts[0]["payout"]) if fuku3_payouts else int(res.get("payout") or 0)
     )
+
+    # 案Bフォーメーション（7頭12点／7頭未満は自動点数調整）の的中・払戻判定（同着複数払戻対応）
+    form_combos, form_points = build_formation_b_combos(race)
+    form_set = {tuple(c) for c in form_combos}
+    form_hit_combos = [
+        item for item in fuku3_payouts
+        if len(item["combo"]) == 3 and tuple(sorted(item["combo"])) in form_set
+    ]
+    form_is_hit = len(form_hit_combos) > 0
+    form_hit_payout = sum(int(item.get("payout") or 0) for item in form_hit_combos)
 
     if fuku3_payouts:
         match_cnt = max(sum(1 for n in item["combo"] if n in box_set) for item in fuku3_payouts)
@@ -488,6 +535,9 @@ def analyze_single_race(race: Dict[str, Any], res: Dict[str, Any]) -> Dict[str, 
     base_stake = int(race.get("stake_amount", 1000))
     stake = base_stake if race.get("action") == "BUY" else 0
     ret = hit_payout if (race.get("action") == "BUY" and is_hit) else 0
+    form_base_stake = form_points * 100
+    form_stake = form_base_stake if race.get("action") == "BUY" else 0
+    form_return = form_hit_payout if (race.get("action") == "BUY" and form_is_hit) else 0
     learning_signal = extract_race_learning_signal(race, place_nums, is_hit)
 
     return {
@@ -519,6 +569,13 @@ def analyze_single_race(race: Dict[str, Any], res: Dict[str, Any]) -> Dict[str, 
         "ref_return_yen": hit_payout if is_hit else 0,
         "return_yen": ret,
         "profit": ret - stake,
+        "form_points": form_points,
+        "form_is_hit": form_is_hit,
+        "form_stake": form_stake,
+        "form_ref_stake": form_base_stake,
+        "form_return_yen": form_return,
+        "form_ref_return_yen": form_hit_payout if form_is_hit else 0,
+        "form_profit": form_return - form_stake,
         "mark_outcomes": mark_outcomes,
         "missed_horses": missed_horses,
         "cause_codes": list(dict.fromkeys(cause_codes)),
@@ -595,6 +652,84 @@ def aggregate_rank_and_mark_stats(
         })
 
     return rank_list, mark_list
+
+
+def summarize_bet_strategies(
+    records: List[Dict[str, Any]],
+    only_buy: bool = True,
+) -> Dict[str, Dict[str, Any]]:
+    """3区分（box / formation / both）の正式な成績（戦数・的中・投資・払戻・純損益・回収率）を集計"""
+    scoped = [r for r in records if (not only_buy) or r.get("action") == "BUY"]
+    n = len(scoped)
+
+    box_hits = 0
+    box_stake = 0
+    box_ret = 0
+
+    form_hits = 0
+    form_stake = 0
+    form_ret = 0
+
+    both_hits = 0
+    both_double_hits = 0
+
+    for r in scoped:
+        is_buy = (r.get("action") == "BUY")
+        b_hit = bool(r.get("is_hit"))
+        if only_buy:
+            b_st = int(r.get("stake", 0))
+            b_rt = int(r.get("return_yen", 0))
+        else:
+            b_st = int(r.get("ref_stake", r.get("stake", 1000)))
+            b_rt = int(r.get("ref_return_yen", r.get("return_yen", 0)))
+
+        has_form = ("form_ref_stake" in r)
+        if has_form:
+            f_hit = bool(r.get("form_is_hit"))
+            if only_buy:
+                f_st = int(r.get("form_stake", 0))
+                f_rt = int(r.get("form_return_yen", 0))
+            else:
+                f_st = int(r.get("form_ref_stake", 1200))
+                f_rt = int(r.get("form_ref_return_yen", 0))
+        else:
+            f_hit = False
+            f_st = 1200 if (not only_buy or is_buy) else 0
+            f_rt = 0
+
+        if b_hit:
+            box_hits += 1
+        if f_hit:
+            form_hits += 1
+        if b_hit or f_hit:
+            both_hits += 1
+        if b_hit and f_hit:
+            both_double_hits += 1
+
+        box_stake += b_st
+        box_ret += b_rt
+        form_stake += f_st
+        form_ret += f_rt
+
+    def _pack(hits: int, stake: int, ret: int, double_hits: Optional[int] = None) -> Dict[str, Any]:
+        out: Dict[str, Any] = {
+            "races": n,
+            "hits": hits,
+            "hit_rate": round((hits / n * 100.0), 1) if n > 0 else 0.0,
+            "stake": stake,
+            "return_yen": ret,
+            "profit": ret - stake,
+            "roi": round((ret / stake * 100.0), 1) if stake > 0 else 0.0,
+        }
+        if double_hits is not None:
+            out["double_hits"] = double_hits
+        return out
+
+    return {
+        "box": _pack(box_hits, box_stake, box_ret),
+        "formation": _pack(form_hits, form_stake, form_ret),
+        "both": _pack(both_hits, box_stake + form_stake, box_ret + form_ret, double_hits=both_double_hits),
+    }
 
 
 def apply_learning_step(
@@ -929,6 +1064,12 @@ def main() -> None:
             "return_yen": rev["return_yen"],
             "ref_return_yen": rev["ref_return_yen"],
             "is_hit": rev["is_hit"],
+            "form_points": rev["form_points"],
+            "form_stake": rev["form_stake"],
+            "form_ref_stake": rev["form_ref_stake"],
+            "form_return_yen": rev["form_return_yen"],
+            "form_ref_return_yen": rev["form_ref_return_yen"],
+            "form_is_hit": rev["form_is_hit"],
             "mark_outcomes": rev["mark_outcomes"],
         }
         all_records_map[rid] = rec_detail
@@ -950,10 +1091,14 @@ def main() -> None:
     cum_hit_rate = round((cum_hits / cum_buy * 100.0), 1) if cum_buy > 0 else 0.0
     cum_roi = round((cum_return / cum_stake * 100.0), 1) if cum_stake > 0 else 0.0
 
-    # 信頼度ランク別・予想印別の通算累積集計（all_records 基準で通算BUYと完全一致）
+    # 信頼度ランク別・予想印別・買い方3区分の通算累積集計（all_records 基準で完全一致）
     all_records_list = list(all_records_map.values())
     buy_rank_stats, buy_mark_stats = aggregate_rank_and_mark_stats(all_records_list, only_buy=True)
     all_rank_stats, all_mark_stats = aggregate_rank_and_mark_stats(all_records_list, only_buy=False)
+    cumulative_by_strategy = {
+        "BUY": summarize_bet_strategies(all_records_list, only_buy=True),
+        "ALL": summarize_bet_strategies(all_records_list, only_buy=False),
+    }
 
     cum_state["records"] = records_map
     cum_state["all_records"] = all_records_map
@@ -981,6 +1126,10 @@ def main() -> None:
         "profit": t_profit,
         "roi": t_roi,
     }
+    today_by_strategy = {
+        "BUY": summarize_bet_strategies(today_reviews, only_buy=True),
+        "ALL": summarize_bet_strategies(today_reviews, only_buy=False),
+    }
 
     ai_summary, proposals = build_proposals(today_reviews, today_stats)
 
@@ -1002,6 +1151,7 @@ def main() -> None:
             "profit": cum_profit,
             "roi": cum_roi,
         },
+        "cumulative_by_strategy": cumulative_by_strategy,
         "cumulative_rank_stats": {
             "BUY": buy_rank_stats,
             "ALL": all_rank_stats,
@@ -1011,6 +1161,7 @@ def main() -> None:
             "ALL": all_mark_stats,
         },
         "today": today_stats,
+        "today_by_strategy": today_by_strategy,
         "ai_summary": ai_summary,
         "proposals": proposals,
         "learning_state": {

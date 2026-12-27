@@ -1,0 +1,6 @@
+.env
+.env.ipat
+data/bet_ledger.json
+__pycache__/
+*.pyc
+.DS_Store

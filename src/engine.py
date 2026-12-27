@@ -500,6 +500,40 @@ def evaluate_torigami_filter(
     }
 
 
+def build_formation_b(horses_out: List[Dict[str, Any]], field_size: int) -> Dict[str, Any]:
+    """試走3着内確率上位7頭から案Bフォーメーション（◎ − ○▲☆ − ○▲☆△1△2・7番手）の正式買い目メタ情報を算出"""
+    top = horses_out[:7]
+    if len(top) < 3:
+        return {
+            "col1": [],
+            "col2": [],
+            "col3": [],
+            "horse_count": len(top),
+            "points": 0,
+            "stake_amount": 0,
+            "is_large_field": field_size >= 15,
+        }
+    col1 = [int(top[0]["number"])]
+    col2 = [int(h["number"]) for h in top[1:4]]
+    col3 = [int(h["number"]) for h in top[1:7]]
+    combos_set = set()
+    for a in col1:
+        for b in col2:
+            for c in col3:
+                if len({a, b, c}) == 3:
+                    combos_set.add(tuple(sorted((a, b, c))))
+    points = len(combos_set)
+    return {
+        "col1": col1,
+        "col2": col2,
+        "col3": col3,
+        "horse_count": len(top),
+        "points": points,
+        "stake_amount": points * 100,
+        "is_large_field": field_size >= 15,
+    }
+
+
 def score_race(
     race_id: str,
     rows: List[Dict[str, Any]],
@@ -671,6 +705,7 @@ def score_race(
         action = "SKIP"
 
     box_numbers = sorted(h["number"] for h in top5)
+    formation_b = build_formation_b(horses_out, field_size)
     stake_amount = 1000
 
     # 最終投資フィルタ：トリガミ防止（順位・印・BOX確定後に独立評価）
@@ -741,6 +776,7 @@ def score_race(
         "combo_count": 10,
         "stake_amount": stake_amount,
         "box_numbers": box_numbers,
+        "formation_b": formation_b,
         "scenarios": scenarios,
         "horses": horses_out,
     }

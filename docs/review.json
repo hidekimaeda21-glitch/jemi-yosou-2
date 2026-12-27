@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27 12:01:14 JST",
+  "updated_at": "2026-12-27 12:32:34 JST",
   "cumulative": {
     "buy_races": 22,
     "hits": 1,
@@ -8,6 +8,68 @@
     "return_yen": 950,
     "profit": -21050,
     "roi": 4.3
+  },
+  "cumulative_by_strategy": {
+    "BUY": {
+      "box": {
+        "races": 22,
+        "hits": 1,
+        "hit_rate": 4.5,
+        "stake": 22000,
+        "return_yen": 950,
+        "profit": -21050,
+        "roi": 4.3
+      },
+      "formation": {
+        "races": 22,
+        "hits": 3,
+        "hit_rate": 13.6,
+        "stake": 26400,
+        "return_yen": 9320,
+        "profit": -17080,
+        "roi": 35.3
+      },
+      "both": {
+        "races": 22,
+        "hits": 3,
+        "hit_rate": 13.6,
+        "stake": 48400,
+        "return_yen": 10270,
+        "profit": -38130,
+        "roi": 21.2,
+        "double_hits": 1
+      }
+    },
+    "ALL": {
+      "box": {
+        "races": 44,
+        "hits": 7,
+        "hit_rate": 15.9,
+        "stake": 44000,
+        "return_yen": 31210,
+        "profit": -12790,
+        "roi": 70.9
+      },
+      "formation": {
+        "races": 44,
+        "hits": 8,
+        "hit_rate": 18.2,
+        "stake": 52800,
+        "return_yen": 46110,
+        "profit": -6690,
+        "roi": 87.3
+      },
+      "both": {
+        "races": 44,
+        "hits": 10,
+        "hit_rate": 22.7,
+        "stake": 96800,
+        "return_yen": 77320,
+        "profit": -19480,
+        "roi": 79.9,
+        "double_hits": 5
+      }
+    }
   },
   "cumulative_rank_stats": {
     "BUY": [
@@ -206,6 +268,68 @@
     "profit": -3000,
     "roi": 0.0
   },
+  "today_by_strategy": {
+    "BUY": {
+      "box": {
+        "races": 3,
+        "hits": 0,
+        "hit_rate": 0.0,
+        "stake": 3000,
+        "return_yen": 0,
+        "profit": -3000,
+        "roi": 0.0
+      },
+      "formation": {
+        "races": 3,
+        "hits": 0,
+        "hit_rate": 0.0,
+        "stake": 3600,
+        "return_yen": 0,
+        "profit": -3600,
+        "roi": 0.0
+      },
+      "both": {
+        "races": 3,
+        "hits": 0,
+        "hit_rate": 0.0,
+        "stake": 6600,
+        "return_yen": 0,
+        "profit": -6600,
+        "roi": 0.0,
+        "double_hits": 0
+      }
+    },
+    "ALL": {
+      "box": {
+        "races": 8,
+        "hits": 1,
+        "hit_rate": 12.5,
+        "stake": 8000,
+        "return_yen": 5560,
+        "profit": -2440,
+        "roi": 69.5
+      },
+      "formation": {
+        "races": 8,
+        "hits": 1,
+        "hit_rate": 12.5,
+        "stake": 9600,
+        "return_yen": 14610,
+        "profit": 5010,
+        "roi": 152.2
+      },
+      "both": {
+        "races": 8,
+        "hits": 2,
+        "hit_rate": 25.0,
+        "stake": 17600,
+        "return_yen": 20170,
+        "profit": 2570,
+        "roi": 114.6,
+        "double_hits": 0
+      }
+    }
+  },
   "ai_summary": "本日は購入対象 3戦（0的中・3不的中 / 回収率 0.0% / 収支 -3,000円）。見送り 5戦を含め全 8戦を分析した結果、注目点は「芝レース：差し・追込馬のシミュレーション傾向を監視・微調整」。ノイズ暴走を防ぐ双方向バッチ学習で安定運用しています。",
   "proposals": [
     {
@@ -339,6 +463,13 @@
       "ref_return_yen": 0,
       "return_yen": 0,
       "profit": 0,
+      "form_points": 12,
+      "form_is_hit": false,
+      "form_stake": 0,
+      "form_ref_stake": 1200,
+      "form_return_yen": 0,
+      "form_ref_return_yen": 0,
+      "form_profit": 0,
       "mark_outcomes": {
         "◎": {
           "runs": 1,
@@ -424,7 +555,7 @@
       "surface": "turf",
       "condition": "芝1200m / 重 / 16頭",
       "action": "BUY",
-      "confidence": 86.8,
+      "confidence": 86.7,
       "rank": "A+",
       "box_numbers": [
         1,
@@ -477,6 +608,13 @@
       "ref_return_yen": 0,
       "return_yen": 0,
       "profit": -1000,
+      "form_points": 12,
+      "form_is_hit": false,
+      "form_stake": 1200,
+      "form_ref_stake": 1200,
+      "form_return_yen": 0,
+      "form_ref_return_yen": 0,
+      "form_profit": -1200,
       "mark_outcomes": {
         "◎": {
           "runs": 1,
@@ -603,6 +741,13 @@
       "ref_return_yen": 0,
       "return_yen": 0,
       "profit": 0,
+      "form_points": 12,
+      "form_is_hit": false,
+      "form_stake": 0,
+      "form_ref_stake": 1200,
+      "form_return_yen": 0,
+      "form_ref_return_yen": 0,
+      "form_profit": 0,
       "mark_outcomes": {
         "◎": {
           "runs": 1,
@@ -740,6 +885,13 @@
       "ref_return_yen": 5560,
       "return_yen": 0,
       "profit": 0,
+      "form_points": 12,
+      "form_is_hit": false,
+      "form_stake": 0,
+      "form_ref_stake": 1200,
+      "form_return_yen": 0,
+      "form_ref_return_yen": 0,
+      "form_profit": 0,
       "mark_outcomes": {
         "◎": {
           "runs": 1,
@@ -846,6 +998,13 @@
       "ref_return_yen": 0,
       "return_yen": 0,
       "profit": -1000,
+      "form_points": 12,
+      "form_is_hit": false,
+      "form_stake": 1200,
+      "form_ref_stake": 1200,
+      "form_return_yen": 0,
+      "form_ref_return_yen": 0,
+      "form_profit": -1200,
       "mark_outcomes": {
         "◎": {
           "runs": 1,
@@ -970,6 +1129,13 @@
       "ref_return_yen": 0,
       "return_yen": 0,
       "profit": 0,
+      "form_points": 12,
+      "form_is_hit": true,
+      "form_stake": 0,
+      "form_ref_stake": 1200,
+      "form_return_yen": 0,
+      "form_ref_return_yen": 14610,
+      "form_profit": 0,
       "mark_outcomes": {
         "◎": {
           "runs": 1,
@@ -1096,6 +1262,13 @@
       "ref_return_yen": 0,
       "return_yen": 0,
       "profit": -1000,
+      "form_points": 12,
+      "form_is_hit": false,
+      "form_stake": 1200,
+      "form_ref_stake": 1200,
+      "form_return_yen": 0,
+      "form_ref_return_yen": 0,
+      "form_profit": -1200,
       "mark_outcomes": {
         "◎": {
           "runs": 1,
@@ -1222,6 +1395,13 @@
       "ref_return_yen": 0,
       "return_yen": 0,
       "profit": 0,
+      "form_points": 12,
+      "form_is_hit": false,
+      "form_stake": 0,
+      "form_ref_stake": 1200,
+      "form_return_yen": 0,
+      "form_ref_return_yen": 0,
+      "form_profit": 0,
       "mark_outcomes": {
         "◎": {
           "runs": 1,
