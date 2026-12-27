@@ -1,6 +1,6 @@
 {
   "version": "Ver.3.3 Calibrated Sim1000 + Features + Video Separation",
-  "updated_at": "2026-12-27 12:32:34 JST",
+  "updated_at": "2026-12-27 12:35:47 JST",
   "available_dates": [
     "20261226",
     "20261227"
@@ -35,7 +35,7 @@
       "condition": "ダート1400m / 重 / 16頭",
       "confidence": 84.4,
       "buy_threshold": 84.5,
-      "top5_excess": 119.9,
+      "top5_excess": 120.0,
       "gap_5_6": 0.9,
       "sim_trials": 1000,
       "sim_box_hit_rate": 32.3,
@@ -616,9 +616,9 @@
       "is_handicap": false,
       "is_international": false,
       "condition": "芝1200m / 重 / 16頭",
-      "confidence": 86.7,
+      "confidence": 86.8,
       "buy_threshold": 84.5,
-      "top5_excess": 108.3,
+      "top5_excess": 108.4,
       "gap_5_6": 7.8,
       "sim_trials": 1000,
       "sim_box_hit_rate": 27.5,
