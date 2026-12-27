@@ -1,6 +1,7 @@
 .env
 .env.ipat
 data/bet_ledger.json
+logs/
 __pycache__/
 *.pyc
 .DS_Store

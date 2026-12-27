@@ -16,6 +16,8 @@ import json
 import os
 import re
 import sys
+import time
+import unicodedata
 from itertools import combinations
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
@@ -27,6 +29,11 @@ except ImportError:  # pragma: no cover
 
 JST = datetime.timezone(datetime.timedelta(hours=9))
 ROOT_DIR = Path(__file__).resolve().parent.parent
+DOW_JA = ["月", "火", "水", "木", "金", "土", "日"]
+DEFAULT_UA = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+)
 
 VENUE_TO_IPAT_CODE = {
     "札幌": "1",
@@ -47,19 +54,42 @@ BET_KIND_LABELS = {
 }
 
 
+def _strip_env_ws(text: str) -> str:
+    """半角空白・タブ・改行・BOM・全角スペースを前後から除去"""
+    return text.strip(" \t\r\n\ufeff\u3000")
+
+
+def _decode_env_bytes(raw: bytes) -> str:
+    """Windowsメモ帳等による各種文字コード（UTF-16 BOM / UTF-8 BOM / CP932）に対応"""
+    if raw.startswith((b"\xff\xfe", b"\xfe\xff")):
+        return raw.decode("utf-16")
+    try:
+        return raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        return raw.decode("cp932")
+
+
 def load_env_file(env_path: Path) -> None:
-    """外部dotenvライブラリ非依存で .env.ipat を安全に読み込む（既存環境変数を優先）"""
+    """外部dotenvライブラリ非依存で .env.ipat を安全に読み込む（非空の既存環境変数を優先）"""
     if not env_path.exists():
         return
     try:
-        for raw_line in env_path.read_text(encoding="utf-8-sig").splitlines():
-            line = raw_line.strip()
-            if not line or line.startswith("#") or "=" not in line:
+        text = _decode_env_bytes(env_path.read_bytes())
+        for raw_line in text.splitlines():
+            line = _strip_env_ws(raw_line)
+            if not line or line.startswith("#"):
+                continue
+            line = re.sub(r"^export\s+", "", line)
+            if "=" not in line:
                 continue
             k, v = line.split("=", 1)
-            k = k.strip()
-            v = v.strip().strip('"').strip("'")
-            if k and k not in os.environ:
+            k = _strip_env_ws(k)
+            v = _strip_env_ws(v)
+            if len(v) >= 2 and v[0] == v[-1] and v[0] in ('"', "'"):
+                v = _strip_env_ws(v[1:-1])
+            else:
+                v = _strip_env_ws(re.split(r"\s+#", v, maxsplit=1)[0])
+            if k and not os.environ.get(k, "").strip():
                 os.environ[k] = v
     except Exception as exc:
         print(f"[WARN] 認証ファイル読み込みエラー ({env_path}): {exc}")
@@ -251,16 +281,19 @@ def build_race_tickets(
                 )
                 continue
 
+            box_numbers: List[int] = []
+            formation_meta: Optional[Dict[str, Any]] = None
             if kind == "box":
+                box_numbers = sorted({int(x) for x in (race.get("box_numbers") or []) if int(x or 0) > 0})
                 combos = _build_box_combos(race)
-                summary = f"BOX({','.join(str(x) for x in sorted(race.get('box_numbers') or []))})"
+                summary = f"BOX({','.join(str(x) for x in box_numbers)})"
             else:
-                combos, meta = _build_formation_b_combos(race)
+                combos, formation_meta = _build_formation_b_combos(race)
                 summary = (
-                    f"F({meta['horse_count']}頭): "
-                    f"◎{','.join(map(str, meta['col1']))} - "
-                    f"○▲☆{','.join(map(str, meta['col2']))} - "
-                    f"相手{','.join(map(str, meta['col3']))}"
+                    f"F({formation_meta['horse_count']}頭): "
+                    f"◎{','.join(map(str, formation_meta['col1']))} - "
+                    f"○▲☆{','.join(map(str, formation_meta['col2']))} - "
+                    f"相手{','.join(map(str, formation_meta['col3']))}"
                 )
 
             if not combos:
@@ -268,7 +301,7 @@ def build_race_tickets(
                 continue
 
             points = len(combos)
-            plan.append({
+            item: Dict[str, Any] = {
                 "race_id": rid,
                 "race_date": str(race.get("race_date") or target_date),
                 "venue": str(race.get("venue") or ""),
@@ -283,7 +316,12 @@ def build_race_tickets(
                 "points": points,
                 "unit_yen": unit_yen,
                 "total_yen": points * unit_yen,
-            })
+            }
+            if kind == "box":
+                item["box_numbers"] = box_numbers
+            elif formation_meta is not None:
+                item["formation_meta"] = formation_meta
+            plan.append(item)
 
     return plan, skipped_logs
 
@@ -310,89 +348,583 @@ class IpatError(RuntimeError):
     pass
 
 
+def _normalize_text(text: str) -> str:
+    """全角英数・空白を正規化して比較しやすくする（例: ３連複 -> 3連複）"""
+    return re.sub(r"\s+", " ", unicodedata.normalize("NFKC", text or "")).strip()
+
+
+def _match_race_button_text(text: str, race_no: int) -> bool:
+    """レース番号ボタンの厳密一致（1R が 10R/11R/12R に誤マッチしないよう境界判定）"""
+    norm = _normalize_text(text)
+    if not norm:
+        return False
+    if re.search(rf"(?<!\d){race_no}R(?!\d)", norm, re.I):
+        return True
+    first_token = norm.split(" ")[0]
+    return bool(re.fullmatch(rf"{race_no}R?", first_token, re.I))
+
+
+def _match_normalized_option_text(option_text: str, candidates: Tuple[str, ...]) -> bool:
+    norm_opt = _normalize_text(option_text)
+    for cand in candidates:
+        if norm_opt == _normalize_text(cand):
+            return True
+    return False
+
+
+def _scrub_secrets(text: str, secrets: Tuple[str, ...]) -> str:
+    """診断ログや例外メッセージから認証情報を確実に伏字化する"""
+    out = str(text or "")
+    for sec in sorted({s for s in secrets if s and len(s) >= 2}, key=len, reverse=True):
+        out = out.replace(sec, "***")
+    return out
+
+
+def validate_ipat_credentials(inet_id: str, subscriber_no: str, pin: str, pars_no: str) -> None:
+    """認証情報の形式を起動前にチェック（値は一切エラー文に出力しない）"""
+    missing = [
+        name for name, val in (
+            ("IPAT_INET_ID", inet_id),
+            ("IPAT_SUBSCRIBER_NO", subscriber_no),
+            ("IPAT_PIN", pin),
+            ("IPAT_PARS_NO", pars_no),
+        ) if not val
+    ]
+    if missing:
+        raise IpatError(
+            f"即PAT認証情報が不足しています: {', '.join(missing)}\n"
+            "`.env.ipat.example` を `.env.ipat` にコピーして設定するか、環境変数を指定してください。"
+        )
+    errors: List[str] = []
+    if not re.fullmatch(r"[A-Za-z0-9]{4,12}", inet_id):
+        errors.append(f"IPAT_INET_ID は半角英数字(通常8桁)で指定してください（現在の文字数: {len(inet_id)}）")
+    if not re.fullmatch(r"\d{8}", subscriber_no):
+        errors.append(f"IPAT_SUBSCRIBER_NO は半角数字8桁で指定してください（現在の文字数: {len(subscriber_no)}）")
+    if not re.fullmatch(r"\d{4}", pin):
+        errors.append(f"IPAT_PIN は半角数字4桁で指定してください（現在の文字数: {len(pin)}）")
+    if not re.fullmatch(r"\d{4}", pars_no):
+        errors.append(f"IPAT_PARS_NO は半角数字4桁で指定してください（現在の文字数: {len(pars_no)}）")
+    if errors:
+        raise IpatError(
+            "即PAT認証情報の形式に誤りがあります（全角文字・余分な空白・引用符の混入を確認してください）:\n  - "
+            + "\n  - ".join(errors)
+        )
+
+
+def preflight_check_ipat_top(timeout: int = 15) -> Dict[str, Any]:
+    """
+    即PATトップ画面（EUC-JP）への読み取り専用HTTPプリフライト診断。
+    ブラウザ起動前にHTTPステータス・受付時間外・メンテナンス状態を高速判定する。
+    """
+    url = "https://www.ipat.jra.go.jp/index.cgi"
+    if requests is None:
+        return {"skipped": True, "url": url, "status_code": None, "ok": True, "detail": "requests未導入のためスキップ"}
+    try:
+        resp = requests.get(url, headers={"User-Agent": DEFAULT_UA}, timeout=timeout)
+        html = resp.content.decode("euc-jp", errors="replace")
+        m_title = re.search(r"<title[^>]*>(.*?)</title>", html, re.I | re.S)
+        title = _normalize_text(re.sub(r"<[^>]+>", "", m_title.group(1))) if m_title else ""
+        is_off_hours = "投票受付時間外" in html or "受付時間外" in html
+        is_maintenance = "メンテナンス" in html
+        has_form1 = bool(re.search(r"name=[\"']?FORM1[\"']?", html, re.I))
+        has_pw080 = "pw_080_i.cgi" in html
+        return {
+            "skipped": False,
+            "url": resp.url,
+            "status_code": resp.status_code,
+            "title": title,
+            "is_off_hours": is_off_hours,
+            "is_maintenance": is_maintenance,
+            "has_form1": has_form1,
+            "has_pw080": has_pw080,
+            "ok": resp.status_code == 200 and not is_off_hours and not is_maintenance,
+            "detail": (
+                f"FORM1={has_form1}, pw_080={has_pw080}, "
+                f"off_hours={is_off_hours}, maintenance={is_maintenance}"
+            ),
+        }
+    except Exception as exc:
+        return {
+            "skipped": False,
+            "url": url,
+            "status_code": None,
+            "title": "",
+            "is_off_hours": False,
+            "is_maintenance": False,
+            "has_form1": False,
+            "has_pw080": False,
+            "ok": False,
+            "error": str(exc),
+            "detail": f"接続エラー: {exc}",
+        }
+
+
 class IpatClient:
     """
-    JRA 即PAT（PC/SP Web画面）投票クライアント。
+    JRA 即PAT（PC Web / AngularJS SPA）投票クライアント。
+    Selenium 4（Chrome / Edge 自動フォールバック）を使用し、
+    index.cgi（EUC-JP, JSフォーム）→ pw_080_i.cgi → 2017/pw_890_i.cgi（SPA）を確実に遷移する。
     認証情報は環境変数または .env.ipat から取得し、絶対にコードやログへ出力しない。
     """
 
     BASE_URL = "https://www.ipat.jra.go.jp/"
+    TOP_URL = "https://www.ipat.jra.go.jp/index.cgi"
 
-    def __init__(self, inet_id: str, subscriber_no: str, pin: str, pars_no: str) -> None:
-        if requests is None:
-            raise IpatError("requests パッケージが見つかりません。`pip install requests` を実行してください。")
-        self.inet_id = inet_id.strip()
-        self.subscriber_no = subscriber_no.strip()
-        self.pin = pin.strip()
-        self.pars_no = pars_no.strip()
-        self.session = requests.Session()
-        self.session.headers.update({
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-        })
-        self.hidden_tokens: Dict[str, str] = {}
+    def __init__(
+        self,
+        inet_id: str,
+        subscriber_no: str,
+        pin: str,
+        pars_no: str,
+        browser: str = "auto",
+        headless: bool = False,
+        wait_sec: float = 1.2,
+        timeout_sec: int = 20,
+        screenshot_dir: Optional[Path] = None,
+    ) -> None:
+        self.inet_id = _strip_env_ws(inet_id)
+        self.subscriber_no = _strip_env_ws(subscriber_no)
+        self.pin = _strip_env_ws(pin)
+        self.pars_no = _strip_env_ws(pars_no)
+        self.browser = (browser or "auto").lower()
+        self.headless = bool(headless)
+        self.wait_sec = float(wait_sec)
+        self.timeout_sec = int(timeout_sec)
+        self.screenshot_dir = Path(screenshot_dir) if screenshot_dir else (ROOT_DIR / "logs")
+        self.driver: Any = None
+        self.logged_in = False
+        self.balance_text = ""
+        self.last_http_status: Optional[int] = None
+        self._by: Any = None
+        self._select_cls: Any = None
+        self._wait_cls: Any = None
+        self._ec: Any = None
+
+    def __enter__(self) -> "IpatClient":
+        return self
+
+    def __exit__(self, exc_type: Any, exc: Any, tb: Any) -> None:
+        self.close()
 
     @classmethod
-    def from_env(cls) -> "IpatClient":
-        inet_id = os.environ.get("IPAT_INET_ID", "").strip()
-        sub_no = os.environ.get("IPAT_SUBSCRIBER_NO", "").strip()
-        pin = os.environ.get("IPAT_PIN", "").strip()
-        pars_no = os.environ.get("IPAT_PARS_NO", "").strip()
-        missing = [
-            name for name, val in (
-                ("IPAT_INET_ID", inet_id),
-                ("IPAT_SUBSCRIBER_NO", sub_no),
-                ("IPAT_PIN", pin),
-                ("IPAT_PARS_NO", pars_no),
-            ) if not val
-        ]
-        if missing:
-            raise IpatError(
-                f"即PAT認証情報が不足しています: {', '.join(missing)}\n"
-                "`.env.ipat.example` を `.env.ipat` にコピーして設定するか、環境変数を指定してください。"
-            )
-        return cls(inet_id, sub_no, pin, pars_no)
+    def from_env(
+        cls,
+        browser: str = "auto",
+        headless: bool = False,
+        wait_sec: float = 1.2,
+        timeout_sec: int = 20,
+    ) -> "IpatClient":
+        inet_id = _strip_env_ws(os.environ.get("IPAT_INET_ID", ""))
+        sub_no = _strip_env_ws(os.environ.get("IPAT_SUBSCRIBER_NO", ""))
+        pin = _strip_env_ws(os.environ.get("IPAT_PIN", ""))
+        pars_no = _strip_env_ws(os.environ.get("IPAT_PARS_NO", ""))
+        validate_ipat_credentials(inet_id, sub_no, pin, pars_no)
+        return cls(
+            inet_id,
+            sub_no,
+            pin,
+            pars_no,
+            browser=browser,
+            headless=headless,
+            wait_sec=wait_sec,
+            timeout_sec=timeout_sec,
+        )
 
-    @staticmethod
-    def _extract_hidden_inputs(html: str) -> Dict[str, str]:
-        tokens: Dict[str, str] = {}
-        for m in re.finditer(r'<input[^>]*type=["\']?hidden["\']?[^>]*>', html, re.I):
-            tag = m.group(0)
-            mn = re.search(r'name=["\']?([^"\'\s>]+)', tag, re.I)
-            mv = re.search(r'value=["\']?([^"\'>]*)', tag, re.I)
-            if mn:
-                tokens[mn.group(1)] = mv.group(1) if mv else ""
-        return tokens
+    def _secrets(self) -> Tuple[str, ...]:
+        return (self.inet_id, self.subscriber_no, self.pin, self.pars_no)
+
+    def _scrub(self, text: str) -> str:
+        return _scrub_secrets(text, self._secrets())
+
+    def _format_diag(
+        self,
+        step: str,
+        detail: str,
+        http_status: Optional[int] = None,
+        save_screenshot: bool = False,
+        url_override: Optional[str] = None,
+        title_override: Optional[str] = None,
+    ) -> str:
+        status = http_status if http_status is not None else self.last_http_status
+        url = url_override or "N/A"
+        title = title_override or "N/A"
+        shot_note = ""
+        if self.driver is not None:
+            try:
+                if url_override is None:
+                    url = self.driver.current_url or "N/A"
+            except Exception:
+                pass
+            try:
+                if title_override is None:
+                    title = self.driver.title or "N/A"
+            except Exception:
+                pass
+            if save_screenshot:
+                try:
+                    self.screenshot_dir.mkdir(parents=True, exist_ok=True)
+                    ts = datetime.datetime.now(JST).strftime("%Y%m%d_%H%M%S")
+                    safe_step = re.sub(r"[^A-Za-z0-9_-]", "_", step)
+                    shot_path = self.screenshot_dir / f"ipat_diag_{safe_step}_{ts}.png"
+                    self.driver.save_screenshot(str(shot_path))
+                    shot_note = f" | screenshot={shot_path}"
+                except Exception:
+                    pass
+        safe_url = self._scrub(url)
+        safe_title = self._scrub(title)
+        safe_detail = self._scrub(re.sub(r"\s+", " ", str(detail or "")).strip())[:180]
+        http_str = str(status) if status is not None else "N/A"
+        return f"[DIAG] step={step} | http={http_str} | url={safe_url} | title={safe_title} | detail={safe_detail}{shot_note}"
+
+    def _body_text_snippet(self, max_len: int = 160) -> str:
+        if self.driver is None:
+            return ""
+        try:
+            body = self.driver.find_element(self._by.TAG_NAME, "body").text
+            cleaned = re.sub(r"\s+", " ", body or "").strip()
+            return self._scrub(cleaned)[:max_len]
+        except Exception:
+            return ""
+
+    def _start_driver(self) -> None:
+        if self.driver is not None:
+            return
+        try:
+            from selenium import webdriver
+            from selenium.webdriver.chrome.options import Options as ChromeOptions
+            from selenium.webdriver.common.by import By
+            from selenium.webdriver.edge.options import Options as EdgeOptions
+            from selenium.webdriver.support import expected_conditions as EC
+            from selenium.webdriver.support.select import Select
+            from selenium.webdriver.support.ui import WebDriverWait
+        except ImportError as exc:
+            raise IpatError(
+                "Selenium がインストールされていません。\n"
+                "コマンドプロンプトで `pip install selenium` を実行してから再試行してください。\n"
+                "（Selenium 4 は Windows にインストール済みの Chrome / Edge ドライバを自動管理します）"
+            ) from exc
+
+        self._by = By
+        self._select_cls = Select
+        self._wait_cls = WebDriverWait
+        self._ec = EC
+
+        candidates = ["chrome", "edge"] if self.browser == "auto" else [self.browser]
+        errors: List[str] = []
+        for kind in candidates:
+            try:
+                if kind == "chrome":
+                    opts = ChromeOptions()
+                    opts.add_argument(f"--user-agent={DEFAULT_UA}")
+                    opts.add_argument("--window-size=1280,900")
+                    opts.add_argument("--disable-gpu")
+                    opts.add_argument("--no-sandbox")
+                    opts.add_argument("--disable-dev-shm-usage")
+                    opts.add_experimental_option("excludeSwitches", ["enable-logging"])
+                    if self.headless:
+                        opts.add_argument("--headless=new")
+                    self.driver = webdriver.Chrome(options=opts)
+                elif kind == "edge":
+                    opts = EdgeOptions()
+                    opts.add_argument(f"--user-agent={DEFAULT_UA}")
+                    opts.add_argument("--window-size=1280,900")
+                    opts.add_argument("--disable-gpu")
+                    opts.add_experimental_option("excludeSwitches", ["enable-logging"])
+                    if self.headless:
+                        opts.add_argument("--headless=new")
+                    self.driver = webdriver.Edge(options=opts)
+                else:
+                    raise ValueError(f"未対応のブラウザ指定です: {kind}")
+                self.driver.set_page_load_timeout(max(30, self.timeout_sec))
+                print(f"[INFO] ブラウザを起動しました ({kind}, headless={self.headless})")
+                return
+            except Exception as exc:
+                errors.append(f"{kind}: {exc}")
+
+        diag = self._format_diag("browser_start", " / ".join(errors))
+        raise IpatError(f"自動操作用ブラウザ（Chrome / Edge）の起動に失敗しました。\n{diag}")
+
+    def close(self) -> None:
+        if self.driver is not None:
+            try:
+                self.driver.quit()
+            except Exception:
+                pass
+            self.driver = None
+        self.logged_in = False
+
+    def _js_click(self, el: Any) -> None:
+        self.driver.execute_script("arguments[0].click();", el)
+
+    def _find_visible_input_exact(self, name: str) -> Any:
+        for el in self.driver.find_elements(self._by.CSS_SELECTOR, f"input[name='{name}']"):
+            try:
+                inp_type = (el.get_attribute("type") or "").lower()
+                if inp_type != "hidden" and el.is_displayed():
+                    return el
+            except Exception:
+                continue
+        return None
+
+    def _select_option_normalized(self, select_el: Any, candidates: Tuple[str, ...], step_name: str) -> str:
+        sel = self._select_cls(select_el)
+        available: List[str] = []
+        for idx, opt in enumerate(sel.options):
+            txt = opt.text or ""
+            available.append(_normalize_text(txt))
+            if _match_normalized_option_text(txt, candidates):
+                sel.select_by_index(idx)
+                return _normalize_text(txt)
+        diag = self._format_diag(
+            step_name,
+            f"選択肢が見つかりません target={candidates}, available={available}",
+            save_screenshot=True,
+        )
+        raise IpatError(f"即PATプルダウン選択エラー ({step_name})。\n{diag}")
+
+    def _click_horse_number(self, num: int) -> None:
+        selectors = [
+            f"label[for='no{num}']",
+            f"label[for='no{num:02d}']",
+            f"input#no{num}",
+            f"input#no{num:02d}",
+        ]
+        for css in selectors:
+            els = self.driver.find_elements(self._by.CSS_SELECTOR, css)
+            for el in els:
+                try:
+                    self._js_click(el)
+                    return
+                except Exception:
+                    continue
+        diag = self._format_diag("select_horse", f"馬番 {num} の選択要素が見つかりません", save_screenshot=True)
+        raise IpatError(f"即PAT馬番選択エラー (馬番 {num})。\n{diag}")
+
+    def _clear_selected_horses(self) -> None:
+        inputs = self.driver.find_elements(self._by.CSS_SELECTOR, "input[type='checkbox'][id^='no']")
+        for inp in inputs:
+            try:
+                if inp.is_selected():
+                    inp_id = inp.get_attribute("id") or ""
+                    labels = self.driver.find_elements(self._by.CSS_SELECTOR, f"label[for='{inp_id}']") if inp_id else []
+                    if labels:
+                        self._js_click(labels[0])
+                    else:
+                        self._js_click(inp)
+            except Exception:
+                continue
+
+    def _set_unit(self, unit_100: int) -> None:
+        unit_el = self._wait_cls(self.driver, self.timeout_sec).until(
+            self._ec.presence_of_element_located((self._by.CSS_SELECTOR, "input[ng-model^='vm.nUnit']"))
+        )
+        unit_el.clear()
+        unit_el.send_keys(str(unit_100))
+        self.driver.execute_script(
+            "arguments[0].dispatchEvent(new Event('input', {bubbles: true}));"
+            "arguments[0].dispatchEvent(new Event('change', {bubbles: true}));",
+            unit_el,
+        )
 
     def login(self) -> None:
-        r0 = self.session.get(self.BASE_URL, timeout=15)
-        if r0.status_code != 200:
-            raise IpatError(f"即PATトップ画面の取得に失敗しました (HTTP {r0.status_code})。発売時間外またはメンテ中の可能性があります。")
-        r1 = self.session.post(
-            f"{self.BASE_URL}pw_040_i.cgi",
-            data={"inetid": self.inet_id},
-            timeout=15,
-        )
-        html1 = r1.content.decode("cp932", errors="replace")
-        if "加入者番号" not in html1 and "pw_740_i.cgi" not in html1:
-            raise IpatError("即PATログイン画面に遷移できませんでした（INET-ID不備または発売時間外）。")
-        tokens1 = self._extract_hidden_inputs(html1)
-        payload = {
-            **tokens1,
-            "inetid": self.inet_id,
-            "i": self.subscriber_no,
-            "p": self.pin,
-            "r": self.pars_no,
-        }
-        r2 = self.session.post(f"{self.BASE_URL}pw_740_i.cgi", data=payload, timeout=15)
-        html2 = r2.content.decode("cp932", errors="replace")
-        if "エラー" in html2 or "投票メニュー" not in html2:
-            raise IpatError("即PATログインに失敗しました（認証情報誤りまたは発売時間外の可能性があります）。")
-        self.hidden_tokens = self._extract_hidden_inputs(html2)
+        # 0) 読み取り専用HTTPプリフライト診断（EUC-JP）
+        pf = preflight_check_ipat_top(timeout=15)
+        self.last_http_status = pf.get("status_code")
+        if not pf.get("skipped"):
+            if pf.get("status_code") is not None and pf["status_code"] != 200:
+                diag = self._format_diag(
+                    "preflight_http",
+                    pf.get("detail", ""),
+                    http_status=pf.get("status_code"),
+                    url_override=pf.get("url"),
+                    title_override=pf.get("title") or "N/A",
+                )
+                raise IpatError(f"即PATトップ画面の取得に失敗しました (HTTP {pf['status_code']})。\n{diag}")
+            if pf.get("is_off_hours") or pf.get("is_maintenance"):
+                diag = self._format_diag(
+                    "preflight_off_hours",
+                    pf.get("detail", ""),
+                    http_status=pf.get("status_code"),
+                    url_override=pf.get("url"),
+                    title_override=pf.get("title") or "N/A",
+                )
+                raise IpatError(f"即PATは現在受付時間外またはメンテナンス中です。\n{diag}")
+            if pf.get("error"):
+                diag = self._format_diag("preflight_connect", pf["error"], url_override=pf.get("url"))
+                raise IpatError(f"即PATへ接続できませんでした。\n{diag}")
+            print(f"[INFO] プリフライト確認OK (HTTP {pf['status_code']}, {pf['detail']})")
+
+        # 1) ブラウザ起動 & index.cgi（INET-ID入力画面）
+        self._start_driver()
+        try:
+            self.driver.get(self.TOP_URL)
+        except Exception as exc:
+            diag = self._format_diag("open_top", str(exc))
+            raise IpatError(f"即PATトップ画面の表示に失敗しました。\n{diag}") from exc
+
+        try:
+            self._wait_cls(self.driver, self.timeout_sec).until(
+                lambda d: (
+                    self._find_visible_input_exact("inetid") is not None
+                    or "受付時間外" in (d.find_element(self._by.TAG_NAME, "body").text or "")
+                    or "メンテナンス" in (d.find_element(self._by.TAG_NAME, "body").text or "")
+                )
+            )
+        except Exception as exc:
+            diag = self._format_diag("inetid_page", f"入力欄待機タイムアウト: {exc} | body={self._body_text_snippet(100)}")
+            raise IpatError(f"即PATのINET-ID入力画面を表示できませんでした。\n{diag}") from exc
+
+        inet_input = self._find_visible_input_exact("inetid")
+        if inet_input is None:
+            diag = self._format_diag("inetid_page", f"INET-ID入力欄なし | body={self._body_text_snippet(120)}")
+            raise IpatError(f"即PATは現在受付時間外またはメンテナンス中の可能性があります。\n{diag}")
+
+        inet_input.clear()
+        inet_input.send_keys(self.inet_id)
+
+        clicked = False
+        for a in self.driver.find_elements(self._by.CSS_SELECTOR, "a[onclick]"):
+            try:
+                oc = (a.get_attribute("onclick") or "").lower()
+                if a.is_displayed() and ("send(" in oc or oc.startswith("javascript:")):
+                    self._js_click(a)
+                    clicked = True
+                    break
+            except Exception:
+                continue
+        if not clicked:
+            self.driver.execute_script(
+                "if (typeof send === 'function') { send(); } else if (document.FORM1) { document.FORM1.submit(); }"
+            )
+
+        # 2) pw_080_i.cgi（加入者番号・暗証番号・P-ARS番号入力画面）
+        def _auth_page_state(d: Any) -> Optional[str]:
+            if (
+                self._find_visible_input_exact("i") is not None
+                and self._find_visible_input_exact("p") is not None
+                and self._find_visible_input_exact("r") is not None
+            ):
+                return "form"
+            try:
+                txt = d.find_element(self._by.TAG_NAME, "body").text or ""
+            except Exception:
+                return None
+            if any(k in txt for k in ("INET-IDに誤り", "初期画面から", "受付時間外", "メンテナンス", "エラー")):
+                return "error"
+            return None
+
+        try:
+            state1 = self._wait_cls(self.driver, self.timeout_sec).until(_auth_page_state)
+        except Exception as exc:
+            diag = self._format_diag("inetid_submit", f"遷移タイムアウト: {exc} | body={self._body_text_snippet(100)}")
+            raise IpatError(f"即PATログイン画面に遷移できませんでした。\n{diag}") from exc
+
+        if state1 != "form":
+            diag = self._format_diag("inetid_submit", self._body_text_snippet(140))
+            raise IpatError(
+                "即PATログイン画面に遷移できませんでした（INET-ID不備・Cookie/セッション切れ・受付時間外等）。\n"
+                f"{diag}"
+            )
+
+        inp_i = self._find_visible_input_exact("i")
+        inp_p = self._find_visible_input_exact("p")
+        inp_r = self._find_visible_input_exact("r")
+        inp_i.clear()
+        inp_i.send_keys(self.subscriber_no)
+        inp_p.clear()
+        inp_p.send_keys(self.pin)
+        inp_r.clear()
+        inp_r.send_keys(self.pars_no)
+
+        clicked_login = False
+        for a in self.driver.find_elements(self._by.CSS_SELECTOR, "a[onclick]"):
+            try:
+                oc = (a.get_attribute("onclick") or "").lower()
+                if a.is_displayed() and ("tomenu" in oc or oc.startswith("javascript:")):
+                    self._js_click(a)
+                    clicked_login = True
+                    break
+            except Exception:
+                continue
+        if not clicked_login:
+            submits = self.driver.find_elements(self._by.CSS_SELECTOR, "input[type='submit'], button[type='submit']")
+            for sb in submits:
+                try:
+                    if sb.is_displayed():
+                        self._js_click(sb)
+                        clicked_login = True
+                        break
+                except Exception:
+                    continue
+        if not clicked_login:
+            diag = self._format_diag("auth_submit_btn", "ログイン送信ボタンが見つかりませんでした")
+            raise IpatError(f"即PATログインボタンの操作に失敗しました。\n{diag}")
+
+        # 3) 2017/pw_890_i.cgi（AngularJS SPA: announce / メインメニュー）
+        def _post_login_state(d: Any) -> Optional[str]:
+            cur = d.current_url or ""
+            if d.find_elements(self._by.CSS_SELECTOR, "button[href^='#!/bet/basic']"):
+                return "menu"
+            if "announce" in cur or d.find_elements(self._by.CSS_SELECTOR, "button[href^='#!/']"):
+                if "/2017/" in cur or "#!/" in cur:
+                    return "announce"
+            if "/2017/" in cur and "#!/" in cur:
+                return "spa"
+            try:
+                txt = d.find_element(self._by.TAG_NAME, "body").text or ""
+            except Exception:
+                return None
+            if any(k in txt for k in ("誤りがあります", "エラー", "初期画面から", "受付時間外", "ログインできません")):
+                return "error"
+            return None
+
+        try:
+            state2 = self._wait_cls(self.driver, self.timeout_sec).until(_post_login_state)
+        except Exception as exc:
+            diag = self._format_diag("auth_submit", f"ログイン後画面タイムアウト: {exc} | body={self._body_text_snippet(100)}")
+            raise IpatError(f"即PATログイン後のメニュー画面遷移を確認できませんでした。\n{diag}") from exc
+
+        if state2 == "error":
+            diag = self._format_diag("auth_submit", self._body_text_snippet(140))
+            raise IpatError(f"即PATログインに失敗しました（認証情報誤りまたは受付時間外）。\n{diag}")
+
+        if state2 in ("announce", "spa"):
+            time.sleep(self.wait_sec)
+            if not self.driver.find_elements(self._by.CSS_SELECTOR, "button[href^='#!/bet/basic']"):
+                ok_btns = self.driver.find_elements(self._by.CSS_SELECTOR, "button[href^='#!/']")
+                for b in ok_btns:
+                    try:
+                        href = b.get_attribute("href") or ""
+                        if b.is_displayed() and href.rstrip("/").endswith("#!"):
+                            self._js_click(b)
+                            break
+                    except Exception:
+                        continue
+
+        try:
+            self._wait_cls(self.driver, self.timeout_sec).until(
+                self._ec.presence_of_element_located((self._by.CSS_SELECTOR, "button[href^='#!/bet/basic']"))
+            )
+        except Exception as exc:
+            diag = self._format_diag(
+                "main_menu",
+                f"通常投票ボタン未検出: {exc} | body={self._body_text_snippet(100)}",
+                save_screenshot=True,
+            )
+            raise IpatError(f"即PATメインメニューの確認に失敗しました。\n{diag}") from exc
+
+        try:
+            bal_el = self.driver.find_element(self._by.CSS_SELECTOR, ".text-lg.text-right.ng-binding")
+            self.balance_text = _normalize_text(bal_el.text)
+        except Exception:
+            self.balance_text = ""
+
+        self.logged_in = True
 
     @staticmethod
     def encode_trio_vote_payload(item: Dict[str, Any]) -> Tuple[str, int]:
         """
-        3連複（式別7: 通常）の投票行フォーマットへ変換。
+        3連複（式別7: 通常）の投票行フォーマットへ変換（互換・CSV/検証用ユーティリティ）。
         返り値: (送信レコード文字列, 合計金額)
         """
         v_code = VENUE_TO_IPAT_CODE.get(item["venue"])
@@ -410,44 +942,192 @@ class IpatClient:
 
     def submit_bet_item(self, item: Dict[str, Any]) -> str:
         """
-        1件（1レース×1券種モード）を即PATの投票確認画面→金額検証→確定送信まで実行する。
+        1件（1レース×1券種モード）を即PAT AngularJS画面上で入力→金額検証→確定送信する。
         """
-        if not self.hidden_tokens:
+        if not self.logged_in or self.driver is None:
             raise IpatError("即PAT未ログイン状態です。")
-        encoded_votes, calc_total = self.encode_trio_vote_payload(item)
+        calc_total = len(item["combos"]) * int(item["unit_yen"])
         if calc_total != int(item["total_yen"]):
             raise IpatError(f"金額検証エラー: 計算¥{calc_total:,} != 予定¥{item['total_yen']:,}")
+        unit_100 = int(item["unit_yen"]) // 100
+        if unit_100 < 1 or int(item["unit_yen"]) % 100 != 0:
+            raise IpatError(f"1点金額が100円単位ではありません: ¥{item['unit_yen']}")
 
-        # 投票送信画面（通常投票）へのPOST
-        r_confirm = self.session.post(
-            f"{self.BASE_URL}pw_741_i.cgi",
-            data={
-                **self.hidden_tokens,
-                "uh": self.hidden_tokens.get("uh", ""),
-                "k": "7",  # 3連複
-                "v": encoded_votes,
-                "s": str(calc_total),
-            },
-            timeout=20,
+        # 通常投票画面へ遷移
+        if "#!/bet/basic" not in (self.driver.current_url or ""):
+            basic_btn = self._wait_cls(self.driver, self.timeout_sec).until(
+                self._ec.presence_of_element_located((self._by.CSS_SELECTOR, "button[href^='#!/bet/basic']"))
+            )
+            self._js_click(basic_btn)
+            time.sleep(self.wait_sec)
+
+        # 競馬場 + 曜日選択
+        d_str = str(item["race_date"])
+        dow = DOW_JA[datetime.date(int(d_str[:4]), int(d_str[4:6]), int(d_str[6:8])).isoweekday() - 1]
+        course_btns = self._wait_cls(self.driver, self.timeout_sec).until(
+            lambda d: d.find_elements(self._by.CSS_SELECTOR, "button[ng-click^='vm.selectCourse']")
         )
-        html_confirm = r_confirm.content.decode("cp932", errors="replace")
-        if "エラー" in html_confirm or "受付" not in html_confirm and "合計" not in html_confirm:
-            raise IpatError(f"即PAT投票確認エラー ({item['venue']}{item['race_no']}R {item['bet_label']})")
-        tokens_confirm = self._extract_hidden_inputs(html_confirm)
-        r_done = self.session.post(
-            f"{self.BASE_URL}pw_742_i.cgi",
-            data={
-                **tokens_confirm,
-                "s": str(calc_total),
-            },
-            timeout=20,
+        matched_course = None
+        venue_only: List[Any] = []
+        avail_courses: List[str] = []
+        for btn in course_btns:
+            txt = _normalize_text(btn.text)
+            avail_courses.append(txt)
+            if item["venue"] in txt:
+                venue_only.append(btn)
+                if dow in txt:
+                    matched_course = btn
+                    break
+        if matched_course is None and len(venue_only) == 1:
+            matched_course = venue_only[0]
+        if matched_course is None:
+            diag = self._format_diag(
+                "select_course",
+                f"対象={item['venue']}({dow}) | 候補={avail_courses}",
+                save_screenshot=True,
+            )
+            raise IpatError(f"即PAT上で対象競馬場が見つかりません ({item['venue']} {dow})。\n{diag}")
+        self._js_click(matched_course)
+        time.sleep(self.wait_sec)
+
+        # レース番号選択（境界判定で 1R と 10R/11R/12R の誤一致を防止）
+        race_no = int(item["race_no"])
+        race_btns = self._wait_cls(self.driver, self.timeout_sec).until(
+            lambda d: d.find_elements(self._by.CSS_SELECTOR, "button[ng-click^='vm.selectRace']")
         )
-        html_done = r_done.content.decode("cp932", errors="replace")
-        m_rcpt = re.search(r"受付番号[:：\s]*(\d+)", html_done)
-        if "受付完了" in html_done or m_rcpt:
-            self.hidden_tokens = self._extract_hidden_inputs(html_done) or self.hidden_tokens
-            return m_rcpt.group(1) if m_rcpt else "OK"
-        raise IpatError(f"即PAT確定応答を確認できませんでした ({item['venue']}{item['race_no']}R {item['bet_label']})")
+        matched_race = None
+        avail_races: List[str] = []
+        for btn in race_btns:
+            txt = _normalize_text(btn.text)
+            avail_races.append(txt)
+            if _match_race_button_text(txt, race_no):
+                matched_race = btn
+                break
+        if matched_race is None:
+            diag = self._format_diag(
+                "select_race",
+                f"対象={item['venue']}{race_no}R | 候補={avail_races[:15]}",
+                save_screenshot=True,
+            )
+            raise IpatError(f"即PAT上で対象レースが見つかりません ({item['venue']}{race_no}R)。\n{diag}")
+        self._js_click(matched_race)
+        time.sleep(self.wait_sec)
+
+        # 式別選択（全角「３連複」対応）
+        type_sel = self._wait_cls(self.driver, self.timeout_sec).until(
+            self._ec.presence_of_element_located((self._by.CSS_SELECTOR, "select[ng-model^='vm.oSelectType']"))
+        )
+        self._select_option_normalized(type_sel, ("3連複", "三連複"), "select_bet_type")
+        time.sleep(0.4)
+
+        # 方式選択 & 馬番セット
+        method_sel = self._wait_cls(self.driver, self.timeout_sec).until(
+            self._ec.presence_of_element_located((self._by.CSS_SELECTOR, "select[ng-model^='vm.oSelectMethod']"))
+        )
+        if item["bet_kind"] == "box":
+            self._select_option_normalized(method_sel, ("ボックス",), "select_method_box")
+            time.sleep(0.4)
+            self._clear_selected_horses()
+            box_nums = item.get("box_numbers") or sorted({n for c in item["combos"] for n in c})
+            for num in box_nums:
+                self._click_horse_number(int(num))
+                time.sleep(0.15)
+            self._set_unit(unit_100)
+            set_btn = self._wait_cls(self.driver, self.timeout_sec).until(
+                self._ec.presence_of_element_located((self._by.CSS_SELECTOR, "button[ng-click^='vm.onSet()']"))
+            )
+            self._js_click(set_btn)
+            time.sleep(0.6)
+        else:
+            self._select_option_normalized(method_sel, ("通常",), "select_method_normal")
+            time.sleep(0.4)
+            for combo in item["combos"]:
+                self._clear_selected_horses()
+                for num in combo:
+                    self._click_horse_number(int(num))
+                    time.sleep(0.1)
+                self._set_unit(unit_100)
+                set_btn = self._wait_cls(self.driver, self.timeout_sec).until(
+                    self._ec.presence_of_element_located((self._by.CSS_SELECTOR, "button[ng-click^='vm.onSet()']"))
+                )
+                self._js_click(set_btn)
+                time.sleep(0.4)
+
+        # 入力終了（投票内容一覧）→ 合計金額の厳密検証
+        show_list_btn = self._wait_cls(self.driver, self.timeout_sec).until(
+            self._ec.presence_of_element_located((self._by.CSS_SELECTOR, "button[ng-click^='vm.onShowBetList()']"))
+        )
+        self._js_click(show_list_btn)
+        total_el = self._wait_cls(self.driver, self.timeout_sec).until(
+            self._ec.presence_of_element_located((self._by.CSS_SELECTOR, "span[ng-bind*='getCalcTotalAmount']"))
+        )
+        time.sleep(0.4)
+        ipat_total_yen = int(re.sub(r"\D", "", total_el.text or "") or "0")
+        if ipat_total_yen != calc_total:
+            diag = self._format_diag(
+                "amount_mismatch",
+                f"{item['venue']}{race_no}R {item['bet_label']} | 予定=¥{calc_total:,} != IPAT画面=¥{ipat_total_yen:,}",
+                save_screenshot=True,
+            )
+            raise IpatError(f"合計金額不一致のため投票を中止しました。\n{diag}")
+
+        amt_input = self._wait_cls(self.driver, self.timeout_sec).until(
+            self._ec.presence_of_element_located((self._by.CSS_SELECTOR, "input[ng-model^='vm.cAmountTotal']"))
+        )
+        amt_input.clear()
+        amt_input.send_keys(str(ipat_total_yen))
+
+        purchase_btn = self._wait_cls(self.driver, self.timeout_sec).until(
+            self._ec.presence_of_element_located((self._by.CSS_SELECTOR, "button[ng-click^='vm.clickPurchase()']"))
+        )
+        self._js_click(purchase_btn)
+
+        # 最終確認モーダル（OK / 投票 / はい）
+        dismiss_btns = self._wait_cls(self.driver, self.timeout_sec).until(
+            lambda d: [b for b in d.find_elements(self._by.CSS_SELECTOR, "button[ng-click^='vm.dismiss()']") if b.is_displayed()]
+        )
+        confirm_btn = None
+        for b in dismiss_btns:
+            txt = _normalize_text(b.text)
+            if any(k in txt for k in ("OK", "投票", "はい", "実行")):
+                confirm_btn = b
+                break
+        if confirm_btn is None:
+            confirm_btn = dismiss_btns[1] if len(dismiss_btns) >= 2 else dismiss_btns[0]
+        self._js_click(confirm_btn)
+
+        # 投票完了・受付番号の確認
+        try:
+            self._wait_cls(self.driver, self.timeout_sec).until(
+                lambda d: (
+                    bool(d.find_elements(self._by.CSS_SELECTOR, "bet-list-result"))
+                    or any(k in (d.find_element(self._by.TAG_NAME, "body").text or "") for k in ("受付番号", "投票を受け付けました", "投票が完了"))
+                )
+            )
+        except Exception as exc:
+            diag = self._format_diag(
+                "purchase_confirm",
+                f"完了画面未検出: {exc} | body={self._body_text_snippet(120)}",
+                save_screenshot=True,
+            )
+            raise IpatError(f"即PAT確定応答を確認できませんでした ({item['venue']}{race_no}R {item['bet_label']})。\n{diag}") from exc
+
+        body_done = self._body_text_snippet(400)
+        m_rcpt = re.search(r"受付番号[:：\s]*(\d+)", body_done)
+        receipt = m_rcpt.group(1) if m_rcpt else "OK"
+
+        # 続けて投票する
+        cont_btns = self.driver.find_elements(self._by.CSS_SELECTOR, "button[ng-click^='vm.clickContinue()']")
+        for cb in cont_btns:
+            try:
+                if cb.is_displayed():
+                    self._js_click(cb)
+                    time.sleep(self.wait_sec)
+                    break
+            except Exception:
+                continue
+
+        return receipt
 
 
 def prompt_bet_type_interactive() -> str:
@@ -534,6 +1214,27 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
         action="store_true",
         help="本番送信モード（省略時はドライラン：送信も台帳書込も行わない）",
     )
+    parser.add_argument(
+        "--login-test",
+        action="store_true",
+        help="即PATログイン接続テストのみ実行（購入・台帳記録なし）",
+    )
+    parser.add_argument(
+        "--browser",
+        choices=["auto", "chrome", "edge"],
+        default="auto",
+        help="自動操作ブラウザ選択（既定 auto: Chrome→Edge）",
+    )
+    parser.add_argument(
+        "--headless",
+        action="store_true",
+        help="ブラウザを非表示（ヘッドレス）で実行する",
+    )
+    parser.add_argument(
+        "--keep-open-on-error",
+        action="store_true",
+        help="エラー発生時にブラウザを閉じず、Enter入力まで確認用に保持する（対話実行時のみ）",
+    )
     parser.add_argument("--yes", action="store_true", help="本番モード時の対話確認(YES)をスキップ")
     parser.add_argument("--min-minutes-before", type=int, default=2, help="発走何分前まで購入するか（既定2）")
     parser.add_argument("--ignore-time", action="store_true", help="発走時刻チェックを無視（ドライラン検証用）")
@@ -541,9 +1242,41 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     return parser.parse_args(argv)
 
 
+def _pause_if_keep_open(client: IpatClient, keep_open: bool) -> None:
+    if keep_open and client.driver is not None and sys.stdin.isatty():
+        try:
+            input("確認が終わったら Enter キーを押してブラウザを閉じてください...")
+        except EOFError:
+            pass
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     load_env_file(ROOT_DIR / ".env.ipat")
     args = parse_args(argv)
+
+    if args.login_test:
+        print("=" * 68)
+        print("ジェミ予想2 即PAT ログイン接続テスト（購入・台帳記録なし）")
+        print("=" * 68)
+        try:
+            client = IpatClient.from_env(browser=args.browser, headless=args.headless)
+        except IpatError as exc:
+            print(f"[ERROR] {exc}", file=sys.stderr)
+            return 4
+        had_error = False
+        try:
+            client.login()
+            bal_msg = f"（購入限度額表示: {client.balance_text}）" if client.balance_text else ""
+            print(f"[LOGIN TEST OK] 即PATログインに成功しました{bal_msg}。購入・台帳記録は行っていません。")
+            return 0
+        except IpatError as exc:
+            had_error = True
+            print(f"[ERROR] {exc}", file=sys.stderr)
+            return 5
+        finally:
+            if had_error:
+                _pause_if_keep_open(client, args.keep_open_on_error)
+            client.close()
 
     if args.unit_yen < 100 or args.unit_yen % 100 != 0 or args.unit_yen > 10000:
         print(f"[ERROR] --unit-yen は 100〜10000 の100円単位で指定してください: {args.unit_yen}", file=sys.stderr)
@@ -608,7 +1341,7 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     # 本番送信前の認証情報チェック（通信前に即エラー停止）
     try:
-        client = IpatClient.from_env()
+        client = IpatClient.from_env(browser=args.browser, headless=args.headless)
     except IpatError as exc:
         print(f"[ERROR] {exc}", file=sys.stderr)
         return 4
@@ -622,26 +1355,38 @@ def main(argv: Optional[List[str]] = None) -> int:
             print("[CANCEL] ユーザー確認により本番送信をキャンセルしました。")
             return 0
 
+    had_error = False
     try:
-        client.login()
-    except IpatError as exc:
-        print(f"[ERROR] {exc}", file=sys.stderr)
-        return 5
-
-    succeeded = 0
-    for item in plan:
         try:
-            receipt = client.submit_bet_item(item)
-            ledger.record(item, receipt)
-            ledger.save()
-            succeeded += 1
-            print(f"[OK] 購入受付完了: {item['venue']}{item['race_no']}R {item['bet_label']} ¥{item['total_yen']:,} (受付:{receipt})")
+            client.login()
+            if client.balance_text:
+                print(f"[INFO] 即PATログイン成功（購入限度額表示: {client.balance_text}）")
+            else:
+                print("[INFO] 即PATログイン成功")
         except IpatError as exc:
+            had_error = True
             print(f"[ERROR] {exc}", file=sys.stderr)
-            return 6
+            return 5
 
-    print(f"[DONE] 本番購入完了: {succeeded}/{len(plan)}件 / 総額 ¥{total_yen:,}")
-    return 0
+        succeeded = 0
+        for item in plan:
+            try:
+                receipt = client.submit_bet_item(item)
+                ledger.record(item, receipt)
+                ledger.save()
+                succeeded += 1
+                print(f"[OK] 購入受付完了: {item['venue']}{item['race_no']}R {item['bet_label']} ¥{item['total_yen']:,} (受付:{receipt})")
+            except IpatError as exc:
+                had_error = True
+                print(f"[ERROR] {exc}", file=sys.stderr)
+                return 6
+
+        print(f"[DONE] 本番購入完了: {succeeded}/{len(plan)}件 / 総額 ¥{total_yen:,}")
+        return 0
+    finally:
+        if had_error:
+            _pause_if_keep_open(client, args.keep_open_on_error)
+        client.close()
 
 
 if __name__ == "__main__":

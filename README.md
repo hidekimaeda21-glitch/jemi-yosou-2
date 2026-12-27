@@ -15,9 +15,10 @@ Webダッシュボード（`docs/index.html`）および `docs/review.json` / `d
 
 ## 自動購入（即PAT連携）の使い方
 
-### 1. 事前設定（本番購入時のみ）
+### 1. 事前設定（本番購入・ログインテスト時のみ）
 `.env.ipat.example` を `.env.ipat` にコピーし、ご自身の即PAT認証情報を設定します。
-※ `.env.ipat` および購入台帳 `data/bet_ledger.json` は `.gitignore` 対象のため GitHub には送信されません。
+※ `.env.ipat`、購入台帳 `data/bet_ledger.json`、診断スクリーンショット `logs/` は `.gitignore` 対象のため GitHub には送信されません。
+※ `.env.ipat` は Windowsメモ帳の UTF-8 BOM / UTF-16 BOM / CP932・CRLF・全角スペース・引用符・行末コメントに自動対応しています。
 
 ```text
 IPAT_INET_ID=...
@@ -26,14 +27,24 @@ IPAT_PIN=...
 IPAT_PARS_NO=...
 ```
 
+現在のJRA即PAT（PC版）は JavaScript フォーム（EUC-JP `index.cgi` → `pw_080_i.cgi`）と AngularJS SPA（`2017/pw_890_i.cgi`）を使用しているため、本番購入およびログインテストには Selenium 4 を利用します（ドライランは Selenium 不要で動作します）。
+
+```bash
+pip install selenium
+```
+※ Selenium 4 は Windows にインストール済みの Chrome または Edge のドライバを自動管理します（既定は Chrome → Edge の順で自動選択）。
+
 ### 2. Windowsから対話メニューで実行
 `run_auto_bet.bat` をダブルクリックし、以下を番号で選択します。
-- 買い方：`1: box` / `2: formation` / `3: both`
-- モード：`1: ドライラン（テスト実行）` / `2: 本番購入（即PAT送信）`
+- 実行モード：`1: ドライラン（テスト実行）` / `2: 本番購入（即PAT送信）` / `3: ログイン接続テストのみ（購入なし）`
+- 買い方（モード 1・2 のみ）：`1: box` / `2: formation` / `3: both`
 
 ### 3. コマンドライン（CLI）から実行
 
 ```bash
+# ログイン接続テスト（.env.ipat 認証・画面遷移のみ確認。購入・台帳記録なし）
+python3 src/auto_bet_ipat.py --login-test
+
 # ドライラン（デフォルト：本番送信も台帳書き込みもしない）
 python3 src/auto_bet_ipat.py --bet-type box
 python3 src/auto_bet_ipat.py --bet-type formation
@@ -44,6 +55,11 @@ python3 src/auto_bet_ipat.py --bet-type both --date 20261227 --unit-yen 100 --ma
 
 # 本番送信（--live と対話確認 YES が必要。--yes で確認スキップ可）
 python3 src/auto_bet_ipat.py --bet-type both --live
+
+# ブラウザ指定・ヘッドレス・エラー時画面保持オプション
+python3 src/auto_bet_ipat.py --login-test --browser edge
+python3 src/auto_bet_ipat.py --bet-type both --live --headless
+python3 src/auto_bet_ipat.py --login-test --keep-open-on-error
 ```
 
 ### 主な安全ガード
@@ -51,4 +67,6 @@ python3 src/auto_bet_ipat.py --bet-type both --live
 - **SKIP・トリガミ回避レース自動除外**：`action == "BUY"` かつ `torigami_filtered == false` のレースのみ購入対象。
 - **二重購入防止**：`data/bet_ledger.json` に `race_id:bet_kind` 単位で記録（例：`box` 購入後に `both` を実行すると未購入の `formation` のみ対象）。
 - **上限予算ガード**：総投資予定額が `--max-budget`（既定 `30,000円`）を超えると即停止。
+- **金額不一致ガード**：即PAT画面上の合計金額と予定金額が一致しない場合は投票確定せず即停止。
 - **発走直前スキップ**：発走2分前以降（`--min-minutes-before` で変更可）のレースを自動除外。
+- **認証情報保護付き診断ログ**：エラー時は認証情報を伏字化（`***`）したうえで `[DIAG] step=... | http=... | url=... | title=... | detail=...` を出力。
