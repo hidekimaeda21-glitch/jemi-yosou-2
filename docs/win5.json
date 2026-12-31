@@ -1,6 +1,6 @@
 {
   "version": "WIN5専用 Ver.3.3 Calibrated Sim1000",
-  "updated_at": "2026-12-30 18:30:13 JST",
+  "updated_at": "2026-12-31 17:35:02 JST",
   "target_date": "20261227",
   "is_official_win5": false,
   "source_label": "主要5レース自動抽出（公式一覧未取得時の代替）",
@@ -1049,9 +1049,9 @@
       "start_time": "15:15",
       "condition": "ダート1400m / 稍重 / 15頭",
       "pace_label": "平均ペース想定",
-      "confidence": 84.6,
+      "confidence": 84.5,
       "rank": "A+",
-      "gap_1_2": 8.0,
+      "gap_1_2": 7.9,
       "base_picks": 2,
       "strategy_hint": "2頭絞り推奨（上位2頭有力）",
       "filter_notes": [
@@ -1098,12 +1098,12 @@
             "physics": 17.0,
             "video": 0.0,
             "total": 74.6,
-            "sim_win_rate": 21.1,
-            "sim_place_rate": 54.2
+            "sim_win_rate": 21.2,
+            "sim_place_rate": 54.3
           },
           "tags": [],
-          "sim_win_rate": 21.1,
-          "sim_place_rate": 54.2,
+          "sim_win_rate": 21.2,
+          "sim_place_rate": 54.3,
           "mark": "○"
         },
         {
@@ -1123,11 +1123,11 @@
             "video": 0.0,
             "total": 73.6,
             "sim_win_rate": 19.6,
-            "sim_place_rate": 54.1
+            "sim_place_rate": 54.2
           },
           "tags": [],
           "sim_win_rate": 19.6,
-          "sim_place_rate": 54.1,
+          "sim_place_rate": 54.2,
           "mark": "▲"
         },
         {
@@ -1147,13 +1147,13 @@
             "video": 0.0,
             "total": 70.2,
             "sim_win_rate": 10.0,
-            "sim_place_rate": 34.0
+            "sim_place_rate": 34.2
           },
           "tags": [
             "単騎主導権"
           ],
           "sim_win_rate": 10.0,
-          "sim_place_rate": 34.0,
+          "sim_place_rate": 34.2,
           "mark": "☆"
         },
         {
@@ -1173,11 +1173,11 @@
             "video": 0.0,
             "total": 66.3,
             "sim_win_rate": 4.6,
-            "sim_place_rate": 16.3
+            "sim_place_rate": 16.4
           },
           "tags": [],
           "sim_win_rate": 4.6,
-          "sim_place_rate": 16.3,
+          "sim_place_rate": 16.4,
           "mark": "△"
         },
         {
@@ -1210,24 +1210,22 @@
           "name": "ナイトアクアリウム",
           "jockey": "長岡",
           "style": "追",
-          "video_bonus": 0.6,
+          "video_bonus": 0.38,
           "video_memo": "10/31 東京11R(ペルセウスS): 上がり2位(35.2秒)も8着・不発・ドスロー(PCI:103.3)後方届かず",
           "video_is_manual": false,
-          "win_base_power": 66.5,
+          "win_base_power": 66.3,
           "scores": {
             "ability": 31.6,
             "win_repro": 17.3,
             "physics": 17.0,
-            "video": 0.6,
-            "total": 66.5,
-            "sim_win_rate": 4.1,
-            "sim_place_rate": 20.4
+            "video": 0.38,
+            "total": 66.3,
+            "sim_win_rate": 3.8,
+            "sim_place_rate": 19.4
           },
-          "tags": [
-            "自動回顧:10/31 東京11R(ペルセウスS): 上がり2位(35.2秒)も8着・不発・ドスロー(PCI:103.3)後方届かず"
-          ],
-          "sim_win_rate": 4.1,
-          "sim_place_rate": 20.4,
+          "tags": [],
+          "sim_win_rate": 3.8,
+          "sim_place_rate": 19.4,
           "mark": ""
         },
         {
@@ -1246,12 +1244,12 @@
             "physics": 17.0,
             "video": 0.18,
             "total": 66.4,
-            "sim_win_rate": 3.7,
-            "sim_place_rate": 18.1
+            "sim_win_rate": 3.8,
+            "sim_place_rate": 18.3
           },
           "tags": [],
-          "sim_win_rate": 3.7,
-          "sim_place_rate": 18.1,
+          "sim_win_rate": 3.8,
+          "sim_place_rate": 18.3,
           "mark": ""
         },
         {
@@ -1270,14 +1268,14 @@
             "physics": 17.0,
             "video": 0.4,
             "total": 62.8,
-            "sim_win_rate": 1.2,
-            "sim_place_rate": 9.5
+            "sim_win_rate": 1.3,
+            "sim_place_rate": 9.8
           },
           "tags": [
             "自動回顧:11/22 東京11R(霜月S): ドスロー(PCI:105.6)後方届かず"
           ],
-          "sim_win_rate": 1.2,
-          "sim_place_rate": 9.5,
+          "sim_win_rate": 1.3,
+          "sim_place_rate": 9.8,
           "mark": ""
         },
         {

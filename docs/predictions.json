@@ -1,6 +1,6 @@
 {
   "version": "Ver.3.3 Calibrated Sim1000 + Features + Video Separation",
-  "updated_at": "2026-12-30 18:30:12 JST",
+  "updated_at": "2026-12-31 17:35:01 JST",
   "available_dates": [
     "20261226",
     "20261227"
@@ -6341,15 +6341,14 @@
       "is_handicap": false,
       "is_international": true,
       "condition": "ダート1400m / 稍重 / 15頭",
-      "confidence": 84.8,
+      "confidence": 88.4,
       "buy_threshold": 84.5,
-      "top5_excess": 108.9,
-      "gap_5_6": 1.2,
+      "top5_excess": 109.5,
+      "gap_5_6": 2.0,
       "sim_trials": 1000,
-      "sim_box_hit_rate": 28.4,
+      "sim_box_hit_rate": 28.9,
       "caution_notes": [
-        "国際戦",
-        "5-6位確率僅差(1.2%)"
+        "国際戦"
       ],
       "skip_type": "",
       "skip_reason": "",
@@ -6358,9 +6357,9 @@
         "odds_available": false,
         "odds_source": "fallback_sim",
         "odds_source_label": "試走分布フォールバック（オッズ未取得）",
-        "sim_box_hit_rate": 28.4,
-        "sim_top_combo_prob": 7.9,
-        "est_min_payout": 940,
+        "sim_box_hit_rate": 28.9,
+        "sim_top_combo_prob": 8.0,
+        "est_min_payout": 930,
         "est_max_payout": 0,
         "est_expected_hit_payout": 0,
         "torigami_hit_share": 0.0,
@@ -6369,13 +6368,9 @@
         "should_skip": false,
         "skip_reason": ""
       },
-      "video_notes": [
-        "【自動回顧】2番ナイトアクアリウム(△2 / +0.60点): 10/31 東京11R(ペルセウスS): 上がり2位(35.2秒)も8着・不発・ドスロー(PCI:103.3)後方届かず"
-      ],
+      "video_notes": [],
       "manual_video_notes": [],
-      "auto_video_notes": [
-        "【自動回顧】2番ナイトアクアリウム(△2 / +0.60点): 10/31 東京11R(ペルセウスS): 上がり2位(35.2秒)も8着・不発・ドスロー(PCI:103.3)後方届かず"
-      ],
+      "auto_video_notes": [],
       "rank": "A+",
       "action": "BUY",
       "combo_count": 10,
@@ -6440,10 +6435,10 @@
             "video": 0.0,
             "total": 74.8,
             "sim_win_rate": 22.4,
-            "sim_place_rate": 54.8
+            "sim_place_rate": 55.1
           },
           "sim_win_rate": 22.4,
-          "sim_place_rate": 54.8,
+          "sim_place_rate": 55.1,
           "mark": "◎"
         },
         {
@@ -6470,10 +6465,10 @@
             "physics": 17.0,
             "video": 0.0,
             "total": 75.0,
-            "sim_win_rate": 21.9,
+            "sim_win_rate": 22.1,
             "sim_place_rate": 51.2
           },
-          "sim_win_rate": 21.9,
+          "sim_win_rate": 22.1,
           "sim_place_rate": 51.2,
           "mark": "○"
         },
@@ -6533,10 +6528,10 @@
             "video": 0.0,
             "total": 70.1,
             "sim_win_rate": 9.5,
-            "sim_place_rate": 31.7
+            "sim_place_rate": 31.9
           },
           "sim_win_rate": 9.5,
-          "sim_place_rate": 31.7,
+          "sim_place_rate": 31.9,
           "mark": "☆"
         },
         {
@@ -6564,10 +6559,10 @@
             "video": 0.0,
             "total": 68.0,
             "sim_win_rate": 4.9,
-            "sim_place_rate": 21.8
+            "sim_place_rate": 21.9
           },
           "sim_win_rate": 4.9,
-          "sim_place_rate": 21.8,
+          "sim_place_rate": 21.9,
           "mark": "△1"
         },
         {
@@ -6582,23 +6577,23 @@
           "running_style": "追",
           "recent_runs": "7着ダ1400 / 8着ダ1600 / 5着ダ1600",
           "distance_untested": false,
-          "video_bonus": 0.6,
+          "video_bonus": 0.38,
           "video_memo": "10/31 東京11R(ペルセウスS): 上がり2位(35.2秒)も8着・不発・ドスロー(PCI:103.3)後方届かず",
           "video_is_manual": false,
           "win_odds": null,
           "popularity": null,
-          "base_power": 68.2,
+          "base_power": 68.0,
           "scores": {
             "ability": 31.6,
             "stability": 19.0,
             "physics": 17.0,
-            "video": 0.6,
-            "total": 68.2,
-            "sim_win_rate": 5.2,
-            "sim_place_rate": 20.6
+            "video": 0.38,
+            "total": 68.0,
+            "sim_win_rate": 5.0,
+            "sim_place_rate": 19.9
           },
-          "sim_win_rate": 5.2,
-          "sim_place_rate": 20.6,
+          "sim_win_rate": 5.0,
+          "sim_place_rate": 19.9,
           "mark": "△2"
         },
         {
@@ -6750,10 +6745,10 @@
             "video": 0.0,
             "total": 59.4,
             "sim_win_rate": 0.3,
-            "sim_place_rate": 3.0
+            "sim_place_rate": 3.1
           },
           "sim_win_rate": 0.3,
-          "sim_place_rate": 3.0,
+          "sim_place_rate": 3.1,
           "mark": ""
         },
         {

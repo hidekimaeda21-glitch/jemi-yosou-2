@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 18:30:15 JST",
+  "updated_at": "2026-12-31 17:35:04 JST",
   "cumulative": {
     "buy_races": 29,
     "hits": 2,
@@ -2033,7 +2033,7 @@
       "surface": "dirt",
       "condition": "ダート1400m / 稍重 / 15頭",
       "action": "BUY",
-      "confidence": 84.8,
+      "confidence": 88.4,
       "rank": "A+",
       "box_numbers": [
         4,
