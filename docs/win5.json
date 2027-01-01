@@ -1,6 +1,6 @@
 {
   "version": "WIN5専用 Ver.3.3 Calibrated Sim1000",
-  "updated_at": "2026-12-31 18:34:20 JST",
+  "updated_at": "2027-01-01 17:54:19 JST",
   "target_date": "20261227",
   "is_official_win5": false,
   "source_label": "主要5レース自動抽出（公式一覧未取得時の代替）",
@@ -1123,11 +1123,11 @@
             "video": 0.0,
             "total": 73.6,
             "sim_win_rate": 19.6,
-            "sim_place_rate": 54.2
+            "sim_place_rate": 54.3
           },
           "tags": [],
           "sim_win_rate": 19.6,
-          "sim_place_rate": 54.2,
+          "sim_place_rate": 54.3,
           "mark": "▲"
         },
         {
@@ -1356,24 +1356,22 @@
           "name": "メイショウシンタケ",
           "jockey": "富田",
           "style": "追",
-          "video_bonus": 0.6,
+          "video_bonus": 0.38,
           "video_memo": "11/01 京都11R(まほろばS): 上がり3位(33.2秒)も13着・不発・ドスロー(PCI:110.4)後方届かず",
           "video_is_manual": false,
-          "win_base_power": 54.5,
+          "win_base_power": 54.3,
           "scores": {
             "ability": 26.9,
             "win_repro": 10.0,
             "physics": 17.0,
-            "video": 0.6,
-            "total": 54.5,
+            "video": 0.38,
+            "total": 54.3,
             "sim_win_rate": 0.3,
-            "sim_place_rate": 1.4
+            "sim_place_rate": 1.3
           },
-          "tags": [
-            "自動回顧:11/01 京都11R(まほろばS): 上がり3位(33.2秒)も13着・不発・ドスロー(PCI:110.4)後方届かず"
-          ],
+          "tags": [],
           "sim_win_rate": 0.3,
-          "sim_place_rate": 1.4,
+          "sim_place_rate": 1.3,
           "mark": ""
         },
         {

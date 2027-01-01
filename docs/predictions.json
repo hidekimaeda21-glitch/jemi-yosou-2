@@ -1,6 +1,6 @@
 {
   "version": "Ver.3.3 Calibrated Sim1000 + Features + Video Separation",
-  "updated_at": "2026-12-31 18:34:20 JST",
+  "updated_at": "2027-01-01 17:54:19 JST",
   "available_dates": [
     "20261226",
     "20261227"
@@ -6434,10 +6434,10 @@
             "physics": 17.0,
             "video": 0.0,
             "total": 74.8,
-            "sim_win_rate": 22.4,
+            "sim_win_rate": 22.5,
             "sim_place_rate": 55.1
           },
-          "sim_win_rate": 22.4,
+          "sim_win_rate": 22.5,
           "sim_place_rate": 55.1,
           "mark": "◎"
         },
@@ -6825,22 +6825,22 @@
           "running_style": "追",
           "recent_runs": "13着芝1600 / 15着芝1600 / 18着芝1600",
           "distance_untested": true,
-          "video_bonus": 0.6,
+          "video_bonus": 0.38,
           "video_memo": "11/01 京都11R(まほろばS): 上がり3位(33.2秒)も13着・不発・ドスロー(PCI:110.4)後方届かず",
           "video_is_manual": false,
           "win_odds": null,
           "popularity": null,
-          "base_power": 57.2,
+          "base_power": 57.0,
           "scores": {
             "ability": 26.9,
             "stability": 12.7,
             "physics": 17.0,
-            "video": 0.6,
-            "total": 57.2,
-            "sim_win_rate": 0.4,
+            "video": 0.38,
+            "total": 57.0,
+            "sim_win_rate": 0.3,
             "sim_place_rate": 2.1
           },
-          "sim_win_rate": 0.4,
+          "sim_win_rate": 0.3,
           "sim_place_rate": 2.1,
           "mark": ""
         },
