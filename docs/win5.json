@@ -1,6 +1,6 @@
 {
   "version": "WIN5専用 Ver.3.3 Calibrated Sim1000",
-  "updated_at": "2027-01-02 23:47:30 JST",
+  "updated_at": "2027-01-03 00:50:46 JST",
   "target_date": "20261227",
   "is_official_win5": false,
   "source_label": "主要5レース自動抽出（公式一覧未取得時の代替）",
@@ -1536,11 +1536,11 @@
             "video": 0.36,
             "total": 76.3,
             "sim_win_rate": 11.5,
-            "sim_place_rate": 32.4
+            "sim_place_rate": 32.6
           },
           "tags": [],
           "sim_win_rate": 11.5,
-          "sim_place_rate": 32.4,
+          "sim_place_rate": 32.6,
           "mark": "☆"
         },
         {
@@ -1559,13 +1559,13 @@
             "physics": 17.0,
             "video": 0.0,
             "total": 77.2,
-            "sim_win_rate": 11.0,
+            "sim_win_rate": 11.1,
             "sim_place_rate": 35.5
           },
           "tags": [
             "単騎主導権"
           ],
-          "sim_win_rate": 11.0,
+          "sim_win_rate": 11.1,
           "sim_place_rate": 35.5,
           "mark": "△"
         },
@@ -1795,22 +1795,22 @@
           "name": "ヴェルテンベルク",
           "jockey": "横山典",
           "style": "追",
-          "video_bonus": 0.2,
-          "video_memo": "10/04 京都11R(京都大賞典): ドスロー(PCI:104.9)後方届かず",
+          "video_bonus": 0.0,
+          "video_memo": "",
           "video_is_manual": false,
-          "win_base_power": 64.2,
+          "win_base_power": 64.0,
           "scores": {
             "ability": 31.0,
             "win_repro": 16.0,
             "physics": 17.0,
-            "video": 0.2,
-            "total": 64.2,
-            "sim_win_rate": 0.6,
-            "sim_place_rate": 4.2
+            "video": 0.0,
+            "total": 64.0,
+            "sim_win_rate": 0.5,
+            "sim_place_rate": 4.0
           },
           "tags": [],
-          "sim_win_rate": 0.6,
-          "sim_place_rate": 4.2,
+          "sim_win_rate": 0.5,
+          "sim_place_rate": 4.0,
           "mark": ""
         },
         {

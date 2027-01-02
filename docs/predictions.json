@@ -1,6 +1,6 @@
 {
   "version": "Ver.3.3 Calibrated Sim1000 + Features + Video Separation",
-  "updated_at": "2027-01-02 23:47:29 JST",
+  "updated_at": "2027-01-03 00:50:45 JST",
   "available_dates": [
     "20261226",
     "20261227"
@@ -7380,18 +7380,18 @@
           "running_style": "追",
           "recent_runs": "14着芝2400 / 7着芝2400 / 9着芝2390",
           "distance_untested": false,
-          "video_bonus": 0.2,
-          "video_memo": "10/04 京都11R(京都大賞典): ドスロー(PCI:104.9)後方届かず",
+          "video_bonus": 0.0,
+          "video_memo": "",
           "video_is_manual": false,
           "win_odds": null,
           "popularity": null,
-          "base_power": 66.0,
+          "base_power": 65.8,
           "scores": {
             "ability": 31.0,
             "stability": 17.8,
             "physics": 17.0,
-            "video": 0.2,
-            "total": 66.0,
+            "video": 0.0,
+            "total": 65.8,
             "sim_win_rate": 1.4,
             "sim_place_rate": 6.6
           },
