@@ -1,6 +1,6 @@
 {
-  "updated_date": "20270101",
-  "updated_at": "2027-01-01 17:54:02 JST",
+  "updated_date": "20270102",
+  "updated_at": "2027-01-02 12:06:24 JST",
   "source": "JRA公式リーディング（補助用・低ウェイト）",
   "jockeys": {
     "C.ルメール": {
@@ -273,7 +273,7 @@
       "win_rate": 0.059,
       "place_rate": 0.154
     },
-    "T.マーカンド": {
+    "T.マーカンド （注釈）": {
       "runs": 135,
       "win_rate": 0.141,
       "place_rate": 0.4
@@ -378,7 +378,7 @@
       "win_rate": 0.024,
       "place_rate": 0.097
     },
-    "A.プーシャン": {
+    "A.プーシャン （注釈）": {
       "runs": 116,
       "win_rate": 0.095,
       "place_rate": 0.224
@@ -393,7 +393,7 @@
       "win_rate": 0.026,
       "place_rate": 0.108
     },
-    "五十嵐 雄祐": {
+    "引退 五十嵐 雄祐": {
       "runs": 91,
       "win_rate": 0.11,
       "place_rate": 0.341
@@ -448,7 +448,7 @@
       "win_rate": 0.095,
       "place_rate": 0.345
     },
-    "亀田 温心": {
+    "引退 亀田 温心": {
       "runs": 272,
       "win_rate": 0.029,
       "place_rate": 0.092
@@ -623,7 +623,7 @@
       "win_rate": 0.017,
       "place_rate": 0.11
     },
-    "泉谷 楓真": {
+    "引退 泉谷 楓真": {
       "runs": 57,
       "win_rate": 0.035,
       "place_rate": 0.14
@@ -668,7 +668,7 @@
       "win_rate": 0.005,
       "place_rate": 0.058
     },
-    "城戸 義政": {
+    "引退 城戸 義政": {
       "runs": 115,
       "win_rate": 0.009,
       "place_rate": 0.078
@@ -723,7 +723,7 @@
       "win_rate": 0.111,
       "place_rate": 0.222
     },
-    "的場 勇人": {
+    "引退 的場 勇人": {
       "runs": 49,
       "win_rate": 0.02,
       "place_rate": 0.02
